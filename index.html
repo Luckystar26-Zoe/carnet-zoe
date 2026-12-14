@@ -30,9 +30,14 @@ header{background:#1e3a8a;color:#fff;padding:0.75rem 1rem;border-radius:0.85rem;
 .bx{background:#fff;color:#0f172a;border:1.5px solid #cbd5e1;border-left:6px solid #1e3a8a;border-radius:0.55rem;padding:0.7rem 0.85rem;margin-bottom:0.7rem;font-size:0.86rem;line-height:1.42}
 table{width:100%;border-collapse:collapse;background:#fff;color:#0f172a;font-size:0.82rem;margin-bottom:0.8rem}td,th{border:1px solid #94a3b8;padding:0.48rem;text-align:left}th{background:#dbeafe}
 #tst{position:fixed;top:1rem;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:0.55rem 1.1rem;border-radius:1.5rem;font-size:0.82rem;font-weight:700;display:none;z-index:200}
-@media(min-width:640px){.gr{grid-template-columns:repeat(2,1fr)}.pls{flex-wrap:wrap}}
+@media(min-width:640px){.gr{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1024px){body{padding-bottom:1.5rem}.tbs{position:sticky;top:0.4rem;border:1.5px solid #cbd5e1;border-radius:0.75rem;margin-bottom:0.75rem;padding:0.35rem}.tb{font-size:0.82rem;padding:0.5rem}.gr{grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:0.8rem}}
 @media(min-width:1920px){.gr{grid-template-columns:repeat(auto-fill,minmax(470px,1fr));gap:1rem}}
+
+.pls{display:flex !important;flex-wrap:wrap !important;align-items:stretch !important;gap:0.5rem !important;padding:0.25rem 0 0.75rem !important}
+.pl,.pl.act{-webkit-appearance:none !important;appearance:none !important;box-sizing:border-box !important;margin:0 !important;height:2.3rem !important;padding:0 0.9rem !important;border:2px solid #1e3a8a !important;border-radius:1.2rem !important;font-weight:800 !important;font-size:0.8rem !important;line-height:1 !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;white-space:nowrap !important;cursor:pointer !important;transform:none !important}
+.pl{background:#ffffff !important;color:#1e3a8a !important}
+.pl.act{background:#1e3a8a !important;color:#ffffff !important}
 </style></head><body><div id="toast"></div><div class="wrap">
 <header><span>ZOÉ ZE40 R90 • SOH 81% • 187 Wh/km</span><div><button class="zbtn" onclick="zm(-0.08)">A-</button><button class="zbtn" onclick="zm(0)">100%</button><button class="zbtn" onclick="zm(0.08)">A+</button></div></header>
 <nav class="tabs"><button class="tab act" onclick="go('t',this)">Trajets T1–8</button><button class="tab" onclick="go('p',this)">Récap 0–619km</button><button class="tab" onclick="go('w',this)">WC ≤80km</button><button class="tab" onclick="go('b',this)">Bornes ≤80km</button><button class="tab" onclick="go('r',this)">Règles & Tarifs</button></nav>
