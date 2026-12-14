@@ -36,7 +36,19 @@ table{width:100%;border-collapse:collapse;background:var(--card);color:var(--txt
 #tst{position:fixed;top:1rem;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:0.55rem 1.1rem;border-radius:1.5rem;font-size:0.82rem;font-weight:700;display:none;z-index:200;border:1px solid #475569}
 @media(min-width:640px){.gr{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1024px){body{padding-bottom:1.5rem}.tbs{position:sticky;top:0.4rem;border:1.5px solid var(--bdr);border-radius:0.75rem;margin-bottom:0.75rem;padding:0.35rem}.tb{font-size:0.82rem;padding:0.5rem}.gr{grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:0.8rem}}
-@media(min-width:1920px){.gr{grid-template-columns:repeat(auto-fill,minmax(470px,1fr));gap:1rem}}</style></head><body><div id="tst"></div><div class="w">
+@media(min-width:1920px){.gr{grid-template-columns:repeat(auto-fill,minmax(470px,1fr));gap:1rem}}
+body.dark{--bg:#090d16;--card:#161e2e;--txt:#f8fafc;--sub:#cbd5e1;--bdr:#475569;--pill-bg:#1e293b;--pill-txt:#93c5fd;--tag-bg:#0f172a;--tag-txt:#e2e8f0;--th-bg:#1e3a8a;--c-comm:#161e2e;--c-cible:#161e2e;--c-opt:#161e2e}
+body.dark .km-box{background:#090d16 !important;border:1.5px solid #60a5fa !important;box-shadow:0 0 0 1px rgba(96,165,250,.2)}
+body.dark .it-tag{background:#0f172a !important;color:#93c5fd !important;border:1.5px solid #60a5fa !important}
+body.dark .bnv{background:#334155 !important;color:#ffffff !important;border:1.5px solid #94a3b8 !important}
+body.dark .bnm,body.dark .bad,body.dark .bgp,body.dark .bab{border:1.5px solid rgba(255,255,255,.35) !important}
+body.dark .rw{border:1.5px solid #334155 !important}
+body.dark .comm{border-left:7px solid #38bdf8 !important}
+body.dark .cible{border-left:7px solid #4ade80 !important}
+body.dark .opt{border-left:7px solid #fbbf24 !important}
+.tbs{display:flex !important;align-items:center !important;justify-content:space-between !important;gap:0.35rem !important}
+.tb,.tb.act{-webkit-appearance:none !important;appearance:none !important;box-sizing:border-box !important;flex:1 !important;margin:0 !important;height:2.35rem !important;padding:0 0.5rem !important;border-radius:0.55rem !important;font-weight:800 !important;font-size:0.8rem !important;line-height:1 !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;vertical-align:middle !important}
+</style></head><body><div id="tst"></div><div class="w">
 <header><span>ZOÉ ZE40 R90 • SOH 81% • 187 Wh/km</span><div class="hctl"><button class="z" id="th-auto" onclick="setTh('auto')">Auto (Jour/Nuit)</button><button class="z" id="th-light" onclick="setTh('light')">Clair</button><button class="z" id="th-dark" onclick="setTh('dark')">Sombre</button><span style="opacity:.4">|</span><button class="z" onclick="zm(-0.08)">A-</button><button class="z" onclick="zm(0)">100%</button><button class="z" onclick="zm(0.08)">A+</button></div></header>
 <nav class="tbs"><button class="tb act" onclick="go('t',this)">Trajets T1–8</button><button class="tb" onclick="go('p',this)">Récap 0–619km</button><button class="tb" onclick="go('w',this)">WC ≤80km</button><button class="tb" onclick="go('b',this)">Bornes ≤80km</button><button class="tb" onclick="go('r',this)">Règles & Tarifs</button></nav>
 <div id="app"></div></div>
