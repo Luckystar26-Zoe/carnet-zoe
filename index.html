@@ -3,7 +3,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" sizes="180x180" href="icon.png"><link rel="icon" type="image/png" sizes="180x180" href="icon.png">
 <title>Carnet Zoé ZE40</title><style>
-:root{color-scheme:light;--z:1;--bg:#f1f5f9;--card:#ffffff;--txt:#0f172a;--sub:#334155;--bdr:#cbd5e1;--pill-bg:#ffffff;--pill-txt:#1e3a8a;--tag-bg:#e2e8f0;--tag-txt:#0f172a;--th-bg:#dbeafe;--c-comm:#f0f9ff;--c-cible:#f0fdf4;--c-opt:#fffbeb}
+:root{color-scheme:light;--z:1;--bg:#f8fafc;--card:#ffffff;--txt:#0f172a;--sub:#334155;--bdr:#cbd5e1;--pill-bg:#ffffff;--pill-txt:#1e3a8a;--tag-bg:#e2e8f0;--tag-txt:#0f172a;--th-bg:#dbeafe;--c-comm:#f0f9ff;--c-cible:#f0fdf4;--c-opt:#fffbeb}
 html.dark,html.dark body{--bg:#0b1120;--card:#1e293b;--txt:#f8fafc;--sub:#cbd5e1;--bdr:#334155;--pill-bg:#1e293b;--pill-txt:#93c5fd;--tag-bg:#0f172a;--tag-txt:#e2e8f0;--th-bg:#1e3a8a;--c-comm:#0c2d48;--c-cible:#063729;--c-opt:#3b2606}
 *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 html,body{margin:0;background:var(--bg) !important;color:var(--txt);font-size:clamp(15px,0.55vw + 13px,22px)}
@@ -92,15 +92,14 @@ function fl(a, q){ const s = q.trim().toLowerCase(); return s ? a.filter(x=>(x[0
 function setT(i){ curT = i; 
 function isNightSolar(){
   const now = new Date();
-  const start = new Date(now.getFullYear(), 0, 0);
-  const day = Math.floor((now - start) / 86400000);
+  const day = Math.floor((Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - Date.UTC(now.getUTCFullYear(), 0, 0)) / 86400000);
   const lat = 45.2558 * Math.PI / 180;
-  const decl = 0.409 * Math.sin(2 * Math.PI / 365 * (day - 81));
+  const decl = 0.4093 * Math.sin((2 * Math.PI / 365) * (day - 81));
   const cosH = -Math.tan(lat) * Math.tan(decl);
   const ha = Math.acos(Math.min(1, Math.max(-1, cosH))) * 180 / Math.PI / 15;
-  const noon = 12 - (5.027 / 15) + (-now.getTimezoneOffset() / 60);
-  const h = now.getHours() + now.getMinutes() / 60;
-  return h < (noon - ha) || h > (noon + ha);
+  const utcNoon = 12 - (5.0273 / 15);
+  const utcH = now.getUTCHours() + now.getUTCMinutes() / 60;
+  return utcH < (utcNoon - ha) || utcH > (utcNoon + ha);
 }
 function applyTh(){
   const m = localStorage.getItem('zoe_theme') || 'auto';
@@ -126,15 +125,14 @@ function go(v, el){
 
 function isNightSolar(){
   const now = new Date();
-  const start = new Date(now.getFullYear(), 0, 0);
-  const day = Math.floor((now - start) / 86400000);
+  const day = Math.floor((Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - Date.UTC(now.getUTCFullYear(), 0, 0)) / 86400000);
   const lat = 45.2558 * Math.PI / 180;
-  const decl = 0.409 * Math.sin(2 * Math.PI / 365 * (day - 81));
+  const decl = 0.4093 * Math.sin((2 * Math.PI / 365) * (day - 81));
   const cosH = -Math.tan(lat) * Math.tan(decl);
   const ha = Math.acos(Math.min(1, Math.max(-1, cosH))) * 180 / Math.PI / 15;
-  const noon = 12 - (5.027 / 15) + (-now.getTimezoneOffset() / 60);
-  const h = now.getHours() + now.getMinutes() / 60;
-  return h < (noon - ha) || h > (noon + ha);
+  const utcNoon = 12 - (5.0273 / 15);
+  const utcH = now.getUTCHours() + now.getUTCMinutes() / 60;
+  return utcH < (utcNoon - ha) || utcH > (utcNoon + ha);
 }
 function applyTh(){
   const m = localStorage.getItem('zoe_theme') || 'auto';
