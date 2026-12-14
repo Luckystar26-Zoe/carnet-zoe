@@ -84,7 +84,7 @@ function kmN(d){ const m = String(d).match(/[0-9]+/); return m ? parseInt(m[0],1
 function st(d, it, bg, k, l, g, idx, prevKm){
   const curKm = kmN(d), delta = (idx > 0 && curKm !== null && prevKm !== null && curKm >= prevKm) ? '+' + (curKm - prevKm) + ' km' : '';
   const kmHtml = '<div class="km-box">' + (idx !== undefined ? '<span class="km-num">Étape ' + (idx + 1) + '</span>' : '') + '<span class="km-val">' + d + '</span>' + (delta ? '<span class="km-del">' + delta + '</span>' : '') + '</div>';
-  const bs = (bg||[]).map(c=>'<span class="b b-'+c+'">'+c+'</span>').join(''), itBadge = it ? '<span class="it-tag">Itinéraires : ' + it + '</span>' : '';
+  const bs = (bg||[]).filter(c=>c!=="ABRP").map(c=>'<span class="b b-'+c+'">'+c+'</span>').join(''), itBadge = it ? '<span class="it-tag">Itinéraires : ' + it + '</span>' : '';
   const topBar = (bs || itBadge) ? '<div class="card-top"><div class="b-row">' + bs + '</div>' + itBadge + '</div>' : '';
   return '<div class="rw '+k+'">' + kmHtml + '<div style="flex:1;font-size:0.92rem;line-height:1.42">' + topBar + '<b style="font-size:1.02rem;color:var(--txt)">' + l.replace(' — ','</b><br>') + '</b>' + (g ? '<br><small style="color:var(--sub);font-weight:600">GPS : ' + g + '</small>' : '') + nv(l,g) + '</div></div>';
 }
