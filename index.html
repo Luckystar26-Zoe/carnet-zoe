@@ -25,6 +25,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f59e
 @media(min-width:640px){.gr{grid-template-columns:repeat(2,1fr)}.pls{flex-wrap:wrap}}
 @media(min-width:1024px){body{padding-bottom:1.5rem}.tabs{position:sticky;top:0.4rem;border:1.5px solid #cbd5e1;border-radius:0.75rem;margin-bottom:0.75rem;padding:0.35rem}.tab{font-size:0.82rem;padding:0.5rem}.gr{grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:0.8rem}}
 @media(min-width:1920px){.gr{grid-template-columns:repeat(auto-fill,minmax(470px,1fr));gap:1rem}.bt{font-size:0.76rem;padding:0.42rem 0.7rem}}
+.tlist{display:flex;flex-direction:column;gap:0.65rem;max-width:960px;margin:0 auto}
+.km-box{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:4.6rem;background:#0f172a;color:#fff;border-radius:0.55rem;padding:0.45rem 0.35rem;text-align:center}
+.km-num{font-size:0.7rem;font-weight:800;color:#93c5fd;text-transform:uppercase}
+.km-val{font-size:1.15rem;font-weight:900;line-height:1.15}
+.km-del{font-size:0.68rem;font-weight:700;color:#fde047;margin-top:0.15rem}
+.b-row{display:flex;gap:0.25rem;flex-wrap:wrap;margin-bottom:0.3rem}
 </style></head><body><div id="toast"></div><div class="wrap">
 <header><span>ZOÉ ZE40 R90 • SOH 81% • 187 Wh/km</span><div><button class="zbtn" onclick="zm(-0.08)">A-</button><button class="zbtn" onclick="zm(0)">100%</button><button class="zbtn" onclick="zm(0.08)">A+</button></div></header>
 <nav class="tabs"><button class="tab act" onclick="go('t',this)">Trajets T1–8</button><button class="tab" onclick="go('p',this)">Récap 0–619km</button><button class="tab" onclick="go('w',this)">WC ≤80km</button><button class="tab" onclick="go('b',this)">Bornes ≤80km</button><button class="tab" onclick="go('r',this)">Règles & Tarifs</button></nav>
@@ -56,9 +62,14 @@ function nv(l, g){
   if(g) h += '<button class="bt bgp" data-l="GPS" data-v="' + ha(g) + '" onclick="cp(this)">📍 GPS</button>';
   return h + '<a class="bt bnv" href="' + uApple + '" target="_blank">Plans</a><a class="bt bnv" href="' + uGmaps + '" target="_blank">G.Maps</a><a class="bt bnv" href="' + uWaze + '" target="_blank">Waze</a><a class="bt bnv" href="' + uOsm + '" target="_blank">OSM</a></div>';
 }
-function st(d, it, bg, k, l, g){
-  const bs = (bg||[]).map(c=>'<span class="b b-'+c+'">'+c+'</span>').join('') || '<span style="font-size:0.72rem;font-weight:800">'+d+'</span>';
-  return '<div class="rw '+k+'"><div class="bg">'+bs+'</div><div style="flex:1;font-size:0.86rem"><b>'+l.replace(' — ','</b><br>')+'</b>'+(it?' <small>('+it+' • '+d+')</small>':'')+(g?'<br><small>GPS : '+g+'</small>':'')+nv(l,g)+'</div></div>';
+function kmN(d){ const m = String(d).match(/\d+/); return m ? parseInt(m[0],10) : null; }
+function st(d, it, bg, k, l, g, idx, prevKm){
+  const curKm = kmN(d);
+  const delta = (idx > 0 && curKm !== null && prevKm !== null && curKm >= prevKm) ? '+' + (curKm - prevKm) + ' km' : '';
+  const ord = (idx !== undefined) ? '<span class="km-num">Étape ' + (idx + 1) + '</span>' : '';
+  const kmHtml = '<div class="km-box">' + ord + '<span class="km-val">' + d + '</span>' + (delta ? '<span class="km-del">' + delta + '</span>' : '') + '</div>';
+  const bs = (bg||[]).length ? '<div class="b-row">' + (bg||[]).map(c=>'<span class="b b-'+c+'">'+c+'</span>').join('') + '</div>' : '';
+  return '<div class="rw '+k+'">' + kmHtml + '<div style="flex:1;font-size:0.9rem;line-height:1.4">' + bs + '<b style="font-size:0.98rem">' + l.replace(' — ','</b><br>') + '</b>' + (it ? ' <small style="color:#334155;font-weight:600">(' + it + ')</small>' : '') + (g ? '<br><small style="color:#475569">GPS : ' + g + '</small>' : '') + nv(l,g) + '</div></div>';
 }
 function fl(a, q){ const s = q.trim().toLowerCase(); return s ? a.filter(x=>(x[0]+' '+x[1]+' '+x[4]+' '+x[5]).toLowerCase().includes(s)) : a; }
 function setT(i){ curT = i; go('t'); }
@@ -68,7 +79,7 @@ function upd(id, arr, val){
 }
 function go(v, el){
   document.querySelectorAll('.tb').forEach(x=>x.classList.remove('act')); if(el) el.classList.add('act'); const a = document.getElementById('app');
-  if(v==='t'){ const tr = D.trips[curT]; a.innerHTML = '<div class="pls">' + D.trips.map((x,i)=>'<button class="pl '+(i===curT?'act':'')+'" onclick="setT('+i+')">'+x[0]+' • '+x[2].split('—')[1].split('(')[0].trim()+'</button>').join('') + '</div><div class="bx"><b>'+tr[1]+'</b></div><div class="gr">' + tr[3].map(s=>st(...s)).join('') + '</div>'; }
+  if(v==='t'){ const tr = D.trips[curT]; a.innerHTML = '<div class="pls">' + D.trips.map((x,i)=>'<button class="pl '+(i===curT?'act':'')+'" onclick="setT('+i+')">'+x[0]+' • '+x[2].split('—')[1].split('(')[0].trim()+'</button>').join('') + '</div><div class="bx"><b>'+tr[1]+'</b></div><div class="tlist">' + tr[3].map((s,i)=>st(s[0],s[1],s[2],s[3],s[4],s[5],i,i>0?kmN(tr[3][i-1][0]):0)).join('') + '</div>'; }
   if(v==='p') a.innerHTML = '<div class="bx"><b>RÉCAPITULATIF COMPLET (0 → 619 KM — P10)</b></div><input class="sb" placeholder="🔍 Filtrer..." value="'+ha(qP)+'" oninput="upd(this.nextSibling.id,D.recap,this.value)"><div class="gr" id="lp">' + fl(D.recap,qP).map(s=>st(...s)).join('') + '</div>';
   if(v==='w') a.innerHTML = '<div class="bx"><b>WC PMR 24/24 GRATUITS • CUVETTE STD • EAU & ÉCLAIRAGE (≤80 KM — P11)</b></div><input class="sb" placeholder="🔍 Filtrer WC..." value="'+ha(qW)+'" oninput="upd(this.nextSibling.id,D.wcs,this.value)"><div class="gr" id="lw">' + fl(D.wcs,qW).map(s=>st(...s)).join('') + '</div>';
   if(v==='b') a.innerHTML = '<div class="bx"><b>BORNES AC 22 KW &lt; 0,50 €/KWH (≤80 KM — P12)</b></div><input class="sb" placeholder="🔍 Filtrer borne..." value="'+ha(qB)+'" oninput="upd(this.nextSibling.id,D.bns,this.value)"><div class="gr" id="lb">' + fl(D.bns,qB).map(s=>st(...s)).join('') + '</div>';
