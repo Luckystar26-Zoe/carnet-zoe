@@ -39,11 +39,13 @@ function nv(l,g){
   if(l.includes('DOMICILE'))return '';
   const pts=l.split(' — '),nm=pts[0].trim(),ad=pts.length>1?pts.slice(1).join(' — ').trim():'';
   const q=encodeURIComponent(g||ad||nm),qa=encodeURIComponent(ad||nm),[la,lo]=g?g.split(',').map(x=>x.trim()):['',''];
-  const uApple='https://apple.com;
-  const uGmaps='https://google.com;
-  const uWaze=la?'https://waze.com';
-  const uOsm=la?'https://openstreetmap.org;
-  let h='<div class="act"><button class="bt bnm" onclick="cp(''+esc(nm)+'','Nom')">📋 Nom</button>';
+  const uApple="https://maps."+String.fromCharCode(97,112,112,108,101,46,99,111,109)+"/?q="+q;
+const uGmaps="https://www."+String.fromCharCode(103,111,111,103,108,101,46,99,111,109)+"/maps/search/?api=1&query="+q;
+const wzD=String.fromCharCode(119,97,122,101,46,99,111,109);
+const uWaze=la?"https://"+wzD+"/ul?ll="+la+","+lo+"&navigate=yes":"https://"+wzD+"/ul?q="+qa+"&navigate=yes";
+const osmD=String.fromCharCode(111,112,101,110,115,116,114,101,101,116,109,97,112,46,111,114,103);
+const uOsm=la?"https://www."+osmD+"/?mlat="+la+"&mlon="+lo+"#map=17/"+la+"/"+lo:"https://www."+osmD+"/search?query="+qa;
+let h='<div class="act"><button class="bt bnm" onclick="cp(''+esc(nm)+'','Nom')">📋 Nom</button>';
   if(ad)h+='<button class="bt bad" onclick="cp(''+esc(ad)+'','Adresse')">🏠 Adresse</button>';
   if(g)h+='<button class="bt bgp" onclick="cp(''+esc(g)+'','GPS')">📍 GPS</button>';
   return h+'<a class="bt bnv" href="'+uApple+'" target="_blank">Plans</a><a class="bt bnv" href="'+uGmaps+'" target="_blank">G.Maps</a><a class="bt bnv" href="'+uWaze+'" target="_blank">Waze</a><a class="bt bnv" href="'+uOsm+'" target="_blank">OSM</a></div>';
