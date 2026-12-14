@@ -4,7 +4,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icon.png"><link rel="icon" type="image/png" sizes="180x180" href="icon.png">
 <title>Carnet Zoé ZE40</title><style>
 :root{color-scheme:light;--z:1;--bg:#f1f5f9;--card:#ffffff;--txt:#0f172a;--sub:#334155;--bdr:#cbd5e1;--pill-bg:#ffffff;--pill-txt:#1e3a8a;--tag-bg:#e2e8f0;--tag-txt:#0f172a;--th-bg:#dbeafe;--c-comm:#f0f9ff;--c-cible:#f0fdf4;--c-opt:#fffbeb}
-body.dark{--bg:#0b1120;--card:#1e293b;--txt:#f8fafc;--sub:#cbd5e1;--bdr:#334155;--pill-bg:#1e293b;--pill-txt:#93c5fd;--tag-bg:#0f172a;--tag-txt:#e2e8f0;--th-bg:#1e3a8a;--c-comm:#0c2d48;--c-cible:#063729;--c-opt:#3b2606}
+html.dark,html.dark body{--bg:#0b1120;--card:#1e293b;--txt:#f8fafc;--sub:#cbd5e1;--bdr:#334155;--pill-bg:#1e293b;--pill-txt:#93c5fd;--tag-bg:#0f172a;--tag-txt:#e2e8f0;--th-bg:#1e3a8a;--c-comm:#0c2d48;--c-cible:#063729;--c-opt:#3b2606}
 *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 html,body{margin:0;background:var(--bg) !important;color:var(--txt);font-size:clamp(15px,0.55vw + 13px,22px)}
 body{zoom:var(--z);padding:env(safe-area-inset-top) 0 calc(4.8rem + env(safe-area-inset-bottom))}
@@ -37,15 +37,15 @@ table{width:100%;border-collapse:collapse;background:var(--card);color:var(--txt
 @media(min-width:640px){.gr{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1024px){body{padding-bottom:1.5rem}.tbs{position:sticky;top:0.4rem;border:1.5px solid var(--bdr);border-radius:0.75rem;margin-bottom:0.75rem;padding:0.35rem}.tb{font-size:0.82rem;padding:0.5rem}.gr{grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:0.8rem}}
 @media(min-width:1920px){.gr{grid-template-columns:repeat(auto-fill,minmax(470px,1fr));gap:1rem}}
-body.dark{color-scheme:dark;--bg:#090d16;--card:#161e2e;--txt:#f8fafc;--sub:#cbd5e1;--bdr:#475569;--pill-bg:#1e293b;--pill-txt:#93c5fd;--tag-bg:#0f172a;--tag-txt:#e2e8f0;--th-bg:#1e3a8a;--c-comm:#161e2e;--c-cible:#161e2e;--c-opt:#161e2e}
-body.dark .km-box{background:#090d16 !important;border:1.5px solid #60a5fa !important;box-shadow:0 0 0 1px rgba(96,165,250,.2)}
-body.dark .it-tag{background:#0f172a !important;color:#93c5fd !important;border:1.5px solid #60a5fa !important}
-body.dark .bnv{background:#334155 !important;color:#ffffff !important;border:1.5px solid #94a3b8 !important}
-body.dark .bnm,body.dark .bad,body.dark .bgp,body.dark .bab{border:1.5px solid rgba(255,255,255,.35) !important}
-body.dark .rw{border:1.5px solid #334155 !important}
-body.dark .comm{border-left:7px solid #38bdf8 !important}
-body.dark .cible{border-left:7px solid #4ade80 !important}
-body.dark .opt{border-left:7px solid #fbbf24 !important}
+html.dark,html.dark body{color-scheme:dark;--bg:#090d16;--card:#161e2e;--txt:#f8fafc;--sub:#cbd5e1;--bdr:#475569;--pill-bg:#1e293b;--pill-txt:#93c5fd;--tag-bg:#0f172a;--tag-txt:#e2e8f0;--th-bg:#1e3a8a;--c-comm:#161e2e;--c-cible:#161e2e;--c-opt:#161e2e}
+html.dark .km-box{background:#090d16 !important;border:1.5px solid #60a5fa !important;box-shadow:0 0 0 1px rgba(96,165,250,.2)}
+html.dark .it-tag{background:#0f172a !important;color:#93c5fd !important;border:1.5px solid #60a5fa !important}
+html.dark .bnv{background:#334155 !important;color:#ffffff !important;border:1.5px solid #94a3b8 !important}
+html.dark .bnm,html.dark .bad,html.dark .bgp,html.dark .bab{border:1.5px solid rgba(255,255,255,.35) !important}
+html.dark .rw{border:1.5px solid #334155 !important}
+html.dark .comm{border-left:7px solid #38bdf8 !important}
+html.dark .cible{border-left:7px solid #4ade80 !important}
+html.dark .opt{border-left:7px solid #fbbf24 !important}
 .tbs{display:flex !important;align-items:center !important;justify-content:space-between !important;gap:0.35rem !important}
 .tb,.tb.act{-webkit-appearance:none !important;appearance:none !important;box-sizing:border-box !important;flex:1 !important;margin:0 !important;height:2.35rem !important;padding:0 0.5rem !important;border-radius:0.55rem !important;font-weight:800 !important;font-size:0.8rem !important;line-height:1 !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;vertical-align:middle !important}
 </style></head><body><div id="tst"></div><div class="w">
@@ -72,17 +72,13 @@ function nv(l, g){
   const osmD = String.fromCharCode(111,112,101,110,115,116,114,101,101,116,109,97,112,46,111,114,103);
   const abD = String.fromCharCode(97,98,101,116,116,101,114,114,111,117,116,101,112,108,97,110,110,101,114,46,99,111,109);
   const ignD = String.fromCharCode(99,97,114,116,101,115,46,103,111,117,118,46,102,114);
-  const hereD = String.fromCharCode(119,101,103,111,46,104,101,114,101,46,99,111,109);
-  const ttD = String.fromCharCode(112,108,97,110,46,116,111,109,116,111,109,46,99,111,109);
   const uOsm = la ? 'https://www.' + osmD + '/?mlat=' + la + '&mlon=' + lo + '#map=18/' + la + '/' + lo : 'https://www.' + osmD + '/search?query=' + qa;
   const uAbrp = la ? 'https://' + abD + '/?lat=' + la + '&lon=' + lo + '&name=' + qn : 'https://' + abD + '/';
   const uIgn = la ? 'https://' + ignD + '/explorer-les-cartes/?lng=' + lo + '&lat=' + la + '&zoom=18&marker=true' : 'https://' + ignD + '/explorer-les-cartes/';
-  const uHere = la ? 'https://' + hereD + '/directions/mix//' + qn + '/' + la + ',' + lo + '?map=' + la + ',' + lo + ',18,normal' : 'https://' + hereD + '/';
-  const uTt = la ? 'https://' + ttD + '/fr/route/destination/' + la + ',' + lo + '?p=' + la + ',' + lo + ',18z' : 'https://' + ttD + '/fr/';
   let h = '<div class="act"><button class="bt bnm" data-l="Nom" data-v="' + ha(nm) + '" onclick="cp(this)">📋 Nom</button>';
   if(ad) h += '<button class="bt bad" data-l="Adresse" data-v="' + ha(ad) + '" onclick="cp(this)">🏠 Adresse</button>';
   if(g) h += '<button class="bt bgp" data-l="GPS" data-v="' + ha(g) + '" onclick="cp(this)">📍 GPS</button>';
-  return h + '<a class="bt bnv" href="' + uOsm + '" target="_blank" rel="noopener">OSM</a><a class="bt bab" href="' + uAbrp + '" target="_blank" rel="noopener">ABRP</a><a class="bt bnv" data-l="GPS (IGN)" data-v="' + ha(g) + '" onclick="cp(this)" href="' + uIgn + '" target="_blank" rel="noopener">IGN</a><a class="bt bnv" href="' + uHere + '" target="_blank" rel="noopener">HERE</a><a class="bt bnv" data-l="GPS (TomTom)" data-v="' + ha(g) + '" onclick="cp(this)" href="' + uTt + '" target="_blank" rel="noopener">TomTom</a></div>';
+  return h + '<a class="bt bnv" href="' + uOsm + '" target="_blank" rel="noopener">OSM</a><a class="bt bab" href="' + uAbrp + '" target="_blank" rel="noopener">ABRP</a><a class="bt bnv" data-l="GPS (IGN)" data-v="' + ha(g) + '" onclick="cp(this)" href="' + uIgn + '" target="_blank" rel="noopener">IGN</a></div>';
 }
 function kmN(d){ const m = String(d).match(/[0-9]+/); return m ? parseInt(m[0],10) : null; }
 function st(d, it, bg, k, l, g, idx, prevKm){
@@ -102,14 +98,14 @@ function isNightSolar(){
   const decl = 0.409 * Math.sin(2 * Math.PI / 365 * (day - 81));
   const cosH = -Math.tan(lat) * Math.tan(decl);
   const ha = Math.acos(Math.min(1, Math.max(-1, cosH))) * 180 / Math.PI / 15;
-  const noon = 12 - (5.027 / 15) - (now.getTimezoneOffset() / 60);
+  const noon = 12 - (5.027 / 15) + (-now.getTimezoneOffset() / 60);
   const h = now.getHours() + now.getMinutes() / 60;
   return h < (noon - ha) || h > (noon + ha);
 }
 function applyTh(){
   const m = localStorage.getItem('zoe_theme') || 'auto';
   const dark = (m === 'dark') || (m === 'auto' && isNightSolar());
-  document.body.classList.toggle('dark', dark);
+  document.documentElement.classList.toggle('dark', dark);
   ['auto','light','dark'].forEach(k => { const b = document.getElementById('th-'+k); if(b) b.classList.toggle('tact', m===k); });
 }
 function setTh(m){ localStorage.setItem('zoe_theme', m); applyTh(); }
@@ -136,14 +132,14 @@ function isNightSolar(){
   const decl = 0.409 * Math.sin(2 * Math.PI / 365 * (day - 81));
   const cosH = -Math.tan(lat) * Math.tan(decl);
   const ha = Math.acos(Math.min(1, Math.max(-1, cosH))) * 180 / Math.PI / 15;
-  const noon = 12 - (5.027 / 15) - (now.getTimezoneOffset() / 60);
+  const noon = 12 - (5.027 / 15) + (-now.getTimezoneOffset() / 60);
   const h = now.getHours() + now.getMinutes() / 60;
   return h < (noon - ha) || h > (noon + ha);
 }
 function applyTh(){
   const m = localStorage.getItem('zoe_theme') || 'auto';
   const dark = (m === 'dark') || (m === 'auto' && isNightSolar());
-  document.body.classList.toggle('dark', dark);
+  document.documentElement.classList.toggle('dark', dark);
   ['auto','light','dark'].forEach(k => { const b = document.getElementById('th-'+k); if(b) b.classList.toggle('tact', m===k); });
 }
 function setTh(m){ localStorage.setItem('zoe_theme', m); applyTh(); }
