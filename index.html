@@ -30,7 +30,7 @@ header{background:#1e3a8a;color:#fff;padding:0.75rem 1rem;border-radius:0.85rem;
 .it-tag{background:var(--tag-bg);color:var(--tag-txt);border:1px solid var(--bdr);font-size:0.72rem;font-weight:800;padding:0.16rem 0.55rem;border-radius:1rem}
 .act{display:flex;gap:0.4rem;margin-top:0.6rem;flex-wrap:wrap}
 .bt{color:#fff !important;text-decoration:none;font-size:0.74rem;font-weight:800;padding:0.42rem 0.65rem;border-radius:0.45rem;border:none;cursor:pointer;display:inline-flex;align-items:center}
-.bnm{background:#4338ca}.bad{background:#0f766e}.bgp{background:#0369a1}.bnv{background:#334155}.bab{background:#1d4ed8}
+.bnm{background:#4338ca !important}.bad{background:#0f766e !important}.bgp{background:#0369a1 !important}.bnv{background:#1e293b !important}.bab{background:#1d4ed8 !important}
 .bx{background:var(--card);color:var(--txt);border:1.5px solid var(--bdr);border-left:6px solid #2563eb;border-radius:0.55rem;padding:0.7rem 0.85rem;margin-bottom:0.7rem;font-size:0.86rem;line-height:1.42}
 table{width:100%;border-collapse:collapse;background:var(--card);color:var(--txt);font-size:0.82rem;margin-bottom:0.8rem}td,th{border:1px solid var(--bdr);padding:0.48rem;text-align:left}th{background:var(--th-bg)}
 #tst{position:fixed;top:1rem;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:0.55rem 1.1rem;border-radius:1.5rem;font-size:0.82rem;font-weight:700;display:none;z-index:200;border:1px solid #475569}
@@ -65,8 +65,8 @@ function nv(l, g){
   const uOsm = la ? 'https://www.' + osmD + '/?mlat=' + la + '&mlon=' + lo + '#map=18/' + la + '/' + lo : 'https://www.' + osmD + '/search?query=' + qa;
   const uAbrp = la ? 'https://' + abD + '/?lat=' + la + '&lon=' + lo + '&name=' + qn : 'https://' + abD + '/';
   const uIgn = la ? 'https://' + ignD + '/explorer-les-cartes/?lat=' + la + '&lng=' + lo + '&zoom=18&marker=true' : 'https://' + ignD + '/explorer-les-cartes/';
-  const uHere = la ? 'https://' + hereD + '/directions/mix//' + qn + '/' + la + ',' + lo + '?map=' + la + ',' + lo + ',18,normal' : 'https://' + hereD + '/';
-  const uTt = la ? 'https://' + ttD + '/fr/route/destination/' + la + ',' + lo + '?p=' + la + ',' + lo + ',18z' : 'https://' + ttD + '/fr/';
+  const uHere = la ? 'https://' + hereD + '/?map=' + la + ',' + lo + ',18,normal&x=ep' : 'https://' + hereD + '/';
+  const uTt = la ? 'https://' + ttD + '/fr/?p=' + la + ',' + lo + ',18z' : 'https://' + ttD + '/fr/';
   let h = '<div class="act"><button class="bt bnm" data-l="Nom" data-v="' + ha(nm) + '" onclick="cp(this)">📋 Nom</button>';
   if(ad) h += '<button class="bt bad" data-l="Adresse" data-v="' + ha(ad) + '" onclick="cp(this)">🏠 Adresse</button>';
   if(g) h += '<button class="bt bgp" data-l="GPS" data-v="' + ha(g) + '" onclick="cp(this)">📍 GPS</button>';
@@ -90,7 +90,7 @@ function isNightSolar(){
   const decl = 0.409 * Math.sin(2 * Math.PI / 365 * (day - 81));
   const cosH = -Math.tan(lat) * Math.tan(decl);
   const ha = Math.acos(Math.min(1, Math.max(-1, cosH))) * 180 / Math.PI / 15;
-  const noon = 12 - (5.027 / 15) + (now.getTimezoneOffset() / -60);
+  const noon = 12 - (5.027 / 15) - (now.getTimezoneOffset() / 60);
   const h = now.getHours() + now.getMinutes() / 60;
   return h < (noon - ha) || h > (noon + ha);
 }
@@ -124,7 +124,7 @@ function isNightSolar(){
   const decl = 0.409 * Math.sin(2 * Math.PI / 365 * (day - 81));
   const cosH = -Math.tan(lat) * Math.tan(decl);
   const ha = Math.acos(Math.min(1, Math.max(-1, cosH))) * 180 / Math.PI / 15;
-  const noon = 12 - (5.027 / 15) + (now.getTimezoneOffset() / -60);
+  const noon = 12 - (5.027 / 15) - (now.getTimezoneOffset() / 60);
   const h = now.getHours() + now.getMinutes() / 60;
   return h < (noon - ha) || h > (noon + ha);
 }
