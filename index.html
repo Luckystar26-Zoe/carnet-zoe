@@ -77,7 +77,7 @@ function nv(l, g){
   const uOsm = la ? 'https://www.' + osmD + '/?mlat=' + la + '&mlon=' + lo + '#map=18/' + la + '/' + lo : 'https://www.' + osmD + '/search?query=' + qa;
   const uAbrp = la ? 'https://' + abD + '/?lat=' + la + '&lon=' + lo + '&name=' + qn : 'https://' + abD + '/';
   const uIgn = la ? 'https://' + ignD + '/explorer-les-cartes/?lng=' + lo + '&lat=' + la + '&zoom=18&marker=true' : 'https://' + ignD + '/explorer-les-cartes/';
-  const uHere = la ? 'https://' + hereD + '/p/s-a-' + la + '-' + lo + '?map=' + la + ',' + lo + ',18,normal' : 'https://' + hereD + '/';
+  const uHere = la ? 'https://' + hereD + '/directions/mix//' + qn + '/' + la + ',' + lo + '?map=' + la + ',' + lo + ',18,normal' : 'https://' + hereD + '/';
   const uTt = la ? 'https://' + ttD + '/fr/?p=' + la + ',' + lo + ',18z' : 'https://' + ttD + '/fr/';
   let h = '<div class="act"><button class="bt bnm" data-l="Nom" data-v="' + ha(nm) + '" onclick="cp(this)">📋 Nom</button>';
   if(ad) h += '<button class="bt bad" data-l="Adresse" data-v="' + ha(ad) + '" onclick="cp(this)">🏠 Adresse</button>';
