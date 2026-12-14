@@ -9,22 +9,22 @@ body{margin:0;background:var(--bg);color:#0f172a;zoom:var(--z);padding:env(safe-
 .zbtn{background:#fff;color:var(--navy);border:none;border-radius:0.45rem;font-weight:800;padding:0.3rem 0.6rem;font-size:0.78rem;cursor:pointer;margin-left:0.25rem}
 .tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1.5px solid #94a3b8;display:flex;gap:0.25rem;padding:0.4rem 0.4rem calc(0.4rem + env(safe-area-inset-bottom));z-index:99}
 .tab{flex:1;border:none;background:none;font-size:0.72rem;font-weight:800;color:#475569;padding:0.45rem 0.2rem;border-radius:0.55rem;cursor:pointer}.tab.act{background:var(--hdr);color:var(--navy)}
-.pills{display:flex;gap:0.45rem;overflow-x:auto;padding:0.2rem 0 0.65rem}.pill{border:1.5px solid #64748b;background:#fff;border-radius:1.5rem;padding:0.4rem 0.85rem;font-weight:700;font-size:0.8rem;white-space:nowrap;cursor:pointer}.pill.act{background:var(--navy);color:#fff}
-.sbox{width:100%;max-width:680px;padding:0.6rem 0.85rem;border:2px solid var(--navy);border-radius:0.65rem;font-size:0.88rem;margin-bottom:0.75rem;background:#fff}
-.grid{display:grid;grid-template-columns:1fr;gap:0.6rem}.row{border:1.5px solid #1e293b;border-radius:0.75rem;padding:0.7rem;display:flex;gap:0.65rem;align-items:flex-start}
+.pls{display:flex;gap:0.45rem;overflow-x:auto;padding:0.2rem 0 0.65rem}.pl{border:1.5px solid #64748b;background:#fff;border-radius:1.5rem;padding:0.4rem 0.85rem;font-weight:700;font-size:0.8rem;white-space:nowrap;cursor:pointer}.pl.act{background:var(--navy);color:#fff}
+.sb{width:100%;max-width:680px;padding:0.6rem 0.85rem;border:2px solid var(--navy);border-radius:0.65rem;font-size:0.88rem;margin-bottom:0.75rem;background:#fff}
+.gr{display:grid;grid-template-columns:1fr;gap:0.6rem}.rw{border:1.5px solid #1e293b;border-radius:0.75rem;padding:0.7rem;display:flex;gap:0.65rem;align-items:flex-start}
 .term{background:#fff}.abrp{background:var(--abrp)}.comm{background:var(--comm)}.cible{background:var(--cible)}.opt{background:var(--opt)}
-.badges{display:flex;flex-direction:column;gap:0.22rem;min-width:3.4rem}.b{color:#fff;font-size:0.64rem;font-weight:800;padding:0.18rem 0.4rem;border-radius:0.35rem;text-align:center}
+.bg{display:flex;flex-direction:column;gap:0.22rem;min-width:3.4rem}.b{color:#fff;font-size:0.64rem;font-weight:800;padding:0.18rem 0.4rem;border-radius:0.35rem;text-align:center}
 .b-ABRP{background:#0f3d9e}.b-T2S{background:#0e6027}.b-T2A{background:#9a2b06}.b-WC{background:#0369a1}.b-COM{background:#5b21b6}
-.info{flex:1;font-size:0.86rem;line-height:1.38}.act-bar{display:flex;gap:0.35rem;margin-top:0.55rem;flex-wrap:wrap}
-.btn{color:#fff;text-decoration:none;font-size:0.7rem;font-weight:700;padding:0.35rem 0.55rem;border-radius:0.42rem;border:none;cursor:pointer;display:inline-flex;align-items:center}
-.btn-nm{background:#4338ca}.btn-ad{background:#0f766e}.btn-gp{background:#0369a1}.btn-nv{background:#1e293b}
-.box{background:#fff;border:1.5px solid #0f172a;border-left:5px solid var(--navy);border-radius:0.55rem;padding:0.7rem 0.85rem;margin-bottom:0.7rem;font-size:0.85rem;line-height:1.42}
+.info{flex:1;font-size:0.86rem;line-height:1.38}.act{display:flex;gap:0.35rem;margin-top:0.55rem;flex-wrap:wrap}
+.bt{color:#fff;text-decoration:none;font-size:0.7rem;font-weight:700;padding:0.35rem 0.55rem;border-radius:0.42rem;border:none;cursor:pointer;display:inline-flex;align-items:center}
+.bnm{background:#4338ca}.bad{background:#0f766e}.bgp{background:#0369a1}.bnv{background:#1e293b}
+.bx{background:#fff;border:1.5px solid #0f172a;border-left:5px solid var(--navy);border-radius:0.55rem;padding:0.7rem 0.85rem;margin-bottom:0.7rem;font-size:0.85rem;line-height:1.42}
 table{width:100%;border-collapse:collapse;background:#fff;font-size:0.82rem;margin-bottom:0.8rem}td,th{border:1px solid #1e293b;padding:0.45rem;text-align:left}th{background:var(--hdr)}
 #toast{position:fixed;top:1rem;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:0.55rem 1.1rem;border-radius:1.5rem;font-size:0.82rem;font-weight:700;display:none;z-index:200}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
-@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}.pills{flex-wrap:wrap}}
-@media(min-width:1024px){body{padding-bottom:1.5rem}.tabs{position:sticky;top:0.4rem;border:1.5px solid #cbd5e1;border-radius:0.75rem;margin-bottom:0.75rem;padding:0.35rem}.tab{font-size:0.82rem;padding:0.5rem}.grid{grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:0.8rem}}
-@media(min-width:1920px){.grid{grid-template-columns:repeat(auto-fill,minmax(470px,1fr));gap:1rem}.btn{font-size:0.76rem;padding:0.42rem 0.7rem}}
+@media(min-width:640px){.gr{grid-template-columns:repeat(2,1fr)}.pls{flex-wrap:wrap}}
+@media(min-width:1024px){body{padding-bottom:1.5rem}.tabs{position:sticky;top:0.4rem;border:1.5px solid #cbd5e1;border-radius:0.75rem;margin-bottom:0.75rem;padding:0.35rem}.tab{font-size:0.82rem;padding:0.5rem}.gr{grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:0.8rem}}
+@media(min-width:1920px){.gr{grid-template-columns:repeat(auto-fill,minmax(470px,1fr));gap:1rem}.bt{font-size:0.76rem;padding:0.42rem 0.7rem}}
 </style></head><body><div id="toast"></div><div class="wrap">
 <header><span>ZOÉ ZE40 R90 • SOH 81% • 187 Wh/km</span><div><button class="zbtn" onclick="zm(-0.08)">A-</button><button class="zbtn" onclick="zm(0)">100%</button><button class="zbtn" onclick="zm(0.08)">A+</button></div></header>
 <nav class="tabs"><button class="tab act" onclick="go('t',this)">Trajets T1–8</button><button class="tab" onclick="go('p',this)">Récap 0–619km</button><button class="tab" onclick="go('w',this)">WC ≤80km</button><button class="tab" onclick="go('b',this)">Bornes ≤80km</button><button class="tab" onclick="go('r',this)">Règles & Tarifs</button></nav>
@@ -75,5 +75,5 @@ function go(v, el){
   if(v==='r') a.innerHTML = '<div class="gr"><div class="bx"><b>1. VOIRIE :</b> 100% D/N fluides (0 autoroute/péage/ZFE/centre-ville/zone 30). Contournements : Lyon, Givors, Vienne, Grenoble, Bourgoin, Trévoux, St-Étienne, Romans, Mâcon, Besançon.</div><div class="bx"><b>2. CHARGE :</b> Plafond 90% OBD • 187 Wh/km • &lt;0,50€/kWh • 0 eborn sauf WC PMR 24/24 &lt;150m.</div><div class="bx"><b>3. WC :</b> Mairie Hauterives • 100% gratuits, PMR, 24/24, cuvette std, eau, éclairage.</div></div><table><tr><th>Opérateur</th><th>Condition</th><th>Tarif</th></tr>' + D.tarifs.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td><b>'+r[2]+'</b></td></tr>').join('') + '</table>';
 }
 go('t');
-if('serviceWorker' in navigator){ navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())); }
+if('serviceWorker' in navigator){ const c="const C='zoe-v15-final';self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(k=>k.add(location.href))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));";navigator.serviceWorker.register(URL.createObjectURL(new Blob([c],{type:'text/javascript'}))).catch(()=>{}); }
 </script></body></html>
