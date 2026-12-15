@@ -153,7 +153,7 @@ async function fetchAbrpSoc(){
     const r = await fetch(u);
     const j = await r.json();
     const r0 = j && j.result ? j.result : j;
-    const soc = (r0 && typeof r0.soc === 'number') ? r0.soc : ((r0 && r0.tlm && typeof r0.tlm.soc === 'number') ? r0.tlm.soc : null);
+    const soc = (r0 && typeof r0.soc === 'number') ? r0.soc : ((r0 && r0.telemetry && typeof r0.telemetry.soc === 'number') ? r0.telemetry.soc : null);
     if(soc !== null){
       document.getElementById('cs').value = Math.round(soc);
       st.textContent = '✅ Batterie ABRP (Lucile) : ' + Math.round(soc) + '%';
