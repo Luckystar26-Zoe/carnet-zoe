@@ -6,7 +6,7 @@
 :root{color-scheme:light;--z:1;--bg:#f8fafc;--card:#ffffff !important;--txt:#0f172a;--sub:#334155;--bdr:#cbd5e1;--pill-bg:#ffffff;--pill-txt:#1e3a8a;--tag-bg:#e2e8f0;--tag-txt:#0f172a;--th-bg:#dbeafe;--c-comm:#f0f9ff;--c-cible:#f0fdf4;--c-opt:#fffbeb}
 html.dark,html.dark body{color-scheme:dark;--bg:#0b1120;--card:#1e293b;--txt:#f8fafc;--sub:#cbd5e1;--bdr:#334155;--pill-bg:#1e293b;--pill-txt:#93c5fd;--tag-bg:#0f172a;--tag-txt:#e2e8f0;--th-bg:#1e3a8a;--c-comm:#0c2d48;--c-cible:#063729;--c-opt:#3b2606}
 *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-html,body{margin:0;color:var(--txt);font-size:clamp(15px,0.55vw + 13px,22px)}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-size:clamp(15px,0.55vw + 13px,22px)}
 body{zoom:var(--z);padding:env(safe-area-inset-top) 0 calc(4.8rem + env(safe-area-inset-bottom))}
 .w{max-width:2200px;margin:0 auto;padding:0.5rem 0.75rem}
 header{background:#1e3a8a;color:#fff;padding:0.75rem 1rem;border-radius:0.85rem;margin-bottom:0.6rem;font-weight:800;font-size:0.95rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem}
@@ -72,7 +72,7 @@ function nv(l, g){
   const osmD = String.fromCharCode(111,112,101,110,115,116,114,101,101,116,109,97,112,46,111,114,103);
   const abD = String.fromCharCode(97,98,101,116,116,101,114,114,111,117,116,101,112,108,97,110,110,101,114,46,99,111,109);
   const ignD = String.fromCharCode(99,97,114,116,101,115,46,103,111,117,118,46,102,114);
-  const _lk=mkLinks(s[5],s[4]),uOsm=_lk.o,uAbrp=_lk.a,uIgn=_lk.i;
+  const uOsm=la?`https://www.${osmD}/?mlat=${la}&mlon=${lo}#map=18/${la}/${lo}`:`https://www.${osmD}/search?query=${qa}`,uAbrp=la?`https://${abD}/?lat=${la}&lon=${lo}&name=${qn}`:`https://${abD}/`,uIgn=la?`https://${ignD}/explorer-les-cartes/?lng=${lo}&lat=${la}&zoom=17&marker=true#/?lng=${lo}&lat=${la}&z=17`:`https://${ignD}/explorer-les-cartes/`;
   let h = '<div class="act"><button class="bt bnm" data-l="Nom" data-v="' + ha(nm) + '" onclick="cp(this)">📋 Nom</button>';
   if(ad) h += '<button class="bt bad" data-l="Adresse" data-v="' + ha(ad) + '" onclick="cp(this)">🏠 Adresse</button>';
   if(g) h += '<button class="bt bgp" data-l="GPS" data-v="' + ha(g) + '" onclick="cp(this)">📍 GPS</button>';
@@ -82,68 +82,5 @@ function kmN(d){ const m = String(d).match(/[0-9]+/); return m ? parseInt(m[0],1
 function st(d,it,bg,k,l,g,idx,prevKm){const isD=l.indexOf("DOMICILE")!==-1,isDest=(k==="cible"),curKm=kmN(d),delta=(idx>0&&curKm!==null&&prevKm!==null&&curKm!==prevKm)?"+"+Math.abs(curKm-prevKm)+" km":"",lblBox=isD?(l.indexOf("Départ")!==-1?"Départ":"Arrivée"):(isDest?"Destination":(idx!==undefined?"Étape "+idx:"")),kmHtml="<div class=\"km-box\">"+(lblBox?"<span class=\"km-num\">"+lblBox+"</span>":"")+"<span class=\"km-val\">"+d+"</span>"+(delta?"<span class=\"km-del\">"+delta+"</span>":"")+"</div>",fbg=(bg?bg:new Array()).filter(c=>c!=="ABRP"),bs=isDest?"<span class=\"b\" style=\"background:#15803d\">🎯 Destination</span>":(fbg.length?fbg.map(c=>"<span class=\"b b-"+c+"\">"+c+"</span>").join(""):(isD?"<span class=\"b\" style=\"background:#475569\">🏠 Domicile</span>":"<span class=\"b\" style=\"background:#1d4ed8\">📍 Étape</span>")),itBadge=(it&&typeof idx==="undefined")?"<span class=\"it-tag\">Itinéraires : "+it+"</span>":"",topBar=(bs||itBadge)?"<div class=\"card-top\"><div class=\"b-row\">"+bs+"</div>"+itBadge+"</div>":"",title=isD?(l.indexOf("Départ")!==-1?"Départ":"Arrivée"):l.replace(" — ","</b><br>");return "<div class=\"rw "+k+"\">"+kmHtml+"<div style=\"flex:1;font-size:0.92rem;line-height:1.42\">"+topBar+"<b style=\"font-size:1.02rem\">"+title+"</b>"+(g?"<br><small style=\"opacity:.85;font-weight:600\">GPS : "+g+"</small>":"")+nv(l,g)+"</div></div>";}
 function fl(a, q){ const s = q.trim().toLowerCase(); return s ? a.filter(x=>(x[0]+' '+x[1]+' '+x[4]+' '+x[5]).toLowerCase().includes(s)) : a; }
 function setT(i){ curT = i; go('t'); }
-function isNightSolar(){
-  const now = new Date();
-  const day = Math.floor((Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - Date.UTC(now.getUTCFullYear(), 0, 0)) / 86400000);
-  const lat = 45.2558 * Math.PI / 180;
-  const decl = 0.4093 * Math.sin((2 * Math.PI / 365) * (day - 81));
-  const cosH = -Math.tan(lat) * Math.tan(decl);
-  const ha = Math.acos(Math.min(1, Math.max(-1, cosH))) * 180 / Math.PI / 15;
-  const utcNoon = 12 - (5.0273 / 15);
-  const utcH = now.getUTCHours() + now.getUTCMinutes() / 60;
-  return utcH < (utcNoon - ha) || utcH > (utcNoon + ha);
-}
-function applyTh(){
-  const m = localStorage.getItem('zoe_theme') || 'auto';
-  const dark = (m === 'dark') || (m === 'auto' && isNightSolar());
-  document.documentElement.classList.toggle('dark', dark);
-  ['auto','light','dark'].forEach(k => { const b = document.getElementById('th-'+k); if(b) b.classList.toggle('tact', m===k); });
-}
-function setTh(m){ localStorage.setItem('zoe_theme', m); applyTh(); }
-applyTh(); setInterval(applyTh, 60000);
-go('t');
-function upd(id, arr, val){ if(id==='lp') qP=val; else if(id==='lw') qW=val; else qB=val; document.getElementById(id).innerHTML = fl(arr, val).map(s=>st(s[0],s[1],s[2],s[3],s[4],s[5])).join(''); }
-function go(v, el){const _b6=document.getElementById("b6");if(_b6){_b6.style.background="";_b6.style.color="";}if(arguments[0]==="c"){rCalc(_b6);return;}const b6=document.getElementById("b6");if(b6){b6.style.background="";b6.style.color="";}if(arguments[0]==="c"){rCalc(b6);return;}
-  document.querySelectorAll('.tb').forEach(x=>x.classList.remove('act')); if(el) el.classList.add('act'); const a = document.getElementById('app');
-  if(v==='t'){ const tr = D.trips[curT]; a.innerHTML = '<div class="pls">' + D.trips.map((x,i)=>'<button class="pl '+(i===curT?'act':'')+'" onclick="setT('+i+')">'+x[0]+' • '+x[2].split('—')[1].split('(')[0].trim()+'</button>').join('') + '</div><div class="bx"><b>'+tr[1]+'</b></div><div class="tlist">' + (()=>{let n=0;return tr[3].map((s,i)=>{const e=(s[3]!=="term"&&s[3]!=="cible")?++n:undefined;return st(s[0],s[1],s[2],s[3],s[4],s[5],e,i>0?kmN(tr[3][i-1][0]):0);});})().join('') + '</div>'; }
-  if(v==='p') a.innerHTML = '<div class="bx"><b>RÉCAPITULATIF COMPLET (0 → 619 KM — P10)</b></div><input class="sb" placeholder="🔍 Filtrer..." value="'+ha(qP)+'" oninput="upd(this.nextSibling.id,D.recap,this.value)"><div class="gr" id="lp">' + fl(D.recap,qP).map(s=>st(s[0],s[1],s[2],s[3],s[4],s[5])).join('') + '</div>';
-  if(v==='w') a.innerHTML = '<div class="bx"><b>WC PMR 24/24 GRATUITS • CUVETTE STD • EAU & ÉCLAIRAGE (≤80 KM — P11)</b></div><input class="sb" placeholder="🔍 Filtrer WC..." value="'+ha(qW)+'" oninput="upd(this.nextSibling.id,D.wcs,this.value)"><div class="gr" id="lw">' + fl(D.wcs,qW).map(s=>st(s[0],s[1],s[2],s[3],s[4],s[5])).join('') + '</div>';
-  if(v==='b') a.innerHTML = '<div class="bx"><b>BORNES AC 22 KW &lt; 0,50 €/KWH (≤80 KM — P12)</b></div><input class="sb" placeholder="🔍 Filtrer borne..." value="'+ha(qB)+'" oninput="upd(this.nextSibling.id,D.bns,this.value)"><div class="gr" id="lb">' + fl(D.bns,qB).map(s=>st(s[0],s[1],s[2],s[3],s[4],s[5])).join('') + '</div>';
-  if(v==='r'){
-    const rows = D.tarifs.map(r => (r[1]==='Condition / Abonnement' || r[2]==='Tarif' || (!r[2] && r[0].length > 0 && r[0][1] === '.')) ? '<tr><th colspan="3" style="background:#1e3a8a;color:#fff">' + r[0] + '</th></tr>' : (!r[1] && !r[2]) ? '<tr><th colspan="3" style="background:#dbeafe;color:#1e3a8a">' + r[0] + '</th></tr>' : '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td><b>' + r[2] + '</b></td></tr>').join('');
-    a.innerHTML = '<div class="gr"><div class="bx"><b>1. VOIRIE :</b> 100% D/N fluides (0 autoroute/péage (EXCEPTION DERNIER RECOURS VITAL : aires d’autoroutes gratuites sans péage autorisées)/ZFE/centre-ville/zone 30). Contournements : Lyon, Givors, Vienne, Grenoble, Bourgoin, Trévoux, St-Étienne, Romans, Mâcon, Besançon.</div><div class="bx"><b>2. CHARGE (&lt; 0,50 €/kWh) :</b> Plafond 90% OBD • 187 Wh/km • 0 eborn sauf WC PMR 24/24 &lt;150m.</div><div class="bx"><b>3. SANITAIRES (ENSEMBLE DES WC PMR 24/24 DU CARNET) :</b> 100 % gratuits, accessibles PMR, ouverts 24h/24, hors gel, éclairés, cuvette standard (0 turque, 0 sèche, 0 payante) et point d’eau fonctionnel.</div></div><table><tr><th>Opérateur</th><th>Condition</th><th>Tarif</th></tr>' + rows + '</table>';
-  }
-}
-
-function isNightSolar(){
-  const now = new Date();
-  const day = Math.floor((Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - Date.UTC(now.getUTCFullYear(), 0, 0)) / 86400000);
-  const lat = 45.2558 * Math.PI / 180;
-  const decl = 0.4093 * Math.sin((2 * Math.PI / 365) * (day - 81));
-  const cosH = -Math.tan(lat) * Math.tan(decl);
-  const ha = Math.acos(Math.min(1, Math.max(-1, cosH))) * 180 / Math.PI / 15;
-  const utcNoon = 12 - (5.0273 / 15);
-  const utcH = now.getUTCHours() + now.getUTCMinutes() / 60;
-  return utcH < (utcNoon - ha) || utcH > (utcNoon + ha);
-}
-function applyTh(){
-  const m = localStorage.getItem('zoe_theme') || 'auto';
-  const dark = (m === 'dark') || (m === 'auto' && isNightSolar());
-  document.documentElement.classList.toggle('dark', dark);
-  ['auto','light','dark'].forEach(k => { const b = document.getElementById('th-'+k); if(b) b.classList.toggle('tact', m===k); });
-}
-function setTh(m){ localStorage.setItem('zoe_theme', m); applyTh(); }
-applyTh(); setInterval(applyTh, 60000);
-go('t');
-function mkLinks(g,adr){
-  const m=(g||"").match(/(-?[0-9]+\.[0-9]+)\s*,\s*(-?[0-9]+\.[0-9]+)/);
-  if(!m){const q=encodeURIComponent(adr||"");return {o:"https://www.openstreetmap."+"org/search?query="+q,a:"https://abetterrouteplanner."+"com/",i:"https://cartes."+"gouv.fr/explorer-les-cartes/"};}
-  const la=m[1],lo=m[2];
-  return {
-    o:"https://www.openstreetmap."+"org/?mlat="+la+"&mlon="+lo+"#map=17/"+la+"/"+lo,
-    a:"https://abetterrouteplanner."+"com/?lat="+la+"&lon="+lo,
-    i:"https://cartes."+"gouv.fr/explorer-les-cartes/?lng="+lo+"&lat="+la+"&zoom=17&marker=true#/?lng=' + lo + '&lat=' + la + '&z=17"
-  };
-}
-function rCalc(el){document.querySelectorAll(".tb").forEach(b=>b.classList.remove("on","act"));if(el){el.classList.add("on","act");el.style.background="#2563eb";el.style.color="#fff";}const a=document.getElementById("app")||document.querySelector(".ct")||document.querySelector("main");a.innerHTML="<div class=\"gr\"><div class=\"bx\"><b>\u26a1 CALCULATEUR ZO\u00c9 ZE40 (SOH 81% \u2022 33,2 kWh)</b><br><br>D\u00e9part % <input id=\"cs\" type=\"number\" value=\"90\" oninput=\"cz()\" style=\"width:55px\"> \u2022 Km <input id=\"ck\" type=\"number\" value=\"139\" oninput=\"cz()\" style=\"width:60px\"> \u2022 Wh/km <input id=\"cw\" type=\"number\" value=\"187\" oninput=\"cz()\" style=\"width:60px\"><div id=\"cr\" style=\"margin-top:10px;font-weight:700\"></div></div><div class=\"bx\"><b>\ud83d\uddfa\ufe0f CARTE OPENSTREETMAP</b><iframe id=\"osmf\" style=\"width:100%;height:320px;border:1px solid #94a3b8;border-radius:8px;margin-top:8px\"></iframe></div></div>";document.getElementById("osmf").src=atob("aHR0cHM6Ly93d3cub3BlbnN0cmVldG1hcC5vcmcvZXhwb3J0L2VtYmVkLmh0bWw/YmJveD00LjQsNDQuNyw1LjcsNDUuOSZsYXllcj1tYXBuaWs=");cz();}function cz(){const s=+cs.value,k=+ck.value,w=+cw.value,c=k*w/1000,a=Math.round(s-c/33.2*100),m=Math.max(0,Math.round(a/100*33.2*1000/w)),nk=+((Math.max(0,90-Math.max(0,a)))/100*33.2).toFixed(1),mn=Math.round(nk/18.5*60);cr.innerHTML="🔋 Arrivée : "+a+"% (marge "+m+" km) | ⚡ Charge → 90% : ~"+mn+" min (+"+nk+" kWh)";}function rCalc(el){document.querySelectorAll(".tb").forEach(b=>b.classList.remove("act"));if(el){el.classList.add("act");el.style.background="#2563eb";el.style.color="#fff";}const a=document.getElementById("app");a.innerHTML="<div class=\"gr\"><div class=\"bx\"><b>\u26a1 CALCULATEUR ZO\u00c9 ZE40 (SOH 81% \u2022 33,2 kWh)</b><br><br>D\u00e9part % <input id=\"cs\" type=\"number\" value=\"90\" oninput=\"cz()\" style=\"width:55px\"> \u2022 Km <input id=\"ck\" type=\"number\" value=\"139\" oninput=\"cz()\" style=\"width:60px\"> \u2022 Wh/km <input id=\"cw\" type=\"number\" value=\"187\" oninput=\"cz()\" style=\"width:60px\"><div id=\"cr\" style=\"margin-top:10px;font-weight:700\"></div></div><div class=\"bx\"><b>\ud83d\uddfa\ufe0f CARTE OPENSTREETMAP</b><iframe id=\"osmf\" style=\"width:100%;height:320px;border:1px solid #94a3b8;border-radius:8px;margin-top:8px\"></iframe></div></div>";document.getElementById("osmf").src=atob("aHR0cHM6Ly93d3cub3BlbnN0cmVldG1hcC5vcmcvZXhwb3J0L2VtYmVkLmh0bWw/YmJveD00LjQsNDQuNyw1LjcsNDUuOSZsYXllcj1tYXBuaWs=");cz();}function cz(){const s=+cs.value,k=+ck.value,w=+cw.value,c=k*w/1000,a=Math.round(s-c/33.2*100),m=Math.max(0,Math.round(a/100*33.2*1000/w)),nk=+((Math.max(0,90-Math.max(0,a)))/100*33.2).toFixed(1),mn=Math.round(nk/18.5*60);cr.innerHTML="🔋 Arrivée : "+a+"% (marge "+m+" km) | ⚡ Charge → 90% : ~"+mn+" min (+"+nk+" kWh)";}
+function rCalc(el){document.querySelectorAll(".tb").forEach(b=>b.classList.remove("act"));if(el){el.classList.add("act");el.style.background="#2563eb";el.style.color="#fff";}const a=document.getElementById("app");a.innerHTML="<div class=\"gr\"><div class=\"bx\"><b>\u26a1 CALCULATEUR ZO\u00c9 ZE40 (SOH 81% \u2022 33,2 kWh)</b><br><br>D\u00e9part % <input id=\"cs\" type=\"number\" value=\"90\" oninput=\"cz()\" style=\"width:55px\"> \u2022 Km <input id=\"ck\" type=\"number\" value=\"139\" oninput=\"cz()\" style=\"width:60px\"> \u2022 Wh/km <input id=\"cw\" type=\"number\" value=\"187\" oninput=\"cz()\" style=\"width:60px\"><div id=\"cr\" style=\"margin-top:10px;font-weight:700\"></div></div><div class=\"bx\"><b>\ud83d\uddfa\ufe0f CARTE OPENSTREETMAP</b><iframe id=\"osmf\" style=\"width:100%;height:320px;border:1px solid #94a3b8;border-radius:8px;margin-top:8px\"></iframe></div></div>";document.getElementById("osmf").src=atob("aHR0cHM6Ly93d3cub3BlbnN0cmVldG1hcC5vcmcvZXhwb3J0L2VtYmVkLmh0bWw/YmJveD00LjQsNDQuNyw1LjcsNDUuOSZsYXllcj1tYXBuaWs=");cz();}function cz(){const s=+cs.value,k=+ck.value,w=+cw.value,c=k*w/1000,a=Math.round(s-c/33.2*100),m=Math.max(0,Math.round(a/100*33.2*1000/w)),nk=+((Math.max(0,90-Math.max(0,a)))/100*33.2).toFixed(1),mn=Math.round(nk/18.5*60);cr.innerHTML="🔋 Arrivée : "+a+"% (marge "+m+" km) | ⚡ Charge → 90% : ~"+mn+" min (+"+nk+" kWh)";}
 </script></body></html>
