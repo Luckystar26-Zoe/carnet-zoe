@@ -102,14 +102,60 @@ function go(v, el){
   if(v==='c') rCalc(el);
 }
 
-function rCalc(el){document.querySelectorAll(".tb").forEach(b=>b.classList.remove("act"));if(el){el.classList.add("act");el.style.background="#2563eb";el.style.color="#fff";}const a=document.getElementById("app");a.innerHTML="<div class=\"gr\"><div class=\"bx\"><b>\u26a1 CALCULATEUR ZO\u00c9 ZE40 (SOH 81% \u2022 33,2 kWh)</b><br><br>D\u00e9part % <input id=\"cs\" type=\"number\" value=\"90\" oninput=\"cz()\" style=\"width:55px\"> \u2022 Km <input id=\"ck\" type=\"number\" value=\"139\" oninput=\"cz()\" style=\"width:60px\"> \u2022 Wh/km <input id=\"cw\" type=\"number\" value=\"187\" oninput=\"cz()\" style=\"width:60px\"><div id=\"cr\" style=\"margin-top:10px;font-weight:700\"></div></div><div class=\"bx\"><b>\ud83d\uddfa\ufe0f CARTE OPENSTREETMAP</b><iframe id=\"osmf\" style=\"width:100%;height:320px;border:1px solid #94a3b8;border-radius:8px;margin-top:8px\"></iframe></div></div>";document.getElementById("osmf").src=atob("aHR0cHM6Ly93d3cub3BlbnN0cmVldG1hcC5vcmcvZXhwb3J0L2VtYmVkLmh0bWw/YmJveD00LjQsNDQuNyw1LjcsNDUuOSZsYXllcj1tYXBuaWs=");cz();}
-function cz(){const s=+document.getElementById("cs").value,k=+document.getElementById("ck").value,w=+document.getElementById("cw").value,c=k*w/1000,a=Math.round(s-c/33.2*100),m=Math.max(0,Math.round(a/100*33.2*1000/w)),nk=+((Math.max(0,90-Math.max(0,a)))/100*33.2).toFixed(1),mn=Math.round(nk/18.5*60);document.getElementById("cr").innerHTML="🔋 Arrivée : "+a+"% (marge "+m+" km) | ⚡ Charge → 90% : ~"+mn+" min (+"+nk+" kWh)";}
-applyTh();go("t");
-
 function isNightSolar(){const n=new Date(),d=Math.floor((Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate())-Date.UTC(n.getUTCFullYear(),0,0))/86400000),la=45.2558*Math.PI/180,dc=0.4093*Math.sin((2*Math.PI/365)*(d-81)),ha=Math.acos(Math.min(1,Math.max(-1,-Math.tan(la)*Math.tan(dc))))*180/Math.PI/15,un=12-(5.0273/15),uh=n.getUTCHours()+n.getUTCMinutes()/60;return uh<(un-ha)||uh>(un+ha);}
-function applyTh(){const m=localStorage.getItem("zoe_theme")||"auto",dk=(m==="dark")||(m==="auto"&&isNightSolar());document.documentElement.classList.toggle("dark",dk);["auto","light","dark"].forEach(k=>{const b=document.getElementById("th-"+k);if(b)b.classList.toggle("tact",m===k);});}
-function setTh(m){localStorage.setItem("zoe_theme",m);applyTh();}
-function rCalc(el){document.querySelectorAll(".tb").forEach(b=>b.classList.remove("act"));if(el)el.classList.add("act");document.getElementById("app").innerHTML="<div class=\"gr\"><div class=\"bx\"><b>\u26a1 CALCULATEUR ZO\u00c9 ZE40 (SOH 81% \u2022 33,2 kWh)</b><br><br>D\u00e9part % <input id=\"cs\" type=\"number\" value=\"90\" oninput=\"cz()\" style=\"width:55px\"> \u2022 Km <input id=\"ck\" type=\"number\" value=\"139\" oninput=\"cz()\" style=\"width:60px\"> \u2022 Wh/km <input id=\"cw\" type=\"number\" value=\"187\" oninput=\"cz()\" style=\"width:60px\"><div id=\"cr\" style=\"margin-top:10px;font-weight:700\"></div></div><div class=\"bx\"><b>\ud83d\uddfa\ufe0f CARTE OPENSTREETMAP</b><iframe id=\"osmf\" style=\"width:100%;height:320px;border:1px solid #94a3b8;border-radius:8px;margin-top:8px\"></iframe></div></div>";document.getElementById("osmf").src=atob("aHR0cHM6Ly93d3cub3BlbnN0cmVldG1hcC5vcmcvZXhwb3J0L2VtYmVkLmh0bWw/YmJveD00LjQsNDQuNyw1LjcsNDUuOSZsYXllcj1tYXBuaWs=");cz();}
-function cz(){const s=+document.getElementById("cs").value,k=+document.getElementById("ck").value,w=+document.getElementById("cw").value,c=k*w/1000,a=Math.round(s-c/33.2*100),m=Math.max(0,Math.round(a/100*33.2*1000/w)),nk=+((Math.max(0,90-Math.max(0,a)))/100*33.2).toFixed(1),mn=Math.round(nk/18.5*60);document.getElementById("cr").innerHTML="🔋 Arrivée : "+a+"% (marge "+m+" km) | ⚡ Charge → 90% : ~"+mn+" min (+"+nk+" kWh)";}
-applyTh();setInterval(applyTh,60000);go("t");
+function applyTh(){const m=localStorage.getItem('zoe_theme')||'auto',dk=(m==='dark')||(m==='auto'&&isNightSolar());document.documentElement.classList.toggle('dark',dk);['auto','light','dark'].forEach(k=>{const b=document.getElementById('th-'+k);if(b)b.classList.toggle('tact',m===k);});}
+function setTh(m){localStorage.setItem('zoe_theme',m);applyTh();}
+function setW(v){ document.getElementById('cw').value = v; cz(); }
+function rCalc(el){
+  document.querySelectorAll('.tb').forEach(b=>b.classList.remove('act'));
+  if(el){ el.classList.add('act'); el.style.background='#2563eb'; el.style.color='#fff'; }
+  const opts = '<option value="0|45.255855,5.027313">🏠 Départ Domicile (secteur Hauterives • 0 km)</option>' + D.recap.map(x=>{
+    const km = kmN(x[0])||0;
+    const pts = x[4].split(' — ');
+    return '<option value="'+km+'|'+ha(x[5])+'">'+ha(x[0])+' • '+ha(pts[0])+' ('+ha(pts.slice(1).join(' '))+')</option>';
+  }).join('');
+  const a = document.getElementById('app');
+  a.innerHTML = '<div class="gr"><div class="bx"><b>⚡ CALCULATEUR D’ITINÉRAIRE ZOÉ ZE40 (SOH 81% • 33,2 kWh)</b>'
+    + '<input class="sb" id="cq" placeholder="🔍 Rechercher un lieu de départ ou d’arrivée..." oninput="fCalc()" style="margin-top:8px;margin-bottom:8px">'
+    + '<div style="display:grid;grid-template-columns:1fr;gap:8px">'
+    + '<label><b>📍 Départ :</b><select id="cdep" onchange="syncCalc()" style="width:100%;padding:7px;border-radius:6px;border:1px solid var(--bdr);background:var(--card);color:var(--txt)">'+opts+'</select></label>'
+    + '<label><b>🎯 Arrivée :</b><select id="carr" onchange="syncCalc()" style="width:100%;padding:7px;border-radius:6px;border:1px solid var(--bdr);background:var(--card);color:var(--txt)">'+opts+'</select></label>'
+    + '</div>'
+    + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">'
+    + '<label>Batterie départ (%)<input id="cs" type="number" value="90" min="5" max="100" oninput="cz()" style="width:100%;padding:6px;border-radius:6px;border:1px solid var(--bdr);background:var(--card);color:var(--txt)"></label>'
+    + '<label>Distance (km)<input id="ck" type="number" value="139" min="1" max="1500" oninput="cz()" style="width:100%;padding:6px;border-radius:6px;border:1px solid var(--bdr);background:var(--card);color:var(--txt)"></label>'
+    + '<label>Conso libre (Wh/km)<input id="cw" type="number" value="187" min="80" max="400" oninput="cz()" style="width:100%;padding:6px;border-radius:6px;border:1px solid var(--bdr);background:var(--card);color:var(--txt)"></label>'
+    + '<label>Cible recharge (%)<input id="ct" type="number" value="90" min="20" max="100" oninput="cz()" style="width:100%;padding:6px;border-radius:6px;border:1px solid var(--bdr);background:var(--card);color:var(--txt)"></label>'
+    + '</div>'
+    + '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button class="bt bad" onclick="setW(140)">Été 140</button><button class="bt bgp" onclick="setW(155)">Mi-saison 155</button><button class="bt bnm" onclick="setW(187)">Hiver 187</button><a id="cabrp" class="bt bab" target="_blank" rel="noopener">🧭 Ouvrir dans ABRP</a></div>'
+    + '<div id="cr" style="margin-top:10px;padding:10px;border-radius:8px;background:rgba(37,99,235,.15);font-weight:700;line-height:1.45"></div></div>'
+    + '<div class="bx"><b>🗺️ CARTE OPENSTREETMAP (CENTRÉE SUR L’ARRIVÉE)</b><iframe id="osmf" style="width:100%;height:340px;border:1px solid var(--bdr);border-radius:8px;margin-top:8px"></iframe></div></div>';
+  const arrSel = document.getElementById('carr');
+  for(let i=0;i<arrSel.options.length;i++){ if(arrSel.options[i].text.indexOf('Montagnat')!==-1){ arrSel.selectedIndex=i; break; } }
+  syncCalc();
+}
+function fCalc(){
+  const q = document.getElementById('cq').value.trim().toLowerCase();
+  ['cdep','carr'].forEach(id=>{
+    const sel = document.getElementById(id);
+    for(let i=0;i<sel.options.length;i++){ sel.options[i].hidden = q && sel.options[i].text.toLowerCase().indexOf(q)===-1; }
+  });
+}
+function syncCalc(){
+  const dVal = document.getElementById('cdep').value.split('|'), aVal = document.getElementById('carr').value.split('|');
+  const dist = Math.max(1, Math.abs((+aVal[0]||0) - (+dVal[0]||0)));
+  document.getElementById('ck').value = dist;
+  const gA = (aVal[1]||'46.17110,5.28390').split(','), la = +(gA[0]||46.17), lo = +(gA[1]||5.28);
+  const b = [lo-0.04, la-0.03, lo+0.04, la+0.03].map(x=>x.toFixed(4)).join(',');
+  document.getElementById('osmf').src = atob('aHR0cHM6Ly93d3cub3BlbnN0cmVldG1hcC5vcmcvZXhwb3J0L2VtYmVkLmh0bWw/YmJveD0=') + b + '&layer=mapnik&marker=' + la + ',' + lo;
+  document.getElementById('cabrp').href = atob('aHR0cHM6Ly9hYmV0dGVycm91dGVwbGFubmVyLmNvbS8/bGF0PQ==') + la + '&lon=' + lo;
+  cz();
+}
+function cz(){
+  const s=+document.getElementById('cs').value, k=+document.getElementById('ck').value, w=+document.getElementById('cw').value, g=+document.getElementById('ct').value;
+  const u=33.2, c=k*w/1000, a=Math.round(s-c/33.2*100), m=Math.max(0,Math.round(a/100*33.2*1000/w));
+  const nk=+(Math.max(0,g-Math.max(0,a))/100*u).toFixed(1), mn=Math.round(nk/18.5*60), co=+(nk*0.42).toFixed(2);
+  document.getElementById('cr').innerHTML = '🔋 Arrivée estimée : <b>'+a+'%</b> ('+c.toFixed(1)+' kWh à '+w+' Wh/km • marge '+m+' km)<br>⚡ Recharge '+Math.max(0,a)+'% → '+g+'% (AC 22 kW) : <b>~'+mn+' min</b> ( +'+nk+' kWh • ~'+co+' €)';
+}
+applyTh();setInterval(applyTh,60000);go('t');
 </script></body></html>
