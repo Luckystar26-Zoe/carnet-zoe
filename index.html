@@ -116,7 +116,7 @@ function rCalc(el){
   }).join('');
   const a = document.getElementById('app');
   a.innerHTML = '<div class="gr"><div class="bx"><b>⚡ CALCULATEUR D’ITINÉRAIRE ZOÉ ZE40 (SOH 81% • 33,2 kWh)</b>'
-    + '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><input id="abkey" type="password" title="Clé API Iternio (UUID généré dans ABRP > API Keys > Carnet Zoe)" placeholder="🔐 Clé API (Carnet Zoe)" value="" style="flex:1;min-width:130px;padding:6px;border-radius:6px;border:1px solid var(--bdr);background:var(--card);color:var(--txt)"><input id="abtok" type="password" placeholder="🔑 Jeton ABRP..." style="flex:1;min-width:150px;padding:6px;border-radius:6px;border:1px solid var(--bdr);background:var(--card);color:var(--txt)"><button class="bt bab" onclick="fetchAbrpSoc()">🔄 Lire batterie ABRP</button></div><div id="abstat" style="font-size:.78rem;margin-top:4px"></div><input class="sb" id="cq" placeholder="🔍 Rechercher un lieu de départ ou d’arrivée..." oninput="fCalc()" style="margin-top:8px;margin-bottom:8px">'
+    + '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><input id="abkey" type="password" title="Clé API Iternio (UUID généré dans ABRP > API Keys > Carnet Zoe)" placeholder="🔐 Clé API (Carnet Zoe)" value="" style="flex:1;min-width:130px;padding:6px;border-radius:6px;border:1px solid var(--bdr);background:var(--card);color:var(--txt)"><input id="abtok" type="password" placeholder="🔑 Jeton ABRP..." style="flex:1;min-width:150px;padding:6px;border-radius:6px;border:1px solid var(--bdr);background:var(--card);color:var(--txt)"><button class="bt bab" onclick="fetchAbrpSoc()">🔄 Lire batterie ABRP</button><button class="bt bnm" onclick="syncAbrpLink()" title="Copier un lien privé pour transférer Clé API + Jeton vers iPhone/Mac">📲 Sync iPhone</button></div><div id="abstat" style="font-size:.78rem;margin-top:4px"></div><input class="sb" id="cq" placeholder="🔍 Rechercher un lieu de départ ou d’arrivée..." oninput="fCalc()" style="margin-top:8px;margin-bottom:8px">'
     + '<div style="display:grid;grid-template-columns:1fr;gap:6px">'
     + '<label><b>📍 Départ :</b><select id="cdep" onchange="syncCalc()" style="width:100%;padding:7px;border-radius:6px;border:1px solid var(--bdr);background:var(--card);color:var(--txt)">'+opts+'</select></label>'
     + '<div id="csteps"></div><button class="bt bnm" onclick="addStep()" style="justify-self:start;margin:4px 0">➕ Ajouter une étape</button><label><b>🎯 Arrivée :</b><select id="carr" onchange="syncCalc()" style="width:100%;padding:7px;border-radius:6px;border:1px solid var(--bdr);background:var(--card);color:var(--txt)">'+opts+'</select></label>'
@@ -142,6 +142,30 @@ function fCalc(){
   });
 }
 function addStep(){const r=document.createElement("div");r.style.cssText="display:flex;gap:6px;margin-top:6px";r.innerHTML="<select class=cstep onchange=syncCalc() style=flex:1;padding:6px;border-radius:6px;border:1px solid var(--bdr);background:var(--card);color:var(--txt)>"+document.getElementById("carr").innerHTML+"</select><button class=bt style=background:#dc2626 onclick=this.parentNode.remove();syncCalc()>✕</button>";document.getElementById("csteps").appendChild(r);fCalc();syncCalc();}
+
+function syncAbrpLink(){
+  const k = (document.getElementById('abkey') ? document.getElementById('abkey').value : localStorage.getItem('zoe_abrp_key') || '').trim();
+  const tok = (document.getElementById('abtok') ? document.getElementById('abtok').value : localStorage.getItem('zoe_abrp_tok') || '').trim();
+  if(!k || !tok){ alert('Renseigne d’abord la Clé API et le Jeton ABRP.'); return; }
+  localStorage.setItem('zoe_abrp_key', k);
+  localStorage.setItem('zoe_abrp_tok', tok);
+  const payload = btoa(unescape(encodeURIComponent(JSON.stringify({k:k, t:tok}))));
+  const url = location.origin + location.pathname + '#sync=' + payload;
+  const fakeBtn = { getAttribute: a => a==='data-v' ? url : 'Lien de synchro privé (Clé + Jeton)' };
+  cp(fakeBtn);
+}
+(function(){
+  if(location.hash && location.hash.indexOf('#sync=') === 0){
+    try{
+      const raw = decodeURIComponent(escape(atob(location.hash.slice(6))));
+      const obj = JSON.parse(raw);
+      if(obj.k) localStorage.setItem('zoe_abrp_key', obj.k.trim());
+      if(obj.t) localStorage.setItem('zoe_abrp_tok', obj.t.trim());
+      history.replaceState(null, '', location.pathname + location.search);
+    }catch(e){}
+  }
+})();
+
 async function fetchAbrpSoc(){
   const k = (document.getElementById('abtok').value || '').trim();
   const st = document.getElementById('abstat');
