@@ -74,7 +74,7 @@ function nv(l, g){
   const ignD = String.fromCharCode(99,97,114,116,101,115,46,103,111,117,118,46,102,114);
   const uOsm = la ? 'https://www.' + osmD + '/?mlat=' + la + '&mlon=' + lo + '#map=18/' + la + '/' + lo : 'https://www.' + osmD + '/search?query=' + qa;
   const uAbrp = la ? 'https://' + abD + '/?lat=' + la + '&lon=' + lo + '&name=' + qn : 'https://' + abD + '/';
-  const uIgn = la ? 'https://' + ignD + '/explorer-les-cartes/?lng=' + lo + '&lat=' + la + '&zoom=18&marker=true' : 'https://' + ignD + '/explorer-les-cartes/';
+  const uIgn=la?("https://cartes."+"gouv.fr/explorer-les-cartes/?lng="+lo+"&lat="+la+"&zoom=17&marker=true"):("https://cartes."+"gouv.fr/explorer-les-cartes/");
   let h = '<div class="act"><button class="bt bnm" data-l="Nom" data-v="' + ha(nm) + '" onclick="cp(this)">📋 Nom</button>';
   if(ad) h += '<button class="bt bad" data-l="Adresse" data-v="' + ha(ad) + '" onclick="cp(this)">🏠 Adresse</button>';
   if(g) h += '<button class="bt bgp" data-l="GPS" data-v="' + ha(g) + '" onclick="cp(this)">📍 GPS</button>';
