@@ -74,7 +74,7 @@ function nv(l, g){
   const osmD = String.fromCharCode(111,112,101,110,115,116,114,101,101,116,109,97,112,46,111,114,103);
   const abD = String.fromCharCode(97,98,101,116,116,101,114,114,111,117,116,101,112,108,97,110,110,101,114,46,99,111,109);
   const ignD = String.fromCharCode(99,97,114,116,101,115,46,103,111,117,118,46,102,114);
-  const uOsm=la?'https://www.'+osmD+'/?mlat='+la+'&mlon='+lo+'#map=18/'+la+'/'+lo:'https://www.'+osmD+'/search?query='+qa,uAbrp=la?'https://'+abD+'/?lat='+la+'&lon='+lo+'&name='+qn:'https://'+abD+'/',uIgn=la?'https://'+ignD+'/explorer-les-cartes/?lng='+lo+'&lat='+la+'&zoom=17&marker=true#/?lng='+lo+'&lat='+la+'&z=17':'https://'+ignD+'/explorer-les-cartes/';
+  const uOsm=la?'https://www.'+osmD+'/?mlat='+la+'&mlon='+lo+'#map=18/'+la+'/'+lo:'https://www.'+osmD+'/search?query='+qa,uAbrp=la?'https://'+abD+'/?lat='+la+'&lon='+lo+'&name='+qn:'https://'+abD+'/',uIgn=la?'https://cartes.'+'gouv.fr/explorer-les-cartes/?c='+lo+','+la+'&z=17&l=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2':'https://cartes.'+'gouv.fr/explorer-les-cartes/';
   let h = '<div class="act"><button class="bt bnm" data-l="Nom" data-v="' + ha(nm) + '" onclick="cp(this)">📋 Nom</button>';
   if(ad) h += '<button class="bt bad" data-l="Adresse" data-v="' + ha(ad) + '" onclick="cp(this)">🏠 Adresse</button>';
   if(g) h += '<button class="bt bgp" data-l="GPS" data-v="' + ha(g) + '" onclick="cp(this)">📍 GPS</button>';
