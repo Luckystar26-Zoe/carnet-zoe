@@ -142,7 +142,29 @@ function fCalc(){
   });
 }
 function addStep(){const r=document.createElement("div");r.style.cssText="display:flex;gap:6px;margin-top:6px";r.innerHTML="<select class=cstep onchange=syncCalc() style=flex:1;padding:6px;border-radius:6px;border:1px solid var(--bdr);background:var(--card);color:var(--txt)>"+document.getElementById("carr").innerHTML+"</select><button class=bt style=background:#dc2626 onclick=this.parentNode.remove();syncCalc()>✕</button>";document.getElementById("csteps").appendChild(r);fCalc();syncCalc();}
-async function fetchAbrpSoc(){const k=(document.getElementById("abtok").value||"").trim(),st=document.getElementById("abstat");if(!k){st.textContent="⚠️ Colle ton jeton ABRP";return;}localStorage.setItem("zoe_abrp_tok",k);st.textContent="⏳ Lecture...";try{const r=await fetch(atob("aHR0cHM6Ly9hcGkuaXRlcm5pby5jb20vMS90bG0vZ2V0X3RlbGVtZXRyeT9hcGlfa2V5PTMyYjIzMzBhLTMwMmUtNGM2YS05YmZhLTdiZDM1OGEzYzRmMiZ0b2tlbj0=")+encodeURIComponent(k)),j=await r.json(),const r0=j&&j.result?j.result:j,soc=r0&&typeof r0.soc==="number"?r0.soc:(r0&&r0.tlm&&typeof r0.tlm.soc==="number"?r0.tlm.soc:null);if(soc!==null){document.getElementById("cs").value=Math.round(soc);st.textContent="✅ Batterie ABRP (Lucile) : "+Math.round(soc)+"%";cz();}else st.textContent="⚠️ Réponse ABRP : "+JSON.stringify(j).slice(0,90);}catch(e){st.textContent="⚠️ Erreur jeton ABRP";}}
+async function fetchAbrpSoc(){
+  const k = (document.getElementById('abtok').value || '').trim();
+  const st = document.getElementById('abstat');
+  if(!k){ st.textContent = '⚠️ Colle ton jeton ABRP'; return; }
+  localStorage.setItem('zoe_abrp_tok', k);
+  st.textContent = '⏳ Lecture...';
+  try{
+    const u = atob('aHR0cHM6Ly9hcGkuaXRlcm5pby5jb20vMS90bG0vZ2V0X3RlbGVtZXRyeT9hcGlfa2V5PTMyYjIzMzBhLTMwMmUtNGM2YS05YmZhLTdiZDM1OGEzYzRmMiZ0b2tlbj0=') + encodeURIComponent(k);
+    const r = await fetch(u);
+    const j = await r.json();
+    const r0 = j && j.result ? j.result : j;
+    const soc = (r0 && typeof r0.soc === 'number') ? r0.soc : ((r0 && r0.tlm && typeof r0.tlm.soc === 'number') ? r0.tlm.soc : null);
+    if(soc !== null){
+      document.getElementById('cs').value = Math.round(soc);
+      st.textContent = '✅ Batterie ABRP (Lucile) : ' + Math.round(soc) + '%';
+      cz();
+    } else {
+      st.textContent = '⚠️ Réponse ABRP : ' + JSON.stringify(j).slice(0, 90);
+    }
+  }catch(e){
+    st.textContent = '⚠️ Erreur jeton ABRP';
+  }
+}
 function syncCalc(){const ns=[document.getElementById("cdep")].concat(Array.from(document.querySelectorAll(".cstep"))).concat([document.getElementById("carr")]);const pts=ns.map(n=>{const v=(n.value||"0|45.255855,5.027313").split("|");return{km:+v[0]||0,gps:(v[1]||"45.255855,5.027313").replace(/\s+/g,"")};});let d=0;for(let i=1;i<pts.length;i++){d+=(pts[i-1].km===0||pts[i].km===0)?Math.abs(pts[i].km-pts[i-1].km):havKm(pts[i-1].gps,pts[i].gps);}d=Math.max(1,d);const ar=document.getElementById("car")&&document.getElementById("car").checked;document.getElementById("ck").value=ar?d*2:d;const fp=ar?pts.concat(pts.slice(0,-1).reverse()):pts;document.getElementById("cabrp").href=atob("aHR0cHM6Ly9hYmV0dGVycm91dGVwbGFubmVyLmNvbS8/d2F5cG9pbnRzPQ==")+encodeURIComponent(fp.map(x=>x.gps).join(";"));const lg=pts[pts.length-1].gps.split(","),la=+(lg[0]||46.17),lo=+(lg[1]||5.28),b=[lo-0.04,la-0.03,lo+0.04,la+0.03].map(x=>x.toFixed(4)).join(",");document.getElementById("osmf").src=atob("aHR0cHM6Ly93d3cub3BlbnN0cmVldG1hcC5vcmcvZXhwb3J0L2VtYmVkLmh0bWw/YmJveD0=")+b+"&layer=mapnik&marker="+la+","+lo;cz();}
 function cz(){
   const s=+document.getElementById('cs').value, k=+document.getElementById('ck').value, w=+document.getElementById('cw').value, g=+document.getElementById('ct').value;
