@@ -119,7 +119,7 @@ function rCalc(el){
     + '<input class="sb" id="cq" placeholder="🔍 Rechercher un lieu de départ ou d’arrivée..." oninput="fCalc()" style="margin-top:8px;margin-bottom:8px">'
     + '<div style="display:grid;grid-template-columns:1fr;gap:6px">'
     + '<label><b>📍 Départ :</b><select id="cdep" onchange="syncCalc()" style="width:100%;padding:7px;border-radius:6px;border:1px solid var(--bdr);background:var(--card);color:var(--txt)">'+opts+'</select></label>'
-    + '<label><b>🎯 Arrivée :</b><select id="carr" onchange="syncCalc()" style="width:100%;padding:7px;border-radius:6px;border:1px solid var(--bdr);background:var(--card);color:var(--txt)">'+opts+'</select></label>'
+    + '<div id="csteps"></div><button class="bt bnm" onclick="addStep()" style="justify-self:start;margin:4px 0">➕ Ajouter une étape</button><label><b>🎯 Arrivée :</b><select id="carr" onchange="syncCalc()" style="width:100%;padding:7px;border-radius:6px;border:1px solid var(--bdr);background:var(--card);color:var(--txt)">'+opts+'</select></label>'
     + '</div>'
     + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">'
     + '<label>Batterie départ (%)<input id="cs" type="number" value="90" min="5" max="100" oninput="cz()" style="width:100%;padding:6px;border-radius:6px;border:1px solid var(--bdr);background:var(--card);color:var(--txt)"></label>'
