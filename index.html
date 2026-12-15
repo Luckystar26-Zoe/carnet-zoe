@@ -132,7 +132,7 @@ function rCalc(el){
     + '<div class="bx"><b>🗺️ CARTE OPENSTREETMAP (CENTRÉE SUR L’ARRIVÉE)</b><iframe id="osmf" style="width:100%;height:340px;border:1px solid var(--bdr);border-radius:8px;margin-top:8px"></iframe></div></div>';
   const arrSel = document.getElementById('carr');
   for(let i=0;i<arrSel.options.length;i++){ if(arrSel.options[i].text.indexOf('Montagnat')!==-1){ arrSel.selectedIndex=i; break; } }
-  const st=localStorage.getItem("zoe_abrp_tok");if(st){document.getElementById("abtok").value=st;fetchAbrpSoc();}syncCalc();
+  const st=localStorage.getItem("zoe_abrp_tok"),sk=localStorage.getItem("zoe_abrp_key");if(sk)document.getElementById("abkey").value=sk;if(st){document.getElementById("abtok").value=st;if(sk)fetchAbrpSoc();}syncCalc();
 }
 function fCalc(){
   const q = document.getElementById('cq').value.trim().toLowerCase();
@@ -146,7 +146,7 @@ async function fetchAbrpSoc(){
   const k = (document.getElementById('abtok').value || '').trim();
   const st = document.getElementById('abstat');
   if(!k){ st.textContent = '⚠️ Colle ton jeton ABRP'; return; }
-  localStorage.setItem('zoe_abrp_tok', k);
+  localStorage.setItem('zoe_abrp_tok', k); localStorage.setItem('zoe_abrp_key', (document.getElementById('abkey').value||'').trim());
   st.textContent = '⏳ Lecture...';
   try{
     const u = atob('aHR0cHM6Ly9hcGkuaXRlcm5pby5jb20vMS90bG0vZ2V0X3RlbGVtZXRyeT9hcGlfa2V5PQ==') + encodeURIComponent((document.getElementById('abkey').value||'').trim()) + '&token=' + encodeURIComponent(k);
