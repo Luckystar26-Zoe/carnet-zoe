@@ -116,7 +116,7 @@ function rCalc(el){
   }).join('');
   const a = document.getElementById('app');
   a.innerHTML = '<div class="gr"><div class="bx"><b>⚡ CALCULATEUR D’ITINÉRAIRE ZOÉ ZE40 (SOH 81% • 33,2 kWh)</b>'
-    + '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><input id="abkey" type="password" title="Clé API Iternio (UUID généré dans ABRP > API Keys > Carnet Zoe)" placeholder="🔐 Clé API (Carnet Zoe)" value="" style="flex:1;min-width:130px;padding:6px;border-radius:6px;border:1px solid var(--bdr);background:var(--card);color:var(--txt)"><input id="abtok" type="password" placeholder="🔑 Jeton ABRP..." style="flex:1;min-width:150px;padding:6px;border-radius:6px;border:1px solid var(--bdr);background:var(--card);color:var(--txt)"><button class="bt bab" onclick="fetchAbrpSoc()">🔄 Lire batterie ABRP</button><button class="bt bnm" onclick="syncAbrpLink()" title="Copier un lien privé pour transférer Clé API + Jeton vers iPhone/Mac">📲 Sync iPhone</button></div><div id="abstat" style="font-size:.78rem;margin-top:4px"></div><input class="sb" id="cq" placeholder="🔍 Rechercher un lieu de départ ou d’arrivée..." oninput="fCalc()" style="margin-top:8px;margin-bottom:8px">'
+    + '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><input id="abkey" type="password" title="Clé API Iternio (UUID généré dans ABRP > API Keys > Carnet Zoe)" placeholder="🔐 Clé API (Carnet Zoe)" value="" style="flex:1;min-width:130px;padding:6px;border-radius:6px;border:1px solid var(--bdr);background:var(--card);color:var(--txt)"><input id="abtok" type="password" placeholder="🔑 Jeton ABRP..." style="flex:1;min-width:150px;padding:6px;border-radius:6px;border:1px solid var(--bdr);background:var(--card);color:var(--txt)"><button class="bt bab" onclick="fetchAbrpSoc()">🔄 Lire batterie ABRP</button><button class="bt bnm" onclick="syncAbrpLink()" title="Copier le code de synchro">📲 Copier Sync</button><button class="bt bad" onclick="pasteAbrpSync()" title="Importer le code de synchro dans l’app Écran d’accueil">📥 Coller Sync</button></div><div id="abstat" style="font-size:.78rem;margin-top:4px"></div><input class="sb" id="cq" placeholder="🔍 Rechercher un lieu de départ ou d’arrivée..." oninput="fCalc()" style="margin-top:8px;margin-bottom:8px">'
     + '<div style="display:grid;grid-template-columns:1fr;gap:6px">'
     + '<label><b>📍 Départ :</b><select id="cdep" onchange="syncCalc()" style="width:100%;padding:7px;border-radius:6px;border:1px solid var(--bdr);background:var(--card);color:var(--txt)">'+opts+'</select></label>'
     + '<div id="csteps"></div><button class="bt bnm" onclick="addStep()" style="justify-self:start;margin:4px 0">➕ Ajouter une étape</button><label><b>🎯 Arrivée :</b><select id="carr" onchange="syncCalc()" style="width:100%;padding:7px;border-radius:6px;border:1px solid var(--bdr);background:var(--card);color:var(--txt)">'+opts+'</select></label>'
@@ -132,7 +132,8 @@ function rCalc(el){
     + '<div class="bx"><b>🗺️ CARTE OPENSTREETMAP (CENTRÉE SUR L’ARRIVÉE)</b><iframe id="osmf" style="width:100%;height:340px;border:1px solid var(--bdr);border-radius:8px;margin-top:8px"></iframe></div></div>';
   const arrSel = document.getElementById('carr');
   for(let i=0;i<arrSel.options.length;i++){ if(arrSel.options[i].text.indexOf('Montagnat')!==-1){ arrSel.selectedIndex=i; break; } }
-  const st=localStorage.getItem("zoe_abrp_tok"),sk=localStorage.getItem("zoe_abrp_key");if(sk)document.getElementById("abkey").value=sk;if(st){document.getElementById("abtok").value=st;if(sk)fetchAbrpSoc();}syncCalc();
+  const st=localStorage.getItem("zoe_abrp_tok"),sk=localStorage.getItem("zoe_abrp_key");if(sk)document.getElementById("abkey").value=sk;if(st){document.getElementById("abtok").value=st;if(sk)fetchAbrpSoc();}restoreVault();
+  syncCalc();
 }
 function fCalc(){
   const q = document.getElementById('cq').value.trim().toLowerCase();
@@ -143,12 +144,60 @@ function fCalc(){
 }
 function addStep(){const r=document.createElement("div");r.style.cssText="display:flex;gap:6px;margin-top:6px";r.innerHTML="<select class=cstep onchange=syncCalc() style=flex:1;padding:6px;border-radius:6px;border:1px solid var(--bdr);background:var(--card);color:var(--txt)>"+document.getElementById("carr").innerHTML+"</select><button class=bt style=background:#dc2626 onclick=this.parentNode.remove();syncCalc()>✕</button>";document.getElementById("csteps").appendChild(r);fCalc();syncCalc();}
 
+
+async function saveVault(k, tok){
+  if(k) localStorage.setItem('zoe_abrp_key', k);
+  if(tok) localStorage.setItem('zoe_abrp_tok', tok);
+  try{
+    if(navigator.storage && navigator.storage.persist) await navigator.storage.persist();
+    if('caches' in window){
+      const c = await caches.open('zoe-vault-v1');
+      await c.put('/zoe-keys', new Response(JSON.stringify({k: localStorage.getItem('zoe_abrp_key')||'', t: localStorage.getItem('zoe_abrp_tok')||''})));
+    }
+  }catch(e){}
+}
+async function restoreVault(){
+  try{
+    if('caches' in window){
+      const c = await caches.open('zoe-vault-v1');
+      const r = await c.match('/zoe-keys');
+      if(r){
+        const j = await r.json();
+        if(j.k && !localStorage.getItem('zoe_abrp_key')) localStorage.setItem('zoe_abrp_key', j.k);
+        if(j.t && !localStorage.getItem('zoe_abrp_tok')) localStorage.setItem('zoe_abrp_tok', j.t);
+      }
+    }
+  }catch(e){}
+  const ak = document.getElementById('abkey'), at = document.getElementById('abtok');
+  if(ak && localStorage.getItem('zoe_abrp_key')) ak.value = localStorage.getItem('zoe_abrp_key');
+  if(at && localStorage.getItem('zoe_abrp_tok')) at.value = localStorage.getItem('zoe_abrp_tok');
+}
+function applySyncRaw(raw){
+  try{
+    const b64 = raw.indexOf('#sync=') !== -1 ? raw.split('#sync=')[1].trim() : raw.trim();
+    const obj = JSON.parse(decodeURIComponent(escape(atob(b64))));
+    if(obj.k && obj.t){
+      saveVault(obj.k.trim(), obj.t.trim());
+      restoreVault();
+      const st = document.getElementById('abstat');
+      if(st) st.textContent = '✅ Clé API + Jeton enregistrés de façon permanente !';
+      return true;
+    }
+  }catch(e){}
+  return false;
+}
+async function pasteAbrpSync(){
+  let txt = '';
+  try{ if(navigator.clipboard && navigator.clipboard.readText) txt = await navigator.clipboard.readText(); }catch(e){}
+  if(!txt) txt = prompt('Colle ici le lien ou code copié depuis "📲 Copier Sync" :') || '';
+  if(!applySyncRaw(txt)) alert('Code de synchronisation invalide ou vide.');
+}
+
 function syncAbrpLink(){
   const k = (document.getElementById('abkey') ? document.getElementById('abkey').value : localStorage.getItem('zoe_abrp_key') || '').trim();
   const tok = (document.getElementById('abtok') ? document.getElementById('abtok').value : localStorage.getItem('zoe_abrp_tok') || '').trim();
   if(!k || !tok){ alert('Renseigne d’abord la Clé API et le Jeton ABRP.'); return; }
-  localStorage.setItem('zoe_abrp_key', k);
-  localStorage.setItem('zoe_abrp_tok', tok);
+  saveVault(k, tok);
   const payload = btoa(unescape(encodeURIComponent(JSON.stringify({k:k, t:tok}))));
   const url = location.origin + location.pathname + '#sync=' + payload;
   const fakeBtn = { getAttribute: a => a==='data-v' ? url : 'Lien de synchro privé (Clé + Jeton)' };
@@ -159,8 +208,7 @@ function syncAbrpLink(){
     try{
       const raw = decodeURIComponent(escape(atob(location.hash.slice(6))));
       const obj = JSON.parse(raw);
-      if(obj.k) localStorage.setItem('zoe_abrp_key', obj.k.trim());
-      if(obj.t) localStorage.setItem('zoe_abrp_tok', obj.t.trim());
+      saveVault((obj.k||'').trim(), (obj.t||'').trim());
       history.replaceState(null, '', location.pathname + location.search);
     }catch(e){}
   }
