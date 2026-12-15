@@ -88,7 +88,7 @@ function setT(i){ curT = i; go('t'); }
 
 function upd(id, arr, val){ if(id==='lp') qP=val; else if(id==='lw') qW=val; else qB=val; document.getElementById(id).innerHTML = fl(arr, val).map(s=>st(s[0],s[1],s[2],s[3],s[4],s[5])).join(''); }
 function go(v, el){
-  document.querySelectorAll('.tb').forEach(x=>x.classList.remove('act'));
+  document.querySelectorAll('.tb').forEach(x=>{x.classList.remove('act');x.style.background='';x.style.color='';});
   if(el) el.classList.add('act');
   const a = document.getElementById('app');
   if(v==='t'){ const tr = D.trips[curT]; a.innerHTML = '<div class="pls">' + D.trips.map((x,i)=>'<button class="pl '+(i===curT?'act':'')+'" onclick="setT('+i+')">'+x[0]+' • '+x[2].split('—')[1].split('(')[0].trim()+'</button>').join('') + '</div><div class="bx"><b>'+tr[1]+'</b></div><div class="tlist">' + (()=>{let n=0;return tr[3].map((s,i)=>{const e=(s[3]!=="term"&&s[3]!=="cible")?++n:undefined;return st(s[0],s[1],s[2],s[3],s[4],s[5],e,i>0?kmN(tr[3][i-1][0]):0);});})().join('') + '</div>'; }
@@ -108,7 +108,7 @@ function setTh(m){localStorage.setItem('zoe_theme',m);applyTh();}
 function setW(v){ document.getElementById('cw').value = v; cz(); }
 function rCalc(el){
   document.querySelectorAll('.tb').forEach(b=>b.classList.remove('act'));
-  if(el){ el.classList.add('act'); el.style.background='#2563eb'; el.style.color='#fff'; }
+  if(el){ el.classList.add('act');  }
   const opts = '<option value="0|45.255855,5.027313">🏠 Départ Domicile (secteur Hauterives • 0 km)</option>' + D.recap.map(x=>{
     const km = kmN(x[0])||0;
     const pts = x[4].split(' — ');
