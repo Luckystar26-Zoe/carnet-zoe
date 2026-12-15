@@ -133,6 +133,7 @@ function rCalc(el){
   const arrSel = document.getElementById('carr');
   for(let i=0;i<arrSel.options.length;i++){ if(arrSel.options[i].text.indexOf('Montagnat')!==-1){ arrSel.selectedIndex=i; break; } }
   const st=localStorage.getItem("zoe_abrp_tok"),sk=localStorage.getItem("zoe_abrp_key");if(sk)document.getElementById("abkey").value=sk;if(st){document.getElementById("abtok").value=st;if(sk)fetchAbrpSoc();}restoreVault();
+  restoreVault();
   syncCalc();
 }
 function fCalc(){
@@ -143,6 +144,55 @@ function fCalc(){
   });
 }
 function addStep(){const r=document.createElement("div");r.style.cssText="display:flex;gap:6px;margin-top:6px";r.innerHTML="<select class=cstep onchange=syncCalc() style=flex:1;padding:6px;border-radius:6px;border:1px solid var(--bdr);background:var(--card);color:var(--txt)>"+document.getElementById("carr").innerHTML+"</select><button class=bt style=background:#dc2626 onclick=this.parentNode.remove();syncCalc()>✕</button>";document.getElementById("csteps").appendChild(r);fCalc();syncCalc();}
+
+
+async function saveVault(k, tok){
+  if(k) localStorage.setItem('zoe_abrp_key', k);
+  if(tok) localStorage.setItem('zoe_abrp_tok', tok);
+  try{
+    if(navigator.storage && navigator.storage.persist) await navigator.storage.persist();
+    if('caches' in window){
+      const c = await caches.open('zoe-vault-v1');
+      await c.put('/zoe-keys', new Response(JSON.stringify({k: localStorage.getItem('zoe_abrp_key')||'', t: localStorage.getItem('zoe_abrp_tok')||''})));
+    }
+  }catch(e){}
+}
+async function restoreVault(){
+  try{
+    if('caches' in window){
+      const c = await caches.open('zoe-vault-v1');
+      const r = await c.match('/zoe-keys');
+      if(r){
+        const j = await r.json();
+        if(j.k && !localStorage.getItem('zoe_abrp_key')) localStorage.setItem('zoe_abrp_key', j.k);
+        if(j.t && !localStorage.getItem('zoe_abrp_tok')) localStorage.setItem('zoe_abrp_tok', j.t);
+      }
+    }
+  }catch(e){}
+  const ak = document.getElementById('abkey'), at = document.getElementById('abtok');
+  if(ak && localStorage.getItem('zoe_abrp_key')) ak.value = localStorage.getItem('zoe_abrp_key');
+  if(at && localStorage.getItem('zoe_abrp_tok')) at.value = localStorage.getItem('zoe_abrp_tok');
+}
+function applySyncRaw(raw){
+  try{
+    const b64 = raw.indexOf('#sync=') !== -1 ? raw.split('#sync=')[1].trim() : raw.trim();
+    const obj = JSON.parse(decodeURIComponent(escape(atob(b64))));
+    if(obj.k && obj.t){
+      saveVault(obj.k.trim(), obj.t.trim());
+      restoreVault();
+      const st = document.getElementById('abstat');
+      if(st) st.textContent = '✅ Clé API + Jeton enregistrés de façon permanente !';
+      return true;
+    }
+  }catch(e){}
+  return false;
+}
+async function pasteAbrpSync(){
+  let txt = '';
+  try{ if(navigator.clipboard && navigator.clipboard.readText) txt = await navigator.clipboard.readText(); }catch(e){}
+  if(!txt) txt = prompt('Colle ici le lien ou code copié depuis "📲 Copier Sync" :') || '';
+  if(!applySyncRaw(txt)) alert('Code de synchronisation invalide ou vide.');
+}
 
 
 async function saveVault(k, tok){
