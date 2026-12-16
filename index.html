@@ -61,9 +61,9 @@ function showLounge(){
     m.id = 'lmod';
     m.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
     m.onclick = function(e){ if(e.target===m) m.style.display='none'; };
-    m.innerHTML = '<div style="background:var(--card);color:var(--txt);border:1px solid var(--bdr);border-radius:12px;max-width:400px;width:100%;padding:16px;box-shadow:0 12px 30px rgba(0,0,0,.45);line-height:1.45">'
+    m.innerHTML = '<div style="background:var(--card);color:var(--txt);border:1px solid var(--bdr);border-radius:12px;max-width:340px;width:100%;padding:12px;box-shadow:0 12px 30px rgba(0,0,0,.45);line-height:1.35;font-size:.78rem">'
       + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>🛋️ Accès Lounge Plug Inn (4 chiffres)</b><button class="bt" style="background:#dc2626" onclick="document.getElementById(\'lmod\').style.display=\'none\'">✕</button></div>'
-      + '<div style="font-size:.9rem"><b>1. Borne 22 kW T2S (sans écran) :</b><br>• Lancer d’abord la charge.<br>• Appeler le <a href="tel:0149323229" style="color:#60a5fa;font-weight:700">📞 01 49 32 32 29</a><br>• Taper <b>1</b> (Français) puis <b>2</b> (Conseiller).<br>• Le conseiller vérifie la charge et donne le code à 4 chiffres.<br><br><b>2. Borne CCS (avec écran) :</b><br>• Le code à 4 chiffres s’affiche directement sur l’écran de la borne.</div></div>';
+      + '<div style="font-size:.78rem"><b>1. Borne 22 kW T2S (sans écran) :</b><br>• Lancer d’abord la charge.<br>• Appeler le <a href="tel:0149323229" style="color:#60a5fa;font-weight:700">📞 01 49 32 32 29</a><br>• Taper <b>1</b> (Français) puis <b>2</b> (Conseiller).<br>• Le conseiller vérifie la charge et donne le code à 4 chiffres.<br><br><b>2. Borne CCS (avec écran) :</b><br>• Le code à 4 chiffres s’affiche directement sur l’écran de la borne.</div></div>';
     document.body.appendChild(m);
   }
   m.style.display = 'flex';
