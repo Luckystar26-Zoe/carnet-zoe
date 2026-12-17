@@ -301,5 +301,6 @@ function showLounge(){let m=document.getElementById("lmod");if(!m){m=document.cr
 
 setInterval(()=>{document.querySelectorAll(".cd,.card,.c,div").forEach(box=>{if(box.children.length>=2&&box.children.length<=8&&box.textContent.indexOf("Plug Inn")!==-1&&(box.textContent.indexOf("Lounge")!==-1||box.textContent.indexOf("Villefranche")!==-1||box.textContent.indexOf("Saulieu")!==-1)&&!box.querySelector(".l-pill")){let row=box.querySelector(".b,.bg")?.parentElement;if(row&&!row.querySelector(".l-pill")){let s=document.createElement("span");s.className=(row.querySelector(".b,.bg")?.className||"b")+" l-pill";s.style.cssText="cursor:pointer;background:rgba(56,189,248,.18);color:#7dd3fc;border:1px solid rgba(56,189,248,.45);margin-left:5px";s.textContent="🛋️ Code";s.onclick=showLounge;row.appendChild(s)}}})},250);
 
-if(window.innerWidth>500&&(navigator.standalone||matchMedia("(display-mode:standalone)").matches))window.resizeTo(460,860);
+
+function fitCarnet(){if(navigator.standalone||matchMedia("(display-mode:standalone)").matches){let h=Math.min(screen.availHeight-40,document.body.scrollHeight+36);window.resizeTo(450,Math.max(520,h));}}window.addEventListener("load",fitCarnet);new ResizeObserver(fitCarnet).observe(document.body);
 </script></body></html>
