@@ -52,15 +52,6 @@ html.dark .opt{border-left:7px solid #fbbf24 !important}
 /* iframe-pad */ @media(max-width:880px){body{padding-bottom:68px!important}}
 
 /* mono-restore */
-.act-row button, .act-row a, .btns button, .btns a, .card-actions button, .card-actions a, button.proc-btn {
-  background: rgba(255, 255, 255, 0.07) !important;
-  color: inherit !important;
-  border: 1px solid rgba(148, 163, 184, 0.32) !important;
-  box-shadow: none !important;
-}
-.act-row button:hover, .act-row a:hover, .btns button:hover, .btns a:hover, .card-actions button:hover, .card-actions a:hover {
-  background: rgba(255, 255, 255, 0.14) !important;
-}
 .dest-badges-inline {
   display: inline-flex;
   align-items: center;
@@ -69,11 +60,13 @@ html.dark .opt{border-left:7px solid #fbbf24 !important}
   vertical-align: middle;
 }
 .dest-badges-inline span, .dest-badges-inline div {
-  background: rgba(255, 255, 255, 0.08) !important;
-  color: #e2e8f0 !important;
-  border: 1px solid rgba(148, 163, 184, 0.35) !important;
+  background: rgba(148, 163, 184, 0.14) !important;
+  color: #cbd5e1 !important;
+  border: 1px solid rgba(148, 163, 184, 0.38) !important;
+  box-shadow: none !important;
 }
 </style>
+
 </head><body><div id="tst"></div><div class="w">
 <header><span>ZOÉ ZE40 R90 • SOH 81% • 187 Wh/km</span><div class="hctl"><button class="z" id="th-auto" onclick="setTh('auto')">Auto (Jour/Nuit)</button><button class="z" id="th-light" onclick="setTh('light')">Clair</button><button class="z" id="th-dark" onclick="setTh('dark')">Sombre</button><span style="opacity:.4">|</span><button class="z" onclick="zm(-0.08)">A-</button><button class="z" onclick="zm(0)">100%</button><button class="z" onclick="zm(0.08)">A+</button><button class="bt" style="background:rgba(255,255,255,.15);margin-left:4px" title="Actualiser" onclick="location.href=location.pathname+'?v='+Date.now()">🔄</button></div></header>
 <nav class="tbs"><button class="tb act" onclick="go('t',this)">Trajets T1–8</button><button class="tb" onclick="go('p',this)">Récap 0–619km</button><button class="tb" onclick="go('w',this)">WC PMR 24/24</button><button class="tb" onclick="go('b',this)">Bornes 22kW</button><button class="tb" onclick="go('r',this)">Règles & Tarifs</button><button class="tb" id="b6" onclick="go('c',this)">⚡ Carte & Calc</button></nav>
@@ -361,13 +354,15 @@ setInterval(function() {
 
 <script>
 (function(){
+  const ALLOWED = ['WC', 'COM', 'T2S', 'T2A', 'LOUNGE'];
   function alignDestBadges(){
-    document.querySelectorAll('.card, [class*="card"]').forEach(card => {
+    document.querySelectorAll('.card, [class*="card"], .step, [class*="step"]').forEach(card => {
       if (card.dataset.destSynced) return;
-      const destPill = Array.from(card.querySelectorAll('span, div')).find(el => el.children.length === 0 && el.textContent.trim() === 'Destination');
+      const destPill = Array.from(card.querySelectorAll('span, div, b, strong'))
+        .find(el => el.children.length === 0 && el.textContent.trim() === 'Destination');
       if (!destPill) return;
-      const tags = Array.from(card.querySelectorAll('span, div'))
-        .filter(el => el.children.length === 0 && ['WC', 'T2S', 'COM', 'LOUNGE'].includes(el.textContent.trim()));
+      const tags = Array.from(card.querySelectorAll('span, div, b, strong'))
+        .filter(el => el !== destPill && el.children.length === 0 && ALLOWED.includes(el.textContent.trim()));
       if (tags.length) {
         const wrap = document.createElement('span');
         wrap.className = 'dest-badges-inline';
@@ -376,7 +371,8 @@ setInterval(function() {
           const txt = t.textContent.trim();
           if (!seen.has(txt)) {
             seen.add(txt);
-            wrap.appendChild(t.cloneNode(true));
+            const cl = t.cloneNode(true);
+            wrap.appendChild(cl);
           }
         });
         destPill.parentNode.insertBefore(wrap, destPill.nextSibling);
@@ -385,8 +381,9 @@ setInterval(function() {
     });
   }
   window.addEventListener('DOMContentLoaded', alignDestBadges);
-  setInterval(alignDestBadges, 500);
+  setInterval(alignDestBadges, 400);
 })();
 </script>
 </body>
+
 </html>
