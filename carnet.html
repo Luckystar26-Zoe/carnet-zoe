@@ -422,4 +422,46 @@ setInterval(function() {
 })();
 
 </script>
-</body></html>
+
+<script>
+(function(){
+  const ALLOWED=['WC','COM','T2S','T2A','LOUNGE'];
+  const BMAP={"Place de la Mairie, 26390 Hauterives": ["WC"], "45.255855, 5.027313": ["WC"], "Rue Monge, 39100 Dole": ["T2S", "LOUNGE", "WC", "COM"], "47.078560, 5.474820": ["T2S", "LOUNGE", "WC", "COM"], "58 Route de Crémieu, 38230 Tignieu-Jameyzieu": ["T2S", "COM"], "45.736420, 5.188950": ["T2S", "COM", "WC"], "Place de la Mairie, 38230 Tignieu-Jameyzieu": ["WC"], "D77E, CC de l’Aviation, 01500 Ambérieu-en-Bugey": ["T2S", "COM"], "45.97520, 5.34180": ["T2S", "COM"], "1655 Route du Village, 01250 Montagnat": ["WC"], "46.17045, 5.28820": ["WC"], "60 Route du Village, 01250 Montagnat": ["T2S"], "46.17110, 5.28390": ["T2S"], "101 Chemin du Champ de Chaux, 01250 Tossiat": ["T2A", "WC", "COM"], "46.14320, 5.30250": ["T2A", "WC", "COM"], "45.735120, 5.193240": ["T2S", "COM"], "Place de la Mairie, 38270 Saint-Barthélemy": ["WC"], "45.344610, 5.080180": ["WC"], "Route de Beaurepaire, 38270 Saint-Barthélemy": ["T2S", "COM"], "45.34480, 5.06350": ["T2S", "COM"], "45.344800, 5.063500": ["WC"], "117 Rue Léonard Cimetière, 69400 Villefranche-sur-Saône": ["T2S", "WC", "COM"], "45.97960, 4.73110": ["T2S", "WC", "COM"], "300 Rue du Beaujolais, 71680 Crêches-sur-Saône": ["T2S", "COM", "WC"], "46.27750, 4.78910": ["T2S", "COM", "WC"], "14 Route de Verdun, 21200 Beaune": ["T2S", "COM"], "47.01580, 4.84650": ["T2S", "COM"], "21 Route de Lyon, 21210 Saulieu": ["T2S", "WC", "COM"], "47.27430, 4.24820": ["T2S", "WC", "COM"], "Place de la Victoire, 43200 Yssingeaux": ["WC", "COM"], "45.14260, 4.12380": ["WC", "COM"], "Avenue d'Auvergne, 43100 Brioude": ["T2S", "COM"], "45.29150, 3.38120": ["T2S", "COM"], "4 Rue Gustave Eiffel, 43100 Brioude": ["T2S"], "45.30250, 3.38320": ["T2S"], "Place de la Mairie, 43100 Brioude": ["WC"], "45.294150, 3.384520": ["WC"], "A75 gratuite, 63500 Issoire": ["WC", "COM"], "45.51250, 3.24850": ["WC", "COM"], "113 Route de Saint-Germain, 63500 Issoire": ["T2A"], "45.53480, 3.25720": ["T2A"], "1 Rue de Monteiller, 39600 Arbois": ["T2S", "COM"], "46.90620, 5.76850": ["T2S", "COM"], "A36 gratuite, 25420 Voujeaucourt": ["WC", "COM"], "47.46850, 6.77420": ["WC", "COM"], "4 Boulevard Moïse Foglia, 25400 Audincourt": ["T2A"], "47.48480, 6.83640": ["T2A"], "Rue de la Croisée, 25400 Taillecourt": ["T2S"], "47.49520, 6.84380": ["T2S"], "Place de la Mairie, 25400 Taillecourt": ["WC"], "47.496850, 6.847120": ["WC"], "Quai du Cdt de Fourcauld, 42300 Roanne": ["WC", "COM"], "46.03890, 4.07920": ["WC", "COM"], "Rue des Buttes, 42300 Mably": ["T2S", "COM"], "46.06310, 4.05962": ["T2S", "COM"], "127B Av. Charles Dupuy, 43700 Brives-Charensac": ["T2S", "COM"], "45.04450, 3.92420": ["T2S", "COM"], "31 Avenue de Ramilles, 48000 Mende": ["T2S", "COM"], "44.52450, 3.49120": ["T2S", "COM"], "110 Av. Joël Pilon, 12740 Sébazac-Concourès": ["T2S"], "44.39700, 2.60530": ["T2S"], "Albi La Mie de Pain, 570 Rue des Portes d'Albi, 81000 Albi": ["T2S", "WC", "COM"], "43.91350, 2.11580": ["T2S", "WC", "COM"], "32 Chemin de la Salvetat, 31770 Colomiers": ["T2S", "COM"], "43.60620, 1.32680": ["T2S", "COM"], "15 Avenue du Maréchal Juin, 39100 Dole": ["T2S", "LOUNGE", "WC", "COM"], "Z.A. Pré Cot, Route Nationale 81, 21320 Créancey": ["T2S", "LOUNGE", "WC", "COM"], "47.245420, 4.581950": ["T2S", "LOUNGE", "WC", "COM"], "78 Route de Pommard, 21200 Beaune": ["T2S"], "47.015520, 4.828640": ["T2S"], "6 Rue des Minimes, 42110 Feurs (Secours)": ["WC"], "45.74125, 4.22285": ["WC"], "117 Rue Léonard Cimetière, 69400 Villefranche": ["WC", "COM", "T2S"], "Quai Cdt de Fourcauld, 42300 Roanne": ["WC", "COM"], "Place Guy Coquille, 58300 Decize (Secours)": ["WC"], "46.83333, 3.46667": ["WC"], "Champ de Foire / Av. Foch, 39800 Poligny (Secours)": ["WC"], "46.83820, 5.70610": ["WC"], "570 Rue des Portes d’Albi, 81000 Albi": ["WC", "COM", "T2S"], "100 Av. Aristide Briand, 38260 La Côte-St-André (Secours)": ["T2S", "COM"], "45.38850, 5.26120": ["T2S", "COM"], "Chemin des Sables, 42110 Feurs (Secours)": ["T2S", "COM"], "45.72672, 4.22648": ["T2S", "COM"], "CC Aviation, 01500 Ambérieu-en-Bugey": ["T2S", "COM"], "127B Av. Ch. Dupuy, 43700 Brives": ["T2S", "COM"], "Av. d’Auvergne, 43100 Brioude": ["T2S", "COM"], "85 Av. du 14 Juillet, 58300 Decize (Secours)": ["T2S", "COM"], "46.83580, 3.45920": ["T2S", "COM"], "Route de Dole, 39800 Poligny (Secours)": ["T2S", "COM"], "46.84120, 5.70250": ["T2S", "COM"], "4 Bd Moïse Foglia, 25400 Audincourt": ["T2A"], "32 Ch. de la Salvetat, 31770 Colomiers": ["T2S", "COM"], "149 Bd du Gén. de Gaulle, 65300 Lannemezan (Secours)": ["T2S", "COM"], "43.12480, 0.38850": ["T2S", "COM"]};
+  function syncAllDestBadges(){
+    document.querySelectorAll('span,div,b,strong').forEach(dp=>{
+      if(dp.dataset.destDone||dp.children.length!==0)return;
+      const txt=dp.textContent.trim();
+      if(txt!=='Destination'&&txt!=='🎯 Destination')return;
+      dp.dataset.destDone='1';
+      // Remonte au bloc de la carte contenant le titre/adresse et les boutons
+      let card=dp.parentElement;
+      for(let i=0;i<5&&card&&!card.querySelector('button');i++)card=card.parentElement;
+      if(!card)return;
+      const tc=card.textContent||'';
+      let tags=[];
+      for(const[k,v]of Object.entries(BMAP)){
+        if(k.length>=6&&tc.includes(k))v.forEach(x=>{if(ALLOWED.includes(x)&&!tags.includes(x))tags.push(x);});
+      }
+      card.querySelectorAll('span,div,b,strong').forEach(e=>{
+        const x=e.textContent.trim();
+        if(e!==dp&&e.children.length===0&&ALLOWED.includes(x)&&!tags.includes(x))tags.push(x);
+      });
+      if(tags.length&&(!dp.nextElementSibling||!dp.nextElementSibling.classList.contains('dest-badges-inline'))){
+        const w=document.createElement('span');
+        w.className='dest-badges-inline';
+        tags.forEach(x=>{
+          const s=document.createElement('span');
+          s.className=dp.className;
+          s.textContent=x;
+          w.appendChild(s);
+        });
+        dp.parentNode.insertBefore(w,dp.nextSibling);
+      }
+    });
+  }
+  window.addEventListener('DOMContentLoaded',syncAllDestBadges);
+  setInterval(syncAllDestBadges,300);
+})();
+</script>
+</body>
+</html>
