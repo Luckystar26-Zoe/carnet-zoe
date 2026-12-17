@@ -65,7 +65,19 @@ html.dark .opt{border-left:7px solid #fbbf24 !important}
   border: 1px solid rgba(148, 163, 184, 0.38) !important;
   box-shadow: none !important;
 }
+
+/* recap-fullwidth */
+#recap-grid, .recap-grid, [id*="recap"] .grid, [class*="recap"] {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+#recap-grid > *, .recap-grid > * {
+  width: 100% !important;
+  max-width: 100% !important;
+}
 </style>
+
 
 </head><body><div id="tst"></div><div class="w">
 <header><span>ZOÉ ZE40 R90 • SOH 81% • 187 Wh/km</span><div class="hctl"><button class="z" id="th-auto" onclick="setTh('auto')">Auto (Jour/Nuit)</button><button class="z" id="th-light" onclick="setTh('light')">Clair</button><button class="z" id="th-dark" onclick="setTh('dark')">Sombre</button><span style="opacity:.4">|</span><button class="z" onclick="zm(-0.08)">A-</button><button class="z" onclick="zm(0)">100%</button><button class="z" onclick="zm(0.08)">A+</button><button class="bt" style="background:rgba(255,255,255,.15);margin-left:4px" title="Actualiser" onclick="location.href=location.pathname+'?v='+Date.now()">🔄</button></div></header>
@@ -429,7 +441,35 @@ setInterval(function() {
 })();
 
 </script>
+
+<script>
+(function(){
+  function fixRecap(){
+    const tab = document.querySelector('.tab.active,[aria-selected="true"]');
+    if (!tab || !tab.textContent.includes('Récap')) return;
+    const cards = Array.from(document.querySelectorAll('.card,[class*="card"]')).filter(c => c.offsetParent !== null && c.querySelector('button'));
+    if (!cards.length) return;
+    const parent = cards[0].parentElement;
+    if (parent) {
+      parent.style.display = 'flex';
+      parent.style.flexDirection = 'column';
+      parent.style.gap = '10px';
+    }
+    const seen = new Set();
+    cards.forEach(c => {
+      c.style.width = '100%';
+      c.style.maxWidth = '100%';
+      const sig = c.textContent.replace(/\s+/g, ' ').trim();
+      if (seen.has(sig)) c.remove();
+      else seen.add(sig);
+    });
+  }
+  window.addEventListener('DOMContentLoaded', fixRecap);
+  setInterval(fixRecap, 350);
+})();
+</script>
 </body>
+
 
 
 </html>
