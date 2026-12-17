@@ -305,4 +305,6 @@ setInterval(()=>{document.querySelectorAll(".cd,.card,.c,div").forEach(box=>{if(
 
 
 function fitCarnet(){if(navigator.standalone||matchMedia("(display-mode:standalone)").matches){let w=window.innerWidth>=760?960:460;let h=Math.min(screen.availHeight-30,document.documentElement.scrollHeight+38);window.resizeTo(w,Math.max(580,h));}}window.addEventListener("load",fitCarnet);new ResizeObserver(fitCarnet).observe(document.body);document.addEventListener("click",()=>setTimeout(fitCarnet,120));
+
+function fitCarnet(){if(navigator.standalone||matchMedia("(display-mode:standalone)").matches){let maxB=0;document.querySelectorAll("body > *").forEach(el=>{if(el.offsetParent!==null){let b=el.getBoundingClientRect().bottom;if(b>maxB)maxB=b;}});let h=Math.min(screen.availHeight-24,Math.ceil(maxB)+68);window.resizeTo(window.outerWidth,Math.max(580,h));if(window.map&&map.invalidateSize)map.invalidateSize();}}window.addEventListener("load",()=>setTimeout(fitCarnet,150));new ResizeObserver(fitCarnet).observe(document.body);document.addEventListener("click",()=>setTimeout(fitCarnet,150));document.addEventListener("change",()=>setTimeout(fitCarnet,150));
 </script></body></html>
