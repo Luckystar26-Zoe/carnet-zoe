@@ -353,53 +353,86 @@ setInterval(function() {
 
 <script>
 (function(){
-  const ALLOWED = ['WC', 'COM', 'T2S', 'T2A', 'LOUNGE'];
-  function alignDestBadges(){
-    document.querySelectorAll('.card, [class*="card"], .step, [class*="step"]').forEach(card => {
-      if (card.dataset.destSynced) return;
-      const destPill = Array.from(card.querySelectorAll('span, div, b, strong'))
-        .find(el => el.children.length === 0 && el.textContent.trim() === 'Destination');
-      if (!destPill) return;
-
-      const txtCard = card.textContent || '';
-      let foundTags = [];
-
-      // Cherche dans _sq ou les données globales la correspondance avec l'adresse/titre de la carte
-      if (typeof _sq === 'object' && _sq) {
-        for (const [k, vals] of Object.entries(_sq)) {
-          const addrPart = k.split('—').pop().trim();
-          if (addrPart && txtCard.includes(addrPart) && Array.isArray(vals)) {
-            foundTags = vals.filter(v => ALLOWED.includes(v));
-            break;
+  const ALLOWED=['WC','COM','T2S','T2A','LOUNGE'];
+  function parseKm(t){const m=(t||'').match(/(\d+)\s*km/i);return m?parseInt(m[1],10):99999;}
+  function showCode(st){
+    let b=document.getElementById('zoe-lm');
+    if(!b){
+      b=document.createElement('div');b.id='zoe-lm';
+      b.style.cssText='position:fixed;inset:0;background:rgba(2,6,23,.82);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+      b.innerHTML='<div style="background:#0f172a;border:1px solid #334155;border-radius:14px;max-width:430px;width:100%;padding:18px;color:#f8fafc"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><strong style="color:#facc15;font-size:15px">🔑 Code & Instructions Lounge</strong><button id="zoe-lm-x" style="background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:700">✕</button></div><div id="zoe-lm-t" style="font-size:13px;line-height:1.55;color:#cbd5e1;white-space:pre-line"></div></div>';
+      document.body.appendChild(b);
+      b.onclick=e=>{if(e.target===b||e.target.id==='zoe-lm-x')b.style.display='none';};
+    }
+    document.getElementById('zoe-lm-t').textContent='📍 '+st+'\n\n1. Lancer la charge sur la borne (Chargemap Pass ou app Mobilize / Plug Inn).\n2. Relever le code PIN à 4 chiffres sur l’écran de la borne ou dans l’app.\n3. Saisir ce code sur le digicode de la porte du Lounge.\n4. Accès : WC PMR 24/24, Wi-Fi, espace détente & distributeurs.';
+    b.style.display='flex';
+  }
+  function run(){
+    const tab=document.querySelector('.tab.active,[aria-selected="true"]');
+    const tt=tab?tab.textContent:'';
+    const isCalc=tt.includes('Carte')||tt.includes('Calc');
+    document.querySelectorAll('.card,[class*="card"],.step,[class*="step"]').forEach(c=>{
+      const tc=c.textContent||'';
+      if(!c.dataset.ds){
+        const dp=Array.from(c.querySelectorAll('span,div,b,strong')).find(e=>e.children.length===0&&e.textContent.trim()==='Destination');
+        if(dp){
+          let tags=[];
+          if(typeof _sq==='object'&&_sq){
+            for(const[k,v]of Object.entries(_sq)){
+              const ap=k.split('—').pop().trim();
+              if(ap&&tc.includes(ap)&&Array.isArray(v)){tags=v.filter(x=>ALLOWED.includes(x));break;}
+            }
+          }
+          Array.from(c.querySelectorAll('span,div,b,strong')).forEach(e=>{
+            const x=e.textContent.trim();
+            if(e!==dp&&e.children.length===0&&ALLOWED.includes(x)&&!tags.includes(x))tags.push(x);
+          });
+          if(tags.length){
+            const w=document.createElement('span');w.className='dest-badges-inline';
+            tags.forEach(x=>{const s=document.createElement('span');s.className=dp.className;s.textContent=x;w.appendChild(s);});
+            dp.parentNode.insertBefore(w,dp.nextSibling);
           }
         }
+        c.dataset.ds='1';
       }
-
-      // Complète avec les éventuels badges déjà visibles sur la carte
-      Array.from(card.querySelectorAll('span, div, b, strong')).forEach(el => {
-        const t = el.textContent.trim();
-        if (el !== destPill && el.children.length === 0 && ALLOWED.includes(t) && !foundTags.includes(t)) {
-          foundTags.push(t);
+      if(!isCalc&&!c.dataset.cb){
+        const hasL=Array.from(c.querySelectorAll('span,div,b,strong')).some(e=>e.children.length===0&&e.textContent.trim()==='LOUNGE');
+        const pb=Array.from(c.querySelectorAll('a,button')).find(e=>e.textContent.trim()==='Plans');
+        if(hasL&&pb){
+          if(!Array.from(c.querySelectorAll('a,button')).some(e=>e.textContent.includes('Code'))){
+            const btn=document.createElement('button');btn.type='button';btn.className=pb.className;
+            btn.style.cssText='background:#f59e0b;color:#0f172a;font-weight:800;border:none;cursor:pointer';
+            btn.textContent='🔑 Code';
+            const nm=(c.querySelector('h3,h4,strong,b')||c).textContent.trim();
+            btn.onclick=e=>{e.stopPropagation();showCode(nm);};
+            pb.parentNode.insertBefore(btn,pb.nextSibling);
+          }
+          c.dataset.cb='1';
         }
-      });
-
-      if (foundTags.length) {
-        const wrap = document.createElement('span');
-        wrap.className = 'dest-badges-inline';
-        foundTags.forEach(t => {
-          const b = document.createElement('span');
-          b.className = destPill.className;
-          b.textContent = t;
-          wrap.appendChild(b);
-        });
-        destPill.parentNode.insertBefore(wrap, destPill.nextSibling);
       }
-      card.dataset.destSynced = '1';
     });
+    if(!tt.includes('Bornes')&&!tt.includes('WC'))return;
+    const cards=Array.from(document.querySelectorAll('.card,[class*="card"]')).filter(c=>c.offsetParent!==null&&c.querySelector('button'));
+    if(cards.length<2)return;
+    const p=cards[0].parentElement;if(!p||p.dataset.st===tt)return;
+    const map=new Map();
+    cards.forEach(c=>{
+      const ge=Array.from(c.querySelectorAll('*')).find(e=>e.children.length===0&&/GPS\s*:/.test(e.textContent));
+      const key=ge?ge.textContent.trim():c.textContent.slice(0,80);
+      const ke=Array.from(c.querySelectorAll('*')).find(e=>e.children.length===0&&/^~?\d+\s*km$/i.test(e.textContent.trim()));
+      const kv=ke?parseKm(ke.textContent):99999;
+      if(!map.has(key))map.set(key,{card:c,kms:ke?[{v:kv,s:ke.textContent.trim(),e:ke}]:[]});
+      else{const en=map.get(key);if(ke&&!en.kms.some(x=>x.v===kv))en.kms.push({v:kv,s:ke.textContent.trim(),e:ke});c.remove();}
+    });
+    Array.from(map.values()).sort((a,b)=>(a.kms[0]?a.kms[0].v:99999)-(b.kms[0]?b.kms[0].v:99999)).forEach(it=>{
+      if(it.kms.length>=2){it.kms.sort((a,b)=>a.v-b.v);it.kms[0].e.textContent=it.kms[0].s+' / '+it.kms[it.kms.length-1].s;}
+      p.appendChild(it.card);
+    });
+    p.dataset.st=tt;
   }
-  window.addEventListener('DOMContentLoaded', alignDestBadges);
-  setInterval(alignDestBadges, 350);
+  window.addEventListener('DOMContentLoaded',run);setInterval(run,350);
 })();
+
 </script>
 </body>
 
