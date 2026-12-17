@@ -355,19 +355,37 @@ setInterval(function() {
       const destPill = Array.from(card.querySelectorAll('span, div, b, strong'))
         .find(el => el.children.length === 0 && el.textContent.trim() === 'Destination');
       if (!destPill) return;
-      const tags = Array.from(card.querySelectorAll('span, div, b, strong'))
-        .filter(el => el !== destPill && el.children.length === 0 && ALLOWED.includes(el.textContent.trim()));
-      if (tags.length) {
+
+      const txtCard = card.textContent || '';
+      let foundTags = [];
+
+      // Cherche dans _sq ou les données globales la correspondance avec l'adresse/titre de la carte
+      if (typeof _sq === 'object' && _sq) {
+        for (const [k, vals] of Object.entries(_sq)) {
+          const addrPart = k.split('—').pop().trim();
+          if (addrPart && txtCard.includes(addrPart) && Array.isArray(vals)) {
+            foundTags = vals.filter(v => ALLOWED.includes(v));
+            break;
+          }
+        }
+      }
+
+      // Complète avec les éventuels badges déjà visibles sur la carte
+      Array.from(card.querySelectorAll('span, div, b, strong')).forEach(el => {
+        const t = el.textContent.trim();
+        if (el !== destPill && el.children.length === 0 && ALLOWED.includes(t) && !foundTags.includes(t)) {
+          foundTags.push(t);
+        }
+      });
+
+      if (foundTags.length) {
         const wrap = document.createElement('span');
         wrap.className = 'dest-badges-inline';
-        const seen = new Set();
-        tags.forEach(t => {
-          const txt = t.textContent.trim();
-          if (!seen.has(txt)) {
-            seen.add(txt);
-            const cl = t.cloneNode(true);
-            wrap.appendChild(cl);
-          }
+        foundTags.forEach(t => {
+          const b = document.createElement('span');
+          b.className = destPill.className;
+          b.textContent = t;
+          wrap.appendChild(b);
         });
         destPill.parentNode.insertBefore(wrap, destPill.nextSibling);
       }
@@ -375,9 +393,10 @@ setInterval(function() {
     });
   }
   window.addEventListener('DOMContentLoaded', alignDestBadges);
-  setInterval(alignDestBadges, 400);
+  setInterval(alignDestBadges, 350);
 })();
 </script>
 </body>
+
 
 </html>
