@@ -41,7 +41,7 @@ body.solo .ft{display:block}
 <button class="ft" onclick="document.body.classList.remove('solo')">🛠️ Outils</button>
 <div class="left">
   <div class="hdr"><div class="title"><img src="icon.svg"><span>Trousse & Zoé ZE40</span></div>
-  <div class="hbtns"><button class="hbtn" onclick="navigator.clipboard.writeText(lg.textContent||st.textContent)">📋 Copier</button><button class="hbtn mac-only" onclick="document.body.classList.add('solo')">📖 Carnet</button><button class="hbtn" onclick="location.reload()">🔄</button></div></div>
+  <div class="hbtns"><button class="hbtn" id="cpb" onclick="cpLog()">📋 Copier</button><button class="hbtn mac-only" onclick="document.body.classList.add('solo')">📖 Carnet</button><button class="hbtn" onclick="location.reload()">🔄</button></div></div>
   <div class="st-box"><div id="st">🟢 Prêt</div><div class="pwrap"><div id="pb"></div></div></div>
   <div class="tabs"><button class="tab active" onclick="tab('z',this)">🚗 Zoé ZE40</button><button class="tab" onclick="tab('m',this)">🧹 Mac</button><button class="tab" onclick="tab('s',this)">📦 Apps</button></div>
   <div id="tz" class="panel active">
@@ -69,6 +69,17 @@ body.solo .ft{display:block}
   <button class="ib" onclick="nav('i',this)"><span>📱</span><span>iPhone</span></button>
 </nav>
 <script>
+function cpLog(){
+  const t=lg.textContent||st.textContent;
+  const ta=document.createElement('textarea');
+  ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');}catch(e){}
+  ta.remove();
+  if(navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});
+  cpb.textContent='✅ Copié';setTimeout(()=>cpb.textContent='📋 Copier',1500);
+}
+
 const MAC_IP='192.168.1.119';
 const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||window.innerWidth<=880;
 const isLocal=(location.hostname==='127.0.0.1'||location.hostname==='localhost'||location.hostname===MAC_IP);
