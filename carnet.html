@@ -299,4 +299,20 @@ function cz(){
   document.getElementById('cr').innerHTML = '🔋 Arrivée estimée : <b>'+a+'%</b> ('+c.toFixed(1)+' kWh à '+w+' Wh/km • marge '+m+' km)<br>⚡ Recharge '+Math.max(0,a)+'% → '+g+'% (AC 22 kW) : <b>~'+mn+' min</b> ( +'+nk+' kWh • ~'+co+' €)';
 }
 applyTh();setInterval(applyTh,60000);go('t');
-</script></body></html>
+</script>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  const btns = Array.from(document.querySelectorAll('button'));
+  const aPlus = btns.find(b => b.textContent.trim() === 'A+');
+  if (aPlus && !document.getElementById('zoe-rel-btn')) {
+    const rb = aPlus.cloneNode(true);
+    rb.id = 'zoe-rel-btn';
+    rb.textContent = '🔄';
+    rb.title = 'Actualiser le carnet';
+    rb.onclick = () => location.reload();
+    aPlus.parentNode.insertBefore(rb, aPlus.nextSibling);
+  }
+});
+</script>
+
+</body></html>
