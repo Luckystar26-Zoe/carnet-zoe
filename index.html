@@ -3,9 +3,9 @@
 (async function autoSwitchNetwork(){
   const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
   if (!isIOS) return;
-  const macURL = "http://mac-mini-de-bruno.local:8766";
+  const macURL = "http://Mac-mini-de-Bruno.local:8766";
   const ghURL = "https://luckystar26-zoe.github.io/carnet-zoe/";
-  const onMacHost = (location.hostname === "mac-mini-de-bruno.local");
+  const onMacHost = (location.hostname === "Mac-mini-de-Bruno.local");
   const ctrl = new AbortController();
   const tid = setTimeout(() => ctrl.abort(), 700);
   try {
@@ -22,7 +22,7 @@
 async function optImg(){
   if(location.protocol==='https:' && !isLocal){
     if(confirm("Pour envoyer une capture vers le Mac mini en Wi-Fi, basculer vers l'adresse locale du Mac ?")){
-      location.href='http://mac-mini-de-bruno.local:8766';
+      location.href='http://Mac-mini-de-Bruno.local:8766';
     }
     return;
   }
