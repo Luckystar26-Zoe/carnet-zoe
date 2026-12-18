@@ -420,22 +420,52 @@ const BMAP={"Place de la Mairie, 26390 Hauterives": ["WC"], "45.255855, 5.027313
 
 <script>
 (function(){
-  function cleanCalcSelects(){
+  function getOptKm(txt){
+    const m = txt.match(/(\d+)\s*km/i);
+    return m ? parseInt(m[1], 10) : null;
+  }
+  function sortCalcSelects(){
     document.querySelectorAll('select').forEach(sel => {
-      if (sel.dataset.cleanedLen === String(sel.options.length)) return;
+      if (sel.dataset.sortedCount === String(sel.options.length) && sel.options.length > 0) return;
+      const curVal = sel.value;
+      const opts = Array.from(sel.options);
+      const pinned = [];
+      const rest = [];
       const seen = new Set();
-      Array.from(sel.options).forEach(opt => {
-        const key = opt.textContent.replace(/\s+/g, ' ').trim();
-        if (seen.has(key)) opt.remove();
-        else seen.add(key);
+
+      opts.forEach(o => {
+        const label = o.textContent.replace(/\s+/g, ' ').trim();
+        if (!label || seen.has(label)) return;
+        seen.add(label);
+        if (o.value === '' || /^[-—]/.test(label) || /DOMICILE/i.test(label)) {
+          pinned.push(o);
+        } else {
+          rest.push(o);
+        }
       });
-      sel.dataset.cleanedLen = String(sel.options.length);
+
+      rest.sort((a, b) => {
+        const ta = a.textContent.replace(/\s+/g, ' ').trim();
+        const tb = b.textContent.replace(/\s+/g, ' ').trim();
+        const ka = getOptKm(ta);
+        const kb = getOptKm(tb);
+        if (ka !== null && kb !== null && ka !== kb) return ka - kb;
+        if (ka !== null && kb === null) return -1;
+        if (ka === null && kb !== null) return 1;
+        return ta.localeCompare(tb, 'fr', { sensitivity: 'base' });
+      });
+
+      sel.innerHTML = '';
+      pinned.concat(rest).forEach(o => sel.appendChild(o));
+      if (curVal) sel.value = curVal;
+      sel.dataset.sortedCount = String(sel.options.length);
     });
   }
-  window.addEventListener('DOMContentLoaded', cleanCalcSelects);
-  setInterval(cleanCalcSelects, 400);
+  window.addEventListener('DOMContentLoaded', sortCalcSelects);
+  setInterval(sortCalcSelects, 400);
 })();
 </script>
 </body>
+
 
 </html>
