@@ -417,4 +417,24 @@ const BMAP={"Place de la Mairie, 26390 Hauterives": ["WC"], "45.255855, 5.027313
 })();
 
 </script>
-</body></html>
+
+<script>
+(function(){
+  function cleanCalcSelects(){
+    document.querySelectorAll('select').forEach(sel => {
+      if (sel.dataset.cleanedLen === String(sel.options.length)) return;
+      const seen = new Set();
+      Array.from(sel.options).forEach(opt => {
+        const key = opt.textContent.replace(/\s+/g, ' ').trim();
+        if (seen.has(key)) opt.remove();
+        else seen.add(key);
+      });
+      sel.dataset.cleanedLen = String(sel.options.length);
+    });
+  }
+  window.addEventListener('DOMContentLoaded', cleanCalcSelects);
+  setInterval(cleanCalcSelects, 400);
+})();
+</script>
+</body>
+</html>
