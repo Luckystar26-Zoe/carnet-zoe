@@ -119,14 +119,8 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 </script><script>
 async function capToClipboard(){
   if(/iPhone|iPad|iPod/.test(navigator.userAgent)){location.href="shortcuts://run-shortcut?name=CaptureZoe";return;}
-  try{
-    const st=await navigator.mediaDevices.getDisplayMedia({video:true});
-    const v=document.createElement("video");v.srcObject=st;await v.play();
-    const c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;
-    c.getContext("2d").drawImage(v,0,0);st.getTracks().forEach(t=>t.stop());
-    await fetch("http://localhost:8888/api/clip-img",{method:"POST",body:c.toDataURL("image/png")});
-    alert("✅ Capture copiée ! Faites Cmd+V dans la discussion.");
-  }catch(e){}
-}
-</script>
+  setSt("📸 Sélectionnez la zone...","",50,"#38bdf8");
+  const r=await fetch("http://localhost:8888/api/mac-cap?t="+Date.now());
+  if(r.status===200){setSt("✅ Capture copiée !","Faites Cmd+V dans la discussion.",100);}else{setSt("ℹ️ Capture annulée","",0);}
+}</script>
 </body></html>
