@@ -368,7 +368,7 @@ const BMAP={"Place de la Mairie, 26390 Hauterives": ["WC"], "45.255855, 5.027313
     cards.forEach(c=>{
       const tc=c.textContent||'';
       if(!c.dataset.dd){
-        const dp=Array.from(c.querySelectorAll('span,div')).find(e=>e.children.length===0&&e.textContent.trim().includes('Destination'));
+        const dp=Array.from(c.querySelectorAll('span,div')).find(e=>e.children.length===0&&e.textContent.includes('🎯')&&e.textContent.includes('Destination'));
         if(dp){
           let tags=[];
           for(const[k,v]of Object.entries(BMAP)){if(tc.includes(k))v.forEach(x=>{if(ALLOWED.includes(x)&&!tags.includes(x))tags.push(x);});}
