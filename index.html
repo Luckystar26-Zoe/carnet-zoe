@@ -39,7 +39,6 @@ body.solo .ft{display:block}
 }
 </style></head><body>
 <button class="ft" onclick="document.body.classList.remove('solo')">🛠️ Outils</button>
-<button id="btnPasteIos" onclick="pasteIosCapture()" style="background:#0369a1;color:#fff;border:1px solid #0284c7;border-radius:8px;padding:6px 10px;font-weight:600;cursor:pointer;">📥 Coller la capture iPhone</button>
 <div class="left">
   <div class="hdr"><div class="title"><img src="icon-192.png"><span>Trousse & Zoé ZE40</span></div>
   <div class="hbtns"><button class="hbtn" id="cpb" onclick="cpLog()">📋 Copier</button><button class="hbtn mac-only" onclick="document.body.classList.add('solo')">📖 Carnet</button><button class="hbtn" onclick="location.reload()">🔄</button></div></div>
@@ -51,7 +50,23 @@ body.solo .ft{display:block}
     <button class="btn ap" onclick="sendImg()"><div class="b-top">📸 Envoyer Capture / Photo -> Mac (Cmd+V)</div><div class="b-sub">Sur iPhone : envoie l’image au Mac • Sur Mac : optimise l’image</div></button>
     <button class="btn ap mac-only" onclick="go('c7')"><div class="b-top">🖥️ Capture d’écran native Mac (Cmd+V)</div><div class="b-sub">Sélectionne une zone d’écran et la copie en mémoire</div></button>
     <button class="btn ag mac-only" onclick="go('c4')"><div class="b-top">💾 Sauvegarde Horodatée</div><div class="b-sub">Archive verrouillée + export .zip sur le Bureau</div></button>
-    <button class="btn ao mac-only" onclick="go('c5')"><div class="b-top">🔍 Audit Complet</div><div class="b-sub">Vérifie serveur, carnet, bornes et synchronisation Git</div></button>
+    <button class="btn ao mac-only" onclick="go('c5')"><div class="b-top">🔍 Audit Complet</div><div class="b-sub">Vérifie serveur, carnet, bornes et synchronisation Git</div>
+<div onclick="triggerNativeCapture()" style="background:#1e293b;border:1px solid #334155;border-radius:10px;padding:12px 14px;margin-top:10px;cursor:pointer;">
+  <div style="font-weight:600;color:#f8fafc;">📸 Capture Native Universelle (Mac & iPhone)</div>
+  <div style="font-size:12px;color:#94a3b8;margin-top:2px;">Mac : capture zone + Cmd+V • iPhone : lance Raccourci CaptureZoe</div>
+</div>
+<div onclick="pasteIosCapture()" style="background:#1e293b;border:1px solid #334155;border-radius:10px;padding:12px 14px;margin-top:10px;cursor:pointer;">
+  <div style="font-weight:600;color:#f8fafc;">📥 Coller la capture iPhone -> Mac</div>
+  <div style="font-size:12px;color:#94a3b8;margin-top:2px;">Récupère le presse-papiers iOS et l'enregistre dans captures/</div>
+</div>
+<input type="file" id="iosCapInput" accept="image/*" style="display:none" onchange="sendIosCapture(this)">
+<div id="capGalleryBox" style="margin-top:12px;padding:10px 12px;background:#0f172a;border:1px solid #334155;border-radius:10px;color:#e2e8f0;font-size:12px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+    <strong>🖼️ Dernières captures (captures/)<span id="capToast" style="color:#4ade80;font-weight:600;margin-left:8px;"></span></strong>
+    <button onclick="loadCapGallery()" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:6px;padding:3px 8px;cursor:pointer;">🔄</button>
+  </div>
+  <div id="capGalleryGrid" style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;"></div>
+</div></button>
   </div>
   <div id="tm" class="panel">
     <button class="btn ao" onclick="go('m_cache')"><div class="b-top">🧹 Purger Caches & Corbeille</div><div class="b-sub">Libère l’espace disque temporaire du Mac</div></button>
@@ -124,9 +139,7 @@ function sendImg(){
 let d=false;
 if(isLocal){setInterval(async()=>{try{const r=await(await fetch('/st')).json();st.textContent=r.step;st.style.color=r.col;pb.style.width=r.pct+'%';if(lg.textContent!==r.log){lg.textContent=r.log;lg.scrollTop=lg.scrollHeight;}if(r.pct===100&&!d){d=true;setTimeout(()=>carf.src='carnet.html?v='+Date.now(),800);}if(r.pct<100)d=false;}catch(e){}},400);}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-</script><button id="btnNativeCap" onclick="triggerNativeCapture()" style="background:#0f172a;color:#fff;border:1px solid #334155;border-radius:8px;padding:6px 10px;font-weight:600;cursor:pointer;">📸 Capture Native</button>
-<input type="file" id="iosCapInput" accept="image/*" style="display:none" onchange="handleIosFile(this)">
-<script>
+</script><script>
 async function triggerNativeCapture(){
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if(isIOS){
@@ -172,13 +185,6 @@ async function pasteIosCapture(){
   } catch(e){ alert("Autorise le collage Safari ou utilise 📸 Capture Native -> Annuler : " + e); }
 }
 </script>
-<div id="capGalleryBox" style="margin:8px 12px;padding:8px;background:#0f172a;border:1px solid #334155;border-radius:10px;color:#e2e8f0;font-size:12px;">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-    <strong>🖼️ Dernières captures (captures/)</strong><span id="capToast" style="color:#4ade80;font-weight:600;margin-left:8px;"></span>
-    <button onclick="loadCapGallery()" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:6px;padding:2px 8px;cursor:pointer;">🔄 Actualiser</button>
-  </div>
-  <div id="capGalleryGrid" style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;"></div>
-</div>
 <script>
 function showCapToast(m){const t=document.getElementById("capToast");if(t){t.textContent=m;setTimeout(()=>t.textContent="",4000);}}
 async function loadCapGallery(){
