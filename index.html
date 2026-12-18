@@ -37,7 +37,8 @@ body.solo .ft{display:block}
   .ib{background:none;border:none;border-radius:10px;color:#94a3b8;font-size:11.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
   .ib span:first-child{font-size:20px;line-height:1}.ib.active{color:#38bdf8;background:rgba(56,189,248,.14)}
 }
-</style></head><body>
+</style><style>.left .btn{margin-bottom:8px;padding:11px 13px}</style>
+</head><body>
 <button class="ft" onclick="document.body.classList.remove('solo')">🛠️ Outils</button>
 <div class="left">
   <div class="hdr"><div class="title"><img src="icon-192.png"><span>Trousse & Zoé ZE40</span></div>
@@ -51,6 +52,7 @@ body.solo .ft{display:block}
     <button class="btn ap mac-only" onclick="go('c7')"><div class="b-top">🖥️ Capture d’écran native Mac (Cmd+V)</div><div class="b-sub">Sélectionne une zone d’écran et la copie en mémoire</div></button>
     <button class="btn ag mac-only" onclick="go('c4')"><div class="b-top">💾 Sauvegarde Horodatée</div><div class="b-sub">Archive verrouillée + export .zip sur le Bureau</div></button>
     <button class="btn ao mac-only" onclick="go('c5')"><div class="b-top">🔍 Audit Complet</div><div class="b-sub">Vérifie serveur, carnet, bornes et synchronisation Git</div></button>
+    <div style="font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin:14px 4px 6px;">⚡ Terminal & Discussion</div>
     <button class="btn ab" onclick="fetch('/api/term-reset')"><div class="b-top">🛑 Reset Terminal (Neuf)</div><div class="b-sub">Force la fermeture et ouvre un Terminal vierge</div></button>
     <button class="btn ab" onclick="fetch('/api/term-copy')"><div class="b-top">📋 Copier résultat Terminal</div><div class="b-sub">Copie tout le texte du Terminal en mémoire</div></button>
     <button class="btn ab" onclick="fetch('/api/paste-chat')"><div class="b-top">🚀 Coller dans la discussion</div><div class="b-sub">Bascule sur le chat et colle (texte, capture, image)</div></button>
