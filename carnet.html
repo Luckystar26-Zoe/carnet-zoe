@@ -55,6 +55,16 @@ html.dark .opt{border-left:7px solid #fbbf24 !important}
 
 .zoe-mini-wrap{display:inline-flex;align-items:center;gap:4px;margin-left:6px;vertical-align:middle}.zoe-mini-tag{padding:2px 6px;border-radius:5px;font-size:10.5px;font-weight:700;background:rgba(148,163,184,.16);color:#cbd5e1;border:1px solid rgba(148,163,184,.38);letter-spacing:.3px}
 </style><style>body{background:#0b1120!important;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif!important}.card,.step,.box,header,nav{border-radius:12px!important;border-color:rgba(148,163,184,.18)!important}button,.pill,.tab-b{border-radius:10px!important;transition:all .15s ease!important}</style>
+<style id="pro-carnet">
+  html,body{background:#0b1120!important;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif!important}
+  body:not(.light) .hd,body:not(.light) .sbar,body:not(.light) .stp,body:not(.light) .tbar,body:not(.light) .fbar{background:#0f172a!important;border:1px solid rgba(148,163,184,.18)!important;border-radius:14px!important;box-shadow:0 4px 14px rgba(0,0,0,.25)!important}
+  .tb{border-radius:10px!important;padding:9px 12px!important;font-size:13.5px!important;font-weight:700!important;border:1px solid rgba(148,163,184,.2)!important;transition:all .15s ease!important}
+  .tb.active{background:linear-gradient(135deg,#2563eb,#1d4ed8)!important;color:#fff!important;border-color:rgba(96,165,250,.5)!important;box-shadow:0 3px 10px rgba(37,99,235,.4)!important}
+  .act{border-radius:10px!important;padding:8px 11px!important;font-size:13px!important;font-weight:700!important;border:1px solid rgba(148,163,184,.22)!important;transition:transform .12s ease,border-color .15s ease!important}
+  .act:hover{transform:translateY(-1px);border-color:rgba(56,189,248,.65)!important}
+  .ftb{border-radius:10px!important;font-size:13px!important;font-weight:700!important;padding:9px 8px!important}
+  .ftb.active{background:linear-gradient(135deg,#2563eb,#1d4ed8)!important;color:#fff!important}
+</style>
 </head><body><div id="tst"></div><div class="w">
 <header><span>ZOÉ ZE40 R90 • SOH 81% • 187 Wh/km</span><div class="hctl"><button class="z" id="th-auto" onclick="setTh('auto')">Auto (Jour/Nuit)</button><button class="z" id="th-light" onclick="setTh('light')">Clair</button><button class="z" id="th-dark" onclick="setTh('dark')">Sombre</button><span style="opacity:.4">|</span><button class="z" onclick="zm(-0.08)">A-</button><button class="z" onclick="zm(0)">100%</button><button class="z" onclick="zm(0.08)">A+</button><button class="bt" style="background:rgba(255,255,255,.15);margin-left:4px" title="Actualiser" onclick="location.href=location.pathname+'?v='+Date.now()">🔄</button></div></header>
 <nav class="tbs"><button class="tb act" onclick="go('t',this)">Trajets T1–8</button><button class="tb" onclick="go('p',this)">Récap 0–619km</button><button class="tb" onclick="go('w',this)">WC PMR 24/24</button><button class="tb" onclick="go('b',this)">Bornes 22kW</button><button class="tb" onclick="go('r',this)">Règles & Tarifs</button><button class="tb" id="b6" onclick="go('c',this)">⚡ Carte & Calc</button></nav>
