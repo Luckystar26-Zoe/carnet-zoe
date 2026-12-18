@@ -39,23 +39,8 @@ body.solo .ft{display:block}
 }
 </style><style>.left .btn{margin-bottom:8px;padding:11px 13px}</style>
 </head><body>
-<button class="ft" onclick="document.body.classList.remove('solo')">🛠️ Outils</button>
-<div class="left">
-  <div class="hdr"><div class="title"><img src="icon-192.png"><span>Trousse & Zoé ZE40</span></div>
-  <div class="hbtns"><button class="hbtn" id="cpb" onclick="cpLog()">📋 Copier</button><button class="hbtn mac-only" onclick="document.body.classList.add('solo')">📖 Carnet</button><button class="hbtn" onclick="location.reload()">🔄</button></div></div>
-  <div class="st-box"><div id="st">🟢 Prêt</div><div class="pwrap"><div id="pb"></div></div></div>
-  <div class="tabs"><button class="tab active" onclick="tab('z',this)">🚗 Zoé ZE40</button><button class="tab" onclick="tab('m',this)">🧹 Mac</button><button class="tab" onclick="tab('s',this)">📦 Apps</button></div>
-  <div id="tz" class="panel active">
-        <button class="btn ag" onclick="go('repair')"><div class="b-top">🩺 Réparer & Optimiser PWA</div><div class="b-sub">Audit JS/HTML/Médias, corrige les bugs et synchronise</div></button>
-    <button class="btn ab" onclick="go('c1')"><div class="b-top">📋 Appliquer une mise à jour</div><div class="b-sub">Exécute le script copié et publie en ligne</div></button>
-    <button class="btn ap" onclick="sendImg()"><div class="b-top">📸 Envoyer Capture / Photo -> Mac (Cmd+V)</div><div class="b-sub">Sur iPhone : envoie l’image au Mac • Sur Mac : optimise l’image</div></button>
-    <button class="btn ap mac-only" onclick="go('c7')"><div class="b-top">🖥️ Capture d’écran native Mac (Cmd+V)</div><div class="b-sub">Sélectionne une zone d’écran et la copie en mémoire</div></button>
-    <button class="btn ag mac-only" onclick="go('c4')"><div class="b-top">💾 Sauvegarde Horodatée</div><div class="b-sub">Archive verrouillée + export .zip sur le Bureau</div></button>
-    <button class="btn ao mac-only" onclick="go('c5')"><div class="b-top">🔍 Audit Complet</div><div class="b-sub">Vérifie serveur, carnet, bornes et synchronisation Git</div></button>
-    <div style="font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin:14px 4px 6px;">⚡ Terminal & Discussion</div>
-    <button class="btn ab" onclick="fetch('/api/term-reset')"><div class="b-top">🛑 Reset Terminal (Neuf)</div><div class="b-sub">Force la fermeture et ouvre un Terminal vierge</div></button>
-    <button class="btn ab" onclick="fetch('/api/term-copy')"><div class="b-top">📋 Copier résultat Terminal</div><div class="b-sub">Copie tout le texte du Terminal en mémoire</div></button>
-    <button class="btn ab" onclick="fetch('/api/paste-chat')"><div class="b-top">🚀 Coller dans la discussion</div><div class="b-sub">Bascule sur le chat et colle (texte, capture, image)</div></button>
+<div style="font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin:14px 4px 6px;">⚡ Terminal & Discussion</div>
+    <button class="btn ab mac-only" onclick="fetch('/api/term-to-chat')"><div class="b-top">📋 Terminal -> Discussion</div><div class="b-sub">Copie le résultat Terminal et le colle ici</div></button>
     <button class="btn ab" onclick="fetch('/api/cap-chat')"><div class="b-top">📸 Capture -> Discussion</div><div class="b-sub">Capture une zone et la colle direct dans le fil</div></button>
   </div>
   <div id="tm" class="panel">
