@@ -38,39 +38,22 @@ body.solo .ft{display:block}
   .ib span:first-child{font-size:20px;line-height:1}.ib.active{color:#38bdf8;background:rgba(56,189,248,.14)}
 }
 </style><style>.left .btn{margin-bottom:8px;padding:11px 13px}</style>
-</head><body>
+<style>.zgrid{gap:8px!important}.zgrid .btn{padding:12px 10px!important;min-height:70px!important}.zgrid .b-top{font-size:13.5px!important}.zgrid .b-sub{font-size:11px!important}</style></head><body>
 <button class="ft" onclick="document.body.classList.remove('solo')">🛠️ Outils</button>
 <div class="left">
   <div class="hdr"><div class="title"><img src="icon-192.png"><span>Trousse & Zoé ZE40</span></div>
   <div class="hbtns"><button class="hbtn" id="cpb" onclick="cpLog()">📋 Copier</button><button class="hbtn mac-only" onclick="document.body.classList.add('solo')">📖 Carnet</button><button class="hbtn" onclick="location.reload()">🔄</button></div></div>
   <div class="st-box"><div id="st">🟢 Prêt</div><div class="pwrap"><div id="pb"></div></div></div>
   <div class="tabs"><button class="tab active" onclick="tab('z',this)">🚗 Zoé ZE40</button><button class="tab" onclick="tab('m',this)">🧹 Mac</button><button class="tab" onclick="tab('s',this)">📦 Apps</button></div>
-  <div id="tz" class="panel active">
-        <button class="btn ag" onclick="go('repair')"><div class="b-top">🩺 Réparer & Optimiser PWA</div><div class="b-sub">Audit JS/HTML/Médias, corrige les bugs et synchronise</div></button>
-    <button class="btn ab" onclick="go('c1')"><div class="b-top">📋 Appliquer une mise à jour</div><div class="b-sub">Exécute le script copié et publie en ligne</div></button>
-    <button class="btn ap" onclick="sendImg()"><div class="b-top">📸 Envoyer Capture / Photo -> Mac (Cmd+V)</div><div class="b-sub">Sur iPhone : envoie l’image au Mac • Sur Mac : optimise l’image</div></button>
-    <button class="btn ap mac-only" onclick="go('c7')"><div class="b-top">🖥️ Capture d’écran native Mac (Cmd+V)</div><div class="b-sub">Sélectionne une zone d’écran et la copie en mémoire</div></button>
-    <button class="btn ag mac-only" onclick="go('c4')"><div class="b-top">💾 Sauvegarde Horodatée</div><div class="b-sub">Archive verrouillée + export .zip sur le Bureau</div></button>
-    <button class="btn ao mac-only" onclick="go('c5')"><div class="b-top">🔍 Audit Complet</div><div class="b-sub">Vérifie serveur, carnet, bornes et synchronisation Git</div></button>
-    <div style="font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin:14px 4px 6px;">⚡ Terminal & Discussion</div>
-    <button class="btn ab" onclick="fetch('/api/term-reset')"><div class="b-top">🛑 Reset Terminal (Neuf)</div><div class="b-sub">Force la fermeture et ouvre un Terminal vierge</div></button>
-    <button class="btn ab" onclick="fetch('/api/term-copy')"><div class="b-top">📋 Copier résultat Terminal</div><div class="b-sub">Copie tout le texte du Terminal en mémoire</div></button>
-    <button class="btn ab" onclick="fetch('/api/paste-chat')"><div class="b-top">🚀 Coller dans la discussion</div><div class="b-sub">Bascule sur le chat et colle (texte, capture, image)</div></button>
-    <button class="btn ab" onclick="fetch('/api/cap-chat')"><div class="b-top">📸 Capture -> Discussion</div><div class="b-sub">Capture une zone et la colle direct dans le fil</div></button>
-  </div>
-  <div id="tm" class="panel">
-    <button class="btn ao" onclick="go('m_cache')"><div class="b-top">🧹 Purger Caches & Corbeille</div><div class="b-sub">Libère l’espace disque temporaire du Mac</div></button>
-    <button class="btn ag" onclick="go('m_ram')"><div class="b-top">⚡ Vider DNS & État RAM</div><div class="b-sub">Relance le réseau et affiche la mémoire</div></button>
-    <button class="btn ab" onclick="go('m_disk')"><div class="b-top">💾 Diagnostic Espace SSD</div><div class="b-sub">Capacité libre et taille des dossiers</div></button>
-  </div>
-  <div id="ts" class="panel">
-    <button class="btn ab" onclick="go('s_apps')"><div class="b-top">📦 Inventaire Applications</div><div class="b-sub">Classe les logiciels Mac par taille</div></button>
-  </div>
-  <div id="ti" class="panel">
-    <button class="btn ao" onclick="iosPurge()"><div class="b-top">🧹 Purger Cache Hors Ligne iPhone</div><div class="b-sub">Supprime les anciens fichiers en mémoire</div></button>
-    <button class="btn ab" onclick="iosDiag()"><div class="b-top">📊 État Réseau & Stockage iPhone</div><div class="b-sub">Vérifie la connexion et le mode hors ligne</div></button>
-  </div>
-  <pre id="lg"></pre>
+<style>.zgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.zgrid .btn{margin:0!important;padding:8px 7px!important;min-height:48px;display:flex;flex-direction:column;justify-content:center}.zgrid .b-top{font-size:11.5px!important;line-height:1.15}.zgrid .b-sub{font-size:9.5px!important;line-height:1.15;margin-top:2px;opacity:.85}</style>
+<script>async function hardReloadAll(){if("caches"in window){const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)));}if("serviceWorker"in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));}if(!/iPhone|iPad|iPod/.test(navigator.userAgent))fetch("/api/hard-reload").catch(()=>{});setTimeout(()=>location.reload(true),450);}function doCapChat(){
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if(isIOS){ location.href = "shortcuts://run-shortcut?name=CaptureZoe"; return; }
+  const w = window.open("http://localhost:8888/api/cap-chat", "_blank", "width=220,height=120");
+  setTimeout(() => { if(w) w.close(); }, 4500);
+}</script>
+<div class="zgrid"><button class="btn ag mac-only" onclick="go('c1')"><div class="b-top">🩺 Réparer & Sync</div><div class="b-sub">Audit + GitHub</div></button><button class="btn ab mac-only" onclick="go('c2')"><div class="b-top">📋 Appliquer MAJ</div><div class="b-sub">Script + publie</div></button><button class="btn ab" onclick="hardReloadAll()"><div class="b-top">🔄 Vider Cache</div><div class="b-sub">Cmd+Opt+E / R</div></button><button class="btn ag mac-only" onclick="go('c4')"><div class="b-top">💾 Sauvegarde</div><div class="b-sub">Archive + .zip</div></button><button class="btn ab" onclick="doCapChat()"><div class="b-top">📸 Capture -> Chat</div><div class="b-sub">Mac / Raccourci iOS</div></button><button class="btn ab mac-only" onclick="fetch('/api/term-to-chat')"><div class="b-top">📋 Term -> Chat</div><div class="b-sub">Copie & colle</div></button><button class="btn ao mac-only" style="grid-column:span 2" onclick="fetch('/api/term-reset')"><div class="b-top">🛑 Reset Terminal (Neuf)</div><div class="b-sub">Force la fermeture et ouvre un Terminal vierge</div></button></div>
+<pre id="lg"></pre>
 </div>
 <div class="right"><iframe id="carf" src="carnet.html"></iframe></div>
 <nav class="ibar">
