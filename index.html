@@ -47,20 +47,10 @@ body.solo .ft{display:block}
   <div id="tz" class="panel active">
         <button class="btn ag" onclick="go('repair')"><div class="b-top">🩺 Réparer & Optimiser PWA</div><div class="b-sub">Audit JS/HTML/Médias, corrige les bugs et synchronise</div></button>
     <button class="btn ab" onclick="go('c1')"><div class="b-top">📋 Appliquer une mise à jour</div><div class="b-sub">Exécute le script copié et publie en ligne</div></button>
+    <button class="btn ap" onclick="sendImg()"><div class="b-top">📸 Envoyer Capture / Photo -> Mac (Cmd+V)</div><div class="b-sub">Sur iPhone : envoie l’image au Mac • Sur Mac : optimise l’image</div></button>
+    <button class="btn ap mac-only" onclick="go('c7')"><div class="b-top">🖥️ Capture d’écran native Mac (Cmd+V)</div><div class="b-sub">Sélectionne une zone d’écran et la copie en mémoire</div></button>
     <button class="btn ag mac-only" onclick="go('c4')"><div class="b-top">💾 Sauvegarde Horodatée</div><div class="b-sub">Archive verrouillée + export .zip sur le Bureau</div></button>
     <button class="btn ao mac-only" onclick="go('c5')"><div class="b-top">🔍 Audit Complet</div><div class="b-sub">Vérifie serveur, carnet, bornes et synchronisation Git</div></button>
-    <input type="file" id="iosCapInput" accept="image/*" style="display:none" onchange="sendIosCapture(this)">
-<button id="smartCapCard" class="btn ab" onclick="smartCapture()">
-  <div id="smartCapTitle" class="b-top">📸 Capture d'écran</div>
-  <div id="smartCapSub" class="b-sub">1 clic : capture native Mac ou iPhone</div>
-</button>
-<div id="capGalleryBox" style="box-sizing:border-box;width:100%;margin-top:8px;padding:8px 10px;background:#0f172a;border:1px solid #334155;border-radius:10px;color:#e2e8f0;font-size:12px;">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-    <span style="font-weight:600;">🖼️ Captures<span id="capToast" style="color:#4ade80;margin-left:6px;font-size:11px;"></span></span>
-    <button onclick="loadCapGallery()" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:6px;padding:2px 7px;cursor:pointer;font-size:11px;">🔄</button>
-  </div>
-  <div id="capGalleryGrid" style="display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;"></div>
-</div></button>
   </div>
   <div id="tm" class="panel">
     <button class="btn ao" onclick="go('m_cache')"><div class="b-top">🧹 Purger Caches & Corbeille</div><div class="b-sub">Libère l’espace disque temporaire du Mac</div></button>
@@ -76,7 +66,7 @@ body.solo .ft{display:block}
   </div>
   <pre id="lg"></pre>
 </div>
-<div class="right"><iframe id="carf" src="carnet.html?v=1797553666"></iframe></div>
+<div class="right"><iframe id="carf" src="carnet.html"></iframe></div>
 <nav class="ibar">
   <button class="ib active" onclick="nav('c',this)"><span>🚗</span><span>Carnet Zoé</span></button>
   <button class="ib" onclick="nav('z',this)"><span>🛠️</span><span>Outils</span></button>
@@ -133,79 +123,4 @@ function sendImg(){
 let d=false;
 if(isLocal){setInterval(async()=>{try{const r=await(await fetch('/st')).json();st.textContent=r.step;st.style.color=r.col;pb.style.width=r.pct+'%';if(lg.textContent!==r.log){lg.textContent=r.log;lg.scrollTop=lg.scrollHeight;}if(r.pct===100&&!d){d=true;setTimeout(()=>carf.src='carnet.html?v='+Date.now(),800);}if(r.pct<100)d=false;}catch(e){}},400);}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-</script><script>
-async function triggerNativeCapture(){
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if(isIOS){
-    if(confirm("iPhone détecté :\n• OK = Lancer le Raccourci iOS 'CaptureZoe'\n• Annuler = Choisir une capture récente dans Photos")){
-      window.location.href = "shortcuts://run-shortcut?name=CaptureZoe";
-    } else {
-      document.getElementById("iosCapInput").click();
-    }
-    return;
-  }
-  try {
-    const r = await fetch("/api/native-capture");
-    const d = await r.json();
-    if(d.ok) alert("Capture Mac enregistrée (" + d.file + ") et copiée dans le presse-papiers (Cmd+V).");
-  } catch(e){ alert("Erreur capture Mac : " + e); }
-}
-function handleIosFile(inp){
-  if(!inp.files || !inp.files[0]) return;
-  const r = new FileReader();
-  r.onload = () => { if(navigator.clipboard) alert("Image chargée depuis l'iPhone !"); };
-  r.readAsDataURL(inp.files[0]);
-}
-</script>
-<script>
-async function pasteIosCapture(){
-  try {
-    const items = await navigator.clipboard.read();
-    for(const item of items){
-      const t = item.types.find(x => x.startsWith("image/"));
-      if(t){
-        const blob = await item.getType(t);
-        const r = new FileReader();
-        r.onload = async () => {
-          const res = await fetch("/api/upload-capture", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({img:r.result})});
-          const d = await res.json();
-          if(d.ok){ if(typeof loadCapGallery==="function") loadCapGallery(); showCapToast("✓ iPhone reçu : " + d.file); }
-        };
-        r.readAsDataURL(blob);
-        return;
-      }
-    }
-    alert("Aucune image trouvée dans le presse-papiers.");
-  } catch(e){ alert("Autorise le collage Safari ou utilise 📸 Capture Native -> Annuler : " + e); }
-}
-</script>
-<script>
-function showCapToast(m){const t=document.getElementById("capToast");if(t){t.textContent=m;setTimeout(()=>t.textContent="",4000);}}
-async function loadCapGallery(){
-  const g = document.getElementById("capGalleryGrid");
-  if(!g) return;
-  const r = await fetch("/api/captures");
-  const files = await r.json();
-  g.innerHTML = files.length ? files.map(f => `
-    <div style="position:relative;flex:0 0 auto;border:1px solid #334155;border-radius:8px;overflow:hidden;background:#020617;">
-      <a href="/captures/${f}" target="_blank"><img src="/captures/${f}" style="height:74px;width:auto;display:block;"></a>
-      <button onclick="copyCapImg('${f}')" title="Copier l'image" style="position:absolute;bottom:2px;left:2px;background:#0284c7;color:#fff;border:none;border-radius:4px;font-size:10px;padding:1px 5px;cursor:pointer;">📋</button>
-      <button onclick="delCap('${f}')" title="Supprimer" style="position:absolute;top:2px;right:2px;background:#dc2626;color:#fff;border:none;border-radius:4px;font-size:10px;padding:1px 5px;cursor:pointer;">✕</button>
-    </div>`).join("") : "<span style='color:#94a3b8'>Aucune capture enregistrée.</span>";
-}
-async function copyCapImg(f){
-  try {
-    const r = await fetch("/captures/" + f);
-    const b = await r.blob();
-    await navigator.clipboard.write([new ClipboardItem({[b.type || "image/png"]: b})]);
-    if(typeof showCapToast==="function") showCapToast("✓ Image copiée : " + f);
-  } catch(e){ alert("Copie impossible : " + e); }
-}
-async function delCap(f){
-  if(!confirm("Supprimer " + f + " ?")) return;
-  await fetch("/api/delete-capture", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({file:f})});
-  loadCapGallery();
-}
-window.addEventListener("load", loadCapGallery);
-</script>
-</body></html>
+</script></body></html>
