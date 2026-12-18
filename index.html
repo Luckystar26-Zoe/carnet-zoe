@@ -52,16 +52,16 @@ body.solo .ft{display:block}
     <button class="btn ag mac-only" onclick="go('c4')"><div class="b-top">💾 Sauvegarde Horodatée</div><div class="b-sub">Archive verrouillée + export .zip sur le Bureau</div></button>
     <button class="btn ao mac-only" onclick="go('c5')"><div class="b-top">🔍 Audit Complet</div><div class="b-sub">Vérifie serveur, carnet, bornes et synchronisation Git</div>
 <input type="file" id="iosCapInput" accept="image/*" style="display:none" onchange="sendIosCapture(this)">
-<div id="smartCapCard" onclick="smartCapture()" style="box-sizing:border-box;width:100%;background:#1e293b;border:1px solid #334155;border-radius:10px;padding:12px 14px;margin:8px 0;cursor:pointer;">
-  <div id="smartCapTitle" style="font-weight:600;color:#f8fafc;font-size:13px;">📸 Capture d'écran</div>
-  <div id="smartCapSub" style="font-size:11.5px;color:#94a3b8;margin-top:2px;">1 clic : capture native Mac ou iPhone</div>
-</div>
-<div id="capGalleryBox" style="max-width:260px;box-sizing:border-box;width:100%;margin:8px 0;padding:10px 12px;background:#0f172a;border:1px solid #334155;border-radius:10px;color:#e2e8f0;font-size:12px;overflow:hidden;">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
-    <span style="font-weight:600;white-space:nowrap;">🖼️ Captures<span id="capToast" style="color:#4ade80;margin-left:6px;font-size:11px;"></span></span>
-    <button onclick="loadCapGallery()" style="flex-shrink:0;background:#1e293b;color:#fff;border:1px solid #475569;border-radius:6px;padding:2px 7px;cursor:pointer;font-size:11px;">🔄</button>
+<button id="smartCapCard" class="btn ab" onclick="smartCapture()">
+  <div id="smartCapTitle" class="b-top">📸 Capture d'écran</div>
+  <div id="smartCapSub" class="b-sub">1 clic : capture native Mac ou iPhone</div>
+</button>
+<div id="capGalleryBox" style="box-sizing:border-box;width:100%;margin-top:8px;padding:8px 10px;background:#0f172a;border:1px solid #334155;border-radius:10px;color:#e2e8f0;font-size:12px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+    <span style="font-weight:600;">🖼️ Captures<span id="capToast" style="color:#4ade80;margin-left:6px;font-size:11px;"></span></span>
+    <button onclick="loadCapGallery()" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:6px;padding:2px 7px;cursor:pointer;font-size:11px;">🔄</button>
   </div>
-  <div id="capGalleryGrid" style="display:flex;gap:6px;overflow-x:auto;max-width:100%;padding-bottom:2px;"></div>
+  <div id="capGalleryGrid" style="display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;"></div>
 </div></button>
   </div>
   <div id="tm" class="panel">
