@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zoe-carnet-v-1797713122';
+const CACHE_NAME = 'zoe-carnet-v-1797713486';
 const ASSETS = [
   './',
   './index.html',
@@ -11,7 +11,7 @@ const ASSETS = [
 
 self.addEventListener('install', e => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS).catch(() => {})));
+  e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS)));
 });
 
 self.addEventListener('activate', e => {
@@ -23,13 +23,18 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
+  if (url.origin !== location.origin) return;
   e.respondWith(
-    fetch(e.request)
-      .then(res => {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then(c => c.put(e.request, copy));
+    caches.match(e.request, { ignoreSearch: true }).then(cached => {
+      const netFetch = fetch(e.request).then(res => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then(c => c.put(e.request, copy));
+        }
         return res;
-      })
-      .catch(() => caches.match(e.request))
+      }).catch(() => cached || caches.match('./index.html'));
+      return cached || netFetch;
+    })
   );
 });
