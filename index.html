@@ -155,7 +155,7 @@ async function capToClipboard(){
   const r=await fetch("http://localhost:8888/api/mac-cap?t="+Date.now());
   if(r.status===200){setSt("✅ Capture copiée !","Faites Cmd+V dans la discussion.",100);}else{setSt("ℹ️ Capture annulée","",0);}
 }</script>
-<script>function runLocalApi(ep){if(location.protocol==="https:"){new Image().src="http://localhost:8888"+ep+"?t="+Date.now();}else{fetch(ep+"?t="+Date.now());}}</script><script>async function runSmartAll(){setView('tools');setSt("⚡ Analyse & exécution auto...","MAJ → Sauvegarde → Sync → Cache",25,"#38bdf8");if(/iPhone|iPad|iPod/.test(navigator.userAgent)){await hardReloadAll();return;}await fetch("http://localhost:8888/api/smart-all?t="+Date.now());setTimeout(()=>hardReloadAll(),4500);}</script><script>
+<script>function runLocalApi(ep){if(location.protocol==="https:"){new Image().src="http://localhost:8888"+ep+"?t="+Date.now();}else{fetch(ep+"?t="+Date.now());}}</script><script>async function runSmartAll(){setView('tools');setView('tools');setSt("⚡ Analyse & exécution auto...","MAJ → Sauvegarde → Sync → Cache",25,"#38bdf8");if(/iPhone|iPad|iPod/.test(navigator.userAgent)){await hardReloadAll();return;}await fetch("http://localhost:8888/api/smart-all?t="+Date.now());setTimeout(()=>hardReloadAll(),4500);}</script><script>
 let _lastCopied="";
 const _oldCp=window.cpLog;
 window.cpLog=function(){if(_oldCp)_oldCp();const lg=document.getElementById("lg");_lastCopied=lg?lg.innerText:"";const b=document.querySelector("button[onclick='cpLog()']");if(b){b.textContent="✅ Copié";b.style.background="#064e3b";b.style.borderColor="#10b981";b.style.color="#d1fae5";}};
