@@ -96,73 +96,99 @@ function initDeviceMode() {
 window.addEventListener('DOMContentLoaded', initDeviceMode);
 setTimeout(initDeviceMode, 50);
 
+async function makePureCanvasBlob() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1200; canvas.height = 900;
+  const ctx = canvas.getContext('2d');
+  const isDark = getComputedStyle(document.body).backgroundColor.includes('11, 17, 32') || document.body.classList.contains('dark');
+  const bg = isDark ? '#0b1120' : '#f1f5f9';
+  const card = isDark ? '#1e293b' : '#ffffff';
+  const fg = isDark ? '#f8fafc' : '#0f172a';
+  const sub = isDark ? '#94a3b8' : '#475569';
+
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, 1200, 900);
+  ctx.fillStyle = '#2563eb'; ctx.fillRect(0, 0, 1200, 82);
+  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 28px -apple-system, sans-serif';
+  ctx.fillText('⚡ Carnet de Route Zoé ZE40 — ' + (ZOE_DEV?.label || ''), 36, 51);
+  ctx.font = '20px -apple-system, sans-serif';
+  ctx.fillText(new Date().toLocaleString('fr-FR'), 920, 51);
+
+  const carVisible = document.getElementById('b1')?.classList.contains('active');
+  const ifr = document.querySelector('iframe');
+  let lines = [];
+
+  if (carVisible && ifr && ifr.contentDocument) {
+    const doc = ifr.contentDocument;
+    const activeTab = doc.querySelector('.nav .btn.active, .tab.active, button.active')?.innerText?.trim() || 'Carnet de Route';
+    const selTrip = doc.querySelector('select')?.selectedOptions?.[0]?.text || '';
+    lines.push('ONGLET ACTIF : ' + activeTab + (selTrip ? '  |  ' + selTrip : ''));
+    lines.push('────────────────────────────────────────────────────────────────────────');
+    const cards = Array.from(doc.querySelectorAll('.card, .step, .row, tr')).map(el =>
+      el.innerText.replace(/\s+/g, ' ').trim()
+    ).filter(t => t.length > 4);
+    if (cards.length) {
+      cards.slice(0, 22).forEach(c => lines.push('• ' + c));
+    } else {
+      lines.push(...(doc.body?.innerText || '').split('\n').map(l => l.trim()).filter(Boolean).slice(0, 24));
+    }
+  } else {
+    lines.push('ONGLET ACTIF : 🛠️ Trousse & Système');
+    lines.push('────────────────────────────────────────────────────────────────────────');
+    lines.push(...(document.getElementById('lg')?.innerText || 'Prêt.').split('\n'));
+  }
+
+  ctx.fillStyle = card;
+  ctx.fillRect(30, 108, 1140, 760);
+  ctx.strokeStyle = isDark ? '#334155' : '#cbd5e1';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(30, 108, 1140, 760);
+
+  lines.slice(0, 25).forEach((line, i) => {
+    ctx.fillStyle = i < 2 ? '#3b82f6' : fg;
+    ctx.font = i === 0 ? 'bold 22px -apple-system, sans-serif' : '19px Menlo, monospace';
+    ctx.fillText(line.slice(0, 92), 54, 152 + i * 28);
+  });
+
+  ctx.fillStyle = sub; ctx.font = '16px -apple-system, sans-serif';
+  ctx.fillText('Renault Zoé ZE40 R90 (SOH 81 % • 187 Wh/km • 0 péage • WC PMR 24/24 ≤ 80 km)', 36, 888);
+
+  return await new Promise(r => canvas.toBlob(r, 'image/png'));
+}
+
 async function doCap() {
   const b = document.getElementById('bcap_btn');
   if (b) b.textContent = '⏳ Capture...';
   try {
-    const target = document.querySelector('.wrap') || document.body;
-    const rect = target.getBoundingClientRect();
-    const w = Math.ceil(rect.width || 952);
-    const h = Math.ceil(rect.height || 700);
-    const bg = getComputedStyle(document.body).backgroundColor || '#0b1120';
-
-    let styles = '';
-    document.querySelectorAll('style').forEach(s => { styles += s.outerHTML; });
-
-    const clone = target.cloneNode(true);
-    clone.setAttribute('xmlns', 'http://w3.org');
-    const xhtml = new XMLSerializer().serializeToString(clone);
-    const svg = `<svg xmlns="http://w3.org" width="${w*2}" height="${h*2}" viewBox="0 0 ${w} ${h}">
-      <foreignObject width="100%" height="100%">
-        <div xmlns="http://w3.org" style="background:${bg};min-height:${h}px;padding:12px;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:#f8fafc;">
-          ${styles}
-          ${xhtml}
-        </div>
-      </foreignObject>
-    </svg>`;
-    const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; });
-
-    const canvas = document.createElement('canvas');
-    canvas.width = w * 2;
-    canvas.height = h * 2;
-    const ctx = canvas.getContext('2d');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(img, 0, 0);
-
-    const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+    if (ZOE_DEV.isMac) {
+      const res = await fetch('/api/mac-win-cap?t=' + Date.now());
+      const msg = await res.text();
+      if (msg !== 'CLIENT_PNG') {
+        sv('tls'); lg.textContent = msg;
+        if (b) { b.textContent = '✅ Copié !'; setTimeout(() => b.textContent = '📸 Capture', 2500); }
+        return;
+      }
+    }
+    const blob = await makePureCanvasBlob();
     const fname = 'Capture_Carnet_Zoe_' + new Date().toISOString().slice(0,19).replace(/[:T]/g,'-') + '.png';
     const file = new File([blob], fname, { type: 'image/png' });
-
     let copied = false;
     if (navigator.clipboard && window.ClipboardItem) {
-      try {
-        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-        copied = true;
-      } catch (_) {}
+      try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); copied = true; } catch (_) {}
     }
-
     if (ZOE_DEV.isIOS && navigator.canShare && navigator.canShare({ files: [file] })) {
       await navigator.share({ files: [file], title: 'Capture Carnet Zoé' });
     } else if (!copied) {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = fname;
-      a.click();
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; a.click();
     }
-
     sv('tls');
     lg.textContent = copied
-      ? "✅ Capture PNG haute définition copiée dans le presse-papiers (Cmd+V pour coller)."
-      : "✅ Capture PNG téléchargée (" + fname + ").";
+      ? "✅ Capture PNG copiée dans le presse-papiers (Cmd+V pour coller)."
+      : "✅ Capture PNG enregistrée (" + fname + ").";
     if (b) { b.textContent = '✅ PNG prêt !'; setTimeout(() => b.textContent = '📸 Capture', 2500); }
   } catch (e) {
     sv('tls');
-    lg.textContent = ZOE_DEV.isIOS
-      ? "📱 CAPTURE IPHONE : appuyez sur Bouton latéral + Volume Haut."
-      : "💻 CAPTURE MAC : utilisez Cmd + Maj + 4 puis Espace.";
-    if (b) { b.textContent = '⚠️ Raccourci'; setTimeout(() => b.textContent = '📸 Capture', 2500); }
+    lg.textContent = "⚠️ Erreur capture : " + (e.message || e);
+    if (b) { b.textContent = '❌ Erreur'; setTimeout(() => b.textContent = '📸 Capture', 2500); }
   }
 }
 // === ZOE_AUTO_DEVICE_END ===
