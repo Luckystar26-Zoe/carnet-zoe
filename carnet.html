@@ -56,12 +56,15 @@ html.dark .opt{border-left:7px solid #fbbf24 !important}
 .zoe-mini-wrap{display:inline-flex;align-items:center;gap:4px;margin-left:6px;vertical-align:middle}.zoe-mini-tag{padding:2px 6px;border-radius:5px;font-size:10.5px;font-weight:700;background:rgba(148,163,184,.16);color:#cbd5e1;border:1px solid rgba(148,163,184,.38);letter-spacing:.3px}
 </style><style>body{background:#0b1120!important;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif!important}.card,.step,.box,header,nav{border-radius:12px!important;border-color:rgba(148,163,184,.18)!important}button,.pill,.tab-b{border-radius:10px!important;transition:all .15s ease!important}</style>
 <style id="pro-unifie">
-  html,body{background:#0b1120!important;color:#f8fafc!important;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif!important;padding:12px!important}
-  body:not(.light) .hd,body:not(.light) .tbar,body:not(.light) .sbar,body:not(.light) .stp,body:not(.light) .fbar{background:#0f172a!important;background-image:none!important;border:1px solid rgba(148,163,184,.18)!important;border-radius:12px!important;box-shadow:none!important}
-  .hd button,.tb,.act,.ftb{background:#131c31!important;color:#e2e8f0!important;border:1px solid rgba(148,163,184,.2)!important;border-radius:10px!important;font-weight:700!important;box-shadow:none!important}
-  .hd button.active,.tb.active,.ftb.active{background:linear-gradient(135deg,#2563eb,#1d4ed8)!important;color:#fff!important;border-color:rgba(96,165,250,.5)!important}
-  .act:hover,.tb:hover,.ftb:hover{background:#1e293b!important;border-color:rgba(56,189,248,.5)!important}
-  .bdg,.stp-km{background:#131c31!important;color:#93c5fd!important;border:1px solid rgba(148,163,184,.2)!important;border-radius:8px!important}
+  html.dark,html.dark body{--bg:#0b1120!important;--card:#0f172a!important;--bdr:rgba(148,163,184,.18)!important}
+  html.dark header{background:#0f172a!important;border:1px solid rgba(148,163,184,.18)!important;border-radius:12px!important}
+  html.dark .z{background:#131c31!important;color:#e2e8f0!important;border:1px solid rgba(148,163,184,.2)!important;border-radius:8px!important}
+  html.dark .z.tact,html.dark .pl.act,html.dark .tb.act{background:linear-gradient(135deg,#2563eb,#1d4ed8)!important;color:#fff!important;border-color:rgba(96,165,250,.5)!important}
+  html.dark .pl,html.dark .bt{background:#131c31!important;color:#e2e8f0!important;border:1px solid rgba(148,163,184,.2)!important;border-radius:10px!important;box-shadow:none!important}
+  html.dark .pl:hover,html.dark .bt:hover{background:#1e293b!important;border-color:rgba(56,189,248,.55)!important}
+  html.dark .rw{background:#0f172a!important;border:1px solid rgba(148,163,184,.18)!important;border-left-width:4px!important;border-radius:12px!important;box-shadow:none!important}
+  html.dark .km-box{background:#131c31!important;border:1px solid rgba(148,163,184,.2)!important;border-radius:10px!important}
+  html.dark .tbs{background:#0f172a!important;border-top:1px solid rgba(148,163,184,.18)!important}
 </style>
 </head><body><div id="tst"></div><div class="w">
 <header><span>ZOÉ ZE40 R90 • SOH 81% • 187 Wh/km</span><div class="hctl"><button class="z" id="th-auto" onclick="setTh('auto')">Auto (Jour/Nuit)</button><button class="z" id="th-light" onclick="setTh('light')">Clair</button><button class="z" id="th-dark" onclick="setTh('dark')">Sombre</button><span style="opacity:.4">|</span><button class="z" onclick="zm(-0.08)">A-</button><button class="z" onclick="zm(0)">100%</button><button class="z" onclick="zm(0.08)">A+</button><button class="bt" style="background:rgba(255,255,255,.15);margin-left:4px" title="Actualiser" onclick="location.href=location.pathname+'?v='+Date.now()">🔄</button></div></header>
