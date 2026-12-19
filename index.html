@@ -54,9 +54,9 @@ body.solo .ft{display:block}
       html,body{margin:0;padding:0;height:100vh;background:#0b1120!important;color:#f8fafc!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
       #nav-uni{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#0f172a;border-bottom:1px solid rgba(148,163,184,.16);gap:12px;flex-shrink:0}
       .nav-grp{display:flex;align-items:center;gap:6px;background:#131c31;padding:4px;border-radius:12px;border:1px solid rgba(148,163,184,.16)}
-      .ntab,.ubtn{height:38px;padding:0 14px;border-radius:9px;border:1px solid transparent;background:transparent;color:#94a3b8;font-size:13.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .15s}
+      .ntab,.ubtn{white-space:nowrap!important;padding:0 11px!important;height:38px;padding:0 14px;border-radius:9px;border:1px solid transparent;background:transparent;color:#94a3b8;font-size:13.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .15s}
       .ntab.act{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;box-shadow:0 2px 8px rgba(37,99,235,.35)}
-      .ubtn{background:#131c31;color:#e2e8f0;border-color:rgba(148,163,184,.2)}.ubtn:hover{background:#1e293b;border-color:rgba(56,189,248,.5)}
+      .ubtn{white-space:nowrap!important;padding:0 11px!important;background:#131c31;color:#e2e8f0;border-color:rgba(148,163,184,.2)}.ubtn:hover{background:#1e293b;border-color:rgba(56,189,248,.5)}
       .left,.right{width:100%!important;height:calc(100vh - 59px)!important;border:none!important;background:#0b1120!important;padding:0!important;overflow-y:auto!important}
       .left{max-width:952px!important;margin:0 auto!important;padding:18px 16px!important}
       .left>div:first-child,.hd-top{display:none!important}
@@ -92,7 +92,7 @@ body.solo .ft{display:block}
   </div>
   <pre id="lg"></pre>
 </div>
-<div class="right"><iframe id="carf" src="carnet.html?v=pro2"></iframe></div>
+<div class="right"><iframe id="carf" src="carnet.html?v=1797646569?v=pro2"></iframe></div>
 <nav class="ibar">
   <button class="ib active" onclick="nav('c',this)"><span>🚗</span><span>Carnet Zoé</span></button>
   <button class="ib" onclick="nav('z',this)"><span>🛠️</span><span>Outils</span></button>
@@ -147,7 +147,7 @@ function sendImg(){
   inp.click();
 }
 let d=false;
-if(isLocal){setInterval(async()=>{try{const r=await(await fetch('/st')).json();st.textContent=r.step;st.style.color=r.col;pb.style.width=r.pct+'%';if(lg.textContent!==r.log){lg.textContent=r.log;lg.scrollTop=lg.scrollHeight;}if(r.pct===100&&!d){d=true;setTimeout(()=>carf.src='carnet.html?v='+Date.now(),800);}if(r.pct<100)d=false;}catch(e){runLocalApi('/api/mac-win-cap');}},400);}
+if(isLocal){setInterval(async()=>{try{const r=await(await fetch('/st')).json();st.textContent=r.step;st.style.color=r.col;pb.style.width=r.pct+'%';if(lg.textContent!==r.log){lg.textContent=r.log;lg.scrollTop=lg.scrollHeight;}if(r.pct===100&&!d){d=true;setTimeout(()=>carf.src='carnet.html?v=1797646569?v='+Date.now(),800);}if(r.pct<100)d=false;}catch(e){runLocalApi('/api/mac-win-cap');}},400);}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script><script>
 async function capToClipboard(){
@@ -161,21 +161,5 @@ let _lastCopied="";
 const _oldCp=window.cpLog;
 window.cpLog=function(){if(_oldCp)_oldCp();const lg=document.getElementById("lg");_lastCopied=lg?lg.innerText:"";const b=document.querySelector("button[onclick='cpLog()']");if(b){b.textContent="✅ Copié";b.style.background="#064e3b";b.style.borderColor="#10b981";b.style.color="#d1fae5";}};
 setInterval(()=>{const b=document.querySelector("button[onclick='cpLog()']"),lg=document.getElementById("lg");if(b&&lg&&_lastCopied&&lg.innerText!==_lastCopied){b.textContent="📋 Copier";b.style.background="";b.style.borderColor="";b.style.color="";_lastCopied="";}},800);
-</script>
-<script>
-const _oldSmart = window.runSmartAll;
-window.runSmartAll = async function(){
-  try {
-    const t = (await navigator.clipboard.readText()).trim();
-    if(t.startsWith("http://localhost:8888/apply?b64=")){
-      setView('tools');
-      setSt("🔗 Application de la mise à jour...","",40,"#38bdf8");
-      await fetch(t);
-      setTimeout(()=>hardReloadAll(), 3500);
-      return;
-    }
-  } catch(e){}
-  if(_oldSmart) _oldSmart();
-};
 </script>
 </body></html>
