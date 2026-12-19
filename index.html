@@ -36,25 +36,35 @@ function saveNoteForMac(note) {
 
 async function doCap() {
   const b = document.getElementById('bcap_btn');
-  if (ZOE_DEV.isIOS) {
-    if (b) b.textContent = '⏳ Rendu PNG...';
-    try {
-      if (!window.html2canvas) {
-        await new Promise((res, rej) => {
-          const s = document.createElement('script');
-          s.src = 'https://jsdelivr.net';
-          s.onload = res; s.onerror = rej;
-          document.head.appendChild(s);
-        });
-      }
-      const target = document.querySelector('.wrap') || document.body;
-      const canvas = await window.html2canvas(target, { scale: 2, useCORS: true, backgroundColor: getComputedStyle(document.body).backgroundColor });
-      const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
-      const fname = 'Capture_Carnet_Zoe_' + new Date().toISOString().slice(0,19).replace(/[:T]/g,'-') + '.png';
-      const file = new File([blob], fname, { type: 'image/png' });
-      if (navigator.clipboard && window.ClipboardItem) {
-        try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); } catch(_) {}
-      }
+  if (b) b.textContent = '⏳ Capture...';
+  try {
+    if (!window.html2canvas) {
+      await new Promise((res, rej) => {
+        const s = document.createElement('script');
+        s.src = 'https://jsdelivr.net';
+        s.onload = res; s.onerror = rej;
+        document.head.appendChild(s);
+      });
+    }
+    const target = document.querySelector('.wrap') || document.body;
+    const canvas = await window.html2canvas(target, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: getComputedStyle(document.body).backgroundColor
+    });
+    const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+    const fname = 'Capture_Carnet_Zoe_' + new Date().toISOString().slice(0,19).replace(/[:T]/g,'-') + '.png';
+    const file = new File([blob], fname, { type: 'image/png' });
+
+    let copied = false;
+    if (navigator.clipboard && window.ClipboardItem) {
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        copied = true;
+      } catch (_) {}
+    }
+
+    if (ZOE_DEV.isIOS) {
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({ files: [file], title: 'Capture Carnet Zoé' });
       } else {
@@ -62,26 +72,23 @@ async function doCap() {
         a.href = URL.createObjectURL(blob); a.download = fname; a.click();
       }
       if (b) { b.textContent = '✅ PNG prêt !'; setTimeout(() => b.textContent = '📸 Capture', 2500); }
-    } catch (e) {
+    } else {
+      if (!copied) {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = fname; a.click();
+      }
       sv('tls');
-      lg.textContent = "📱 PROCÉDURE CAPTURE IPHONE :\n\n• Appuyez simultanément sur Bouton latéral droit + Volume Haut.\n• Touchez la miniature en bas à gauche pour copier ou enregistrer.\n\nℹ️ Le mode Mac (screencapture + Terminal) reprendra automatiquement à votre retour sur votre ordinateur.";
-      saveNoteForMac("Vérification demandée depuis l'iPhone concernant la capture / mise à jour.");
-      if (b) { b.textContent = '📱 Bouton + Vol+'; setTimeout(() => b.textContent = '📸 Capture', 2800); }
+      lg.textContent = copied
+        ? "✅ Capture PNG haute définition copiée dans le presse-papiers Mac (Cmd+V pour coller)."
+        : "✅ Capture PNG téléchargée dans votre dossier Téléchargements (" + fname + ").";
+      if (b) { b.textContent = '✅ Copié !'; setTimeout(() => b.textContent = '📸 Capture', 2500); }
     }
-    return;
-  }
-  if (b) b.textContent = '⏳ Capture...';
-  try {
-    const base = (location.protocol === 'https:' ? 'http://localhost:8888' : '');
-    const res = await fetch(base + '/api/mac-win-cap?t=' + Date.now());
-    const msg = await res.text();
+  } catch (e) {
     sv('tls');
-    lg.textContent = msg;
-    if (b) { b.textContent = msg.startsWith('✅') ? '✅ Copié !' : '⚠️ Droits Mac'; setTimeout(() => b.textContent = '📸 Capture', 2500); }
-  } catch (err) {
-    sv('tls');
-    lg.textContent = "⚠️ Serveur Mac (port 8888) inaccessible : impossible de déclencher screencapture.";
-    if (b) { b.textContent = '❌ Hors ligne'; setTimeout(() => b.textContent = '📸 Capture', 2500); }
+    lg.textContent = ZOE_DEV.isIOS
+      ? "📱 CAPTURE IPHONE (HORS LIGNE) :\nAppuyez sur Bouton latéral + Volume Haut."
+      : "⚠️ Capture Mac (raccourci natif) : utilisez Cmd + Maj + 4 puis Espace pour capturer la fenêtre.";
+    if (b) { b.textContent = '⚠️ Raccourci'; setTimeout(() => b.textContent = '📸 Capture', 2500); }
   }
 }
 // === ZOE_AUTO_DEVICE_END ===
