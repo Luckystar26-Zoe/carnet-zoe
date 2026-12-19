@@ -175,8 +175,14 @@ async function doCap() {
     if (navigator.clipboard && window.ClipboardItem) {
       try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); copied = true; } catch (_) {}
     }
-    if (ZOE_DEV.isIOS && navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file], title: 'Capture Carnet Zoé' });
+    if (ZOE_DEV.isIOS && navigator.share) {
+      try {
+        await navigator.share({ files: [file], title: 'Capture Carnet Zoé' });
+      } catch (err) {
+        if (err.name !== 'AbortError') {
+          const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; a.click();
+        }
+      }
     } else if (!copied) {
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; a.click();
     }
