@@ -100,6 +100,12 @@ function openMaj(){
     lg.textContent="📱 MODE IPHONE DÉTECTÉ :\n\n• L'exécution de code Terminal est réservée au Mac (http://localhost:8888).\n• Sur iPhone, utilisez '🔄 Actualiser' pour récupérer la dernière version GitHub Pages, ou '📸 Capture' pour exporter une image PNG.\n\n✅ À votre retour sur votre Mac, ouvrez l'app pour exécuter le script de mise à jour.";
     saveNoteForMac("Ouverture de Tout-en-Un depuis l'iPhone : prêt à exécuter la mise à jour sur Mac.");
     return;
+  }
+  if(ZOE_DEV.isIOS){
+    sv('tls');
+    lg.textContent="📱 MODE IPHONE DÉTECTÉ :\n\n• L'exécution de code Terminal est réservée au Mac (http://localhost:8888).\n• Sur iPhone, utilisez '🔄 Actualiser' pour récupérer la dernière version GitHub Pages, ou '📸 Capture' pour exporter une image PNG.\n\n✅ À votre retour sur votre Mac, ouvrez l'app pour exécuter le script de mise à jour.";
+    saveNoteForMac("Ouverture de Tout-en-Un depuis l'iPhone : prêt à exécuter la mise à jour sur Mac.");
+    return;
   }const m=document.getElementById('m-maj'),i=document.getElementById('in-maj');i.value='';m.style.display='flex';setTimeout(()=>i.focus(),30);}
 function closeMaj(){document.getElementById('m-maj').style.display='none';}
 function doneMaj(msg){setTimeout(cp,150);lg.textContent+='\n✅ '+msg+' ('+new Date().toLocaleTimeString()+')';bsa.textContent='✅ Terminé !';bsa.classList.add('copied');setTimeout(()=>{bsa.textContent='⚡ Tout-en-Un';bsa.classList.remove('copied');},4000);}
