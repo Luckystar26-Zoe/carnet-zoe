@@ -7,31 +7,84 @@ main{flex:1;overflow:hidden}iframe{width:100%;height:100%;border:none;display:bl
 body.v-tls iframe{display:none}body.v-tls #tls{display:block}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:14px}
 .card{padding:14px;border-radius:12px;border:1px solid rgba(148,163,184,.18);background:#0f172a;color:#f8fafc;text-align:left;cursor:pointer}.card strong{display:block;font-size:15px}.card span{font-size:12px;color:#94a3b8}
 pre{background:#060a14;border:1px solid rgba(148,163,184,.18);border-radius:12px;padding:12px;color:#cbd5e1;font:12px ui-monospace,monospace;white-space:pre-wrap;min-height:180px;margin:0}
-</style></head><body class="v-car"><div class="top"><div class="grp"><button id="b1" class="btn active" onclick="sv('car')">🗺️ Carnet de Route</button><button id="b2" class="btn" onclick="sv('tls')">🛠️ Trousse & Système</button></div><div class="grp"><button id="bcap_btn" class="btn" onclick="doCap()">📸 Capture</button><button id="bsa" class="btn" onclick="openMaj()">⚡ Tout-en-Un</button><button id="bcp" class="btn" onclick="cp()">📋 Copier</button><button class="btn" onclick="hr()">🔄 Actualiser</button></div></div>
+</style></head><body class="v-car"><div class="top"><div class="grp"><button id="b1" class="btn active" onclick="sv('car')">🗺️ Carnet de Route</button><button id="b2" class="btn" onclick="sv('tls')">🛠️ Trousse & Système</button></div><div class="grp"><span id="dev_badge" style="font-size:12px;font-weight:600;padding:4px 8px;border-radius:6px;background:rgba(37,99,235,0.12);color:#2563eb;margin-right:4px;"></span><button id="bcap_btn" class="btn" onclick="doCap()">📸 Capture</button><button id="bsa" class="btn" onclick="openMaj()">⚡ Tout-en-Un</button><button id="bcp" class="btn" onclick="cp()">📋 Copier</button><button class="btn" onclick="hr()">🔄 Actualiser</button></div></div>
 <main><iframe id="frm" src="carnet.html?v=1"></iframe><div id="tls"><div class="grid"><button class="card" onclick="api('/api/term-to-chat')"><strong>📋 Term -> Chat</strong><span>Copie Terminal</span></button><button class="card" onclick="api('/api/term-reset')"><strong>🛑 Reset Terminal</strong><span>Terminal vierge</span></button><button class="card" onclick="go('m_cache')"><strong>🧹 Purger Caches</strong><span>Libère l’espace</span></button><button class="card" onclick="go('m_ram')"><strong>⚡ DNS & RAM</strong><span>Relance réseau</span></button><button class="card" onclick="go('m_disk')"><strong>💾 Espace SSD</strong><span>Capacité libre</span></button><button class="card" onclick="go('s_apps')"><strong>📦 Applications</strong><span>Taille logiciels</span></button></div><pre id="lg">Prêt.</pre></div></main>
-<script>let lc="";function sv(v){document.body.className='v-'+v;b1.classList.toggle('active',v==='car');b2.classList.toggle('active',v==='tls');}async function doCap(){
-  const b=document.getElementById('bcap_btn');
-  const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  if(isIOS){
-    sv('tls');
-    lg.textContent="📱 CAPTURE SUR IPHONE (iOS) :\n\n1. Appuyez simultanément sur le Bouton latéral droit + Volume Haut.\n2. Touchez la miniature en bas à gauche pour recadrer, copier ou enregistrer dans Photos.\n\nℹ️ Astuce : iOS bloque la capture d'écran directe depuis Safari/PWA par sécurité système.";
-    if(b){const old=b.textContent;b.textContent='📱 Bouton + Vol+';setTimeout(()=>b.textContent=old,2800);}
-    return;
-  }
-  if(b)b.textContent='⏳ Capture...';
-  try{
-    const base=(location.protocol==='https:'?'http://localhost:8888':'');
-    const res=await fetch(base+'/api/mac-win-cap?t='+Date.now());
-    const msg=await res.text();
-    sv('tls');
-    lg.textContent=msg;
-    if(b){b.textContent=msg.startsWith('✅')?'✅ Copié !':'⚠️ Droits Mac';setTimeout(()=>b.textContent='📸 Capture',2500);}
-  }catch(err){
-    sv('tls');
-    lg.textContent="⚠️ Serveur Mac (port 8888) inaccessible : impossible de déclencher screencapture.";
-    if(b){b.textContent='❌ Hors ligne';setTimeout(()=>b.textContent='📸 Capture',2500);}
+<script>let lc="";function sv(v){document.body.className='v-'+v;b1.classList.toggle('active',v==='car');b2.classList.toggle('active',v==='tls');}// === ZOE_AUTO_DEVICE_START ===
+const ZOE_DEV = (() => {
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isMac = !isIOS && (/Mac/.test(navigator.platform) || /Macintosh/.test(navigator.userAgent)) && location.protocol !== 'https:';
+  return { isIOS, isMac, label: isIOS ? '📱 iPhone' : (isMac ? '💻 Mac' : '🌐 Web') };
+})();
+
+function initDeviceMode() {
+  const badge = document.getElementById('dev_badge');
+  if (badge) badge.textContent = ZOE_DEV.label;
+  if (ZOE_DEV.isMac) {
+    const pending = localStorage.getItem('zoe_pending_mac_note');
+    if (pending) {
+      sv('tls');
+      lg.textContent = "💻 RETOUR SUR MAC DÉTECTÉ — ACTION EN ATTENTE :\n\n" + pending + "\n\n👉 Cliquez sur '⚡ Tout-en-Un' -> '📋 Coller & Exécuter' pour appliquer votre script Mac.";
+      localStorage.removeItem('zoe_pending_mac_note');
+    }
   }
 }
+window.addEventListener('DOMContentLoaded', initDeviceMode);
+
+function saveNoteForMac(note) {
+  try { localStorage.setItem('zoe_pending_mac_note', note); } catch(_) {}
+}
+
+async function doCap() {
+  const b = document.getElementById('bcap_btn');
+  if (ZOE_DEV.isIOS) {
+    if (b) b.textContent = '⏳ Rendu PNG...';
+    try {
+      if (!window.html2canvas) {
+        await new Promise((res, rej) => {
+          const s = document.createElement('script');
+          s.src = 'https://jsdelivr.net';
+          s.onload = res; s.onerror = rej;
+          document.head.appendChild(s);
+        });
+      }
+      const target = document.querySelector('.wrap') || document.body;
+      const canvas = await window.html2canvas(target, { scale: 2, useCORS: true, backgroundColor: getComputedStyle(document.body).backgroundColor });
+      const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+      const fname = 'Capture_Carnet_Zoe_' + new Date().toISOString().slice(0,19).replace(/[:T]/g,'-') + '.png';
+      const file = new File([blob], fname, { type: 'image/png' });
+      if (navigator.clipboard && window.ClipboardItem) {
+        try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); } catch(_) {}
+      }
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: 'Capture Carnet Zoé' });
+      } else {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = fname; a.click();
+      }
+      if (b) { b.textContent = '✅ PNG prêt !'; setTimeout(() => b.textContent = '📸 Capture', 2500); }
+    } catch (e) {
+      sv('tls');
+      lg.textContent = "📱 PROCÉDURE CAPTURE IPHONE :\n\n• Appuyez simultanément sur Bouton latéral droit + Volume Haut.\n• Touchez la miniature en bas à gauche pour copier ou enregistrer.\n\nℹ️ Le mode Mac (screencapture + Terminal) reprendra automatiquement à votre retour sur votre ordinateur.";
+      saveNoteForMac("Vérification demandée depuis l'iPhone concernant la capture / mise à jour.");
+      if (b) { b.textContent = '📱 Bouton + Vol+'; setTimeout(() => b.textContent = '📸 Capture', 2800); }
+    }
+    return;
+  }
+  if (b) b.textContent = '⏳ Capture...';
+  try {
+    const base = (location.protocol === 'https:' ? 'http://localhost:8888' : '');
+    const res = await fetch(base + '/api/mac-win-cap?t=' + Date.now());
+    const msg = await res.text();
+    sv('tls');
+    lg.textContent = msg;
+    if (b) { b.textContent = msg.startsWith('✅') ? '✅ Copié !' : '⚠️ Droits Mac'; setTimeout(() => b.textContent = '📸 Capture', 2500); }
+  } catch (err) {
+    sv('tls');
+    lg.textContent = "⚠️ Serveur Mac (port 8888) inaccessible : impossible de déclencher screencapture.";
+    if (b) { b.textContent = '❌ Hors ligne'; setTimeout(() => b.textContent = '📸 Capture', 2500); }
+  }
+}
+// === ZOE_AUTO_DEVICE_END ===
 function api(e){fetch((location.protocol==='https:'?'http://localhost:8888':'')+e+'?t='+Date.now()).catch(()=>{});}async function go(a){sv('tls');lg.textContent=await(await fetch('/run',{method:'POST',body:JSON.stringify({a,cmd:''})})).text();}async function sa(){sv("tls");bsa.classList.add("active");if(/iPhone|iPad|iPod/.test(navigator.userAgent)||location.protocol==="https:"){lg.textContent="🔄 Purge cache PWA iPhone...";await hr();bsa.classList.remove("active");return;}lg.textContent="⚡ 1/3 Analyse & Sauvegarde verrouillée...\n";const r1=await(await fetch("/run",{method:"POST",body:JSON.stringify({a:"c4",cmd:""})})).text();lg.textContent+="  --> "+r1.trim()+"\n\n⚡ 2/3 Audit PWA & Sync GitHub Pages...\n";const r2=await(await fetch("/run",{method:"POST",body:JSON.stringify({a:"repair",cmd:""})})).text();lg.textContent+="  --> "+r2.trim()+"\n\n⚡ 3/3 Purge caches PWA...";if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));bsa.classList.remove("active");}
 function cp(){
   const el=document.getElementById('lg'), t=el.innerText;
@@ -41,7 +94,13 @@ function cp(){
   lc=t; bcp.textContent='✅ Copié'; bcp.classList.add('copied');
 }setInterval(()=>{if(lc&&lg.innerText!==lc){bcp.textContent='📋 Copier';bcp.classList.remove('copied');lc='';}},800);function hr(){frm.src='carnet.html?v='+Date.now();}</script><div id="m-maj" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,.78);backdrop-filter:blur(6px);z-index:999;align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this)closeMaj()"><div style="background:#0f172a;border:1px solid rgba(96,165,250,.4);border-radius:14px;padding:18px;width:100%;max-width:520px"><div style="font-weight:800;font-size:16px;margin-bottom:6px">⚡ Tout-en-Un • Mise à jour & Synchronisation</div><div style="font-size:12.5px;color:#94a3b8;margin-bottom:12px">Collez une URL MAJ ou laissez vide pour Sauvegarde + Audit + Sync :</div><textarea id="in-maj" rows="5" placeholder="Collez une URL MAJ ou un bloc de code Terminal (ou laissez vide pour Sauvegarde & Sync)..." style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.3);background:#060a14;color:#f8fafc;font:12.5px ui-monospace,monospace;margin-bottom:12px;resize:vertical" onkeydown="if((event.metaKey||event.ctrlKey)&&event.key==='Enter')execMaj();if(event.key==='Escape')closeMaj()"></textarea><div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn" onclick="closeMaj()">Annuler</button><button class="btn" style="background:#0f766e;border-color:#14b8a6" onclick="pasteAndRun()">📋 Coller & Exécuter</button><button class="btn active" onclick="execMaj()">⚡ Exécuter</button></div></div></div>
 <script>
-function openMaj(){const m=document.getElementById('m-maj'),i=document.getElementById('in-maj');i.value='';m.style.display='flex';setTimeout(()=>i.focus(),30);}
+function openMaj(){
+  if(ZOE_DEV.isIOS){
+    sv('tls');
+    lg.textContent="📱 MODE IPHONE DÉTECTÉ :\n\n• L'exécution de code Terminal est réservée au Mac (http://localhost:8888).\n• Sur iPhone, utilisez '🔄 Actualiser' pour récupérer la dernière version GitHub Pages, ou '📸 Capture' pour exporter une image PNG.\n\n✅ À votre retour sur votre Mac, ouvrez l'app pour exécuter le script de mise à jour.";
+    saveNoteForMac("Ouverture de Tout-en-Un depuis l'iPhone : prêt à exécuter la mise à jour sur Mac.");
+    return;
+  }const m=document.getElementById('m-maj'),i=document.getElementById('in-maj');i.value='';m.style.display='flex';setTimeout(()=>i.focus(),30);}
 function closeMaj(){document.getElementById('m-maj').style.display='none';}
 function doneMaj(msg){setTimeout(cp,150);lg.textContent+='\n✅ '+msg+' ('+new Date().toLocaleTimeString()+')';bsa.textContent='✅ Terminé !';bsa.classList.add('copied');setTimeout(()=>{bsa.textContent='⚡ Tout-en-Un';bsa.classList.remove('copied');},4000);}
 async function pasteAndRun(){
