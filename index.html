@@ -14,7 +14,7 @@ function cp(){navigator.clipboard.writeText(lg.innerText);lc=lg.innerText;bcp.te
 <script>
 function openMaj(){const m=document.getElementById('m-maj'),i=document.getElementById('in-maj');i.value='';m.style.display='flex';setTimeout(()=>i.focus(),30);}
 function closeMaj(){document.getElementById('m-maj').style.display='none';}
-function doneMaj(msg){lg.textContent+='\n✅ '+msg+' ('+new Date().toLocaleTimeString()+')';bsa.textContent='✅ Terminé !';bsa.classList.add('copied');setTimeout(()=>{bsa.textContent='⚡ Tout-en-Un';bsa.classList.remove('copied');},4000);}
+function doneMaj(msg){setTimeout(cpLog,150);lg.textContent+='\n✅ '+msg+' ('+new Date().toLocaleTimeString()+')';bsa.textContent='✅ Terminé !';bsa.classList.add('copied');setTimeout(()=>{bsa.textContent='⚡ Tout-en-Un';bsa.classList.remove('copied');},4000);}
 async function execMaj(){
   const raw = document.getElementById('in-maj').value.trim();
   closeMaj();
@@ -31,7 +31,7 @@ async function execMaj(){
   }
   await window.sa();
   doneMaj('Mise à jour, sauvegarde et sync terminées');
-  setTimeout(()=>location.reload(), 1500);
+  cpLog();
 }
 </script>
 <script id="verbose-sa">
