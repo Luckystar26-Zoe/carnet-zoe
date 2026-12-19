@@ -309,5 +309,41 @@ async function zoeSaveAndSync(standalone = true) {
   if (standalone) { bsa.classList.remove('active'); await cp(true); }
 }
 
+
+
+// === ZOE_ADAPTIVE_DEVICE_UI ===
+(function() {
+  function applyAdaptiveUI() {
+    var ua = navigator.userAgent || "";
+    var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var isLocalSrv = (location.hostname === "localhost" || location.hostname === "127.0.0.1" || location.port === "8888");
+
+    document.querySelectorAll("button").forEach(function(btn) {
+      var txt = (btn.textContent || "").trim();
+      var oc = btn.getAttribute("onclick") || "";
+      // Masquer 'Tout-en-Un' sur iPhone ET sur Mac hors serveur local (github.io en ligne / hors-ligne)
+      if (txt.indexOf("Tout-en-Un") !== -1 || oc.indexOf("openMaj") !== -1) {
+        btn.style.display = isLocalSrv ? "" : "none";
+      }
+      // Masquer 'Trousse & Systeme' sur iPhone (inaccessible sans serveur Mac)
+      if (isIOS && (txt.indexOf("Trousse") !== -1 || oc.indexOf("'tls'") !== -1)) {
+        btn.style.display = "none";
+      }
+    });
+
+    // Ajustement strict de la hauteur du cadre carnet.html sur iPhone pour ne jamais couper le menu du bas
+    var topbar = document.querySelector(".topbar, header, .bar");
+    var frame = document.getElementById("fc") || document.querySelector("iframe");
+    if (topbar && frame) {
+      var h = topbar.offsetHeight || 46;
+      frame.style.height = "calc(100dvh - " + h + "px)";
+      frame.style.maxHeight = "calc(100dvh - " + h + "px)";
+    }
+  }
+  window.addEventListener("DOMContentLoaded", applyAdaptiveUI);
+  window.addEventListener("resize", applyAdaptiveUI);
+  setTimeout(applyAdaptiveUI, 150);
+})();
+
 </script>
 </body></html>

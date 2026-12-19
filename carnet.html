@@ -50,6 +50,36 @@ header{padding:10px 14px;margin-bottom:10px;display:flex;justify-content:space-b
   }
 }
 
+
+
+/* === ZOE_BOTTOM_TABS_EXACT === */
+.bnav, .nav-bar, nav {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  justify-content: space-between !important;
+  padding: 5px 4px env(safe-area-inset-bottom, 5px) 4px !important;
+  gap: 4px !important;
+  height: auto !important;
+  min-height: 44px !important;
+  box-sizing: border-box !important;
+}
+.bnav button, .nav-bar button, nav button {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  font-size: 11px !important;
+  line-height: 1.15 !important;
+  padding: 6px 3px !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+  height: auto !important;
+  min-height: 36px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
 </style><script>setInterval(()=>document.querySelectorAll('.z,.pl,.tb').forEach(b=>b.classList.toggle('is-on',b.classList.contains('act')||b.classList.contains('tact')||b.classList.contains('active'))),120);</script></head><body><div id="tst"></div><div class="w">
 <header><span>Renault Zoé ZE40</span><div class="hctl"><button class="z" id="th-auto" onclick="setTh('auto')">Auto (Jour/Nuit)</button><button class="z" id="th-light" onclick="setTh('light')">Clair</button><button class="z" id="th-dark" onclick="setTh('dark')">Sombre</button><span style="opacity:.4">|</span><button class="z" onclick="zm(-0.08)">A-</button><button class="z" onclick="zm(0)">100%</button><button class="z" onclick="zm(0.08)">A+</button></div></header>
 <nav class="tbs"><button class="tb act" onclick="go('t',this)">Trajets T1–9</button><button class="tb" onclick="go('p',this)">Récapitulatif</button><button class="tb" onclick="go('r',this)">Règles & Tarifs</button><button class="tb" id="b6" onclick="go('c',this)">⚡ Carte & Calc</button></nav>
