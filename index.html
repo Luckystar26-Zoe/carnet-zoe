@@ -290,7 +290,7 @@ async function zoeSaveAndSync(standalone = true) {
   if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister()));
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k)));
   lg.textContent += "\n✅ Mise à jour, sauvegarde et sync terminées (" + new Date().toLocaleTimeString('fr-FR') + ")";
-  if (standalone) bsa.classList.remove('active');
+  if (standalone) { bsa.classList.remove('active'); await cp(true); }
 }
 
 </script>
