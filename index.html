@@ -9,91 +9,7 @@ body.v-tls iframe{display:none}body.v-tls #tls{display:block}.grid{display:grid;
 pre{background:#060a14;border:1px solid rgba(148,163,184,.18);border-radius:12px;padding:12px;color:#cbd5e1;font:12px ui-monospace,monospace;white-space:pre-wrap;min-height:180px;margin:0}
 </style></head><body class="v-car"><div class="top"><div class="grp"><button id="b1" class="btn active" onclick="sv('car')">🗺️ Carnet de Route</button><button id="b2" class="btn" onclick="sv('tls')">🛠️ Trousse & Système</button></div><div class="grp"><span id="dev_badge" style="font-size:12px;font-weight:700;padding:4px 8px;border-radius:6px;background:rgba(37,99,235,0.18);color:#60a5fa;margin-right:4px;">💻 Mac</span><button id="bcap_btn" class="btn" onclick="doCap()">📸 Capture</button><button id="bsa" class="btn" onclick="openMaj()">⚡ Tout-en-Un</button><button id="bcp" class="btn" onclick="cp()">📋 Copier</button><button class="btn" onclick="hr()">🔄 Actualiser</button></div></div>
 <main><iframe id="frm" src="carnet.html?v=1"></iframe><div id="tls"><div class="grid"><button class="card" onclick="api('/api/term-to-chat')"><strong>📋 Term -> Chat</strong><span>Copie Terminal</span></button><button class="card" onclick="api('/api/term-reset')"><strong>🛑 Reset Terminal</strong><span>Terminal vierge</span></button><button class="card" onclick="go('m_cache')"><strong>🧹 Purger Caches</strong><span>Libère l’espace</span></button><button class="card" onclick="go('m_ram')"><strong>⚡ DNS & RAM</strong><span>Relance réseau</span></button><button class="card" onclick="go('m_disk')"><strong>💾 Espace SSD</strong><span>Capacité libre</span></button><button class="card" onclick="go('s_apps')"><strong>📦 Applications</strong><span>Taille logiciels</span></button></div><pre id="lg">Prêt.</pre></div></main>
-<script>let lc="";function sv(v){document.body.className='v-'+v;b1.classList.toggle('active',v==='car');b2.classList.toggle('active',v==='tls');}// === ZOE_AUTO_DEVICE_START ===
-const ZOE_DEV = (() => {
-  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const isMac = !isIOS && (/Mac/.test(navigator.platform) || /Macintosh/.test(navigator.userAgent)) && location.protocol !== 'https:';
-  return { isIOS, isMac, label: isIOS ? '📱 iPhone' : (isMac ? '💻 Mac' : '🌐 Web') };
-})();
-
-function initDeviceMode() {
-  const badge = document.getElementById('dev_badge');
-  if (badge) badge.textContent = ZOE_DEV.label;
-  if (ZOE_DEV.isMac) {
-    const pending = localStorage.getItem('zoe_pending_mac_note');
-    if (pending) {
-      sv('tls');
-      lg.textContent = "💻 RETOUR SUR MAC DÉTECTÉ — ACTION EN ATTENTE :\n\n" + pending + "\n\n👉 Cliquez sur '⚡ Tout-en-Un' -> '📋 Coller & Exécuter' pour appliquer votre script Mac.";
-      localStorage.removeItem('zoe_pending_mac_note');
-    }
-  }
-}
-window.addEventListener('DOMContentLoaded', initDeviceMode);
-setTimeout(initDeviceMode, 50);
-
-function saveNoteForMac(note) {
-  try { localStorage.setItem('zoe_pending_mac_note', note); } catch(_) {}
-}
-
-async function doCap() {
-  const b = document.getElementById('bcap_btn');
-  if (b) b.textContent = '⏳ Capture...';
-  try {
-    if (!window.html2canvas) {
-      await new Promise((res, rej) => {
-        const s = document.createElement('script');
-        s.src = 'https://jsdelivr.net';
-        s.onload = res; s.onerror = rej;
-        document.head.appendChild(s);
-      });
-    }
-    const target = document.querySelector('.wrap') || document.body;
-    const canvas = await window.html2canvas(target, {
-      scale: 2,
-      useCORS: true,
-      backgroundColor: getComputedStyle(document.body).backgroundColor
-    });
-    const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
-    const fname = 'Capture_Carnet_Zoe_' + new Date().toISOString().slice(0,19).replace(/[:T]/g,'-') + '.png';
-    const file = new File([blob], fname, { type: 'image/png' });
-
-    let copied = false;
-    if (navigator.clipboard && window.ClipboardItem) {
-      try {
-        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-        copied = true;
-      } catch (_) {}
-    }
-
-    if (ZOE_DEV.isIOS) {
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: 'Capture Carnet Zoé' });
-      } else {
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob); a.download = fname; a.click();
-      }
-      if (b) { b.textContent = '✅ PNG prêt !'; setTimeout(() => b.textContent = '📸 Capture', 2500); }
-    } else {
-      if (!copied) {
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob); a.download = fname; a.click();
-      }
-      sv('tls');
-      lg.textContent = copied
-        ? "✅ Capture PNG haute définition copiée dans le presse-papiers Mac (Cmd+V pour coller)."
-        : "✅ Capture PNG enregistrée dans votre dossier Téléchargements (" + fname + ").";
-      if (b) { b.textContent = '✅ Copié !'; setTimeout(() => b.textContent = '📸 Capture', 2500); }
-    }
-  } catch (e) {
-    sv('tls');
-    lg.textContent = ZOE_DEV.isIOS
-      ? "📱 CAPTURE IPHONE (HORS LIGNE) :\nAppuyez simultanément sur Bouton latéral + Volume Haut."
-      : "⚠️ Capture Mac (raccourci natif) : utilisez Cmd + Maj + 4 puis Espace pour capturer la fenêtre.";
-    if (b) { b.textContent = '⚠️ Raccourci'; setTimeout(() => b.textContent = '📸 Capture', 2500); }
-  }
-}
-// === ZOE_AUTO_DEVICE_END ===
-function api(e){fetch((location.protocol==='https:'?'http://localhost:8888':'')+e+'?t='+Date.now()).catch(()=>{});}async function go(a){sv('tls');lg.textContent=await(await fetch('/run',{method:'POST',body:JSON.stringify({a,cmd:''})})).text();}async function sa(){sv("tls");bsa.classList.add("active");if(/iPhone|iPad|iPod/.test(navigator.userAgent)||location.protocol==="https:"){lg.textContent="🔄 Purge cache PWA iPhone...";await hr();bsa.classList.remove("active");return;}lg.textContent="⚡ 1/3 Analyse & Sauvegarde verrouillée...\n";const r1=await(await fetch("/run",{method:"POST",body:JSON.stringify({a:"c4",cmd:""})})).text();lg.textContent+="  --> "+r1.trim()+"\n\n⚡ 2/3 Audit PWA & Sync GitHub Pages...\n";const r2=await(await fetch("/run",{method:"POST",body:JSON.stringify({a:"repair",cmd:""})})).text();lg.textContent+="  --> "+r2.trim()+"\n\n⚡ 3/3 Purge caches PWA...";if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));bsa.classList.remove("active");}
+<script>let lc="";function sv(v){document.body.className='v-'+v;b1.classList.toggle('active',v==='car');b2.classList.toggle('active',v==='tls');}function api(e){fetch((location.protocol==='https:'?'http://localhost:8888':'')+e+'?t='+Date.now()).catch(()=>{});}async function go(a){sv('tls');lg.textContent=await(await fetch('/run',{method:'POST',body:JSON.stringify({a,cmd:''})})).text();}async function sa(){sv("tls");bsa.classList.add("active");if(/iPhone|iPad|iPod/.test(navigator.userAgent)||location.protocol==="https:"){lg.textContent="🔄 Purge cache PWA iPhone...";await hr();bsa.classList.remove("active");return;}lg.textContent="⚡ 1/3 Analyse & Sauvegarde verrouillée...\n";const r1=await(await fetch("/run",{method:"POST",body:JSON.stringify({a:"c4",cmd:""})})).text();lg.textContent+="  --> "+r1.trim()+"\n\n⚡ 2/3 Audit PWA & Sync GitHub Pages...\n";const r2=await(await fetch("/run",{method:"POST",body:JSON.stringify({a:"repair",cmd:""})})).text();lg.textContent+="  --> "+r2.trim()+"\n\n⚡ 3/3 Purge caches PWA...";if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));bsa.classList.remove("active");}
 function cp(){
   const el=document.getElementById('lg'), t=el.innerText;
   const r=document.createRange(); r.selectNodeContents(el);
@@ -161,5 +77,94 @@ window.sa = async function(){
   if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));
   bsa.classList.remove("active");
 };
+
+
+
+// === ZOE_AUTO_DEVICE_START ===
+const ZOE_DEV = (() => {
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isMac = !isIOS && (/Mac/.test(navigator.platform) || /Macintosh/.test(navigator.userAgent)) && location.protocol !== 'https:';
+  return { isIOS, isMac, label: isIOS ? '📱 iPhone' : (isMac ? '💻 Mac' : '🌐 Web') };
+})();
+
+function initDeviceMode() {
+  const badge = document.getElementById('dev_badge');
+  if (badge) badge.textContent = ZOE_DEV.label;
+}
+window.addEventListener('DOMContentLoaded', initDeviceMode);
+setTimeout(initDeviceMode, 50);
+
+async function doCap() {
+  const b = document.getElementById('bcap_btn');
+  if (b) b.textContent = '⏳ Capture...';
+  try {
+    const target = document.querySelector('.wrap') || document.body;
+    const rect = target.getBoundingClientRect();
+    const w = Math.ceil(rect.width || 952);
+    const h = Math.ceil(rect.height || 700);
+    const bg = getComputedStyle(document.body).backgroundColor || '#0b1120';
+
+    // Copie des styles de la page pour un rendu fidele dans le SVG
+    let styles = '';
+    document.querySelectorAll('style').forEach(s => { styles += s.outerHTML; });
+
+    const clone = target.cloneNode(true);
+    const svg = `<svg xmlns="http://w3.org" width="${w*2}" height="${h*2}" viewBox="0 0 ${w} ${h}">
+      <foreignObject width="100%" height="100%">
+        <div xmlns="http://w3.org" style="background:${bg};min-height:${h}px;padding:12px;box-sizing:border-box;">
+          ${styles}
+          ${clone.outerHTML}
+        </div>
+      </foreignObject>
+    </svg>`;
+
+    const img = new Image();
+    const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; });
+
+    const canvas = document.createElement('canvas');
+    canvas.width = w * 2;
+    canvas.height = h * 2;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0);
+
+    const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+    const fname = 'Capture_Carnet_Zoe_' + new Date().toISOString().slice(0,19).replace(/[:T]/g,'-') + '.png';
+    const file = new File([blob], fname, { type: 'image/png' });
+
+    let copied = false;
+    if (navigator.clipboard && window.ClipboardItem) {
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        copied = true;
+      } catch (_) {}
+    }
+
+    if (ZOE_DEV.isIOS && navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: 'Capture Carnet Zoé' });
+    } else if (!copied) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = fname;
+      a.click();
+    }
+
+    sv('tls');
+    lg.textContent = copied
+      ? "✅ Capture PNG haute définition copiée dans le presse-papiers (Cmd+V pour coller)."
+      : "✅ Capture PNG enregistrée (" + fname + ").";
+    if (b) { b.textContent = '✅ PNG prêt !'; setTimeout(() => b.textContent = '📸 Capture', 2500); }
+  } catch (e) {
+    sv('tls');
+    lg.textContent = ZOE_DEV.isIOS
+      ? "📱 CAPTURE IPHONE : appuyez sur Bouton latéral + Volume Haut."
+      : "💻 CAPTURE MAC : utilisez Cmd + Maj + 4 puis Espace.";
+    if (b) { b.textContent = '⚠️ Raccourci'; setTimeout(() => b.textContent = '📸 Capture', 2500); }
+  }
+}
+// === ZOE_AUTO_DEVICE_END ===
+
 </script>
 </body></html>
