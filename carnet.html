@@ -438,6 +438,42 @@ const BMAP={"Place de la Mairie, 26390 Hauterives": ["WC"], "45.255530, 5.026850
   setInterval(sortCalcSelects, 400);
 })();
 </script>
+
+<script id="zoe-badges-code-fix">
+(function(){
+  const COLORS = {
+    ABRP:"#1d4ed8", T2S:"#15803d", T2A:"#b45309", WC:"#0369a1",
+    COM:"#6d28d9", LOUNGE:"#0f766e", GRATUIT:"#047857", PMR:"#0284c7"
+  };
+  const PROC_LOUNGE = "🔑 PROCÉDURE ACCÈS LOUNGE PLUG INN FAST CHARGE :\n\n"
+    + "1. Ouvrir l’application Plug Inn (Renault) et sélectionner la station Plug Inn Fast Charge.\n"
+    + "2. Réserver le créneau de recharge (ou démarrer la session sur place).\n"
+    + "3. Aller dans « Mes réservations / Session en cours » dans l’app : le code personnel du digicode s’affiche automatiquement.\n"
+    + "4. Taper ce code sur le clavier à l’entrée du Lounge (valable pendant toute la durée de la réservation).";
+
+  function fixUI(){
+    document.querySelectorAll(".b-row").forEach(row => {
+      const txt = row.textContent.trim();
+      if(!txt) return;
+      const tokens = txt.match(/ABRP|T2S|T2A|LOUNGE|GRATUIT|PMR|WC|COM/g);
+      if(tokens && tokens.length > 0 && row.children.length !== tokens.length){
+        row.innerHTML = tokens.map(t =>
+          `<span class="b b-${t}" style="background:${COLORS[t]||'#334155'};color:#fff;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:800;margin-right:4px;display:inline-flex;align-items:center">${t}</span>`
+        ).join("");
+      }
+    });
+    document.querySelectorAll("button, a").forEach(el => {
+      if(el.textContent.includes("Code") && !el.dataset.loungeFixed){
+        el.dataset.loungeFixed = "1";
+        el.onclick = (e) => { e.preventDefault(); e.stopPropagation(); alert(PROC_LOUNGE); };
+      }
+    });
+  }
+  setInterval(fixUI, 250);
+  document.addEventListener("DOMContentLoaded", fixUI);
+})();
+</script>
+
 </body>
 
 
