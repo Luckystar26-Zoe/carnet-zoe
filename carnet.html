@@ -418,6 +418,22 @@ setInterval(function() {
   } catch(_) {}
 })();
 
+
+
+// === ZOE_STRICT_SANITARY_GUARD ===
+(function(){
+  try {
+    const zEl = document.getElementById('zdata');
+    if (!zEl) return;
+    const d = JSON.parse(zEl.textContent);
+    const ban = /(toilettes?\s*s[eè]ches?|wc\s*secs?|sans\s*eau|sciure|compost|toilettes?\s*turques?)/i;
+    if (Array.isArray(d.recap)) {
+      d.recap = d.recap.filter(r => !ban.test(JSON.stringify(r)));
+      zEl.textContent = JSON.stringify(d);
+    }
+  } catch(_) {}
+})();
+
 </script>
 
 </body>
