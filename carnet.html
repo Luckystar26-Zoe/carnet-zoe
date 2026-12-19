@@ -55,17 +55,26 @@ html.dark .opt{border-left:7px solid #fbbf24 !important}
 
 .zoe-mini-wrap{display:inline-flex;align-items:center;gap:4px;margin-left:6px;vertical-align:middle}.zoe-mini-tag{padding:2px 6px;border-radius:5px;font-size:10.5px;font-weight:700;background:rgba(148,163,184,.16);color:#cbd5e1;border:1px solid rgba(148,163,184,.38);letter-spacing:.3px}
 </style><style>body{background:#0b1120!important;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif!important}.card,.step,.box,header,nav{border-radius:12px!important;border-color:rgba(148,163,184,.18)!important}button,.pill,.tab-b{border-radius:10px!important;transition:all .15s ease!important}</style>
-<style id="final-clean-theme">
+<style id="zoe-final-clean">
   html:not(.dark),html:not(.dark) body,html:not(.dark) .w,html:not(.dark) .tlist{background:#eef2f6!important;color:#0f172a!important}
   html:not(.dark) header,html:not(.dark) .rw,html:not(.dark) .bx,html:not(.dark) table,html:not(.dark) .tbs{background:#f8fafc!important;color:#0f172a!important;border:1px solid #cbd5e1!important;border-left:6px solid #64748b!important;border-radius:12px!important;box-shadow:none!important}
   html:not(.dark) .abrp{border-left-color:#2563eb!important} html:not(.dark) .comm{border-left-color:#0284c7!important} html:not(.dark) .cible{border-left-color:#16a34a!important} html:not(.dark) .opt{border-left-color:#f59e0b!important}
   html:not(.dark) .km-box,html:not(.dark) .z,html:not(.dark) .pl,html:not(.dark) .bt,html:not(.dark) .tb{background:#eef2f6!important;color:#0f172a!important;border:1px solid #cbd5e1!important}
   html.dark header{background:#0f172a!important;border:1px solid rgba(148,163,184,.18)!important;border-radius:12px!important}
-  .z.tact,.pl.act,.tb.act{background:linear-gradient(135deg,#2563eb,#1d4ed8)!important;color:#fff!important;border-color:rgba(96,165,250,.5)!important}
+  html.dark .z,html.dark .pl,html.dark .bt,html.dark .tb{background:#131c31!important;color:#e2e8f0!important;border:1px solid rgba(148,163,184,.22)!important}
+  html.dark .z.blue-on,html:not(.dark) .z.blue-on,.pl.act,.tb.act{background:#2563eb!important;color:#ffffff!important;border-color:#60a5fa!important}
   .tbs{position:fixed!important;bottom:0!important;left:0!important;right:0!important;border-radius:0!important;border-left:none!important}
   body{padding-bottom:5.5rem!important}
   .pls .pl:nth-child(9){display:none!important}
 </style>
+<script id="zoe-theme-btn-fix">
+  document.addEventListener("DOMContentLoaded",()=>{
+    const zs=[...document.querySelectorAll(".hctl .z")].slice(0,3);
+    const sync=()=>{const m=localStorage.getItem("theme")||localStorage.getItem("zoe_theme")||"auto";zs.forEach((b,i)=>b.classList.toggle("blue-on",(i===0&&m==="auto")||(i===1&&m==="light")||(i===2&&m==="dark")));};
+    zs.forEach(b=>b.addEventListener("click",()=>setTimeout(sync,30)));
+    sync();
+  });
+</script>
 </head><body><div id="tst"></div><div class="w">
 <header><span>Renault Zoé ZE40</span><div class="hctl"><button class="z" id="th-auto" onclick="setTh('auto')">Auto (Jour/Nuit)</button><button class="z" id="th-light" onclick="setTh('light')">Clair</button><button class="z" id="th-dark" onclick="setTh('dark')">Sombre</button><span style="opacity:.4">|</span><button class="z" onclick="zm(-0.08)">A-</button><button class="z" onclick="zm(0)">100%</button><button class="z" onclick="zm(0.08)">A+</button></div></header>
 <nav class="tbs"><button class="tb act" onclick="go('t',this)">Trajets T1–8</button><button class="tb" onclick="go('p',this)">Récap 0–619km</button><button class="tb" onclick="go('w',this)">WC PMR 24/24</button><button class="tb" onclick="go('b',this)">Bornes 22kW</button><button class="tb" onclick="go('r',this)">Règles & Tarifs</button><button class="tb" id="b6" onclick="go('c',this)">⚡ Carte & Calc</button></nav>
