@@ -445,11 +445,23 @@ const BMAP={"Place de la Mairie, 26390 Hauterives": ["WC"], "45.255530, 5.026850
     ABRP:"#1d4ed8", T2S:"#15803d", T2A:"#b45309", WC:"#0369a1",
     COM:"#6d28d9", LOUNGE:"#0f766e", GRATUIT:"#047857", PMR:"#0284c7"
   };
-  const PROC_LOUNGE = "🔑 PROCÉDURE ACCÈS LOUNGE PLUG INN FAST CHARGE :\n\n"
-    + "1. Ouvrir l’application Plug Inn (Renault) et sélectionner la station Plug Inn Fast Charge.\n"
-    + "2. Réserver le créneau de recharge (ou démarrer la session sur place).\n"
-    + "3. Aller dans « Mes réservations / Session en cours » dans l’app : le code personnel du digicode s’affiche automatiquement.\n"
-    + "4. Taper ce code sur le clavier à l’entrée du Lounge (valable pendant toute la durée de la réservation).";
+  const PROC_LOUNGE = "🔑 PROCÉDURE LOUNGE PLUG INN FAST CHARGE (Borne 22 kW T2S sans écran) :
+
+"
+    + "1. Brancher le câble T2/T2 sur la Zoé (côté bleu ou noir) puis sur la borne en insistant pour bien l’enfoncer.
+"
+    + "2. Lancer la charge (badge de recharge, application ou CB).
+"
+    + "3. Appeler l’assistance 24/7 au 01 49 32 32 29 :
+"
+    + "   • Taper 1 (Français)
+"
+    + "   • Taper 2 au second menu (obtenir le code Lounge)
+"
+    + "4. Après vérification de la charge en cours, le conseiller donne le code à 4 chiffres pour le digicode de la porte.
+
+"
+    + "ℹ️ Note (véhicules CCS avec écran) : le code à 4 chiffres s’affiche directement sur l’écran de la borne dès le début de charge.";
 
   function fixUI(){
     document.querySelectorAll(".b-row").forEach(row => {
