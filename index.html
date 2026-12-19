@@ -227,6 +227,8 @@ async function zoeSaveAndSync(standalone = true) {
   const r2 = await (await fetch('/run', { method: 'POST', body: JSON.stringify({ a: 'repair', cmd: '' }) })).text();
   lg.textContent += "  --> " + r2.trim() + "\n\n⚡ 3/3 Purge caches PWA...";
   if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister()));
+  if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k)));
+  lg.textContent += "\n✅ Mise à jour, sauvegarde et sync terminées (" + new Date().toLocaleTimeString('fr-FR') + ")";
   if (standalone) bsa.classList.remove('active');
 }
 
