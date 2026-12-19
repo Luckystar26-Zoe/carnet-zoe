@@ -319,7 +319,7 @@ const BMAP={"Place de la Mairie, 26390 Hauterives": ["WC"], "45.255530, 5.026850
       document.body.appendChild(b);
       b.onclick=e=>{if(e.target===b||e.target.id==='zoe-lm-x')b.style.display='none';};
     }
-    document.getElementById('zoe-lm-t').textContent='📍 '+st+'\n\n1. Lancer la charge sur la borne (Chargemap Pass ou app Mobilize / Plug Inn).\n2. Relever le Borne 22 kW T2S sans écran : 1. Brancher câble T2/T2 (côté bleu/noir Zoé puis borne en insistant) • 2. Lancer charge (badge/appli/CB) • 3. Appeler assistance 24/7 au 01 49 32 32 29 (Touche 1 Français, puis Touche 2 code Lounge) pour obtenir le code à 4 chiffres après vérification de charge (affichage écran réservé aux bornes CCS).';
+    document.getElementById('zoe-lm-t').textContent='📍 '+st+'\n\n1. Lancer la charge sur la borne (Chargemap Pass ou app Mobilize / Plug Inn).\n2. Relever le Borne 22 kW T2S sans écran : 1. Brancher câble T2/T2 sur la Zoé puis dans la borne en insistant • 2. Lancer charge (badge/appli/CB) • 3. Appeler assistance 24/7 au 01 49 32 32 29 (Touche 1 Français, puis Touche 2 code Lounge) pour obtenir le code à 4 chiffres après vérification de charge (affichage écran réservé aux bornes CCS).';
     b.style.display='flex';
   }
   function run(){
@@ -443,7 +443,7 @@ const BMAP={"Place de la Mairie, 26390 Hauterives": ["WC"], "45.255530, 5.026850
 <div id="zoe-lounge-modal" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,.8);backdrop-filter:blur(6px);z-index:9999;align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this)this.style.display='none'">
   <div style="background:var(--card,#0f172a);color:var(--txt,#f8fafc);border:1px solid #38bdf8;border-radius:16px;padding:18px;max-width:500px;width:100%;box-shadow:0 20px 40px rgba(0,0,0,.5);font-size:14px;line-height:1.5">
     <div style="font-weight:900;font-size:16px;color:#38bdf8;margin-bottom:10px">🔑 Accès Lounge Plug Inn Fast Charge (22 kW T2S)</div>
-    <div style="margin-bottom:8px"><strong>1. Branchement :</strong> Brancher le câble <strong>T2/T2</strong> sur la Zoé (côté bleu ou noir) puis dans la borne en insistant pour bien l’enfoncer.</div>
+    <div style="margin-bottom:8px"><strong>1. Branchement :</strong> Brancher le câble <strong>T2/T2</strong> sur la Zoé puis dans la borne en insistant pour bien l’enfoncer.</div>
     <div style="margin-bottom:8px"><strong>2. Charge :</strong> Lancer la charge via badge de recharge, application ou CB.</div>
     <div style="margin-bottom:8px"><strong>3. Obtention du code (borne 22 kW sans écran) :</strong> Appeler l’assistance 24/7 au <strong>01 49 32 32 29</strong> → taper <strong>1</strong> (Français) → taper <strong>2</strong> au second menu. Après vérification de la charge en cours, le conseiller délivre le <strong>code à 4 chiffres</strong> du digicode.</div>
     <div style="background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);border-radius:10px;padding:8px 10px;font-size:12.5px;margin-bottom:14px">
