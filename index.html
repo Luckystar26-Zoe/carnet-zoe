@@ -56,7 +56,18 @@ body.solo .ft{display:block}
   .right iframe{width:100%!important;height:100%!important;border:none!important;border-radius:0!important;box-shadow:none!important;background:#0b1120!important}
   .hd-top,.st-box,.tabs{background:#131c31!important;border-color:rgba(148,163,184,.15)!important}
 </style>
-</head><body>
+<style id="seamless-pro">
+  body{display:flex!important;flex-direction:column!important;height:100vh!important;background:#0b1120!important}
+  #top-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:#0f172a;border-bottom:1px solid rgba(148,163,184,.14);flex-shrink:0;gap:10px}
+  #top-bar .ttl{font-weight:800;font-size:15px;color:#f8fafc;display:flex;align-items:center;gap:8px}
+  #top-bar .acts{display:flex;align-items:center;gap:6px}
+  #main-wrap{display:flex;flex:1;overflow:hidden}
+  .left{width:370px!important;flex-shrink:0!important;background:#0b1120!important;border-right:none!important;padding:12px!important;transition:width .2s ease,padding .2s ease}
+  body.hide-tools .left{width:0!important;padding:0!important;overflow:hidden!important}
+  .right{flex:1!important;background:#0b1120!important;padding:0!important}
+  .hd-top{display:none!important}
+</style>
+</head><body><div id="top-bar"><div class="ttl">⚡ Carnet & Trousse Zoé ZE40</div><div class="acts"><button class="hbtn" onclick="document.body.classList.toggle('hide-tools')">🛠️ Outils</button><button class="hbtn" onclick="cpLog()">📋 Copier</button><button class="hbtn" onclick="hardReloadAll()">🔄 Actualiser</button></div></div><div id="main-wrap">
 <button class="ft" onclick="document.body.classList.remove('solo')">🛠️ Outils</button>
 <div class="left">
   <div class="hdr"><div class="title"><img src="icon-192.png"><span>Trousse & Zoé ZE40</span></div>
@@ -142,4 +153,4 @@ async function capToClipboard(){
   const r=await fetch("http://localhost:8888/api/mac-cap?t="+Date.now());
   if(r.status===200){setSt("✅ Capture copiée !","Faites Cmd+V dans la discussion.",100);}else{setSt("ℹ️ Capture annulée","",0);}
 }</script>
-<script>function runLocalApi(ep){if(location.protocol==="https:"){new Image().src="http://localhost:8888"+ep+"?t="+Date.now();}else{fetch(ep+"?t="+Date.now());}}</script><script>async function runSmartAll(){setSt("⚡ Analyse & exécution auto...","MAJ → Sauvegarde → Sync → Cache",25,"#38bdf8");if(/iPhone|iPad|iPod/.test(navigator.userAgent)){await hardReloadAll();return;}await fetch("http://localhost:8888/api/smart-all?t="+Date.now());setTimeout(()=>hardReloadAll(),4500);}</script></body></html>
+<script>function runLocalApi(ep){if(location.protocol==="https:"){new Image().src="http://localhost:8888"+ep+"?t="+Date.now();}else{fetch(ep+"?t="+Date.now());}}</script><script>async function runSmartAll(){setSt("⚡ Analyse & exécution auto...","MAJ → Sauvegarde → Sync → Cache",25,"#38bdf8");if(/iPhone|iPad|iPod/.test(navigator.userAgent)){await hardReloadAll();return;}await fetch("http://localhost:8888/api/smart-all?t="+Date.now());setTimeout(()=>hardReloadAll(),4500);}</script></div></body></html>
