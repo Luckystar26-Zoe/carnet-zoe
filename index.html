@@ -29,10 +29,10 @@ body.solo{grid-template-columns:1fr}body.solo .left{display:none}
 body.solo .ft{display:block}
 .ibar{display:none}.mac-only{display:flex}}body.ios .mac-only{{display:none}}
 @media(max-width:880px){
-  .tabs{display:none!important}
+  .tabs{}
   body{grid-template-columns:1fr!important;padding-bottom:72px!important}
   .left,.right{height:calc(100dvh - 72px)!important;border-right:none!important}
-  body.vc .left{display:none!important}body.vc .right{display:flex!important}body:not(.vc) .right{display:none!important}
+  body.vc .left{}body.vc .right{display:flex!important}body:not(.vc) .right{}
   .ibar{position:fixed;bottom:0;left:0;right:0;height:72px;background:rgba(15,23,42,.98);border-top:1px solid #1e293b;display:grid!important;grid-template-columns:repeat(3,1fr);padding:6px 8px max(10px,env(safe-area-inset-bottom));z-index:99}
   .ib{background:none;border:none;border-radius:10px;color:#94a3b8;font-size:11.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
   .ib span:first-child{font-size:20px;line-height:1}.ib.active{color:#38bdf8;background:rgba(56,189,248,.14)}
@@ -60,7 +60,7 @@ body.solo .ft{display:block}
 <button class="ft" onclick="document.body.classList.remove('solo')">🛠️ Outils</button>
 <div class="left">
   <div class="hdr"><div class="title"><img src="icon-192.png"><span>Trousse & Zoé ZE40</span></div>
-  <div class="hbtns"><button class="hbtn" id="cpb" onclick="cpLog()">📋 Copier</button><button class="hbtn mac-only" onclick="document.body.classList.add('solo')">📖 Carnet</button><button class="hbtn" onclick="location.reload()">🔄</button></div></div>
+  <div class="hbtns"><button class="hbtn" id="cpb" onclick="cpLog()">📋 Copier</button><button class="hbtn mac-only" onclick="document.body.classList.add('solo')">📖 Carnet</button><button class="hbtn" onclick="hardReloadAll()">🔄 Actualiser</button></div></div>
   <div class="st-box"><div id="st">🟢 Prêt</div><div class="pwrap"><div id="pb"></div></div></div>
   <div class="tabs"><button class="tab active" onclick="tab('z',this)">🚗 Zoé ZE40</button><button class="tab" onclick="tab('m',this)">🧹 Mac</button><button class="tab" onclick="tab('s',this)">📦 Apps</button></div>
   <div id="tz" class="panel active"><div class="zgrid"><button class="btn ag" style="grid-column:span 2;min-height:86px;background:linear-gradient(135deg,#2563eb,#1d4ed8)!important" onclick="runSmartAll()"><div class="b-top" style="font-size:18px!important">⚡ Action Intelligente Tout-en-Un</div><div class="b-sub">Auto : MAJ (si copiée) → Sauvegarde → Réparer & Sync → Vider Cache</div></button><button class="btn ap" onclick="if(/iPhone|iPad|iPod/.test(navigator.userAgent)){location.href='shortcuts://run-shortcut?name=CaptureZoe'}else{runLocalApi('/api/mac-win-cap')}"><div class="b-top">📸 Capture -> Chat</div><div class="b-sub">Zone Mac / iPhone</div></button><button class="btn ab mac-only" onclick="runLocalApi('/api/term-to-chat')"><div class="b-top">📋 Term -> Chat</div><div class="b-sub">Copie & colle</div></button><button class="btn ao mac-only" style="grid-column:span 2" onclick="runLocalApi('/api/term-reset')"><div class="b-top">🛑 Reset Terminal (Neuf)</div><div class="b-sub">Force la fermeture et ouvre un Terminal vierge</div></button></div></div>
