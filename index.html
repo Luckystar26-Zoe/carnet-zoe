@@ -326,6 +326,7 @@ async function zoeSaveAndSync(standalone = true) {
         btn.style.display = isLocalSrv ? "" : "none";
       }
       // Masquer 'Trousse & Systeme' sur iPhone (inaccessible sans serveur Mac)
+      if (isIOS) { if (typeof sv === 'function') sv('car'); }
       if (isIOS && (txt.indexOf("Trousse") !== -1 || oc.indexOf("'tls'") !== -1)) {
         btn.style.display = "none";
       }
