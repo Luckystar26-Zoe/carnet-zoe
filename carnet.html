@@ -55,38 +55,7 @@ html.dark .opt{border-left:7px solid #fbbf24 !important}
 
 .zoe-mini-wrap{display:inline-flex;align-items:center;gap:4px;margin-left:6px;vertical-align:middle}.zoe-mini-tag{padding:2px 6px;border-radius:5px;font-size:10.5px;font-weight:700;background:rgba(148,163,184,.16);color:#cbd5e1;border:1px solid rgba(148,163,184,.38);letter-spacing:.3px}
 </style><style>body{background:#0b1120!important;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif!important}.card,.step,.box,header,nav{border-radius:12px!important;border-color:rgba(148,163,184,.18)!important}button,.pill,.tab-b{border-radius:10px!important;transition:all .15s ease!important}</style>
-<style id="hide-t9">.pls .pl:nth-child(9),.pls button[data-t="9"],.pls button[onclick*="9"]{display:none!important}</style>
-<style id="clean-carnet-uni">
-  html:not(.dark),html:not(.dark) body{background:#f1f5f9!important;color:#0f172a!important}
-  html:not(.dark) .rw,html:not(.dark) .tbs{background:#ffffff!important;border:1px solid #cbd5e1!important;border-left-width:5px!important;border-radius:12px!important}
-  html:not(.dark) .opt{background:#fffbeb!important;border-left-color:#d97706!important}
-  html:not(.dark) .cible{background:#f0fdf4!important;border-left-color:#16a34a!important}
-  html.dark,html.dark body{background:#0b1120!important;color:#f8fafc!important}
-  html.dark .rw{background:#0f172a!important;border:1px solid rgba(148,163,184,.18)!important;border-left-width:5px!important;border-radius:12px!important}
-  html.dark .opt{background:#1c1917!important;border-color:rgba(245,158,11,.35)!important;border-left-color:#f59e0b!important}
-  html.dark .cible{background:#06281e!important;border-color:rgba(16,185,129,.35)!important;border-left-color:#10b981!important}
-  html.dark .comm{background:#0c233a!important;border-color:rgba(56,189,248,.35)!important;border-left-color:#38bdf8!important}
-  
-  
-  .z.tact,.pl.act,.tb.act{background:linear-gradient(135deg,#2563eb,#1d4ed8)!important;color:#fff!important;border-color:rgba(96,165,250,.5)!important}
-</style>
-<style id="fix-hd-theme">
-  html.dark header{background:#0f172a!important;border:1px solid rgba(148,163,184,.18)!important;border-radius:12px!important}
-  html:not(.dark) header{background:#ffffff!important;color:#0f172a!important;border:1px solid #cbd5e1!important;border-radius:12px!important}
-  html:not(.dark) .z{background:#f1f5f9!important;color:#0f172a!important;border:1px solid #cbd5e1!important}
-  html.dark .z.tact,html:not(.dark) .z.tact{background:linear-gradient(135deg,#2563eb,#1d4ed8)!important;color:#fff!important;border-color:rgba(96,165,250,.5)!important}
-  .hctl>*:last-child{display:none!important}
-</style>
-<style id="norm-cols-white">
-  .w{max-width:980px!important;margin:0 auto!important;padding:8px 14px!important}
-  header,.pls,.sb,.tlist,.bx,table{width:100%!important;max-width:952px!important;margin-left:auto!important;margin-right:auto!important}
-  html:not(.dark),html:not(.dark) body{background:#f8fafc!important;color:#0f172a!important}
-  html:not(.dark) header,html:not(.dark) .rw,html:not(.dark) .bx,html:not(.dark) table,html:not(.dark) .tbs,html:not(.dark) .sb{background:#ffffff!important;color:#0f172a!important;border:1px solid #cbd5e1!important;box-shadow:none!important}
-  
-  html:not(.dark) .bt{background:#f1f5f9!important;color:#0f172a!important;border:1px solid #cbd5e1!important}
-  html:not(.dark) .km-box{background:#f1f5f9!important;color:#0f172a!important;border:1px solid #cbd5e1!important}
-  html:not(.dark) .km-num{color:#1d4ed8!important} html:not(.dark) .km-del{color:#b45309!important}
-</style>
+<style id="day-like-night">html:not(.dark),html:not(.dark) body,html:not(.dark) .w,html:not(.dark) .tlist{background:#f8fafc!important;color:#0f172a!important}html:not(.dark) header,html:not(.dark) .rw,html:not(.dark) .bx,html:not(.dark) table,html:not(.dark) .tbs{background:#ffffff!important;color:#0f172a!important;border:1px solid #e2e8f0!important;border-left-width:4px!important;border-radius:12px!important;box-shadow:none!important}html:not(.dark) .km-box{background:#f8fafc!important;color:#0f172a!important;border:1px solid #e2e8f0!important}html:not(.dark) .z,html:not(.dark) .pl,html:not(.dark) .bt,html:not(.dark) .tb{background:#f1f5f9!important;color:#0f172a!important;border:1px solid #e2e8f0!important}html:not(.dark) .z.tact,html:not(.dark) .pl.act,html:not(.dark) .tb.act{background:#2563eb!important;color:#fff!important}</style>
 </head><body><div id="tst"></div><div class="w">
 <header><span>Renault Zoé ZE40</span><div class="hctl"><button class="z" id="th-auto" onclick="setTh('auto')">Auto (Jour/Nuit)</button><button class="z" id="th-light" onclick="setTh('light')">Clair</button><button class="z" id="th-dark" onclick="setTh('dark')">Sombre</button><span style="opacity:.4">|</span><button class="z" onclick="zm(-0.08)">A-</button><button class="z" onclick="zm(0)">100%</button><button class="z" onclick="zm(0.08)">A+</button><button class="bt" style="background:rgba(255,255,255,.15);margin-left:4px" title="Actualiser" onclick="location.href=location.pathname+'?v='+Date.now()">🔄</button></div></header>
 <nav class="tbs"><button class="tb act" onclick="go('t',this)">Trajets T1–8</button><button class="tb" onclick="go('p',this)">Récap 0–619km</button><button class="tb" onclick="go('w',this)">WC PMR 24/24</button><button class="tb" onclick="go('b',this)">Bornes 22kW</button><button class="tb" onclick="go('r',this)">Règles & Tarifs</button><button class="tb" id="b6" onclick="go('c',this)">⚡ Carte & Calc</button></nav>
