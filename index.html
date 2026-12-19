@@ -80,6 +80,8 @@ window.sa = async function(){
 
 
 
+
+
 // === ZOE_AUTO_DEVICE_START ===
 const ZOE_DEV = (() => {
   const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -104,21 +106,20 @@ async function doCap() {
     const h = Math.ceil(rect.height || 700);
     const bg = getComputedStyle(document.body).backgroundColor || '#0b1120';
 
-    // Copie des styles de la page pour un rendu fidele dans le SVG
     let styles = '';
     document.querySelectorAll('style').forEach(s => { styles += s.outerHTML; });
 
     const clone = target.cloneNode(true);
+    clone.setAttribute('xmlns', 'http://w3.org');
+    const xhtml = new XMLSerializer().serializeToString(clone);
     const svg = `<svg xmlns="http://w3.org" width="${w*2}" height="${h*2}" viewBox="0 0 ${w} ${h}">
       <foreignObject width="100%" height="100%">
-        <div xmlns="http://w3.org" style="background:${bg};min-height:${h}px;padding:12px;box-sizing:border-box;">
+        <div xmlns="http://w3.org" style="background:${bg};min-height:${h}px;padding:12px;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:#f8fafc;">
           ${styles}
-          ${clone.outerHTML}
+          ${xhtml}
         </div>
       </foreignObject>
     </svg>`;
-
-    const img = new Image();
     const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; });
 
@@ -154,7 +155,7 @@ async function doCap() {
     sv('tls');
     lg.textContent = copied
       ? "✅ Capture PNG haute définition copiée dans le presse-papiers (Cmd+V pour coller)."
-      : "✅ Capture PNG enregistrée (" + fname + ").";
+      : "✅ Capture PNG téléchargée (" + fname + ").";
     if (b) { b.textContent = '✅ PNG prêt !'; setTimeout(() => b.textContent = '📸 Capture', 2500); }
   } catch (e) {
     sv('tls');
