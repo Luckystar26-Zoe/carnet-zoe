@@ -196,12 +196,7 @@ async function doCap() {
     if (navigator.clipboard && window.ClipboardItem) {
       try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); copied = true; } catch (_) {}
     }
-    if (!copied) {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = fname;
-      a.click();
-    }
+    
     sv('tls');
     lg.textContent = copied
       ? "✅ Capture PNG copiée dans le presse-papiers (Cmd+V pour coller)."
