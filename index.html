@@ -49,26 +49,31 @@ body.solo .ft{display:block}
       .hbtn{border-radius:8px!important;padding:6px 10px!important;font-weight:600!important;background:#1e293b!important;border:1px solid rgba(148,163,184,.2)!important}
       #lg,pre{border-radius:12px!important;border:1px solid rgba(148,163,184,.18)!important;background:#060a14!important;padding:10px!important;font-size:12px!important}
     </style>
-<style id="unified-app">
-  html,body{margin:0!important;padding:0!important;background:#0b1120!important;overflow:hidden!important}
-  .left{background:#0f172a!important;border-right:1px solid rgba(148,163,184,.15)!important;padding:12px!important;box-shadow:none!important}
-  .right{background:#0b1120!important;padding:0!important;margin:0!important;border:none!important}
-  .right iframe{width:100%!important;height:100%!important;border:none!important;border-radius:0!important;box-shadow:none!important;background:#0b1120!important}
-  .hd-top,.st-box,.tabs{background:#131c31!important;border-color:rgba(148,163,184,.15)!important}
-</style>
-<style id="seamless-pro">
-  body{display:flex!important;flex-direction:column!important;height:100vh!important;background:#0b1120!important}
-  #top-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:#0f172a;border-bottom:1px solid rgba(148,163,184,.14);flex-shrink:0;gap:10px}
-  #top-bar .ttl{font-weight:800;font-size:15px;color:#f8fafc;display:flex;align-items:center;gap:8px}
-  #top-bar .acts{display:flex;align-items:center;gap:6px}
-  #main-wrap{display:flex;flex:1;overflow:hidden}
-  .left{width:370px!important;flex-shrink:0!important;background:#0b1120!important;border-right:none!important;padding:12px!important;transition:width .2s ease,padding .2s ease}
-  body.hide-tools .left{width:0!important;padding:0!important;overflow:hidden!important}
-  .right{flex:1!important;background:#0b1120!important;padding:0!important}
-  .hd-top{display:none!important}
-</style>
-<style id="kill-vestiges">.left>div:first-child{display:none!important}.left{padding-top:12px!important;background:#0b1120!important}.st-box{margin-top:0!important;margin-bottom:10px!important}</style>
-</head><body><div id="top-bar"><div class="ttl">⚡ Carnet & Trousse Zoé ZE40</div><div class="acts"><button class="hbtn" onclick="document.body.classList.toggle('hide-tools')">🛠️ Outils</button><button class="hbtn" onclick="cpLog()">📋 Copier</button><button class="hbtn" onclick="hardReloadAll()">🔄 Actualiser</button></div></div><div id="main-wrap">
+<style id="clean-tabs-app">
+      *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif!important}
+      html,body{margin:0;padding:0;height:100vh;background:#0b1120!important;color:#f8fafc!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+      #nav-uni{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#0f172a;border-bottom:1px solid rgba(148,163,184,.16);gap:12px;flex-shrink:0}
+      .nav-grp{display:flex;align-items:center;gap:6px;background:#131c31;padding:4px;border-radius:12px;border:1px solid rgba(148,163,184,.16)}
+      .ntab,.ubtn{height:38px;padding:0 14px;border-radius:9px;border:1px solid transparent;background:transparent;color:#94a3b8;font-size:13.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .15s}
+      .ntab.act{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;box-shadow:0 2px 8px rgba(37,99,235,.35)}
+      .ubtn{background:#131c31;color:#e2e8f0;border-color:rgba(148,163,184,.2)}.ubtn:hover{background:#1e293b;border-color:rgba(56,189,248,.5)}
+      .left,.right{width:100%!important;height:calc(100vh - 59px)!important;border:none!important;background:#0b1120!important;padding:0!important;overflow-y:auto!important}
+      .left{max-width:760px!important;margin:0 auto!important;padding:18px 16px!important}
+      .left>div:first-child,.hd-top{display:none!important}
+      body.view-carnet .left{display:none!important} body.view-tools .right{display:none!important}
+      .zgrid .btn{min-height:64px!important;border-radius:12px!important;background:#131c31!important;border:1px solid rgba(148,163,184,.2)!important;box-shadow:none!important}
+      .zgrid .btn:first-child{background:linear-gradient(135deg,#2563eb,#1d4ed8)!important;border:none!important}
+    </style>
+</head><body class="view-carnet"><div id="nav-uni">
+      <div class="nav-grp">
+        <button id="b-carnet" class="ntab act" onclick="setView('carnet')">🗺️ Carnet de Route</button>
+        <button id="b-tools" class="ntab" onclick="setView('tools')">🛠️ Trousse & Système</button>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="ubtn" onclick="cpLog()">📋 Copier</button>
+        <button class="ubtn" onclick="hardReloadAll()">🔄 Actualiser</button>
+      </div>
+    </div><script>function setView(v){document.body.className='view-'+v;document.getElementById('b-carnet').classList.toggle('act',v==='carnet');document.getElementById('b-tools').classList.toggle('act',v==='tools');}</script>
 <button class="ft" onclick="document.body.classList.remove('solo')">🛠️ Outils</button>
 <div class="left">
   <div class="hdr"><div class="title"><img src="icon-192.png"><span>Trousse & Zoé ZE40</span></div>
@@ -154,4 +159,4 @@ async function capToClipboard(){
   const r=await fetch("http://localhost:8888/api/mac-cap?t="+Date.now());
   if(r.status===200){setSt("✅ Capture copiée !","Faites Cmd+V dans la discussion.",100);}else{setSt("ℹ️ Capture annulée","",0);}
 }</script>
-<script>function runLocalApi(ep){if(location.protocol==="https:"){new Image().src="http://localhost:8888"+ep+"?t="+Date.now();}else{fetch(ep+"?t="+Date.now());}}</script><script>async function runSmartAll(){setSt("⚡ Analyse & exécution auto...","MAJ → Sauvegarde → Sync → Cache",25,"#38bdf8");if(/iPhone|iPad|iPod/.test(navigator.userAgent)){await hardReloadAll();return;}await fetch("http://localhost:8888/api/smart-all?t="+Date.now());setTimeout(()=>hardReloadAll(),4500);}</script></div></body></html>
+<script>function runLocalApi(ep){if(location.protocol==="https:"){new Image().src="http://localhost:8888"+ep+"?t="+Date.now();}else{fetch(ep+"?t="+Date.now());}}</script><script>async function runSmartAll(){setSt("⚡ Analyse & exécution auto...","MAJ → Sauvegarde → Sync → Cache",25,"#38bdf8");if(/iPhone|iPad|iPod/.test(navigator.userAgent)){await hardReloadAll();return;}await fetch("http://localhost:8888/api/smart-all?t="+Date.now());setTimeout(()=>hardReloadAll(),4500);}</script></body></html>
