@@ -72,6 +72,7 @@ body.solo .ft{display:block}
       <div style="display:flex;gap:8px">
         <button class="ubtn" onclick="if(/iPhone|iPad|iPod/.test(navigator.userAgent)){location.href='shortcuts://run-shortcut?name=CaptureZoe'}else{runLocalApi('/api/mac-win-cap')}">📸 Capture</button>
         <button class="ubtn" style="background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border-color:rgba(96,165,250,.5)" onclick="runSmartAll()">⚡ Tout-en-Un</button>
+        <button class="ubtn" onclick="const u=prompt('Collez le lien de mise à jour :');if(u){setView('tools');fetch(u.trim()).then(()=>setTimeout(()=>hardReloadAll(),3500))}">🔗 Lien MAJ</button>
         <button class="ubtn" onclick="cpLog()">📋 Copier</button>
         <button class="ubtn" onclick="hardReloadAll()">🔄 Actualiser</button>
       </div>
