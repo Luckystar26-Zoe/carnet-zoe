@@ -161,4 +161,20 @@ const _oldCp=window.cpLog;
 window.cpLog=function(){if(_oldCp)_oldCp();const lg=document.getElementById("lg");_lastCopied=lg?lg.innerText:"";const b=document.querySelector("button[onclick='cpLog()']");if(b){b.textContent="✅ Copié";b.style.background="#064e3b";b.style.borderColor="#10b981";b.style.color="#d1fae5";}};
 setInterval(()=>{const b=document.querySelector("button[onclick='cpLog()']"),lg=document.getElementById("lg");if(b&&lg&&_lastCopied&&lg.innerText!==_lastCopied){b.textContent="📋 Copier";b.style.background="";b.style.borderColor="";b.style.color="";_lastCopied="";}},800);
 </script>
+<script>
+const _oldSmart = window.runSmartAll;
+window.runSmartAll = async function(){
+  try {
+    const t = (await navigator.clipboard.readText()).trim();
+    if(t.startsWith("http://localhost:8888/apply?b64=")){
+      setView('tools');
+      setSt("🔗 Application de la mise à jour...","",40,"#38bdf8");
+      await fetch(t);
+      setTimeout(()=>hardReloadAll(), 3500);
+      return;
+    }
+  } catch(e){}
+  if(_oldSmart) _oldSmart();
+};
+</script>
 </body></html>
