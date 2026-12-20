@@ -299,3 +299,20 @@
   window.uCalc = function() { if (prevU2) prevU2(); drawRoad(); };
   window.addEventListener('load', () => setTimeout(drawRoad, 300));
 })();
+
+/* ZOE_PDF_EXPORT */
+(function(){
+  const st = document.createElement('style');
+  st.textContent = '@media print{body,html,.card{background:#fff!important;color:#000!important;box-shadow:none!important}nav,button,select,input,#zmap-wrap,#z-sort-bar{display:none!important}#v-calc,#v-trips{display:block!important}}';
+  document.head.appendChild(st);
+  window.zExportPDF = function(title) {
+    const old = document.title; document.title = (title || 'Feuille_Route_Zoe_ZE40').replace(/[^a-z0-9_-]+/gi, '_');
+    window.print(); setTimeout(() => { document.title = old; }, 800);
+  };
+  setInterval(() => {
+    const sim = document.getElementById('trip-sim-out');
+    if (sim && !document.getElementById('z-btn-pdf')) {
+      sim.insertAdjacentHTML('afterbegin', '<button id="z-btn-pdf" onclick="zExportPDF(\'Simulation_Zoe_ZE40\')" style="margin-bottom:8px;padding:7px 12px;background:#2563eb;color:#fff;border:0;border-radius:8px;font-weight:700">📄 Export PDF Feuille de route</button>');
+    }
+  }, 500);
+})();
