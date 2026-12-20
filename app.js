@@ -25,7 +25,18 @@
     localStorage.setItem('zoe_theme', m);
     const h = new Date().getHours();
     const isNight = (h >= 19 || h < 7) || window.matchMedia('(prefers-color-scheme: dark)').matches;
-    document.documentElement.className = (m === 'dark' || (m === 'auto' && isNight)) ? 'dark' : '';
+    const useDark = (m === 'dark' || (m === 'auto' && isNight));
+    document.documentElement.classList.toggle('dark', useDark);
+    document.documentElement.style.colorScheme = useDark ? 'dark' : 'light';
+    if (!useDark) {
+      document.documentElement.style.setProperty('--bg', '#f8fafc');
+      document.documentElement.style.setProperty('--card', '#ffffff');
+      document.documentElement.style.setProperty('--txt', '#0f172a');
+      document.documentElement.style.setProperty('--sub', '#475569');
+      document.documentElement.style.setProperty('--bdr', '#cbd5e1');
+    } else {
+      ['--bg','--card','--txt','--sub','--bdr'].forEach(v => document.documentElement.style.removeProperty(v));
+    }
     document.querySelectorAll('header button').forEach(btn => {
       const k = btn.textContent.trim().toLowerCase();
       btn.classList.toggle('act', (k==='auto'&&m==='auto')||(k==='clair'&&m==='light')||(k==='sombre'&&m==='dark'));
