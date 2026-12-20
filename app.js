@@ -619,3 +619,69 @@
   document.getElementById('min-arr').oninput = () => window.uCalc();
   document.getElementById('btn-copy-rt').onclick = async () => { await navigator.clipboard?.writeText((document.getElementById('cres')?.innerText||'')+'\n'+(simOut.innerText||'')); document.getElementById('btn-copy-rt').textContent='✅ Copié'; setTimeout(()=>document.getElementById('btn-copy-rt').textContent='📋 Copier',1500); };
 })();
+
+
+// === CALC PRO B v-1797732274 ===
+(function(){
+  const zmap = document.getElementById('zmap'), simOut = document.getElementById('trip-sim-out');
+  if (!zmap) return;
+  ['zmap-tools','map-leg'].forEach(id => document.getElementById(id)?.remove());
+  const tools = document.createElement('div'); tools.id = 'zmap-tools'; tools.style.cssText = 'display:flex;gap:6px;justify-content:space-between;align-items:center;margin-top:6px;';
+  tools.innerHTML = '<div><button type="button" id="zm-in">➕ Zoom</button> <button type="button" id="zm-out">➖</button> <button type="button" id="zm-rst">🎯 Centrer</button></div><span id="zm-tip" style="font-size:11.5px;color:var(--acc);font-weight:600">Touchez un point sur la carte</span>';
+  zmap.after(tools);
+  const leg = document.createElement('div'); leg.id = 'map-leg'; leg.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--sub);margin-top:6px;';
+  leg.innerHTML = '<span>🟢 Départ</span><span>🔵 AC 22kW</span><span>🩵 WC PMR</span><span>🔴 Arrivée</span>';
+  tools.after(leg);
+
+  let sc = 1, px = 0, py = 0, drag = false, sx = 0, sy = 0;
+  const trG = () => { const g = document.getElementById('zmap-g'); if (g) g.setAttribute('transform', `translate(${px},${py}) scale(${sc})`); };
+  document.getElementById('zm-in').onclick = () => { sc = Math.min(4, sc * 1.35); trG(); };
+  document.getElementById('zm-out').onclick = () => { sc = Math.max(1, sc / 1.35); if (sc===1){px=0;py=0;} trG(); };
+  document.getElementById('zm-rst').onclick = () => { sc = 1; px = 0; py = 0; trG(); };
+  zmap.onpointerdown = e => { if (e.target.tagName !== 'CIRCLE') { drag = true; sx = e.clientX - px; sy = e.clientY - py; } };
+  window.addEventListener('pointermove', e => { if (drag) { px = e.clientX - sx; py = e.clientY - sy; trG(); } });
+  window.addEventListener('pointerup', () => drag = false);
+
+  const gps = s => { const m = String(s||'').match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/); return m ? [+m[1],+m[2]] : null; };
+  const hav = (a,b) => { const R=6371,d1=(b[0]-a[0])*Math.PI/180,d2=(b[1]-a[1])*Math.PI/180,x=Math.sin(d1/2)**2+Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(d2/2)**2;return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x)); };
+  const pts = (D.recap||[]).filter(x=>Array.isArray(x)&&x.length>=6&&gps(x[5]));
+
+  window.uCalc = function() {
+    const sa = document.getElementById('sa'), sb = document.getElementById('sb');
+    const a = pts[sa?.value||0], b = pts[sb?.value||0]; if (!a || !b) return;
+    const pA = gps(a[5]), pB = gps(b[5]), isAR = !!document.getElementById('chk-ar')?.checked;
+    const minArr = +(document.getElementById('min-arr')?.value || 20), soc = +(document.getElementById('p-soc')?.value || 90);
+    const wh = +(document.getElementById('p-wh')?.value || 187), tar = +(document.getElementById('p-tar')?.value || 0.316);
+    const d1 = Math.round(hav(pA,pB)*1.22), dist = isAR ? d1 * 2 : d1;
+    const kwh = +(dist * wh / 1000).toFixed(1), arr = soc - Math.round(kwh / 33.2 * 100);
+    document.getElementById('cres').innerHTML = `${isAR?'Aller–Retour':'Aller'} : <b>${dist} km</b> • Arrivée sans appoint : <b style="color:${arr<minArr?'var(--err)':'var(--ok)'}">${arr} %</b><br><small style="color:var(--sub)">Énergie : ${kwh} kWh • Charge AC 22kW : ~${Math.round(kwh/19.5*60)} min • Coût : <b>${(kwh*tar).toFixed(2)} €</b></small>`;
+
+    const dir = hav(pA,pB), st = pts.map(r=>({r,pt:gps(r[5]),d1:hav(pA,gps(r[5])),d2:hav(gps(r[5]),pB)})).filter(x=>x.d1>3&&x.d2>3&&x.d1+x.d2<=dir*1.16).sort((x,y)=>x.d1-y.d1);
+    const all = [{pt:pA,t:a[4].split('—')[0].trim(),full:a[0]+' — '+a[4],c:'#10b981'},...st.map(s=>({pt:s.pt,t:s.r[0],full:s.r[0]+' — '+s.r[4],c:(s.r[2]||[]).includes('WC')?'#06b6d4':'#2563eb'})),{pt:pB,t:b[4].split('—')[0].trim(),full:b[0]+' — '+b[4],c:'#ef4444'}];
+    const lats=all.map(x=>x.pt[0]),lons=all.map(x=>x.pt[1]),minLat=Math.min(...lats)-.08,maxLat=Math.max(...lats)+.08,minLon=Math.min(...lons)-.12,maxLon=Math.max(...lons)+.12;
+    const pr=p=>[45+(p[1]-minLon)/(maxLon-minLon||1)*510,205-(p[0]-minLat)/(maxLat-minLat||1)*170], xy=all.map(x=>({...x,p:pr(x.pt)}));
+    zmap.innerHTML = `<g id="zmap-g" transform="translate(${px},${py}) scale(${sc})"><polyline points="${xy.map(x=>x.p.join(',')).join(' ')}" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round"/>` +
+      xy.map((x,i)=>`<circle data-full="${x.full.replace(/"/g,'&quot;')}" cx="${x.p[0]}" cy="${x.p[1]}" r="${i===0||i===xy.length-1?7.5:5.5}" fill="${x.c}" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/>` +
+      (i===0||i===xy.length-1||xy.length<=8?`<text x="${x.p[0]}" y="${x.p[1]+(i%2===0?-10:16)}" font-size="10" font-weight="600" text-anchor="middle" fill="currentColor">${x.t.slice(0,22)}</text>`:'')).join('') + `</g>`;
+    zmap.querySelectorAll('circle').forEach(c => c.onclick = () => { document.getElementById('zm-tip').textContent = c.dataset.full; });
+
+    const trIdx = document.getElementById('sel-trip')?.value;
+    if (simOut && trIdx !== '' && D.trips[+trIdx]) {
+      const tr = D.trips[+trIdx], k = Object.keys(tr).find(x=>Array.isArray(tr[x])), raw = k ? tr[k] : [];
+      const steps = raw.map(s=>Array.isArray(s)?{km:parseInt(s[0])||0,n:s[4]||'',bg:s[2]||[]}:{km:parseInt(s.k||s.km||0)||0,n:s.n||s.name||'',bg:s.bg||[]});
+      if (steps.length >= 2) {
+        const maxK = steps[steps.length-1].km; let seq = [...steps];
+        if (isAR) seq = seq.concat([...steps].reverse().slice(1).map(s=>({km:maxK+(maxK-s.km),n:s.n+' (Retour)',bg:s.bg})));
+        let cSoc = soc, pK = 0;
+        simOut.innerHTML = `<div style="font-weight:700;margin-bottom:4px">Feuille de route (${isAR?'Aller–Retour':'Aller'})</div>` + seq.map((st,idx)=>{
+          const dk = Math.max(0, st.km - pK); pK = st.km; cSoc -= Math.round((dk*wh/1000)/33.2*100);
+          let act = st.bg.includes('WC') ? '♿ WC 24/24' : 'Passage';
+          if (idx===seq.length-1) act = cSoc>=minArr ? `🏁 OK (≥${minArr}%)` : `⚠️ < ${minArr}%`;
+          else if (st.bg.includes('T2S') && cSoc<55) { act = `⚡ ${cSoc}%→90% (~${Math.round(((90-cSoc)/100*33.2)/19.5*60)}m)`; cSoc = 90; }
+          return `<div class="row" style="font-size:12px"><div><b>${st.km} km</b> (+${dk}) — ${st.n}</div><div style="white-space:nowrap"><b>${cSoc}%</b> • ${act}</div></div>`;
+        }).join('');
+      }
+    } else if (simOut) { simOut.innerHTML = ''; }
+  };
+  window.uCalc();
+})();
