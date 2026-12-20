@@ -211,7 +211,7 @@ function rCalc(el){
     + '</div>'
     + '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button class="bt bad" onclick="setW(140)">Été 140</button><button class="bt bgp" onclick="setW(155)">Mi-saison 155</button><button class="bt bnm" onclick="setW(187)">Hiver 187</button><label class="bt bgp" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input id="car" type="checkbox" onchange="syncCalc()"> 🔁 Aller-Retour (×2)</label><a id="cabrp" class="bt bab" target="_blank" rel="noopener">🧭 Ouvrir dans ABRP</a></div>'
     + '<div id="cr" style="margin-top:10px;padding:10px;border-radius:8px;background:rgba(37,99,235,.15);font-weight:700;line-height:1.45"></div></div>'
-    + '<div class="bx"><b>🗺️ NAVIGATION CARPLAY (GPS VERROUILLÉ)</b><div id="zoe_carplay_panel" style="display:flex;flex-direction:column;gap:10px;padding:12px;background:#0f172a;border:1px solid #1e293b;border-radius:10px;"><div style="font-size:13px;color:#94a3b8;">Navigation CarPlay verrouillée sur vos coordonnées GPS exactes (6 décimales • 0 péage • aucune adresse modifiée en route) :</div><div style="display:flex;gap:10px;flex-wrap:wrap;"><button type="button" class="btn" style="flex:1;min-width:160px;background:#2563eb;color:#fff;font-weight:700;padding:10px;" onclick="zoeNavCarPlay(1)">⚡ Ouvrir dans ABRP (CarPlay)</button><button type="button" class="btn" style="flex:1;min-width:160px;background:#1e293b;color:#f8fafc;border:1px solid #334155;font-weight:600;padding:10px;" onclick="zoeNavCarPlay(2)">🍎 Secours Apple Plans</button></div></div></div></div>';
+    + '<div class="bx"><b>🗺️ CARTE DE L'ITINÉRAIRE & ÉTAPES</b><div id="zoe_route_map" style="width:100%;height:280px;border-radius:8px;overflow:hidden;border:1px solid rgba(148,163,184,0.25);"></div></div></div></div>';
   const arrSel = document.getElementById('carr');
   for(let i=0;i<arrSel.options.length;i++){ if(arrSel.options[i].text.indexOf('Montagnat')!==-1){ arrSel.selectedIndex=i; break; } }
   const st=localStorage.getItem("zoe_abrp_tok"),sk=localStorage.getItem("zoe_abrp_key");if(sk)document.getElementById("abkey").value=sk;if(st){document.getElementById("abtok").value=st;if(sk)fetchAbrpSoc();}restoreVault();
@@ -559,10 +559,13 @@ window.zoeNavCarPlay = function(mode) {
   function updateRouteMap() {
     var el = document.getElementById("zoe_route_map");
     if (!el || typeof L === "undefined") return;
-    var sels = document.querySelectorAll("#p-calc select, #calc select, select");
+    var sels = Array.from(document.querySelectorAll("#p-calc select, #calc select, select")).filter(function(s) {
+      var o = s.options[s.selectedIndex];
+      return o && parseGps((o.dataset && o.dataset.gps) || o.value);
+    });
     if (sels.length < 2) return;
     var optA = sels[0].options[sels[0].selectedIndex];
-    var optB = sels[1].options[sels[1].selectedIndex];
+    var optB = sels[sels.length - 1].options[sels[sels.length - 1].selectedIndex];
     var pA = parseGps((optA && optA.dataset && optA.dataset.gps) || (optA && optA.value));
     var pB = parseGps((optB && optB.dataset && optB.dataset.gps) || (optB && optB.value));
     if (!pA || !pB) return;
