@@ -381,3 +381,10 @@
     if (sec && !sec.classList.contains('hide') && td && (!td.innerHTML.trim() || td.innerHTML.includes('NaN'))) refreshMap();
   }, 500);
 })();
+
+/* ZOE_OSM_TRANSPARENT */
+(function(){
+  const s = document.createElement('style');
+  s.textContent = '#zmap{background:transparent!important;position:relative;z-index:2}#zmap-tiles{z-index:1!important}#zmap-wrap{background:#e2e8f0!important}';
+  document.head.appendChild(s);
+})();
