@@ -27,7 +27,9 @@ header{padding:10px 14px;margin-bottom:10px;display:flex;justify-content:space-b
 .it-tag{background:var(--pill);border:1px solid rgba(56,189,248,.45);font-size:12px;font-weight:700;padding:3px 10px;border-radius:8px}.bx{padding:12px;margin-bottom:10px;border-left:4px solid var(--blue)}table{width:100%;border-collapse:collapse;margin-bottom:12px}td,th{border:1px solid var(--bdr);padding:8px}
 .tbs{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--bdr);display:flex;gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:99}.tb{flex:1}
 .b-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.b{display:inline-flex;align-items:center;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:800;letter-spacing:.3px}.b-LOUNGE{background:#0f766e;color:#fff}.rw > div:last-child{display:flex;flex-direction:column;gap:4px;width:100%}.rw .act{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.rw .act button,.rw .act a{background:var(--pill)!important;color:var(--txt)!important;border:1px solid var(--bdr)!important}.rw .act button:hover,.rw .act a:hover{border-color:var(--blue-bdr)!important}
-</style><script>setInterval(()=>document.querySelectorAll('.z,.pl,.tb').forEach(b=>b.classList.toggle('is-on',b.classList.contains('act')||b.classList.contains('tact')||b.classList.contains('active'))),120);</script></head><body><div id="tst"></div><div class="w">
+</style><script>setInterval(()=>document.querySelectorAll('.z,.pl,.tb').forEach(b=>b.classList.toggle('is-on',b.classList.contains('act')||b.classList.contains('tact')||b.classList.contains('active'))),120);</script><link rel="stylesheet" href="https://cloudflare.com" />
+<script src="https://cloudflare.com"></script>
+</head><body><div id="tst"></div><div class="w">
 <header><span>Renault Zoé ZE40</span><div class="hctl"><button class="z" id="th-auto" onclick="setTh('auto')">Auto (Jour/Nuit)</button><button class="z" id="th-light" onclick="setTh('light')">Clair</button><button class="z" id="th-dark" onclick="setTh('dark')">Sombre</button><span style="opacity:.4">|</span><button class="z" onclick="zm(-0.08)">A-</button><button class="z" onclick="zm(0)">100%</button><button class="z" onclick="zm(0.08)">A+</button></div></header>
 <nav class="tbs"><button class="tb act" onclick="go('t',this)">Trajets T1–9</button><button class="tb" onclick="go('p',this)">Récapitulatif</button><button class="tb" onclick="go('r',this)">Règles & Tarifs</button><button class="tb" id="b6" onclick="go('c',this)">⚡ Carte & Calc</button></nav>
 <div id="app"></div></div>
@@ -108,7 +110,8 @@ function rCalc(el){
     + '</div>'
     + '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button class="bt bad" onclick="setW(140)">Été 140</button><button class="bt bgp" onclick="setW(155)">Mi-saison 155</button><button class="bt bnm" onclick="setW(187)">Hiver 187</button><label class="bt bgp" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input id="car" type="checkbox" onchange="syncCalc()"> 🔁 Aller-Retour (×2)</label><a id="cabrp" class="bt bab" target="_blank" rel="noopener">🧭 Ouvrir dans ABRP</a></div>'
     + '<div id="cr" style="margin-top:10px;padding:10px;border-radius:8px;background:rgba(37,99,235,.15);font-weight:700;line-height:1.45"></div></div>'
-    + '<div class="bx"><b>🗺️ CARTE OPENSTREETMAP (CENTRÉE SUR L’ARRIVÉE)</b><iframe id="osmf" style="width:100%;height:340px;border:1px solid var(--bdr);border-radius:8px;margin-top:8px"></iframe></div></div>';
+    + '<div class="bx"><b>🗺️ CARTE DE L'ITINÉRAIRE & ÉTAPES</b><div id="zoe_route_map" style="width:100%;height:300px;border-radius:8px;overflow:hidden;border:1px solid rgba(148,163,184,0.3);"></div>
+<iframe style="display:none;" id="osmf" style="width:100%;height:340px;border:1px solid var(--bdr);border-radius:8px;margin-top:8px"></iframe></div></div>';
   const arrSel = document.getElementById('carr');
   for(let i=0;i<arrSel.options.length;i++){ if(arrSel.options[i].text.indexOf('Montagnat')!==-1){ arrSel.selectedIndex=i; break; } }
   const st=localStorage.getItem("zoe_abrp_tok"),sk=localStorage.getItem("zoe_abrp_key");if(sk)document.getElementById("abkey").value=sk;if(st){document.getElementById("abtok").value=st;if(sk)fetchAbrpSoc();}restoreVault();
@@ -416,6 +419,110 @@ setInterval(function() {
 
 </script>
 
+<script>
+(function() {
+  var map = null, layerGroup = null;
+  function parseGps(val) {
+    var m = String(val || "").match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);
+    return m ? [parseFloat(m[1]), parseFloat(m[2])] : null;
+  }
+  function distKm(a, b) {
+    var R = 6371, dLat = (b[0]-a[0])*Math.PI/180, dLon = (b[1]-a[1])*Math.PI/180;
+    var s = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(dLon/2)*Math.sin(dLon/2);
+    return 2 * R * Math.atan2(Math.sqrt(s), Math.sqrt(1-s));
+  }
+  function updateRouteMap() {
+    var el = document.getElementById("zoe_route_map");
+    if (!el || typeof L === "undefined" || el.offsetParent === null) return;
+
+    var sels = Array.from(document.querySelectorAll("select")).filter(function(s) {
+      if (s.offsetParent === null) return false;
+      var o = s.options[s.selectedIndex];
+      return o && parseGps((o.dataset && o.dataset.gps) || o.value);
+    });
+    if (sels.length < 2) return;
+
+    var pts = sels.map(function(s) {
+      var o = s.options[s.selectedIndex];
+      return { pt: parseGps((o.dataset && o.dataset.gps) || o.value), text: o.text };
+    });
+
+    var pA = pts[0].pt, pB = pts[pts.length - 1].pt;
+    if (!map) {
+      map = L.map(el, { zoomControl: true, attributionControl: false });
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18 }).addTo(map);
+      layerGroup = L.layerGroup().addTo(map);
+    }
+    layerGroup.clearLayers();
+
+    // Etapes ajoutees manuellement (+ Ajouter une etape) + jalons du couloir
+    var pathPts = [pA];
+    for (var i = 1; i < pts.length - 1; i++) {
+      pathPts.push(pts[i].pt);
+      L.circleMarker(pts[i].pt, { radius: 7, color: "#fff", weight: 2, fillColor: "#f59e0b", fillOpacity: 1 })
+        .bindPopup("<strong>Étape choisie :</strong><br>" + pts[i].text).addTo(layerGroup);
+    }
+
+    var totalDirect = distKm(pA, pB);
+    var autoStops = [];
+    try {
+      var zEl = document.getElementById("zdata");
+      var d = zEl ? JSON.parse(zEl.textContent) : null;
+      var recap = (d && d.recap) || [];
+      recap.forEach(function(r) {
+        if (!Array.isArray(r) || r.length < 6) return;
+        var pt = parseGps(r[5]);
+        if (!pt) return;
+        var d1 = distKm(pA, pt), d2 = distKm(pt, pB);
+        if (d1 > 3 && d2 > 3 && (d1 + d2) <= totalDirect * 1.15) {
+          autoStops.push({ pt: pt, label: r[4], km: r[0], dFromStart: d1, isWC: Array.isArray(r[2]) && r[2].indexOf("WC") !== -1 && r[2].indexOf("T2S") === -1 });
+        }
+      });
+      autoStops.sort(function(x, y) { return x.dFromStart - y.dFromStart; });
+    } catch(_) {}
+
+    if (pts.length === 2) {
+      autoStops.forEach(function(st) {
+        pathPts.push(st.pt);
+        var col = st.isWC ? "#06b6d4" : "#2563eb";
+        L.circleMarker(st.pt, { radius: 5.5, color: "#fff", weight: 1.5, fillColor: col, fillOpacity: 0.9 })
+          .bindPopup("<strong>Jalon (" + st.km + ")</strong><br>" + st.label).addTo(layerGroup);
+      });
+    } else {
+      autoStops.forEach(function(st) {
+        var col = st.isWC ? "#06b6d4" : "#2563eb";
+        L.circleMarker(st.pt, { radius: 5, color: "#fff", weight: 1, fillColor: col, fillOpacity: 0.85 })
+          .bindPopup("<strong>Jalon (" + st.km + ")</strong><br>" + st.label).addTo(layerGroup);
+      });
+    }
+    pathPts.push(pB);
+
+    L.circleMarker(pA, { radius: 8, color: "#fff", weight: 2, fillColor: "#10b981", fillOpacity: 1 })
+      .bindPopup("<strong>Départ :</strong> " + pts[0].text).addTo(layerGroup);
+    L.circleMarker(pB, { radius: 8, color: "#fff", weight: 2, fillColor: "#ef4444", fillOpacity: 1 })
+      .bindPopup("<strong>Arrivée :</strong> " + pts[pts.length - 1].text).addTo(layerGroup);
+
+    var line = L.polyline(pathPts, { color: "#2563eb", weight: 4, opacity: 0.85 }).addTo(layerGroup);
+    map.invalidateSize();
+    map.fitBounds(line.getBounds(), { padding: [26, 26] });
+
+    var coordsStr = pathPts.map(function(p) { return p[1] + "," + p[0]; }).join(";");
+    fetch("https://project-osrm.org" + coordsStr + "?overview=full&geometries=geojson")
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (data && data.routes && data.routes[0] && data.routes[0].geometry) {
+          var roadCoords = data.routes[0].geometry.coordinates.map(function(c) { return [c[1], c[0]]; });
+          layerGroup.removeLayer(line);
+          var roadLine = L.polyline(roadCoords, { color: "#2563eb", weight: 4, opacity: 0.9 }).addTo(layerGroup);
+          map.fitBounds(roadLine.getBounds(), { padding: [26, 26] });
+        }
+      }).catch(function() {});
+  }
+  document.addEventListener("change", function(e) { if (e.target && e.target.tagName === "SELECT") setTimeout(updateRouteMap, 80); });
+  document.addEventListener("click", function() { setTimeout(updateRouteMap, 150); });
+  setTimeout(updateRouteMap, 450);
+})();
+</script>
 </body>
 
 
