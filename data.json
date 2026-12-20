@@ -1997,9 +1997,7 @@
       "24 km",
       "",
       [
-        "T2A",
-        "WC",
-        "COM"
+        "T2A"
       ],
       "comm",
       "Atlante (Hôtel Balladins) — 24 Route de Marseille, 38150 Chanas",
@@ -2029,9 +2027,7 @@
     [
       "38 km",
       "T4, T7",
-      [
-        "WC"
-      ],
+      [],
       "opt",
       "WC PMR 24/24 — Place de l'Hôtel de Ville, 42220 Bourg-Argental",
       "45.297120, 4.560450"
@@ -2257,10 +2253,7 @@
     [
       "89 km",
       "T4, T8",
-      [
-        "WC",
-        "COM"
-      ],
+      [],
       "abrp",
       "Hôtel de Ville — Place de la Victoire, 43200 Yssingeaux",
       "45.142600, 4.123800"
@@ -2550,9 +2543,7 @@
     [
       "144 km",
       "T1–8",
-      [
-        "WC"
-      ],
+      [],
       "comm",
       "WC PMR — Place de l'Hôtel de Ville, 42130 Boën-sur-Lignon",
       "45.745350, 4.004650"
