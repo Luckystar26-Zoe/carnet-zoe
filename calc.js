@@ -258,3 +258,43 @@
   };
   window.addEventListener('load', () => { check2027(); if (window.uCalc) window.uCalc(); });
 })();
+
+/* ZOE_OSM_STEP2 */
+(function(){
+  const rCache = JSON.parse(localStorage.getItem('z_osrm_geom') || '{}');
+  const lon2x = (lon, z) => (lon + 180) / 360 * Math.pow(2, z);
+  const lat2y = (lat, z) => (1 - Math.log(Math.tan(lat * Math.PI / 180) + 1 / Math.cos(lat * Math.PI / 180)) / Math.PI) / 2 * Math.pow(2, z);
+  const drawRoad = async () => {
+    const zmap = document.getElementById('zmap'), box = document.getElementById('zmap-wrap');
+    const trIdx = document.getElementById('sel-trip')?.value, isAR = !!document.getElementById('chk-ar')?.checked;
+    if (!zmap || !box || typeof D === 'undefined' || !D.trips?.[+trIdx]) return;
+    const raw = D.trips[+trIdx][3] || [];
+    let pts = raw.map(s => { const m = String(s[5]||'').match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/); return m ? [+m[1], +m[2], s[4]] : null; }).filter(Boolean);
+    if (!pts.length) return;
+    if (isAR) pts = [...pts, ...pts.slice(0, -1).reverse()];
+    const key = `${trIdx}_${isAR ? 1 : 0}_${pts.length}`;
+    let line = rCache[key];
+    if (!line) {
+      try {
+        const q = pts.map(p => `${p[1]},${p[0]}`).join(';');
+        const u = "https://" + "router.project-osrm." + "org/route/v1/driving/" + q + "?overview=full&geometries=geojson&exclude=toll";
+        const j = await (await fetch(u)).json();
+        if (j.routes?.[0]?.geometry?.coordinates) { line = j.routes[0].geometry.coordinates.map(c => [c[1], c[0]]); rCache[key] = line; localStorage.setItem('z_osrm_geom', JSON.stringify(rCache)); }
+      } catch(e) {}
+    }
+    const geom = line || pts.map(p => [p[0], p[1]]);
+    const vb = (zmap.getAttribute('viewBox') || '0 0 600 300').split(' ').map(Number);
+    const W = vb[2] || 600, H = vb[3] || 300;
+    const lats = pts.map(p => p[0]), lons = pts.map(p => p[1]);
+    const cLat = (Math.min(...lats)+Math.max(...lats))/2, cLon = (Math.min(...lons)+Math.max(...lons))/2;
+    const span = Math.max(Math.max(...lats)-Math.min(...lats), Math.max(...lons)-Math.min(...lons), 0.08);
+    const z = Math.max(6, Math.min(15, window._zCurLvl || Math.max(7, Math.min(13, Math.floor(Math.log2(1.4 / span)) + 8))));
+    const cx = lon2x(cLon, z), cy = lat2y(cLat, z);
+    const poly = geom.map(p => `${Math.round(W/2+(lon2x(p[1],z)-cx)*256)},${Math.round(H/2+(lat2y(p[0],z)-cy)*256)}`).join(' ');
+    const pl = zmap.querySelector('polyline');
+    if (pl) pl.setAttribute('points', poly);
+  };
+  const prevU2 = window.uCalc;
+  window.uCalc = function() { if (prevU2) prevU2(); drawRoad(); };
+  window.addEventListener('load', () => setTimeout(drawRoad, 300));
+})();
