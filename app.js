@@ -1,7 +1,7 @@
 (function(){
   let curF = 'all';
   const LOGOS = [
-    [/Plug Inn Fast Charge|Plug Inn/gi, 'logos/pluginn.png?v=1797783989', 'Plug Inn Fast Charge'],
+    [/Plug Inn Fast Charge|Plug Inn/gi, 'logos/pluginn.png?v=1797784172', 'Plug Inn Fast Charge'],
     [/Atlante/gi, 'logos/atlante.png', 'Atlante'],
     [/Sowatt Solutions|Sowatt/gi, 'logos/sowatt.png', 'Sowatt Solutions'],
     [/Powerdot/gi, 'logos/powerdot.png', 'Powerdot'],
