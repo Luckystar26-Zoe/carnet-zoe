@@ -41,7 +41,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "comm",
           "Lidl — 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
@@ -64,7 +64,7 @@
           [
             "ABRP",
             "WC",
-            "COM"
+            "MAG"
           ],
           "comm",
           "WC PMR 24/24 (Intermarché) — Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
@@ -76,7 +76,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "opt",
           "Sowatt Solutions (Intermarché) — 1 Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
@@ -111,7 +111,7 @@
             "ABRP",
             "T2A",
             "WC",
-            "COM"
+            "MAG"
           ],
           "opt",
           "WC PMR 24/24 — Supercharger Tesla, Route de Pont-d'Ain, 01250 Tossiat",
@@ -145,7 +145,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "comm",
           "Lidl — 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
@@ -213,7 +213,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "comm",
           "Lidl — 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
@@ -226,8 +226,7 @@
             "ABRP",
             "T2S",
             "LOUNGE",
-            "WC",
-            "COM"
+            "WC"
           ],
           "cible",
           "Plug Inn Fast Charge — 117 Rue Léonard Cimetière, 69400 Villefranche-sur-Saône",
@@ -239,7 +238,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "comm",
           "Lidl — 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
@@ -307,7 +306,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "comm",
           "Lidl — 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
@@ -319,7 +318,7 @@
           [
             "ABRP",
             "WC",
-            "COM"
+            "MAG"
           ],
           "comm",
           "WC PMR 24/24 (Intermarché) — Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
@@ -331,7 +330,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "opt",
           "Sowatt Solutions (Intermarché) — 1 Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
@@ -344,8 +343,7 @@
             "ABRP",
             "T2S",
             "LOUNGE",
-            "WC",
-            "COM"
+            "WC"
           ],
           "comm",
           "Plug Inn Fast Charge — 117 Rue Léonard Cimetière, 69400 Villefranche-sur-Saône",
@@ -356,7 +354,7 @@
           "T3",
           [
             "T2S",
-            "COM"
+            "MAG"
           ],
           "opt",
           "Powerdot (Retail Park des Bouchardes) — 300 Rue du Beaujolais, 71680 Crêches-sur-Saône",
@@ -368,7 +366,7 @@
           [
             "ABRP",
             "WC",
-            "COM"
+            "MAG"
           ],
           "comm",
           "Powerdot (Retail Park des Bouchardes) — 300 Rue du Beaujolais, 71680 Crêches-sur-Saône",
@@ -380,7 +378,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "opt",
           "Powerdot (Intermarché) — 14 Route de Verdun, 21200 Beaune",
@@ -393,8 +391,7 @@
             "ABRP",
             "T2S",
             "LOUNGE",
-            "WC",
-            "COM"
+            "WC"
           ],
           "cible",
           "Plug Inn Fast Charge — 21 Route de Lyon, 21210 Saulieu",
@@ -406,7 +403,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "opt",
           "Powerdot (Intermarché) — 14 Route de Verdun, 21200 Beaune",
@@ -417,7 +414,7 @@
           "",
           [
             "T2S",
-            "COM"
+            "MAG"
           ],
           "opt",
           "Powerdot (Retail Park des Bouchardes) — 300 Rue du Beaujolais, 71680 Crêches-sur-Saône",
@@ -430,8 +427,7 @@
             "ABRP",
             "T2S",
             "LOUNGE",
-            "WC",
-            "COM"
+            "WC"
           ],
           "comm",
           "Plug Inn Fast Charge — 117 Rue Léonard Cimetière, 69400 Villefranche-sur-Saône",
@@ -443,7 +439,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "comm",
           "Lidl — 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
@@ -544,7 +540,7 @@
           [
             "ABRP",
             "WC",
-            "COM"
+            "MAG"
           ],
           "abrp",
           "Hôtel de Ville — Place de la Victoire, 43200 Yssingeaux",
@@ -556,7 +552,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "opt",
           "Powerdot (Intermarché) — 45 Avenue d'Auvergne, 43100 Brioude",
@@ -587,7 +583,7 @@
           "T4",
           [
             "WC",
-            "COM"
+            "MAG"
           ],
           "opt",
           "Aire du Cézallier A75 gratuite — A75 gratuite, 63500 Issoire",
@@ -609,7 +605,7 @@
           "",
           [
             "WC",
-            "COM"
+            "MAG"
           ],
           "opt",
           "Aire du Cézallier A75 gratuite — A75 gratuite, 63500 Issoire",
@@ -631,7 +627,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "opt",
           "Powerdot (Intermarché) — 45 Avenue d'Auvergne, 43100 Brioude",
@@ -643,7 +639,7 @@
           [
             "ABRP",
             "WC",
-            "COM"
+            "MAG"
           ],
           "abrp",
           "Hôtel de Ville — Place de la Victoire, 43200 Yssingeaux",
@@ -755,7 +751,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "comm",
           "Lidl — 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
@@ -778,7 +774,7 @@
           [
             "ABRP",
             "WC",
-            "COM"
+            "MAG"
           ],
           "comm",
           "WC PMR 24/24 (Intermarché) — Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
@@ -790,7 +786,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "opt",
           "Sowatt Solutions (Intermarché) — 1 Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
@@ -825,7 +821,7 @@
             "ABRP",
             "T2A",
             "WC",
-            "COM"
+            "MAG"
           ],
           "opt",
           "WC PMR 24/24 — Supercharger Tesla, Route de Pont-d'Ain, 01250 Tossiat",
@@ -837,7 +833,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "opt",
           "Powerdot (Super U) — 1 Rue de Monteiller, 39600 Arbois",
@@ -848,7 +844,7 @@
           "T5",
           [
             "WC",
-            "COM"
+            "MAG"
           ],
           "opt",
           "Aire de la Combe A36 gratuite — A36 gratuite, 25420 Voujeaucourt",
@@ -900,7 +896,7 @@
           "",
           [
             "WC",
-            "COM"
+            "MAG"
           ],
           "opt",
           "Aire de la Combe A36 gratuite — A36 gratuite, 25420 Voujeaucourt",
@@ -912,7 +908,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "opt",
           "Powerdot (Super U) — 1 Rue de Monteiller, 39600 Arbois",
@@ -957,7 +953,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "comm",
           "Lidl — 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
@@ -1046,7 +1042,7 @@
           "T6, 7",
           [
             "WC",
-            "COM"
+            "MAG"
           ],
           "opt",
           "WC PMR 24 (24 Port de Roanne) — Quai du Cdt de Fourcauld, 42300 Roanne",
@@ -1058,7 +1054,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "opt",
           "Le Plein (Decathlon Roanne) — 12 Rue des Buttes, 42300 Mably",
@@ -1080,7 +1076,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "opt",
           "Le Plein (Decathlon Roanne) — 12 Rue des Buttes, 42300 Mably",
@@ -1091,7 +1087,7 @@
           "",
           [
             "WC",
-            "COM"
+            "MAG"
           ],
           "opt",
           "WC PMR 24 (24 Port de Roanne) — Quai du Cdt de Fourcauld, 42300 Roanne",
@@ -1235,7 +1231,7 @@
           "",
           [
             "WC",
-            "COM"
+            "MAG"
           ],
           "opt",
           "WC PMR 24 (24 Port de Roanne) — Quai du Cdt de Fourcauld, 42300 Roanne",
@@ -1247,7 +1243,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "opt",
           "Le Plein (Decathlon Roanne) — 12 Rue des Buttes, 42300 Mably",
@@ -1269,7 +1265,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "opt",
           "Le Plein (Decathlon Roanne) — 12 Rue des Buttes, 42300 Mably",
@@ -1280,7 +1276,7 @@
           "",
           [
             "WC",
-            "COM"
+            "MAG"
           ],
           "opt",
           "WC PMR 24 (24 Port de Roanne) — Quai du Cdt de Fourcauld, 42300 Roanne",
@@ -1425,7 +1421,7 @@
           [
             "ABRP",
             "WC",
-            "COM"
+            "MAG"
           ],
           "comm",
           "Hôtel de Ville — Place de la Victoire, 43200 Yssingeaux",
@@ -1459,7 +1455,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "opt",
           "Powerdot (Grand Frais) — 127B Avenue Charles Dupuy, 43700 Brives-Charensac",
@@ -1482,7 +1478,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "opt",
           "Powerdot (But) — 31 Avenue de Ramilles, 48000 Mende",
@@ -1517,7 +1513,7 @@
             "ABRP",
             "T2S",
             "WC",
-            "COM"
+            "MAG"
           ],
           "opt",
           "Atlante (La Mie de Pain) — 570 Rue des Portes d'Albi, 81000 Albi",
@@ -1529,7 +1525,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "opt",
           "Atlante (Norauto) — 32 Chemin de la Salvetat, 31770 Colomiers",
@@ -1551,7 +1547,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "opt",
           "Atlante (Norauto) — 32 Chemin de la Salvetat, 31770 Colomiers",
@@ -1564,7 +1560,7 @@
             "ABRP",
             "T2S",
             "WC",
-            "COM"
+            "MAG"
           ],
           "opt",
           "Atlante (La Mie de Pain) — 570 Rue des Portes d'Albi, 81000 Albi",
@@ -1587,7 +1583,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "opt",
           "Powerdot (But) — 31 Avenue de Ramilles, 48000 Mende",
@@ -1621,7 +1617,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "opt",
           "Powerdot (Grand Frais) — 127B Avenue Charles Dupuy, 43700 Brives-Charensac",
@@ -1744,7 +1740,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "comm",
           "Lidl — 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
@@ -1766,7 +1762,7 @@
           [
             "ABRP",
             "WC",
-            "COM"
+            "MAG"
           ],
           "comm",
           "WC PMR 24/24 (Intermarché) — Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
@@ -1778,7 +1774,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "opt",
           "Sowatt Solutions (Intermarché) — 1 Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
@@ -1811,7 +1807,7 @@
           "T9",
           [
             "T2S",
-            "COM"
+            "MAG"
           ],
           "comm",
           "Powerdot (Super U) — 25 Route de Dole, 39800 Poligny",
@@ -1834,8 +1830,7 @@
             "ABRP",
             "T2S",
             "LOUNGE",
-            "WC",
-            "COM"
+            "WC"
           ],
           "cible",
           "Plug Inn Fast Charge — 15 Avenue du Maréchal Juin, 39100 Dole",
@@ -1846,7 +1841,7 @@
           "",
           [
             "T2S",
-            "COM"
+            "MAG"
           ],
           "comm",
           "Powerdot (Super U) — 25 Route de Dole, 39800 Poligny",
@@ -1890,7 +1885,7 @@
           [
             "ABRP",
             "WC",
-            "COM"
+            "MAG"
           ],
           "comm",
           "WC PMR 24/24 (Intermarché) — Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
@@ -1902,7 +1897,7 @@
           [
             "ABRP",
             "T2S",
-            "COM"
+            "MAG"
           ],
           "comm",
           "Lidl — 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
@@ -1967,7 +1962,7 @@
       "T1–3, 5",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Lidl — 120 Route de Beaurepaire, 38270 Saint-Barthélemy",
@@ -2008,7 +2003,7 @@
       "T4, T7",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Lidl — Zone des Marlhes, 26300 Alixan",
@@ -2077,7 +2072,7 @@
       "T1–3, 5",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Lidl — 100 Avenue Aristide Briand, 38260 La Côte-Saint-André",
@@ -2098,7 +2093,7 @@
       "",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "comm",
       "Powerdot (Intermarché) — 145 Avenue de Romans, 26000 Valence",
@@ -2129,7 +2124,7 @@
       "",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "comm",
       "Powerdot (Intermarché) — 42 Boulevard de la République, 38500 Voiron",
@@ -2140,7 +2135,7 @@
       "T4",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Lidl — Quartier Mazorel, 26400 Crest",
@@ -2161,7 +2156,7 @@
       "",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "comm",
       "Powerdot (Intermarché) — 15 Rue de l'Artisanat, 42390 Villars",
@@ -2192,7 +2187,7 @@
       "T6, 7",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Lidl — 12 Chemin des Sables, 42110 Feurs",
@@ -2213,7 +2208,7 @@
       "T1–3, 5, T2, T3, T5, T1–3, 5, 9, T9",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "comm",
       "Lidl — 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
@@ -2244,7 +2239,7 @@
       "T4",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Powerdot (Intermarché Retour) — Avenue de la Clairette, 26150 Die",
@@ -2293,7 +2288,7 @@
       "",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "comm",
       "Powerdot (Intermarché) — 18 Rue Centrale, 73000 Bassens",
@@ -2304,7 +2299,7 @@
       "T1, 3, 5, T1–8, T1, 3, 5, 9",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Sowatt Solutions (Intermarché) — 1 Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
@@ -2315,7 +2310,7 @@
       "T1, 3, 5, T1–8, T1, 3, 5, 9, T9",
       [
         "WC",
-        "COM"
+        "MAG"
       ],
       "comm",
       "WC PMR 24/24 (Intermarché) — Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
@@ -2336,7 +2331,7 @@
       "",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "comm",
       "Powerdot (Intermarché) — 84 Route de Marseille, 26200 Montélimar",
@@ -2357,7 +2352,7 @@
       "T1, 5",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Sowatt Solutions (Intermarché) — 1 Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
@@ -2388,7 +2383,7 @@
       "T8",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Powerdot (Grand Frais) — 127B Avenue Charles Dupuy, 43700 Brives-Charensac",
@@ -2419,7 +2414,7 @@
       "T4, T7, T8",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Powerdot (Intermarché) — Rue du Stade, 43100 Brioude",
@@ -2492,7 +2487,7 @@
       "T1, T5, T9",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Lidl — Zone de la Chambière, 01440 Viriat",
@@ -2534,7 +2529,7 @@
       [
         "T2A",
         "WC",
-        "COM"
+        "MAG"
       ],
       "opt",
       "WC PMR 24/24 — Supercharger Tesla, Route de Pont-d'Ain, 01250 Tossiat",
@@ -2553,7 +2548,7 @@
       "T2, T3, T9",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Powerdot (Intermarché Retour) — Les Bouchardes, 71680 Crêches-sur-Saône",
@@ -2584,7 +2579,7 @@
       "T6, 7, T7",
       [
         "WC",
-        "COM"
+        "MAG"
       ],
       "opt",
       "WC PMR 24 (24 Port de Roanne) — Quai du Cdt de Fourcauld, 42300 Roanne",
@@ -2615,7 +2610,7 @@
       "T6, 7, T7",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Le Plein (Decathlon Roanne) — 12 Rue des Buttes, 42300 Mably",
@@ -2626,7 +2621,7 @@
       "T4",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Powerdot (Intermarché) — 45 Avenue d'Auvergne, 43100 Brioude",
@@ -2667,7 +2662,7 @@
       "T4",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Powerdot (Intermarché) — Avenue de Provence, 05300 Laragne-Montéglin",
@@ -2688,7 +2683,7 @@
       "T3",
       [
         "T2S",
-        "COM",
+        "MAG",
         "WC"
       ],
       "cible",
@@ -2740,7 +2735,7 @@
       "T4",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Lidl — Allée des Genêts, 04200 Sisteron",
@@ -2791,7 +2786,7 @@
       "T4",
       [
         "WC",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Aire du Cézallier A75 gratuite — A75 gratuite, 63500 Issoire",
@@ -2812,7 +2807,7 @@
       "T3, T9",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Lidl — Avenue de Paris, 71530 Crissey",
@@ -2843,7 +2838,7 @@
       "T5, T9",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Powerdot (Intermarché Retour) — Avenue du Maquis, 39570 Montmorot",
@@ -2884,7 +2879,7 @@
       "T8",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Powerdot (But) — 31 Avenue de Ramilles, 48000 Mende",
@@ -2915,7 +2910,7 @@
       "T5, T9",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Powerdot (Super U) — 25 Route de Dole, 39800 Poligny",
@@ -2936,7 +2931,7 @@
       "T3",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "comm",
       "Powerdot (Intermarché) — 16 Rue Paul Sabatier, 71100 Chalon-sur-Saône",
@@ -2965,7 +2960,7 @@
       "T4",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Powerdot (Intermarché) — Avenue Charles Richaud, 04700 Oraison",
@@ -3006,7 +3001,7 @@
       "T3, T9",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Lidl — 1 Rue des Vérottes, 21200 Beaune",
@@ -3037,7 +3032,7 @@
       "T5",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Powerdot (Super U) — 1 Rue de Monteiller, 39600 Arbois",
@@ -3048,7 +3043,7 @@
       "T7",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "comm",
       "Powerdot (Intermarché) — 98 Route de Paris, 03000 Avermes",
@@ -3059,7 +3054,7 @@
       "T6",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Lidl — 85 Avenue du 14 Juillet, 58300 Decize",
@@ -3110,7 +3105,7 @@
       "T1, 3, 5, T1–8",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "cible",
       "Plug Inn Fast Charge — 78 Route de Pommard, 21200 Beaune",
@@ -3121,7 +3116,7 @@
       "T3",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Powerdot (Intermarché) — 14 Route de Verdun, 21200 Beaune",
@@ -3143,7 +3138,7 @@
       "T8",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Lidl — Avenue de la République, 19200 Ussel",
@@ -3164,7 +3159,7 @@
       "T9",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Lidl — Rue Costes et Bellonte, 39100 Dole",
@@ -3215,7 +3210,7 @@
       "T5",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Lidl — Rue de Chatillon, 25480 École-Valentin",
@@ -3226,7 +3221,7 @@
       "T3",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "comm",
       "Powerdot (Intermarché) — 68 Rue de Longvic, 21300 Chenôve",
@@ -3237,7 +3232,7 @@
       "T5, 9",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "comm",
       "Powerdot (Intermarché) — 132 Rue de Dole, 25000 Besançon",
@@ -3302,7 +3297,7 @@
       "T8",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Powerdot (Intermarché) — Route de Limoges, 87400 Saint-Léonard-de-Noblat",
@@ -3313,7 +3308,7 @@
       "T5",
       [
         "WC",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Aire de la Combe A36 gratuite — A36 gratuite, 25420 Voujeaucourt",
@@ -3363,7 +3358,7 @@
       [
         "T2S",
         "WC",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Atlante (La Mie de Pain) — 570 Rue des Portes d'Albi, 81000 Albi",
@@ -3374,7 +3369,7 @@
       "T8",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Lidl — Route de Limoges, 16110 La Rochefoucauld-en-Angoumois",
@@ -3385,7 +3380,7 @@
       "T6, T8",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Lidl — Route de Bourges, 18520 Avord",
@@ -3396,7 +3391,7 @@
       "T8",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Atlante (Norauto) — 32 Chemin de la Salvetat, 31770 Colomiers",
@@ -3407,7 +3402,7 @@
       "T8",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Powerdot (Intermarché) — Cours du Maréchal Leclerc, 17100 Saintes",
@@ -3438,7 +3433,7 @@
       "T8",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Lidl — Avenue du 11 Novembre 1918, 17300 Rochefort",
@@ -3449,7 +3444,7 @@
       "T8",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Powerdot (Intermarché) — Avenue du Général de Gaulle, 36130 Déols",
@@ -3460,7 +3455,7 @@
       "T8",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Lidl — 149 Boulevard du Général de Gaulle, 65300 Lannemezan",
@@ -3489,7 +3484,7 @@
       "T8",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Lidl — Route de Poitiers, 36300 Le Blanc",
@@ -3500,7 +3495,7 @@
       "T8",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Powerdot (Intermarché) — Avenue de l'Europe, 33500 Libourne",
@@ -3511,7 +3506,7 @@
       "T8",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Powerdot (Intermarché) — Avenue de Paris, 86370 Vivonne",
@@ -3522,7 +3517,7 @@
       "T8",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Lidl — Route de Bordeaux, 40800 Aire-sur-l'Adour",
@@ -3533,7 +3528,7 @@
       "T8",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Lidl — Avenue de Saintes, 17400 Saint-Jean-d'Angély",
@@ -3544,7 +3539,7 @@
       "T8",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Lidl — Route de Tarbes, 65200 Bagnères-de-Bigorre",
@@ -3565,7 +3560,7 @@
       "T7, T8",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Powerdot (Intermarché) — Avenue d'Auvergne, 12500 Espalion",
@@ -3576,7 +3571,7 @@
       "T8",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Powerdot (Intermarché) — Boulevard des Pyrénées, 31800 Saint-Gaudens",
@@ -3597,7 +3592,7 @@
       "T8",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Lidl — Route de Mirepoix, 09100 Pamiers",
@@ -3608,7 +3603,7 @@
       "T8",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Powerdot (Intermarché) — Boulevard Henri Bouffet, 11000 Carcassonne",
@@ -3619,7 +3614,7 @@
       "T8",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Lidl — Avenue du Viguier, 34500 Béziers",
@@ -3630,7 +3625,7 @@
       "T8",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Powerdot (Intermarché) — Route de Nîmes, 30660 Gallargues-le-Montueux",
@@ -3641,7 +3636,7 @@
       "T8",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Lidl — Boulevard de la République / Route de Miramas, 13300 Salon-de-Provence",
@@ -3652,7 +3647,7 @@
       "T4, T8",
       [
         "T2S",
-        "COM"
+        "MAG"
       ],
       "opt",
       "Lidl — Avenue de la Libération, 04100 Manosque",

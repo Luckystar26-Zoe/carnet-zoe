@@ -9,7 +9,7 @@
     const bar = document.createElement('div');
     bar.id = 'pro-filters';
     bar.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;';
-    [['all','Tous'],['t2s','⚡ Bornes AC 22kW'],['wc','♿ WC PMR 24/24'],['com','🛋️ Lounge / Com']].forEach(([k,lbl]) => {
+    [['all','Tous'],['t2s','⚡ Bornes AC 22kW'],['wc','♿ WC PMR 24/24'],['com','🛋️ Lounge / Mag']].forEach(([k,lbl]) => {
       const btn = document.createElement('button');
       btn.textContent = lbl;
       btn.style.fontSize = '12px';
@@ -382,7 +382,7 @@
       const bgs = (r[2] || []).map(x => String(x).toUpperCase());
       if (fFilter === 't2s' && !bgs.includes('T2S')) return false;
       if (fFilter === 'wc' && !bgs.includes('WC')) return false;
-      if (fFilter === 'com' && !bgs.includes('COM')) return false;
+      if (fFilter === 'com' && !(bgs.includes('MAG') || bgs.includes('LOUNGE'))) return false;
       return !q || JSON.stringify(r).toLowerCase().includes(q);
     });
     document.getElementById('l-recap').innerHTML = `<div class="card"><strong>Points certifiés (${list.length})</strong>` +
@@ -521,7 +521,7 @@
     const bar = document.createElement('div');
     bar.id = 'pro-filters';
     bar.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;';
-    [['all','Tous'],['t2s','⚡ Bornes AC 22kW'],['wc','♿ WC PMR 24/24'],['com','🛋️ Lounge / Com']].forEach(([k,lbl]) => {
+    [['all','Tous'],['t2s','⚡ Bornes AC 22kW'],['wc','♿ WC PMR 24/24'],['com','🛋️ Lounge / Mag']].forEach(([k,lbl]) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.dataset.f = k;
@@ -574,7 +574,7 @@
       const bgs = (r[2] || []).map(x => String(x).toUpperCase());
       if (curF === 't2s' && !bgs.includes('T2S')) return false;
       if (curF === 'wc' && !bgs.includes('WC')) return false;
-      if (curF === 'com' && !bgs.includes('COM')) return false;
+      if (curF === 'com' && !(bgs.includes('MAG') || bgs.includes('LOUNGE'))) return false;
       return !q || JSON.stringify(r).toLowerCase().includes(q);
     });
     document.getElementById('l-recap').innerHTML = `<div class="card"><strong>Points certifiés (${list.length})</strong>` +
