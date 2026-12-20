@@ -87,6 +87,86 @@
     };
   }
 
+  
+  // Etape Pro n° 4 : Simulation Aller-Retour & Feuille de route detaillee T1-T9
+  const cCard4 = document.querySelector('#v-calc .card');
+  if (cCard4 && !document.getElementById('ar-box')) {
+    const ar = document.createElement('div');
+    ar.id = 'ar-box';
+    ar.style.cssText = 'display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;font-size:12.5px;';
+    ar.innerHTML = '<label style="display:flex;align-items:center;gap:4px;cursor:pointer"><input id="chk-ar" type="checkbox" onchange="uCalc()"> <b>🔄 Aller–Retour</b></label>' +
+      '<span>Seuil arrivée min : <input id="min-arr" type="number" value="20" min="5" max="50" style="width:54px" oninput="uCalc()"> %</span>';
+    cCard4.insertBefore(ar, document.getElementById('cres'));
+    const stepsOut = document.createElement('div');
+    stepsOut.id = 'trip-sim-out';
+    stepsOut.style.marginTop = '8px';
+    cCard4.appendChild(stepsOut);
+  }
+
+  const prevUCalc = window.uCalc;
+  window.uCalc = function() {
+    prevUCalc();
+    const isAR = !!document.getElementById('chk-ar')?.checked;
+    const minArr = +(document.getElementById('min-arr')?.value || 20);
+    const soc0 = +(document.getElementById('p-soc')?.value || 90);
+    const wh = +(document.getElementById('p-wh')?.value || 187);
+    const tar = +(document.getElementById('p-tar')?.value || 0.316);
+    const trIdx = document.getElementById('sel-trip')?.value;
+    const out = document.getElementById('trip-sim-out');
+    if (!out) return;
+
+    if (trIdx === '' || trIdx == null) {
+      out.innerHTML = isAR ? '<small style="color:var(--sub)">Sélectionnez un trajet (T1–T9) ci-dessus pour simuler chaque étape Aller–Retour.</small>' : '';
+      return;
+    }
+    const tr = D.trips[+trIdx];
+    const rawSteps = (tr.steps || tr.st || tr.etapes || []).map(s => ({
+      km: parseInt(String(s.k||s.km||'0').replace(/\D/g,'')) || 0,
+      name: s.n || s.name || '',
+      bg: s.bg || []
+    }));
+    if (rawSteps.length < 2) return;
+
+    const maxKm = rawSteps[rawSteps.length - 1].km;
+    let seq = rawSteps.map(s => ({...s}));
+    if (isAR) {
+      const ret = [...rawSteps].reverse().slice(1).map(s => ({
+        km: maxKm + (maxKm - s.km),
+        name: s.name + ' (Retour)',
+        bg: s.bg
+      }));
+      seq = seq.concat(ret);
+    }
+
+    let curSoc = soc0, prevKm = 0, totKwh = 0, totEur = 0;
+    const rows = seq.map((st, idx) => {
+      const dk = Math.max(0, st.km - prevKm);
+      prevKm = st.km;
+      const usedKwh = dk * wh / 1000;
+      curSoc -= Math.round(usedKwh / 33.2 * 100);
+      let action = 'Passage';
+      const isCharge = st.bg.includes('T2S');
+      const isLast = idx === seq.length - 1;
+      if (isLast) {
+        action = curSoc >= minArr ? `🏁 Arrivée OK (≥ ${minArr}%)` : `⚠️ Appoint requis`;
+      } else if (isCharge && curSoc < 55) {
+        const targetSoc = (isAR && st.km > maxKm && (seq[seq.length-1].km - st.km) < 80) ? Math.min(90, minArr + Math.round(((seq[seq.length-1].km - st.km)*wh/1000)/33.2*100) + 8) : 90;
+        if (targetSoc > curSoc) {
+          const addKwh = (targetSoc - curSoc) / 100 * 33.2;
+          const mins = Math.round(addKwh / 19.5 * 60);
+          totKwh += addKwh; totEur += addKwh * tar;
+          action = `⚡ ${curSoc}% → <b>${targetSoc}%</b> (~${mins} min)`;
+          curSoc = targetSoc;
+        }
+      } else if (st.bg.includes('WC')) {
+        action = '♿ Pause WC 24/24';
+      }
+      return `<div class="row" style="font-size:12.5px"><div><b>${st.km} km</b> (+${dk}) — ${st.name}</div><div style="text-align:right;white-space:nowrap"><b>${curSoc}%</b> • ${action}</div></div>`;
+    });
+
+    out.innerHTML = `<div style="font-weight:700;margin-bottom:4px">Feuille de route ${isAR ? 'Aller–Retour' : 'Aller'} (${prevKm} km • ${totKwh.toFixed(1)} kWh • ${totEur.toFixed(2)} €)</div>` + rows.join('');
+  };
+
   window.rRecap(); };
       bar.appendChild(btn);
     });
