@@ -291,28 +291,3 @@
   };
   setTimeout(syncModes, 350);
 })();
-
-/* ZOE_ABRP_DIRECT */
-(function(){
-  const buildAbrpUrl = () => {
-    const sel = document.getElementById('sel-trip');
-    const idx = (sel && sel.value !== '') ? Number(sel.value) : 9;
-    const tr = (typeof D !== 'undefined' && D.trips) ? D.trips[idx] : null;
-    const pts = (tr?.steps || []).map(s => (s.find(x => /^-?\d{1,2}\.\d+,\s*-?\d{1,3}\.\d+$/.test(String(x).trim())) || '').replace(/\s+/g,'')).filter(Boolean);
-    const u = new URL('https://abetterrouteplanner.com');
-    u.searchParams.set('car', 'renault:zoe:40:22');
-    u.searchParams.set('avoid_tolls', 'true');
-    u.searchParams.set('waypoints', ['45.2355,4.9655', ...pts].join(';'));
-    return u.toString();
-  };
-  setInterval(() => {
-    const bar = document.getElementById('z-btn-pdf-top')?.parentElement;
-    if (!bar) return;
-    let a = document.getElementById('z-btn-abrp');
-    if (!a) {
-      bar.insertAdjacentHTML('beforeend', '<a id="z-btn-abrp" target="_blank" rel="noopener" style="display:inline-block;margin-left:8px;padding:7px 12px;background:#059669;color:#fff;text-decoration:none;border-radius:8px;font-weight:700;cursor:pointer">🗺️ Ouvrir dans ABRP</a>');
-      a = document.getElementById('z-btn-abrp');
-    }
-    if (a) a.href = buildAbrpUrl();
-  }, 400);
-})();
