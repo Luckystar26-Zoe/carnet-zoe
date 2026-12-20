@@ -184,6 +184,26 @@
   });
   window.applyAutoTheme();
 
+  
+  // Pas Ergonomie n° 1 : Filtre rapide T1-T9 + bouton direct 'Simuler' sur chaque trajet
+  const vTrips = document.getElementById('v-trips');
+  if (vTrips && Array.isArray(D.trips)) {
+    window.renderTripsPro = function(filterIdx) {
+      const f = (filterIdx === undefined || filterIdx === '') ? 'all' : +filterIdx;
+      const selHtml = `<div class="card" style="display:flex;gap:8px;align-items:center"><select id="f-trip" style="flex:1;font-weight:600" onchange="window.renderTripsPro(this.value)"><option value="all" ${f==='all'?'selected':''}>📋 Tous les itinéraires (${D.trips.length})</option>` +
+        D.trips.map((t,i)=>`<option value="${i}" ${f===i?'selected':''}>${t.n||t.name||('Trajet '+(i+1))} • ${t.d||t.dist||''}</option>`).join('') + `</select></div>`;
+      const list = f === 'all' ? D.trips.map((t,i)=>({t,i})) : [{t:D.trips[f],i:f}];
+      vTrips.innerHTML = selHtml + list.map(({t,i}) => {
+        const steps = t.steps || t.st || t.etapes || [];
+        return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--bdr);margin-bottom:4px">` +
+          `<div><strong style="font-size:15px">${t.n||t.name||('Trajet '+(i+1))}</strong><br><small style="color:var(--sub)">${t.d||t.dist||''}</small></div>` +
+          `<button type="button" style="font-size:12px;font-weight:600;color:var(--acc)" onclick="tab('calc');const s=document.getElementById('sel-trip');if(s){s.value='${i}';s.onchange();}">⚡ Simuler</button></div>` +
+          steps.map(s=>`<div class="row"><div><b>${s.k||s.km||''}</b> ${s.n||s.name||''}</div><div style="white-space:nowrap">${(s.bg||[]).map(bg=>`<span class="bg ${bg==='WC'?'wc':''}">${bg}</span>`).join('')}</div></div>`).join('') + `</div>`;
+      }).join('');
+    };
+    window.renderTripsPro('all');
+  }
+
   window.rRecap(); };
       bar.appendChild(btn);
     });
