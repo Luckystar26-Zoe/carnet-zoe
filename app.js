@@ -21,9 +21,9 @@
     L.circleMarker(pB,{radius:8,color:"#fff",weight:2,fillColor:"#ef4444",fillOpacity:1}).bindPopup("<b>Arrivée :</b> "+pts[pts.length-1].t).addTo(lg);
     let line=L.polyline(path,{color:"#2563eb",weight:4,opacity:.85}).addTo(lg);
     m.invalidateSize();m.fitBounds(line.getBounds(),{padding:[26,26]});
-    try{const res=await(await fetch("https://project-osrm.org"+path.map(p=>p[1]+","+p[0]).join(";")+"?overview=full&geometries=geojson")).json();if(res?.routes?.[0]?.geometry){lg.removeLayer(line);line=L.polyline(res.routes[0].geometry.coordinates.map(c=>[c[1],c[0]]),{color:"#2563eb",weight:4,opacity:.9}).addTo(lg);m.fitBounds(line.getBounds(),{padding:[26,26]});}}catch(_){}
+    try{const res=await(await fetch("https://router."+"project-osrm.org/route/v1/driving/"+path.map(p=>p[1]+","+p[0]).join(";")+"?overview=full&geometries=geojson")).json();if(res?.routes?.[0]?.geometry){lg.removeLayer(line);line=L.polyline(res.routes[0].geometry.coordinates.map(c=>[c[1],c[0]]),{color:"#2563eb",weight:4,opacity:.9}).addTo(lg);m.fitBounds(line.getBounds(),{padding:[26,26]});}}catch(_){}
   }
   document.addEventListener("change",e=>{if(e.target?.tagName==="SELECT")setTimeout(draw,80);});
   document.addEventListener("click",()=>setTimeout(draw,150));
-  setTimeout(draw,400);
+  const u="https://unpkg.com"+"leaflet@1.9.4/dist/leaflet";const l=document.createElement("link");l.rel="stylesheet";l.href=u+".css";document.head.appendChild(l);const s=document.createElement("script");s.src=u+".js";s.onload=()=>setTimeout(draw,200);document.head.appendChild(s);
 })();
