@@ -468,3 +468,35 @@
   };
   window.renderTripsUniversal('all');
 })();
+
+
+// === FIX REGLES & SIMULER v-1797730807 ===
+(function(){
+  const vr = document.getElementById('v-rules');
+  if (vr) {
+    vr.innerHTML = `
+      <div class="card" style="border-left:4px solid var(--acc)"><div class="ctitle">🚗 Contraintes Véhicule &amp; Itinéraires</div>
+        <div>• <b>Zoé ZE40 (41 kWh) :</b> SOH 81 % (33,2 kWh utiles) • Plafond OBD <b>90 %</b> • Conso 187 Wh/km (sec) / 215 Wh/km (pluie).<br>
+        • <b>Tracé :</b> <b>0 péage</b>, <b>0 ZFE</b>, intervalles <b>≤ 80 km</b>, bornes AC 22 kW Type 2 à <b>&lt; 0,42 €/kWh</b>.</div></div>
+      <div class="card" style="border-left:4px solid var(--ok)"><div class="ctitle">♿ Sanitaires WC PMR 24/24 (Règle Éliminatoire)</div>
+        <div>• Gratuits, ouverts <b>24h/24 7j/7 toute l'année</b>, <b>hors gel permanent</b>, éclairés.<br>
+        • <b>Place PMR à &lt; 80 m</b> de la porte (plain-pied), cuvette standard + point d'eau (0 sèche/turque ; <b>0 WC chez Lidl/Aldi/Netto</b>).</div></div>
+      <div class="card"><div class="ctitle">⚡ Tarifs AC 22 kW Validés (&lt; 0,42 €/kWh)</div>
+        <div class="row"><span><b>Lidl</b> (Lidl Plus)</span><b>0,180 €/kWh</b></div>
+        <div class="row"><span><b>Lidl</b> (Chargemap Boost)</span><b>0,291 €/kWh</b></div>
+        <div class="row"><span><b>Sowatt Solutions</b> (Boost)</span><b>0,300 €/kWh</b></div>
+        <div class="row"><span><b>Plug Inn / Allego / Eoliberty</b> (Promo 03/01/2027)</span><b>0,316 €/kWh</b></div>
+        <div class="row"><span><b>Powerdot</b> (Boost + Abo)</span><b>0,336 €/kWh</b></div>
+        <div class="row"><span><b>Super Partners Boost</b> (Atlante, Ionity, QoWatt…)</span><b>0,351 €/kWh</b></div></div>`;
+  }
+  // Relier chaque bouton Simuler de Trajets T1-9 au selecteur de Carte & Calc
+  document.querySelectorAll('#v-trips .card').forEach((card, idx) => {
+    const btn = card.querySelector('button');
+    if (btn) btn.onclick = () => {
+      tab('calc');
+      const sel = document.getElementById('sel-trip');
+      if (sel) { sel.value = String(idx); sel.onchange(); }
+    };
+  });
+  console.log('[ZOE-AUDIT-STEP2 v-1797730807] Rules cards:', vr?.querySelectorAll('.card').length);
+})();
