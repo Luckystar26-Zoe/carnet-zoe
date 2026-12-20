@@ -266,9 +266,10 @@
   const lat2y = (lat, z) => (1 - Math.log(Math.tan(lat * Math.PI / 180) + 1 / Math.cos(lat * Math.PI / 180)) / Math.PI) / 2 * Math.pow(2, z);
   const drawRoad = async () => {
     const zmap = document.getElementById('zmap'), box = document.getElementById('zmap-wrap');
-    const trIdx = document.getElementById('sel-trip')?.value, isAR = !!document.getElementById('chk-ar')?.checked;
-    if (!zmap || !box || typeof D === 'undefined' || !D.trips?.[+trIdx]) return;
-    const raw = D.trips[+trIdx][3] || [];
+    const trVal = document.getElementById('sel-trip')?.value, isAR = !!document.getElementById('chk-ar')?.checked;
+    if (!zmap || !box || typeof D === 'undefined') return;
+    const sa = D.recap?.[+(document.getElementById('sa')?.value||0)], sb = D.recap?.[+(document.getElementById('sb')?.value||0)];
+    const raw = (trVal !== '' && D.trips?.[+trVal]) ? (D.trips[+trVal][3] || []) : [sa, sb].filter(Boolean);
     let pts = raw.map(s => { const m = String(s[5]||'').match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/); return m ? [+m[1], +m[2], s[4]] : null; }).filter(Boolean);
     if (!pts.length) return;
     if (isAR) pts = [...pts, ...pts.slice(0, -1).reverse()];
