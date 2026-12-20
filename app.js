@@ -129,30 +129,38 @@
 
 /* ZOE_RECAP_CAP */
 (function(){
-  const renderRecap = () => {
+  const hav = (a, b) => {
+    const R = 6371, r = x => x * Math.PI / 180;
+    const dLat = r(b[0]-a[0]), dLon = r(b[1]-a[1]);
+    const h = Math.sin(dLat/2)**2 + Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dLon/2)**2;
+    return Math.round(2 * R * Math.asin(Math.sqrt(h)) * 1.28);
+  };
+  const buildDirectRecap = () => {
     const zEl = document.getElementById('zdata');
     const panel = document.querySelector('#recap, #tab-recap, [data-tab="recap"], .recap');
-    if (!zEl || !panel || panel.dataset.zDone === '1') return;
+    if (!zEl || !panel || panel.dataset.zDirect === '1') return;
     let d; try { d = JSON.parse(zEl.textContent); } catch(e) { return; }
     const trips = d.trajets || d.trips || [];
-    const items = [];
-    trips.forEach((t, i) => {
-      const steps = t.etapes || t.steps || [];
-      let peakIdx = 0, maxKm = 0;
-      steps.forEach((s, idx) => { const k = Number(s.km || 0); if (k >= maxKm) { maxKm = k; peakIdx = idx; } });
-      steps.slice(0, peakIdx + 1).forEach((s, idx) => {
-        const k = Number(s.km || 0);
-        const lbl = s.lieu || s.nom || s.label || s.adresse || '';
-        if (k > 0 && !/boucle|retour/i.test(lbl)) {
-          items.push({ t: 'T'+(i+1), km: k, lbl: lbl, isMax: idx === peakIdx });
-        }
-      });
+    const home = [45.2165, 4.9065];
+    const map = new Map();
+    const collect = (list, tag) => (list || []).forEach(s => {
+      const lbl = (s.lieu || s.nom || s.label || s.adresse || '').trim();
+      if (!lbl || /domicile|boucle|retour/i.test(lbl)) return;
+      const lat = Number(s.lat || s.latitude || (s.gps && s.gps[0]) || 0);
+      const lon = Number(s.lon || s.lng || s.longitude || (s.gps && s.gps[1]) || 0);
+      const km = (lat && lon) ? hav(home, [lat, lon]) : Number(s.km || 0);
+      const key = lbl.toLowerCase().slice(0, 28);
+      if (km > 0 && (!map.has(key) || km < map.get(key).km)) map.set(key, { lbl, km, tag });
     });
-    items.sort((a, b) => a.km - b.km);
-    panel.innerHTML = '<div class="card" style="padding:12px"><b>📍 Récapitulatif direct : Domicile → Étape / Destination la plus éloignée (du plus proche au plus éloigné)</b>' +
-      items.map(x => `<div class="row" style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;gap:8px"><span><b>${x.km} km</b> · <span class="badge">${x.t}</span> ${x.lbl}</span>${x.isMax ? '<span class="badge" style="border-color:#2563eb;color:#2563eb">Max</span>' : ''}</div>`).join('') + '</div>';
-    panel.dataset.zDone = '1';
+    trips.forEach((t, i) => collect(t.etapes || t.steps, 'T'+(i+1)));
+    collect(d.recap || d.points || d.hors_itineraire || d.extra, 'Hors-T');
+    let arr = [...map.values()];
+    const cap = Math.max(...arr.filter(x => /saint[- ]porchaire|gilou/i.test(x.lbl)).map(x => x.km), 0);
+    if (cap > 0) arr = arr.filter(x => x.km <= cap);
+    arr.sort((a, b) => a.km - b.km);
+    panel.innerHTML = '<div class="card" style="padding:12px"><b>📍 Récapitulatif kilométrique direct réel (Domicile → Point, sans boucle)</b>' +
+      arr.map(x => `<div class="row" style="display:flex;justify-content:space-between;padding:7px 0;gap:8px"><span><b>${x.km} km</b> · <span class="badge">${x.tag}</span> ${x.lbl}</span></div>`).join('') + '</div>';
+    panel.dataset.zDirect = '1';
   };
-  new MutationObserver(renderRecap).observe(document.body, {childList:true, subtree:true});
-  window.addEventListener('load', renderRecap);
+  setInterval(buildDirectRecap, 400);
 })();
