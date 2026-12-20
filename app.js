@@ -763,7 +763,10 @@
 })();
 
 
-// === BADGES CARRES OPERATEURS + TITRES T1-T9 v-1797734114 ===
+
+
+
+// === BADGES CARRES OPERATEURS + TITRES T1-T9 v-1797734164 ===
 (function(){
   const OPS = [
     [/Plug Inn Fast Charge|Plug Inn/gi, '#00a878', 'PI', 'Plug Inn Fast Charge (Renault)'],
