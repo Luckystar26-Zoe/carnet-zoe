@@ -55,8 +55,22 @@ function setStep(i, j, col, val) {
   else sts[j][col === 0 ? 'k' : 'n'] = val;
 }
 async function exportAll() {
-  const cmd = "python3 - << 'EOF'\nimport json, pathlib, re, time\nb=pathlib.Path.home()/'Systeme_Carnet_Zoe'; r=b/'repo_gh'; ts=str(int(time.time()))\nd=" + JSON.stringify(D) + "\nfor p in (b/'data.json', r/'data.json'): p.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding='utf-8')\nraw=json.dumps(d, ensure_ascii=False, separators=(',',':'))\nfor p in (b/'carnet.html', r/'carnet.html'):\n t=re.sub(r'<script id="zdata" type="application/json">.*?<\/script>', f'<script id="zdata" type="application/json">{raw}</script>', p.read_text(encoding='utf-8'), count=1, flags=re.S)\n p.write_text(re.sub(r'src="(app|calc)\.js(?:\?v=\d+)?"', rf'src="\\1.js?v={ts}"', t), encoding='utf-8')\nfor s in (b/'sw.js', r/'sw.js'):\n if s.exists(): s.write_text(re.sub(r"zoe-carnet-[^']+", f'zoe-carnet-v-{ts}', s.read_text(encoding='utf-8'), 1), encoding='utf-8')\nprint('[OK] Modifications appliquées !')\nEOF";
+  const cmd = "python3 - << 'EOF'
+import json, pathlib, re, time
+b=pathlib.Path.home()/'Systeme_Carnet_Zoe'; r=b/'repo_gh'; ts=str(int(time.time()))
+d=" + JSON.stringify(D) + "
+for p in (b/'data.json', r/'data.json'): p.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding='utf-8')
+raw=json.dumps(d, ensure_ascii=False, separators=(',',':'))
+for p in (b/'carnet.html', r/'carnet.html'):
+ t=p.read_text(encoding='utf-8')
+ s=t.find('<script id=\"zdata\"'); js=t.find('>',s)+1; je=t.find('</'+'script>',js)
+ t=t[:js]+raw+t[je:]
+ p.write_text(re.sub(r'src=\"(app|calc)\.js(?:\?v=\d+)?\"', rf'src=\"\1.js?v={ts}\"', t), encoding='utf-8')
+for s in (b/'sw.js', r/'sw.js'):
+ if s.exists(): s.write_text(re.sub(r\"zoe-carnet-[^']+\", f'zoe-carnet-v-{ts}', s.read_text(encoding='utf-8'), 1), encoding='utf-8')
+print('[OK] Modifications appliquées !')
+EOF";
   await navigator.clipboard.writeText(cmd);
-  alert('✅ Commande de mise à jour copiée ! Cliquez maintenant sur ⚡ Tout-en-Un -> 📋 Coller & Exécuter le code.');
+  alert('✅ Commande copiée ! Cliquez maintenant sur ⚡ Tout-en-Un -> 📋 Coller & Exécuter le code.');
 }
 </script></body></html>
