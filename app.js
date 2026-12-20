@@ -157,7 +157,7 @@
       (D.trips || []).forEach((t, i) => (Array.isArray(t[3]) ? t[3] : []).forEach(s => add(s, 'T' + (i + 1))));
       let all = [...seen.values()];
       const cap = Math.max(...all.filter(x => /saint[- ]porchaire|gilou/i.test(x[4])).map(numKm), 0);
-      if (cap > 0) all = all.filter(x => numKm(x) <= cap);
+      if (cap > 0) all = all.filter(x => numKm(x) < cap || /saint[- ]porchaire|gilou/i.test(x[4]));
       D.recap = all; window._zMerged = true;
     }
     if (typeof D !== 'undefined' && Array.isArray(D.recap)) D.recap.sort((a, b) => zAsc ? numKm(a) - numKm(b) : numKm(b) - numKm(a));
