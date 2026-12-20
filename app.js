@@ -431,3 +431,40 @@
   window.rRecap();
   window.uCalc();
 })();
+
+// === FIX UNIVERSEL TRAJETS T1-T9 v-1797730630 ===
+(function(){
+  const vTrips = document.getElementById('v-trips');
+  if (!vTrips || !Array.isArray(D.trips)) return;
+  window.renderTripsUniversal = function(selVal) {
+    const f = (selVal === undefined || selVal === '' || selVal === 'all') ? 'all' : +selVal;
+    const bar = `<div class="card" style="display:flex;gap:8px;align-items:center"><select id="f-trip" style="flex:1;font-weight:600" onchange="window.renderTripsUniversal(this.value)"><option value="all" ${f==='all'?'selected':''}>📋 Tous les itinéraires (${D.trips.length})</option>` +
+      D.trips.map((tr,i)=>{
+        const title = tr.t || tr.n || tr.name || tr.title || ('Trajet '+(i+1));
+        const sub = tr.sub || tr.d || tr.dist || tr.km || '';
+        return `<option value="${i}" ${f===i?'selected':''}>${title}${sub ? ' • '+sub : ''}</option>`;
+      }).join('') + `</select></div>`;
+    const items = f === 'all' ? D.trips.map((tr,i)=>({tr,i})) : [{tr:D.trips[f],i:f}];
+    vTrips.innerHTML = bar + items.map(({tr,i}) => {
+      const title = tr.t || tr.n || tr.name || tr.title || ('Trajet '+(i+1));
+      const sub = tr.sub || tr.d || tr.dist || tr.km || '';
+      const arrKey = Object.keys(tr).find(k => Array.isArray(tr[k]));
+      const steps = arrKey ? tr[arrKey] : [];
+      const rowsHtml = steps.map(st => {
+        if (Array.isArray(st)) {
+          const bgs = Array.isArray(st[2]) ? st[2] : [];
+          return `<div class="row"><div><b>${st[0]||''}</b> — ${st[4]||st[1]||''}</div><div style="white-space:nowrap">${bgs.map(bg=>`<span class="bg ${bg==='WC'?'wc':''}">${bg}</span>`).join('')}</div></div>`;
+        }
+        const km = st.k || st.km || st.d || '';
+        const nm = st.n || st.name || st.lbl || st.l || st.txt || '';
+        const bgs = st.bg || st.badges || st.tags || [];
+        return `<div class="row"><div><b>${km}</b> ${nm}</div><div style="white-space:nowrap">${(Array.isArray(bgs)?bgs:[]).map(bg=>`<span class="bg ${bg==='WC'?'wc':''}">${bg}</span>`).join('')}</div></div>`;
+      }).join('');
+      return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--bdr);margin-bottom:4px">` +
+        `<div><strong style="font-size:15px">${title}</strong>${sub ? `<br><small style="color:var(--sub)">${sub}</small>` : ''}</div>` +
+        `<button type="button" style="font-size:12px;font-weight:600;color:var(--acc)" onclick="tab('calc')">⚡ Simuler</button></div>` +
+        (rowsHtml || '<small style="color:var(--sub)">Aucune étape enregistrée</small>') + `</div>`;
+    }).join('');
+  };
+  window.renderTripsUniversal('all');
+})();
