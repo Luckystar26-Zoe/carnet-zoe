@@ -302,11 +302,19 @@
 
 /* ZOE_PDF_EXPORT */
 (function(){
-  const toPdfBlob = (lines) => {
-    const esc = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7E]/g,' ').replace(/[()\\]/g,'\\$&');
-    const ops = ['BT', '/F1 13 Tf', '40 800 Td', `(${esc(lines[0] || 'Feuille de route Zoe ZE40')}) Tj`, '/F1 9 Tf'];
-    lines.slice(1, 52).forEach(l => ops.push('0 -14 Td', `(${esc(l.slice(0, 95))}) Tj`));
-    ops.push('ET');
+  const toPdfBlob = (title, meta, rows) => {
+    const esc = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7E]/g,' ').replace(/\s+/g,' ').trim().replace(/[()\\]/g,'\\$&');
+    const step = rows.length > 26 ? 13 : (rows.length > 18 ? 16 : 20);
+    const fs = rows.length > 26 ? 7.5 : 8.5;
+    const ops = ['0.145 0.388 0.922 rg 30 785 535 34 re f', '1 1 1 rg BT /F1 12 Tf 42 798 Td (' + esc(title) + ') Tj ET',
+      '0.945 0.961 0.976 rg 30 752 535 26 re f', '0.118 0.161 0.231 rg BT /F1 8.5 Tf 42 762 Td (' + esc(meta).slice(0, 92) + ') Tj ET'];
+    rows.slice(0, 48).forEach((r, i) => {
+      const y = 732 - i * step;
+      if (y < 36) return;
+      ops.push(`0.85 0.88 0.92 RG 0.5 w 30 ${y - 4} m 565 ${y - 4} l S`);
+      ops.push(`0.1 0.1 0.1 rg BT /F1 ${fs} Tf 36 ${y} Td (${esc(r.left).slice(0, 74)}) Tj ET`);
+      ops.push(`0.145 0.388 0.922 rg BT /F1 ${fs} Tf 445 ${y} Td (${esc(r.right).slice(0, 24)}) Tj ET`);
+    });
     const stream = ops.join('\n');
     const objs = ['1 0 obj<< /Type /Catalog /Pages 2 0 R >>endobj', '2 0 obj<< /Type /Pages /Kids [3 0 R] /Count 1 >>endobj',
       '3 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>endobj',
@@ -318,12 +326,14 @@
     pdf += `trailer<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
     return new Blob([pdf], { type: 'application/pdf' });
   };
-  window.zExportPDF = async function(title) {
-    const sim = document.getElementById('trip-sim-out');
-    if (!sim) return;
-    const lines = [(title || 'Feuille de route Renault Zoe ZE40') + ' - ' + new Date().toLocaleDateString('fr-FR')];
-    sim.querySelectorAll('div, tr').forEach(el => { if (!el.querySelector('div, tr')) { const t = el.textContent.replace(/\s+/g,' ').trim(); if (t && !t.includes('Export PDF') && !lines.includes(t)) lines.push(t); } });
-    const blob = toPdfBlob(lines);
+  window.zExportPDF = async function() {
+    const sim = document.getElementById('trip-sim-out'); if (!sim) return;
+    const meta = document.getElementById('z-sim-audit')?.textContent || 'Simulation Renault Zoe ZE40';
+    const rows = [...sim.querySelectorAll('.row, tr')].map(el => {
+      const sp = el.querySelectorAll('span, td');
+      return { left: (sp[0]?.textContent || el.textContent).replace(/\s+/g,' ').trim(), right: (sp[1]?.textContent || '').replace(/\s+/g,' ').trim() };
+    }).filter(x => x.left && !x.left.includes('Export PDF'));
+    const blob = toPdfBlob('FEUILLE DE ROUTE RENAULT ZOE ZE40 - ' + new Date().toLocaleDateString('fr-FR'), meta, rows);
     const fname = `Feuille_Route_Zoe_${new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')}.pdf`;
     const file = new File([blob], fname, { type: 'application/pdf' });
     if (window.zAutoSaveDrive) { const b64 = await new Promise(ok => { const rd = new FileReader(); rd.onload = () => ok(rd.result); rd.readAsDataURL(blob); }); window.zAutoSaveDrive(fname, b64, 'application/pdf'); }
@@ -332,6 +342,6 @@
   };
   setInterval(() => {
     const sim = document.getElementById('trip-sim-out');
-    if (sim && !document.getElementById('z-btn-pdf')) sim.insertAdjacentHTML('afterbegin', '<button id="z-btn-pdf" onclick="zExportPDF(\'Feuille_Route_Zoe_ZE40\')" style="margin-bottom:8px;padding:7px 12px;background:#2563eb;color:#fff;border:0;border-radius:8px;font-weight:700">📄 Export PDF (Drive + Hors-ligne)</button>');
+    if (sim && !document.getElementById('z-btn-pdf')) sim.insertAdjacentHTML('afterbegin', '<button id="z-btn-pdf" onclick="zExportPDF()" style="margin-bottom:8px;padding:7px 12px;background:#2563eb;color:#fff;border:0;border-radius:8px;font-weight:700">📄 Export PDF (1 page propre + Drive)</button>');
   }, 500);
 })();
