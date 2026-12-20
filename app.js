@@ -1,29 +1,77 @@
 (function(){
-  let m=null, lg=null;
-  const gps=v=>{const x=String(v||"").match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);return x?[+x[1],+x[2]]:null;};
-  const km=(a,b)=>{const R=6371,d1=(b[0]-a[0])*Math.PI/180,d2=(b[1]-a[1])*Math.PI/180,s=Math.sin(d1/2)**2+Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(d2/2)**2;return 2*R*Math.atan2(Math.sqrt(s),Math.sqrt(1-s));};
-  async function draw(){
-    const el=document.getElementById("zoe_route_map");
-    if(!el||!window.L||el.offsetParent===null)return;
-    const sels=[...document.querySelectorAll("select")].filter(s=>s.offsetParent!==null&&gps((s.selectedOptions[0]?.dataset?.gps)||s.value));
-    if(sels.length<2)return;
-    const pts=sels.map(s=>({pt:gps((s.selectedOptions[0]?.dataset?.gps)||s.value),t:s.selectedOptions[0]?.text||""}));
-    const pA=pts[0].pt,pB=pts[pts.length-1].pt;
-    if(!m){m=L.map(el,{attributionControl:false});L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18}).addTo(m);lg=L.layerGroup().addTo(m);}
-    lg.clearLayers();
-    const path=[pA];
-    for(let i=1;i<pts.length-1;i++){path.push(pts[i].pt);L.circleMarker(pts[i].pt,{radius:7,color:"#fff",weight:2,fillColor:"#f59e0b",fillOpacity:1}).bindPopup("<b>Étape :</b> "+pts[i].t).addTo(lg);}
-    if(!window._zd){try{window._zd=await(await fetch("data.json")).json();}catch(_){window._zd=JSON.parse(document.getElementById("zdata")?.textContent||"{}");}}
-    const tot=km(pA,pB),stops=(window._zd.recap||[]).filter(x=>Array.isArray(x)&&x.length>=6).map(x=>({pt:gps(x[5]),l:x[4],k:x[0],wc:x[2]?.includes("WC")&&!x[2]?.includes("T2S")})).filter(s=>s.pt&&km(pA,s.pt)>3&&km(s.pt,pB)>3&&km(pA,s.pt)+km(s.pt,pB)<=tot*1.15).sort((a,b)=>km(pA,a.pt)-km(pA,b.pt));
-    stops.forEach(s=>{if(pts.length===2)path.push(s.pt);L.circleMarker(s.pt,{radius:5.5,color:"#fff",weight:1.5,fillColor:s.wc?"#06b6d4":"#2563eb",fillOpacity:.9}).bindPopup("<b>"+s.k+"</b> — "+s.l).addTo(lg);});
-    path.push(pB);
-    L.circleMarker(pA,{radius:8,color:"#fff",weight:2,fillColor:"#10b981",fillOpacity:1}).bindPopup("<b>Départ :</b> "+pts[0].t).addTo(lg);
-    L.circleMarker(pB,{radius:8,color:"#fff",weight:2,fillColor:"#ef4444",fillOpacity:1}).bindPopup("<b>Arrivée :</b> "+pts[pts.length-1].t).addTo(lg);
-    let line=L.polyline(path,{color:"#2563eb",weight:4,opacity:.85}).addTo(lg);
-    m.invalidateSize();m.fitBounds(line.getBounds(),{padding:[26,26]});
-    try{const res=await(await fetch("https://router."+"project-osrm.org/route/v1/driving/"+path.map(p=>p[1]+","+p[0]).join(";")+"?overview=full&geometries=geojson")).json();if(res?.routes?.[0]?.geometry){lg.removeLayer(line);line=L.polyline(res.routes[0].geometry.coordinates.map(c=>[c[1],c[0]]),{color:"#2563eb",weight:4,opacity:.9}).addTo(lg);m.fitBounds(line.getBounds(),{padding:[26,26]});}}catch(_){}
+  let fFilter = 'all';
+  const gps = s => { const m = String(s||'').match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/); return m ? [+m[1], +m[2]] : null; };
+  const hav = (a,b) => { const R=6371,d1=(b[0]-a[0])*Math.PI/180,d2=(b[1]-a[1])*Math.PI/180,x=Math.sin(d1/2)**2+Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(d2/2)**2; return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x)); };
+
+  // 1. Filtres rapides dans Recapitulatif + boutons GPS verrouilles ABRP / Plans
+  const qBox = document.getElementById('q');
+  if (qBox && !document.getElementById('pro-filters')) {
+    const bar = document.createElement('div');
+    bar.id = 'pro-filters';
+    bar.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;';
+    [['all','Tous'],['t2s','⚡ Bornes AC 22kW'],['wc','♿ WC PMR 24/24'],['com','🛋️ Lounge / Com']].forEach(([k,lbl]) => {
+      const btn = document.createElement('button');
+      btn.textContent = lbl;
+      btn.style.fontSize = '12px';
+      btn.onclick = () => { fFilter = k; window.rRecap(); };
+      bar.appendChild(btn);
+    });
+    qBox.parentNode.appendChild(bar);
   }
-  document.addEventListener("change",e=>{if(e.target?.tagName==="SELECT")setTimeout(draw,80);});
-  document.addEventListener("click",()=>setTimeout(draw,150));
-  const u="https://unpkg.com"+"leaflet@1.9.4/dist/leaflet";const l=document.createElement("link");l.rel="stylesheet";l.href=u+".css";document.head.appendChild(l);const s=document.createElement("script");s.src=u+".js";s.onload=()=>setTimeout(draw,200);document.head.appendChild(s);
+
+  window.rRecap = function() {
+    const q = (document.getElementById('q')?.value || '').toLowerCase();
+    const list = (D.recap || []).filter(r => {
+      if (!Array.isArray(r) || r.length < 6) return false;
+      const bgs = (r[2] || []).map(x => String(x).toUpperCase());
+      if (fFilter === 't2s' && !bgs.includes('T2S')) return false;
+      if (fFilter === 'wc' && !bgs.includes('WC')) return false;
+      if (fFilter === 'com' && !bgs.includes('COM')) return false;
+      return !q || JSON.stringify(r).toLowerCase().includes(q);
+    });
+    document.getElementById('l-recap').innerHTML = `<div class="card"><strong>Points certifiés (${list.length})</strong>` +
+      list.map(r => {
+        const p = gps(r[5]);
+        const nav = p ? `<div style="display:flex;gap:4px;margin-top:4px"><a href="https://abetterrouteplanner.com{p[0]}&lon=${p[1]}" target="_blank" style="font-size:11px;padding:2px 6px;border:1px solid var(--bdr);border-radius:5px;text-decoration:none;color:var(--acc);font-weight:600">⚡ ABRP</a><a href="https://apple.com{p[0]},${p[1]}&dirflg=d" target="_blank" style="font-size:11px;padding:2px 6px;border:1px solid var(--bdr);border-radius:5px;text-decoration:none;color:var(--txt)">🍎 Plans</a></div>` : '';
+        return `<div class="row"><div><b>${r[0]}</b> — ${r[4]}<br><small style="color:var(--sub)">${r[1]} • ${r[5]}</small>${nav}</div><div>${(r[2]||[]).map(b=>`<span class="bg ${b==='WC'?'wc':''}">${b}</span>`).join('')}</div></div>`;
+      }).join('') + `</div>`;
+  };
+
+  // 2. Panneau de controle Pro dans Calculateur & Carte
+  const calcCard = document.querySelector('#v-calc .card');
+  if (calcCard && !document.getElementById('pro-controls')) {
+    const ctrl = document.createElement('div');
+    ctrl.id = 'pro-controls';
+    ctrl.style.cssText = 'display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px;';
+    ctrl.innerHTML = `
+      <div><small style="color:var(--sub)">Départ (%)</small><input id="p-soc" type="number" value="90" min="5" max="100" style="width:100%" oninput="uCalc()"></div>
+      <div><small style="color:var(--sub)">Météo / Wh</small><select id="p-wh" style="width:100%" onchange="uCalc()"><option value="187">Sec (187)</option><option value="215">Pluie/Hiver (215)</option></select></div>
+      <div><small style="color:var(--sub)">Tarif €/kWh</small><select id="p-tar" style="width:100%" onchange="uCalc()"><option value="0.180">Lidl+ (0,180€)</option><option value="0.291">Lidl Boost (0,291€)</option><option value="0.316" selected>Promo 0,316€</option><option value="0.336">Powerdot (0,336€)</option><option value="0.351">Boost (0,351€)</option></select></div>`;
+    calcCard.insertBefore(ctrl, document.getElementById('cres'));
+  }
+
+  const origUCalc = window.uCalc;
+  window.uCalc = function() {
+    origUCalc();
+    const pts = (D.recap||[]).filter(r=>Array.isArray(r)&&r.length>=6&&gps(r[5]));
+    const a = pts[document.getElementById('sa').value||0], b = pts[document.getElementById('sb').value||0];
+    if (!a || !b) return;
+    const pA = gps(a[5]), pB = gps(b[5]), d = Math.round(hav(pA,pB)*1.22);
+    const soc = +(document.getElementById('p-soc')?.value || 90);
+    const wh = +(document.getElementById('p-wh')?.value || 187);
+    const tar = +(document.getElementById('p-tar')?.value || 0.316);
+    const kwh = +(d * wh / 1000).toFixed(1);
+    const arr = soc - Math.round(kwh / 33.2 * 100);
+    const minChg = Math.round(kwh / 19.5 * 60);
+    const cost = (kwh * tar).toFixed(2);
+    const warn = d > 80 ? `<span style="color:var(--err);font-weight:700"> ⚠️ > 80 km (prévoir étape)</span>` : `<span style="color:var(--ok)"> ✓ ≤ 80 km</span>`;
+    document.getElementById('cres').innerHTML =
+      `Route : <b>${d} km</b>${warn} • Arrivée : <b style="color:${arr<20?'var(--err)':'var(--ok)'}">${arr} %</b><br>` +
+      `<small style="color:var(--sub)">Conso : ${kwh} kWh • Appoint AC 22kW : ~${minChg} min • Coût : <b>${cost} €</b></small> ` +
+      `<a href="https://abetterrouteplanner.com{pB[0]}&lon=${pB[1]}" target="_blank" style="margin-left:6px;font-size:11.5px;color:var(--acc);font-weight:700;text-decoration:none">⚡ ABRP</a> ` +
+      `<a href="https://apple.com{pB[0]},${pB[1]}&dirflg=d" target="_blank" style="margin-left:4px;font-size:11.5px;color:var(--txt);text-decoration:none">🍎 Plans</a>`;
+  };
+
+  window.rRecap();
+  window.uCalc();
 })();
