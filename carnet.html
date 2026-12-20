@@ -59,7 +59,7 @@ function nv(l, g){
   let h = '<div class="act"><button class="bt bnm" data-l="Nom" data-v="' + ha(nm) + '" onclick="cp(this)">📋 Nom</button>';
   if(ad) h += '<button class="bt bad" data-l="Adresse" data-v="' + ha(ad) + '" onclick="cp(this)">🏠 Adresse</button>';
   if(g) h += '<button class="bt bgp" data-l="GPS" data-v="' + ha(g) + '" onclick="cp(this)">📍 GPS</button>';
-  return h + '<a class="bt bnv" href="' + uOsm + '" target="_blank" rel="noopener">⚡ ABRP</a><a class="bt bab" href="' + uAbrp + '" target="_blank" rel="noopener">ABRP</a><a class="bt bnv" data-l="GPS (IGN)" data-v="' + ha(g) + '" onclick="cp(this)" href="' + uIgn + '" target="_blank" rel="noopener">Plans</a></div>';
+  return h + '<a class="bt bnv" href="' + uOsm + '" target="_blank" rel="noopener">OSM</a><a class="bt bab" href="' + uAbrp + '" target="_blank" rel="noopener">ABRP</a><a class="bt bnv" data-l="GPS (IGN)" data-v="' + ha(g) + '" onclick="cp(this)" href="' + uIgn + '" target="_blank" rel="noopener">Plans</a></div>';
 }
 function kmN(d){ const m = String(d).match(/[0-9]+/); return m ? parseInt(m[0],10) : null; }
 function st(d,it,bg,k,l,g,idx,prevKm){const isD=l.indexOf("DOMICILE")!==-1,isDest=(k==="cible"),curKm=kmN(d),delta=(idx>0&&curKm!==null&&prevKm!==null&&curKm!==prevKm)?"+"+Math.abs(curKm-prevKm)+" km":"",lblBox=isD?(l.indexOf("Départ")!==-1?"Départ":"Arrivée"):(isDest?"":(idx!==undefined?"Étape "+idx:"")),kmHtml="<div class=\"km-box\">"+(lblBox?"<span class=\"km-num\">"+lblBox+"</span>":"")+"<span class=\"km-val\">"+d+"</span>"+(delta?"<span class=\"km-del\">"+delta+"</span>":"")+"</div>",fbg=[...new Set((bg?bg:new Array()).filter(c=>c!=="ABRP"))],bs=isDest?("<span class=\"b\" style=\"background:#15803d\">🎯 Destination</span>"+fbg.map(c=>"<span class=\"b b-"+c+"\">"+c+"</span>").join("")):(fbg.length?fbg.map(c=>"<span class=\"b b-"+c+"\">"+c+"</span>").join(""):(isD?"<span class=\"b\" style=\"background:#475569\">🏠 Domicile</span>":"<span class=\"b\" style=\"background:#1d4ed8\">📍 Étape</span>")),itBadge=(it&&typeof idx==="undefined")?"<span class=\"it-tag\">Itinéraires : "+it+"</span>":"",topBar=(bs||itBadge)?"<div class=\"card-top\"><div class=\"b-row\">"+bs+"</div>"+itBadge+"</div>":"",title=isD?(l.indexOf("Départ")!==-1?"Départ":"Arrivée"):l.replace(" — ","</b><br>");return "<div class=\"rw "+k+"\">"+kmHtml+"<div style=\"flex:1;font-size:0.92rem;line-height:1.42\">"+topBar+"<b style=\"font-size:1.02rem\">"+title+"</b>"+(g?"<br><small style=\"opacity:.85;font-weight:600\">GPS : "+g+"</small>":"")+nv(l,g)+"</div></div>";}
@@ -416,16 +416,6 @@ setInterval(function() {
     }
   } catch(_) {}
 })();
-
-
-
-// === ZOE_CARPLAY_ABRP_NAV ===
-window.zoeOpenABRP = function(lat, lon) {
-  window.open('https://abetterrouteplanner.com' + lat + '&lon=' + lon, '_blank');
-};
-window.zoeOpenPlans = function(lat, lon) {
-  window.open('https://apple.com' + lat + ',' + lon + '&dirflg=d', '_blank');
-};
 
 </script>
 
