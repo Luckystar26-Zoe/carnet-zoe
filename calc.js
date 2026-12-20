@@ -291,3 +291,22 @@
   };
   setTimeout(syncModes, 350);
 })();
+
+/* ZOE_ABRP_DIRECT */
+(function(){
+  window.zOpenABRP = function(idx) {
+    const tr = (typeof D !== 'undefined' && D.trips) ? D.trips[idx] : null;
+    if (!tr || !tr.steps) return;
+    const pts = tr.steps.map(s => (s.find(x => /^-?\d{1,2}\.\d+,\s*-?\d{1,3}\.\d+$/.test(String(x).trim())) || '').replace(/\s+/g,'')).filter(Boolean);
+    if (!pts.length) return;
+    const url = 'https://abetterrouteplanner.com' + pts.join(';');
+    window.open(url, '_blank');
+  };
+  setInterval(() => {
+    const sel = document.getElementById('sel-trip');
+    const bar = document.getElementById('z-btn-pdf-top')?.parentElement;
+    if (bar && !document.getElementById('z-btn-abrp')) {
+      bar.insertAdjacentHTML('beforeend', '<button id="z-btn-abrp" onclick="zOpenABRP(document.getElementById(\'sel-trip\')?.value || 0)" style="margin-left:8px;padding:7px 12px;background:#059669;color:#fff;border:0;border-radius:8px;font-weight:700">🗺️ Ouvrir dans ABRP</button>');
+    }
+  }, 500);
+})();
