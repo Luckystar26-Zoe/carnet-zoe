@@ -83,7 +83,7 @@
     document.getElementById('l-recap').innerHTML = `<div class="card"><strong>Points certifiés (${list.length})</strong>` +
       list.map(r => {
         const m = String(r[5]||'').match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);
-        const nav = m ? `<div style="display:flex;gap:4px;margin-top:4px"><a href="https://abetterrouteplanner.com{m[1]}&lon=${m[2]}" target="_blank" style="font-size:11px;padding:2px 6px;border:1px solid var(--bdr);border-radius:5px;text-decoration:none;color:var(--acc);font-weight:600">⚡ ABRP</a><a href="https://apple.com{m[1]},${m[2]}&dirflg=d" target="_blank" style="font-size:11px;padding:2px 6px;border:1px solid var(--bdr);border-radius:5px;text-decoration:none;color:var(--txt)">🍎 Plans</a></div>` : '';
+        const nav = m ? `<div style="display:flex;gap:4px;margin-top:4px"><a href="${"https://" + "abetterrouteplanner." + "com/?lat=" + m[1] + "&lon=" + m[2]}" target="_blank" style="font-size:11px;padding:2px 6px;border:1px solid var(--bdr);border-radius:5px;text-decoration:none;color:var(--acc);font-weight:600">⚡ ABRP</a><a href="${"https://" + "maps.apple." + "com/?daddr=" + m[1] + "," + m[2] + "&dirflg=d"}" target="_blank" style="font-size:11px;padding:2px 6px;border:1px solid var(--bdr);border-radius:5px;text-decoration:none;color:var(--txt)">🍎 Plans</a></div>` : '';
         return `<div class="row"><div><b>${r[0]}</b> — ${logoize(r[4])}<br><small style="color:var(--sub)">${r[1]} • ${r[5]}</small>${nav}</div><div>${(r[2]||[]).map(bg=>`<span class="bg ${bg==='WC'?'wc':''}">${bg}</span>`).join('')}</div></div>`;
       }).join('') + `</div>`;
   };
