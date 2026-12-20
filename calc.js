@@ -143,3 +143,87 @@
   };
   window.uCalc();
 })();
+
+
+// === VRAIES TUILES CARTOGRAPHIQUES (ROUTES, VILLES, RIVIERES, FORETS) v-1797736482 ===
+(function(){
+  const zmap = document.getElementById('zmap');
+  if (!zmap) return;
+
+  // Conteneur hybride : fond dalles cartographiques reelles + calque trace transparent
+  let box = document.getElementById('zmap-wrap');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'zmap-wrap';
+    box.style.cssText = 'position:relative;width:100%;height:300px;border-radius:8px;overflow:hidden;border:1px solid var(--bdr);background:#e5e7eb;';
+    const tiles = document.createElement('div');
+    tiles.id = 'zmap-tiles';
+    tiles.style.cssText = 'position:absolute;inset:0;pointer-events:none;';
+    zmap.parentNode.insertBefore(box, zmap);
+    box.appendChild(tiles);
+    box.appendChild(zmap);
+    zmap.style.cssText = 'position:relative;z-index:2;width:100%;height:100%;background:transparent;border:none;display:block;';
+  }
+
+  let zLvl = 9;
+  const lon2x = (lon, z) => (lon + 180) / 360 * Math.pow(2, z);
+  const lat2y = (lat, z) => (1 - Math.log(Math.tan(lat * Math.PI / 180) + 1 / Math.cos(lat * Math.PI / 180)) / Math.PI) / 2 * Math.pow(2, z);
+
+  const prevFn = window.uCalc;
+  window.uCalc = function() {
+    prevFn();
+    const tilesDiv = document.getElementById('zmap-tiles');
+    const sa = document.getElementById('sa'), sb = document.getElementById('sb');
+    const gps = s => { const m = String(s||'').match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/); return m ? [+m[1],+m[2]] : null; };
+    const pts = (D.recap||[]).filter(x=>Array.isArray(x)&&x.length>=6&&gps(x[5]));
+    const a = pts[sa?.value||0], b = pts[sb?.value||0];
+    if (!a || !b || !tilesDiv) return;
+
+    let coords = [gps(a[5]), gps(b[5])];
+    const trIdx = document.getElementById('sel-trip')?.value;
+    if (trIdx !== '' && D.trips?.[+trIdx]) {
+      const tr = D.trips[+trIdx], k = Object.keys(tr).find(x=>Array.isArray(tr[x])), raw = k ? tr[k] : [];
+      const found = raw.map(s => pts.find(x => x[4].toLowerCase().includes(String(Array.isArray(s)?s[4]:(s.n||s.name||'')).slice(0,18).toLowerCase()))).filter(Boolean).map(x=>gps(x[5]));
+      if (found.length >= 2) coords = found;
+    }
+
+    const lats = coords.map(p=>p[0]), lons = coords.map(p=>p[1]);
+    const cLat = (Math.min(...lats)+Math.max(...lats))/2, cLon = (Math.min(...lons)+Math.max(...lons))/2;
+    const span = Math.max(Math.max(...lats)-Math.min(...lats), Math.max(...lons)-Math.min(...lons), 0.08);
+    const autoZ = Math.max(7, Math.min(13, Math.floor(Math.log2(1.4 / span)) + 8));
+    const z = Math.max(6, Math.min(15, zLvl || autoZ));
+    const W = box.clientWidth || 600, H = box.clientHeight || 300;
+    const cx = lon2x(cLon, z), cy = lat2y(cLat, z);
+
+    // Dalles cartographiques detaillees (routes, rivieres, forets, villes)
+    let htmlTiles = '';
+    const tx0 = Math.floor(cx - W / 512) - 1, tx1 = Math.floor(cx + W / 512) + 1;
+    const ty0 = Math.floor(cy - H / 512) - 1, ty1 = Math.floor(cy + H / 512) + 1;
+    for (let tx = tx0; tx <= tx1; tx++) {
+      for (let ty = ty0; ty <= ty1; ty++) {
+        const left = Math.round(W / 2 + (tx - cx) * 256);
+        const top = Math.round(H / 2 + (ty - cy) * 256);
+        htmlTiles += `<img src="https://openstreetmap.org{z}/${tx}/${ty}.png" style="position:absolute;left:${left}px;top:${top}px;width:256px;height:256px;max-width:none;filter:${document.documentElement.className==='dark'?'brightness(.82) contrast(1.1)':'none'}">`;
+      }
+    }
+    tilesDiv.innerHTML = htmlTiles;
+
+    // Projection exacte Web Mercator des points et du trace par-dessus les dalles
+    zmap.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const xy = coords.map((p, idx) => ({
+      x: Math.round(W / 2 + (lon2x(p[1], z) - cx) * 256),
+      y: Math.round(H / 2 + (lat2y(p[0], z) - cy) * 256),
+      c: idx===0 ? '#10b981' : (idx===coords.length-1 ? '#ef4444' : '#2563eb'),
+      lbl: idx===0 ? 'Départ' : (idx===coords.length-1 ? 'Arrivée' : '')
+    }));
+    zmap.innerHTML = `<polyline points="${xy.map(p=>p.x+','+p.y).join(' ')}" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>` +
+      xy.map((p,i)=>`<circle cx="${p.x}" cy="${p.y}" r="${i===0||i===xy.length-1?7.5:5}" fill="${p.c}" stroke="#fff" stroke-width="2"/>` +
+      (p.lbl?`<text x="${p.x}" y="${p.y-11}" font-size="11" font-weight="800" text-anchor="middle" fill="#0f172a" stroke="#fff" stroke-width="3" paint-order="stroke">${p.lbl}</text>`:'')).join('');
+  };
+
+  document.getElementById('zm-in').onclick = () => { zLvl = Math.min(15, zLvl + 1); window.uCalc(); };
+  document.getElementById('zm-out').onclick = () => { zLvl = Math.max(6, zLvl - 1); window.uCalc(); };
+  document.getElementById('zm-rst').onclick = () => { zLvl = 0; window.uCalc(); };
+  zLvl = 0;
+  window.uCalc();
+})();
