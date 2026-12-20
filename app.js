@@ -761,3 +761,35 @@
   };
   window.uCalc();
 })();
+
+
+// === BADGES CARRES OPERATEURS + TITRES T1-T9 v-1797734114 ===
+(function(){
+  const OPS = [
+    [/Plug Inn Fast Charge|Plug Inn/gi, '#00a878', 'PI', 'Plug Inn Fast Charge (Renault)'],
+    [/Atlante/gi, '#0ea5e9', 'AT', 'Atlante'],
+    [/Sowatt Solutions|Sowatt/gi, '#16a34a', 'SW', 'Sowatt Solutions'],
+    [/Powerdot/gi, '#7c3aed', 'PD', 'Powerdot'],
+    [/Lidl \(Allego\)/gi, '#eab308', 'LA', 'Lidl (Allego)'],
+    [/\bLidl\b/gi, '#2563eb', 'LI', 'Lidl'],
+    [/Allego/gi, '#f59e0b', 'AL', 'Allego'],
+    [/Ionity/gi, '#4f46e5', 'IO', 'Ionity'],
+    [/Supercharger Tesla|Tesla Supercharger|Tesla/gi, '#dc2626', 'TS', 'Tesla']
+  ];
+  window.formatOpBadges = function(root) {
+    if (!root) return;
+    root.querySelectorAll('.row > div:first-child').forEach(el => {
+      if (el.dataset.opDone) return;
+      let h = el.innerHTML;
+      OPS.forEach(([rx, bg, code, title]) => {
+        h = h.replace(rx, `<span title="${title}" style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:4px;background:${bg};color:#fff;font-size:10px;font-weight:800;vertical-align:middle;margin-right:4px">${code}</span>`);
+      });
+      el.innerHTML = h; el.dataset.opDone = '1';
+    });
+  };
+  const obs = new MutationObserver(() => {
+    ['v-trips','l-recap','trip-sim-out'].forEach(id => window.formatOpBadges(document.getElementById(id)));
+  });
+  obs.observe(document.body, { childList: true, subtree: true });
+  ['v-trips','l-recap','trip-sim-out'].forEach(id => window.formatOpBadges(document.getElementById(id)));
+})();
