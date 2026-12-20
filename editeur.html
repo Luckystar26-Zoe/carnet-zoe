@@ -83,4 +83,16 @@ show('trips');
   };
 })();
 </script>
+<script id="zoe-no-double-paste">
+(function(){
+  let lastSig = '', lastT = 0;
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('button');
+    if (!btn || !/coller|copier|exécuter/i.test(btn.textContent)) return;
+    const sig = btn.textContent.trim();
+    if (sig === lastSig && Date.now() - lastT < 2500) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    lastSig = sig; lastT = Date.now();
+  }, true);
+})();
+</script>
 </body></html>
