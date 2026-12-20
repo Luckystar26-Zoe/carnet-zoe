@@ -182,3 +182,9 @@ window.zForcePurgeReload = async function() {
   } catch (e) {}
   setTimeout(() => { location.reload(true); }, 1200);
 };
+
+/* ZOE_TAB_KEEP */
+(function(){
+  const keep = sessionStorage.getItem('z_keep_tab');
+  if (keep && document.getElementById(keep)) { setTimeout(() => document.getElementById(keep).click(), 80); }
+})();
