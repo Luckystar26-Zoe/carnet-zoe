@@ -219,3 +219,33 @@ window.zForcePurgeReload = async function() {
   };
   setInterval(() => { if (!document.getElementById('z-charge-box')) window.zRenderCharges(); }, 500);
 })();
+
+/* ZOE_GDRIVE_SYNC */
+(function(){
+  const QKEY = 'zoe_gdrive_queue';
+  window.zFlushGDrive = async () => {
+    if (!navigator.onLine) return;
+    const q = JSON.parse(localStorage.getItem(QKEY) || '[]');
+    if (!q.length) return;
+    const rest = [];
+    for (const item of q) {
+      try {
+        const res = await fetch('/api/save-export', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(item) });
+        if (!res.ok) rest.push(item);
+      } catch (_) { rest.push(item); }
+    }
+    localStorage.setItem(QKEY, JSON.stringify(rest));
+  };
+  window.zAutoSaveDrive = async (name, content, mime='text/plain') => {
+    const q = JSON.parse(localStorage.getItem(QKEY) || '[]');
+    q.push({ name, content, ts: Date.now() });
+    localStorage.setItem(QKEY, JSON.stringify(q.slice(-30)));
+    await window.zFlushGDrive();
+    const file = new File([content], name, { type: mime });
+    if (/iPhone|iPad|iPod/i.test(navigator.userAgent) && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: name }); } catch (_) {}
+    }
+  };
+  window.addEventListener('online', window.zFlushGDrive);
+  setInterval(window.zFlushGDrive, 8000);
+})();
