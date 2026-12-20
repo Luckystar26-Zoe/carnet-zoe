@@ -274,14 +274,20 @@
 
 /* ZOE_DOMICILE_CALC */
 (function(){
-  const initDom = () => {
+  const syncModes = () => {
     const sa = document.getElementById('sa'), sb = document.getElementById('sb'), st = document.getElementById('sel-trip');
     if (!sa || !sb || sa.dataset.domOk) return;
     sa.dataset.domOk = '1';
     sa.insertAdjacentHTML('afterbegin', '<option value="DOM" data-lat="45.2355" data-lon="4.9655">▶ 0 km — DOMICILE</option>');
     sb.insertAdjacentHTML('afterbegin', '<option value="DOM" data-lat="45.2355" data-lon="4.9655">◉ 0 km — DOMICILE</option>');
     if (!st?.value) sa.value = 'DOM';
-    [sa, sb].forEach(el => el.addEventListener('change', () => { if (st && st.value !== '') { st.value = ''; const out = document.getElementById('trip-sim-out'); if (out) out.innerHTML = ''; } }));
+    const freeRes = [...document.querySelectorAll('#v-calc .card > div')].find(d => /Distance\s*:/i.test(d.textContent));
+    if (st) st.addEventListener('change', () => { if (freeRes) freeRes.style.display = st.value ? 'none' : ''; });
+    [sa, sb].forEach(el => el.addEventListener('change', () => {
+      if (st && st.value !== '') { st.value = ''; const out = document.getElementById('trip-sim-out'); if (out) out.innerHTML = ''; }
+      if (freeRes) freeRes.style.display = '';
+    }));
+    if (st && st.value && freeRes) freeRes.style.display = 'none';
   };
-  setTimeout(initDom, 350);
+  setTimeout(syncModes, 350);
 })();
