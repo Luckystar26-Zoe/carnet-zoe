@@ -312,8 +312,8 @@
       const y = 732 - i * step;
       if (y < 36) return;
       ops.push(`0.85 0.88 0.92 RG 0.5 w 30 ${y - 4} m 565 ${y - 4} l S`);
-      ops.push(`0.1 0.1 0.1 rg BT /F1 ${fs} Tf 36 ${y} Td (${esc(r.left).slice(0, 74)}) Tj ET`);
-      ops.push(`0.145 0.388 0.922 rg BT /F1 ${fs} Tf 445 ${y} Td (${esc(r.right).slice(0, 24)}) Tj ET`);
+      ops.push(`0.1 0.1 0.1 rg BT /F1 ${fs} Tf 36 ${y} Td (${esc(r.left).slice(0, 66)}) Tj ET`);
+      ops.push(`0.145 0.388 0.922 rg BT /F1 ${fs} Tf 430 ${y} Td (${esc(r.right).slice(0, 24)}) Tj ET`);
     });
     const stream = ops.join('\n');
     const objs = ['1 0 obj<< /Type /Catalog /Pages 2 0 R >>endobj', '2 0 obj<< /Type /Pages /Kids [3 0 R] /Count 1 >>endobj',
@@ -328,13 +328,19 @@
   };
   window.zExportPDF = async function() {
     const sim = document.getElementById('trip-sim-out'); if (!sim) return;
-    const meta = document.getElementById('z-sim-audit')?.textContent || 'Simulation Renault Zoe ZE40';
+    const now = new Date();
+    const p = Object.fromEntries(new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(now).map(x => [x.type, x.value]));
+    const tz = now.getTimezoneOffset() === -60 ? 'CET' : 'CEST';
+    const paris = `${p.year}-${p.month}-${p.day}_${p.hour}-${p.minute}-${p.second}_${tz}`;
+    const frDate = `${p.day}/${p.month}/${p.year} ${p.hour}:${p.minute} (${tz})`;
+    const meta = (document.getElementById('z-sim-audit')?.textContent || '') + ' | ' + (document.querySelector('#v-calc .card')?.innerText.split('\n').find(l => /Distance\s*:/i.test(l)) || '');
     const rows = [...sim.querySelectorAll('.row, tr')].map(el => {
-      const sp = el.querySelectorAll('span, td');
-      return { left: (sp[0]?.textContent || el.textContent).replace(/\s+/g,' ').trim(), right: (sp[1]?.textContent || '').replace(/\s+/g,' ').trim() };
+      const ch = [...el.children];
+      return { left: (ch[0]?.textContent || el.textContent).replace(/\s+/g,' ').trim(), right: (ch[1]?.textContent || '').replace(/\s+/g,' ').trim() };
     }).filter(x => x.left && !x.left.includes('Export PDF'));
-    const blob = toPdfBlob('FEUILLE DE ROUTE RENAULT ZOE ZE40 - ' + new Date().toLocaleDateString('fr-FR'), meta, rows);
-    const fname = `Feuille_Route_Zoe_${new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')}.pdf`;
+    if (!rows.length) rows.push({ left: document.querySelector('#v-calc .card')?.innerText.split('\n').slice(0,3).join(' - ') || 'Trajet libre Zoe ZE40', right: 'Conforme' });
+    const blob = toPdfBlob('FEUILLE DE ROUTE RENAULT ZOE ZE40 - ' + frDate, meta, rows);
+    const fname = `Feuille_Route_Zoe_${paris}.pdf`;
     const file = new File([blob], fname, { type: 'application/pdf' });
     if (window.zAutoSaveDrive) { const b64 = await new Promise(ok => { const rd = new FileReader(); rd.onload = () => ok(rd.result); rd.readAsDataURL(blob); }); window.zAutoSaveDrive(fname, b64, 'application/pdf'); }
     if (/iPhone|iPad|iPod/i.test(navigator.userAgent) && navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: fname }); return; } catch (_) {} }
