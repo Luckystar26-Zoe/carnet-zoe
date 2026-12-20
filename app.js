@@ -13,7 +13,8 @@
   const logoize = s => {
     let h = String(s || '');
     LOGOS.forEach(([rx, src, alt]) => {
-      h = h.replace(rx, `<img src="${src}" alt="${alt}" style="width:24px;height:24px;object-fit:contain;border-radius:6px;vertical-align:middle;margin:0 5px;background:#ffffff;padding:2.5px;border:1px solid #cbd5e1;box-shadow:0 1px 3px rgba(0,0,0,.35)">`);
+      const shortName = alt.replace(' Fast Charge','').replace(' Solutions','');
+      h = h.replace(rx, `<span style="display:inline-flex;align-items:center;gap:5px;background:#ffffff;color:#0f172a;padding:2px 7px 2px 4px;border-radius:6px;border:1px solid #94a3b8;font-weight:800;font-size:12px;vertical-align:middle;margin:1px 4px;box-shadow:0 1px 3px rgba(0,0,0,.4)"><img src="${src}" alt="${alt}" style="width:22px;height:22px;object-fit:contain">${shortName}</span>`);
     });
     return h;
   };
