@@ -249,3 +249,33 @@ window.zForcePurgeReload = async function() {
   window.addEventListener('online', window.zFlushGDrive);
   setInterval(window.zFlushGDrive, 8000);
 })();
+
+/* ZOE_AUTO_EXPORT_ALL */
+(function(){
+  const origPdf = window.zExportPDF;
+  window.zExportPDF = function(title) {
+    const sim = document.getElementById('trip-sim-out');
+    if (sim && window.zAutoSaveDrive) {
+      const dt = new Date().toISOString().slice(0,16).replace(/[:T]/g,'-');
+      window.zAutoSaveDrive(`Feuille_Route_Zoe_${dt}.html`, `<!doctype html><meta charset="utf-8"><title>${title||'Feuille Route Zoe'}</title><body style="font-family:sans-serif;padding:20px">${sim.innerHTML}</body>`, 'text/html');
+    }
+    if (origPdf) origPdf(title);
+  };
+  window.zExportChargesDrive = () => {
+    const arr = JSON.parse(localStorage.getItem('zoe_charges_v1') || '[]');
+    const csv = 'Date;Lieu;kWh;Tarif_EUR;Total_EUR\n' + arr.map(x => `${x.d};"${x.lieu}";${x.kwh};${x.rate};${x.eur}`).join('\n');
+    if (window.zAutoSaveDrive) {
+      window.zAutoSaveDrive('Suivi_Recharges_Zoe.csv', csv, 'text/csv');
+      window.zAutoSaveDrive('Suivi_Recharges_Zoe.json', JSON.stringify(arr, null, 2), 'application/json');
+    }
+  };
+  const origAdd = window.zAddCharge;
+  window.zAddCharge = () => { if (origAdd) origAdd(); window.zExportChargesDrive(); };
+  setInterval(() => {
+    const box = document.getElementById('z-charge-box');
+    if (box && !document.getElementById('z-btn-gd')) {
+      const q = JSON.parse(localStorage.getItem('zoe_gdrive_queue') || '[]').length;
+      box.querySelector('strong')?.insertAdjacentHTML('afterend', ` <button id="z-btn-gd" onclick="zExportChargesDrive()" style="font-size:11px;padding:3px 8px;margin-left:6px;border-radius:6px;background:#2563eb;color:#fff;border:0">☁️ Sync Drive (${q ? '🟠 '+q+' en attente' : '🟢 OK'})</button>`);
+    }
+  }, 600);
+})();
