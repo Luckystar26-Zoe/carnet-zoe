@@ -404,3 +404,24 @@
   window.uCalc = function() { if (prev) prev(); fix(); };
   setInterval(fix, 400);
 })();
+
+/* ZOE_MAP_NEVER_BLACK */
+(function(){
+  const paintFallback = () => {
+    const w = document.getElementById('zmap-wrap'), td = document.getElementById('zmap-tiles');
+    if (!w || !td) return;
+    w.style.background = '#e2e8f0';
+    if (!td.querySelector('img[data-ok="1"]')) {
+      td.style.backgroundImage = 'linear-gradient(#cbd5e1 1px, transparent 1px), linear-gradient(90deg, #cbd5e1 1px, transparent 1px)';
+      td.style.backgroundSize = '32px 32px';
+    }
+    td.querySelectorAll('img').forEach(im => {
+      im.onload = () => { im.dataset.ok = '1'; td.style.backgroundImage = 'none'; };
+      if (!im.src.includes('openstreetmap.org') && !im.src.includes('cartocdn.com')) {
+        const m = im.outerHTML.match(/(\d+)\/(\d+)\/(\d+)/);
+        if (m) im.src = `https://cartocdn.com{m[1]}/${m[2]}/${m[3]}.png`;
+      }
+    });
+  };
+  setInterval(paintFallback, 300);
+})();
