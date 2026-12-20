@@ -134,7 +134,7 @@
     const R = 6371, r = x => x * Math.PI / 180;
     const dLat = r(lat - 45.2116), dLon = r(lon - 4.9032);
     const h = Math.sin(dLat/2)**2 + Math.cos(r(45.2116))*Math.cos(r(lat))*Math.sin(dLon/2)**2;
-    return Math.round(2 * R * Math.asin(Math.sqrt(h)) * (2 * R * Math.asin(Math.sqrt(h)) < 12 ? 2.42 : 1.32));
+    return Math.round(2 * R * Math.asin(Math.sqrt(h)) * 1.28);
   };
   const numKm = (r) => parseInt(String(r[0] || '0').replace(/\D/g, ''), 10) || 0;
   window.zSetSort = (asc) => { zAsc = asc; window.rRecap(); };
