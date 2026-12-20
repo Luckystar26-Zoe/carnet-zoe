@@ -305,15 +305,15 @@
   const toPdfBlob = (title, meta, rows) => {
     const esc = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7E]/g,' ').replace(/\s+/g,' ').trim().replace(/[()\\]/g,'\\$&');
     const step = rows.length > 26 ? 13 : (rows.length > 18 ? 16 : 20);
-    const fs = rows.length > 26 ? 7.5 : 8.5;
+    const fs = 7.5;
     const ops = ['0.145 0.388 0.922 rg 30 785 535 34 re f', '1 1 1 rg BT /F1 12 Tf 42 798 Td (' + esc(title) + ') Tj ET',
       '0.945 0.961 0.976 rg 30 752 535 26 re f', '0.118 0.161 0.231 rg BT /F1 8.5 Tf 42 762 Td (' + esc(meta).slice(0, 92) + ') Tj ET'];
     rows.slice(0, 48).forEach((r, i) => {
       const y = 732 - i * step;
       if (y < 36) return;
       ops.push(`0.85 0.88 0.92 RG 0.5 w 30 ${y - 4} m 565 ${y - 4} l S`);
-      ops.push(`0.1 0.1 0.1 rg BT /F1 ${fs} Tf 36 ${y} Td (${esc(r.left).slice(0, 66)}) Tj ET`);
-      ops.push(`0.145 0.388 0.922 rg BT /F1 ${fs} Tf 430 ${y} Td (${esc(r.right).slice(0, 24)}) Tj ET`);
+      ops.push(`0.1 0.1 0.1 rg BT /F1 ${fs} Tf 36 ${y} Td (${esc(r.left).slice(0, 82)}) Tj ET`);
+      ops.push(`0.145 0.388 0.922 rg BT /F1 ${fs} Tf 445 ${y} Td (${esc(r.right).slice(0, 24)}) Tj ET`);
     });
     const stream = ops.join('\n');
     const objs = ['1 0 obj<< /Type /Catalog /Pages 2 0 R >>endobj', '2 0 obj<< /Type /Pages /Kids [3 0 R] /Count 1 >>endobj',
@@ -333,7 +333,7 @@
     const tz = now.getTimezoneOffset() === -60 ? 'CET' : 'CEST';
     const paris = `${p.year}-${p.month}-${p.day}_${p.hour}-${p.minute}-${p.second}_${tz}`;
     const frDate = `${p.day}/${p.month}/${p.year} ${p.hour}:${p.minute} (${tz})`;
-    const meta = (document.getElementById('z-sim-audit')?.textContent || '') + ' | ' + (document.querySelector('#v-calc .card')?.innerText.split('\n').find(l => /Distance\s*:/i.test(l)) || '');
+    const meta = (document.getElementById('z-sim-audit')?.textContent || '') + ' | ' + (sim.querySelector('strong, div')?.textContent || '');
     const rows = [...sim.querySelectorAll('.row, tr')].map(el => {
       const ch = [...el.children];
       return { left: (ch[0]?.textContent || el.textContent).replace(/\s+/g,' ').trim(), right: (ch[1]?.textContent || '').replace(/\s+/g,' ').trim() };
