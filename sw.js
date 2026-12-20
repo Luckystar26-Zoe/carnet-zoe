@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zoe-carnet-v-1797734674';
+const CACHE_NAME = 'zoe-carnet-v-1797734854';
 const ASSETS = [
   './',
   './index.html',
