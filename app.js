@@ -136,32 +136,31 @@
     const h = Math.sin(dLat/2)**2 + Math.cos(r(45.2165))*Math.cos(r(lat))*Math.sin(dLon/2)**2;
     return Math.round(2 * R * Math.asin(Math.sqrt(h)) * 1.28);
   };
-  const getKm = (o) => Number(o.km ?? o.k ?? o.d ?? (Array.isArray(o) ? o[0] : 0)) || 0;
+  const numKm = (r) => parseInt(String(r[0] || '0').replace(/\D/g, ''), 10) || 0;
   window.zSetSort = (asc) => { zAsc = asc; window.rRecap(); };
   const origR = window.rRecap;
   window.rRecap = function() {
     if (!window._zMerged && typeof D !== 'undefined' && Array.isArray(D.recap)) {
-      const seen = new Set();
-      const norm = (item, tag) => {
-        const o = Array.isArray(item) ? { km: item[0], title: item[1], lat: item[2], lon: item[3], op: item[4], t: tag } : { ...item };
-        const raw = JSON.stringify(o);
-        if (/domicile/i.test(raw)) return null;
-        const g = raw.match(/(\d{2}\.\d{4,6})\s*[,:\"]\s*(-?\d+\.\d{4,6})/);
-        const dKm = g ? hav(parseFloat(g[1]), parseFloat(g[2])) : getKm(o);
-        for (const k of ['km', 'k', 'd', 'dist']) if (k in o) o[k] = dKm;
-        if (!('km' in o)) o.km = dKm;
-        for (const k of Object.keys(o)) if (typeof o[k] === 'string') o[k] = o[k].replace(/Fin\s+Boucle\s+|\/\s*Oraison\s*\(\d+\s*km\)/gi, '').trim();
-        const key = g ? `${parseFloat(g[1]).toFixed(3)},${parseFloat(g[2]).toFixed(3)}` : raw.slice(0, 40);
-        if (dKm <= 0 || seen.has(key)) return null;
-        seen.add(key); return o;
+      const seen = new Map();
+      const add = (row, tag) => {
+        if (!Array.isArray(row) || row.length < 6) return;
+        let [km, tr, bgs, typ, lbl, gps] = [...row];
+        lbl = String(lbl || '').replace(/Fin\s+Boucle\s+|\/\s*Oraison\s*\(\d+\s*km\)|boucle/gi, '').trim();
+        if (!lbl || /domicile/i.test(lbl)) return;
+        const m = String(gps || '').match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);
+        const dKm = m ? hav(parseFloat(m[1]), parseFloat(m[2])) : numKm(row);
+        if (dKm <= 0) return;
+        const key = m ? `${parseFloat(m[1]).toFixed(4)},${parseFloat(m[2]).toFixed(4)}` : lbl.toLowerCase().slice(0, 28);
+        if (!seen.has(key)) seen.set(key, [dKm + ' km', tr || tag, Array.isArray(bgs) ? bgs : [], typ || 'comm', lbl, gps || '']);
       };
-      let all = D.recap.map(x => norm(x, 'Hors-T')).filter(Boolean);
-      (D.trips || []).forEach((t, i) => (t.steps || t.etapes || []).forEach(s => { const n = norm(s, 'T'+(i+1)); if (n) all.push(n); }));
-      const cap = Math.max(...all.filter(x => /saint[- ]porchaire|gilou/i.test(JSON.stringify(x))).map(getKm), 0);
-      if (cap > 0) all = all.filter(x => getKm(x) <= cap);
+      D.recap.forEach(x => add(x, 'Hors-T'));
+      (D.trips || []).forEach((t, i) => (Array.isArray(t[3]) ? t[3] : []).forEach(s => add(s, 'T' + (i + 1))));
+      let all = [...seen.values()];
+      const cap = Math.max(...all.filter(x => /saint[- ]porchaire|gilou/i.test(x[4])).map(numKm), 0);
+      if (cap > 0) all = all.filter(x => numKm(x) <= cap);
       D.recap = all; window._zMerged = true;
     }
-    if (typeof D !== 'undefined' && Array.isArray(D.recap)) D.recap.sort((a, b) => zAsc ? getKm(a) - getKm(b) : getKm(b) - getKm(a));
+    if (typeof D !== 'undefined' && Array.isArray(D.recap)) D.recap.sort((a, b) => zAsc ? numKm(a) - numKm(b) : numKm(b) - numKm(a));
     if (origR) origR();
     const box = document.getElementById('l-recap');
     if (box && !document.getElementById('z-sort-bar')) box.insertAdjacentHTML('afterbegin', `<div id="z-sort-bar" style="display:flex;gap:8px;margin-bottom:10px"><button class="${zAsc?'act':''}" onclick="zSetSort(true)">⬆️ Du moins au plus</button><button class="${!zAsc?'act':''}" onclick="zSetSort(false)">⬇️ Du plus au moins</button></div>`);
