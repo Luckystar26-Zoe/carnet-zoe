@@ -274,13 +274,14 @@
 
 /* ZOE_DOMICILE_CALC */
 (function(){
-  const addDom = () => {
-    const sa = document.getElementById('sa'), sb = document.getElementById('sb');
-    if (!sa || !sb || sa.querySelector('option[value="DOM"]')) return;
-    if (typeof D !== 'undefined' && Array.isArray(D.recap) && !D.recap.some(x => x[0] === 0)) D.recap.unshift([0, 'DOMICILE', '0 km', 'Domicile', 'DOMICILE', '', '']);
+  const initDom = () => {
+    const sa = document.getElementById('sa'), sb = document.getElementById('sb'), st = document.getElementById('sel-trip');
+    if (!sa || !sb || sa.dataset.domOk) return;
+    sa.dataset.domOk = '1';
     sa.insertAdjacentHTML('afterbegin', '<option value="DOM" data-lat="45.2355" data-lon="4.9655">▶ 0 km — DOMICILE</option>');
     sb.insertAdjacentHTML('afterbegin', '<option value="DOM" data-lat="45.2355" data-lon="4.9655">◉ 0 km — DOMICILE</option>');
-    sa.value = 'DOM'; sa.dispatchEvent(new Event('change'));
+    if (!st?.value) sa.value = 'DOM';
+    [sa, sb].forEach(el => el.addEventListener('change', () => { if (st && st.value !== '') { st.value = ''; const out = document.getElementById('trip-sim-out'); if (out) out.innerHTML = ''; } }));
   };
-  setInterval(addDom, 400);
+  setTimeout(initDom, 350);
 })();
