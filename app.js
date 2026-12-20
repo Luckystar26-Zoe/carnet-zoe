@@ -167,3 +167,18 @@
   };
   if (document.getElementById('l-recap')) window.rRecap();
 })();
+
+/* ZOE_FORCE_PURGE */
+window.zForcePurgeReload = async function() {
+  try {
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      for (const reg of regs) await reg.unregister();
+    }
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      for (const k of keys) await caches.delete(k);
+    }
+  } catch (e) {}
+  setTimeout(() => { location.reload(true); }, 1200);
+};
