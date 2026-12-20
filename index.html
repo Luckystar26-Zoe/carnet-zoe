@@ -381,4 +381,29 @@ async function zoeSaveAndSync(standalone = true) {
   setTimeout(syncTopBar, 120);
   console.log('[ZOE-AUDIT-ETAPE6 v-1797730341] TopBar synced');
 })();
+</script><script>
+// === BOUTON DIRECT EDITEUR LOCALHOST:8888 v-1797739376 ===
+(function(){
+  function addEdBtn(){
+    const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.port === '8888';
+    if (!isLocal || document.getElementById('btn-editeur-direct')) return;
+    const refBtn = [...document.querySelectorAll('button')].find(x => (x.textContent||'').includes('Tout-en-Un') || (x.textContent||'').includes('Trousse'));
+    if (!refBtn) return;
+    const ed = document.createElement('button');
+    ed.id = 'btn-editeur-direct';
+    ed.textContent = '🛠️ Éditeur';
+    ed.style.cssText = refBtn.style.cssText;
+    ed.onclick = () => {
+      const fr = document.getElementById('fc') || document.querySelector('iframe');
+      if (fr) {
+        const cur = fr.getAttribute('src') || '';
+        fr.src = cur.includes('editeur.html') ? 'carnet.html?v=' + Date.now() : 'editeur.html?v=' + Date.now();
+        ed.textContent = cur.includes('editeur.html') ? '🛠️ Éditeur' : '⬅️ Retour Carnet';
+      } else { window.open('editeur.html', '_blank'); }
+    };
+    refBtn.parentNode.insertBefore(ed, refBtn);
+  }
+  window.addEventListener('DOMContentLoaded', addEdBtn);
+  setTimeout(addEdBtn, 150);
+})();
 </script></body></html>
