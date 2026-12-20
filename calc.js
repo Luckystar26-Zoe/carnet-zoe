@@ -99,3 +99,47 @@
   window.uCalc();
 
 })();
+
+// === POLISSAGE T1-T9 NOMS + KM ALLER + TRACE EXACT v-1797733482 ===
+(function(){
+  const getTitle = (t, i) => Array.isArray(t) ? (t[0]||('T'+(i+1))) : (t.t||t.n||t.name||('T'+(i+1)));
+  const getSteps = t => Array.isArray(t) ? (t.find(x=>Array.isArray(x))||[]) : (t[Object.keys(t).find(x=>Array.isArray(t[x]))]||[]);
+  const selT = document.getElementById('sel-trip');
+  if (selT && Array.isArray(D.trips)) {
+    selT.innerHTML = '<option value="">📋 Choisir un itinéraire (T1–T9) ou sélection libre</option>' +
+      D.trips.map((t,i)=>`<option value="${i}">${getTitle(t,i)}</option>`).join('');
+  }
+  const prevFn = window.uCalc;
+  window.uCalc = function() {
+    prevFn();
+    const trIdx = document.getElementById('sel-trip')?.value;
+    if (trIdx === '' || !D.trips?.[+trIdx]) return;
+    const isAR = !!document.getElementById('chk-ar')?.checked;
+    const raw = getSteps(D.trips[+trIdx]);
+    const gps = s => { const m = String(s||'').match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/); return m ? [+m[1],+m[2]] : null; };
+    const pts = (D.recap||[]).filter(x=>Array.isArray(x)&&x.length>=6&&gps(x[5]));
+    const mapped = raw.map(s => {
+      const nm = Array.isArray(s) ? s[4] : (s.n||s.name||'');
+      const found = pts.find(x => x[4].toLowerCase().includes(String(nm).slice(0,18).toLowerCase()));
+      return found ? {pt:gps(found[5]), lbl:found[0]+' — '+found[4], c:(found[2]||[]).includes('WC')&&!(found[2]||[]).includes('T2S')?'#06b6d4':'#2563eb'} : null;
+    }).filter(Boolean);
+    if (mapped.length >= 2) {
+      mapped[0].c = '#10b981'; mapped[mapped.length-1].c = '#ef4444';
+      const lats=mapped.map(x=>x.pt[0]), lons=mapped.map(x=>x.pt[1]);
+      const minLat=Math.min(...lats)-.06, maxLat=Math.max(...lats)+.06, minLon=Math.min(...lons)-.1, maxLon=Math.max(...lons)+.1;
+      const pr = p => [45+(p[1]-minLon)/(maxLon-minLon||1)*510, 205-(p[0]-minLat)/(maxLat-minLat||1)*170];
+      const xy = mapped.map(x=>({...x, p:pr(x.pt)}));
+      const zmap = document.getElementById('zmap');
+      if (zmap) {
+        zmap.innerHTML = `<g><polyline points="${xy.map(x=>x.p.join(',')).join(' ')}" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round"/>` +
+          xy.map((x,i)=>`<circle data-lbl="${x.lbl.replace(/"/g,'&quot;')}" cx="${x.p[0]}" cy="${x.p[1]}" r="${i===0||i===xy.length-1?7.5:5}" fill="${x.c}" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/>` +
+          (i===0||i===xy.length-1?`<text x="${x.p[0]}" y="${x.p[1]-10}" font-size="10" font-weight="700" text-anchor="middle" fill="currentColor">${i===0?'Départ':'Arrivée'}</text>`:'')).join('') + `</g>`;
+        zmap.querySelectorAll('circle').forEach(c => c.onclick = () => { const tip = document.getElementById('zm-tip'); if (tip) tip.textContent = c.dataset.lbl; });
+      }
+    }
+    const hdr = document.querySelector('#trip-sim-out > div');
+    const maxK = Math.max(...raw.map(s=>parseInt(Array.isArray(s)?s[0]:(s.k||s.km||0))||0), 0);
+    if (hdr && maxK > 0) hdr.textContent = hdr.textContent.replace('(0 km', `(${isAR ? maxK*2 : maxK} km`);
+  };
+  window.uCalc();
+})();
