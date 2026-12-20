@@ -110,7 +110,7 @@ function rCalc(el){
     + '</div>'
     + '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button class="bt bad" onclick="setW(140)">Été 140</button><button class="bt bgp" onclick="setW(155)">Mi-saison 155</button><button class="bt bnm" onclick="setW(187)">Hiver 187</button><label class="bt bgp" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input id="car" type="checkbox" onchange="syncCalc()"> 🔁 Aller-Retour (×2)</label><a id="cabrp" class="bt bab" target="_blank" rel="noopener">🧭 Ouvrir dans ABRP</a></div>'
     + '<div id="cr" style="margin-top:10px;padding:10px;border-radius:8px;background:rgba(37,99,235,.15);font-weight:700;line-height:1.45"></div></div>'
-    + '<div class="bx"><b>🗺️ CARTE OPENSTREETMAP (CENTRÉE SUR L’ARRIVÉE)</b><iframe id="osmf" style="width:100%;height:340px;border:1px solid var(--bdr);border-radius:8px;margin-top:8px"></iframe></div></div>';
+    + '<div class="bx"><b>🗺️ CARTE DE L'ITINÉRAIRE & ÉTAPES</b><div id="zoe_route_map" style="width:100%;height:300px;border-radius:8px;overflow:hidden;border:1px solid rgba(148,163,184,0.25);"></div></div></div>';
   const arrSel = document.getElementById('carr');
   for(let i=0;i<arrSel.options.length;i++){ if(arrSel.options[i].text.indexOf('Montagnat')!==-1){ arrSel.selectedIndex=i; break; } }
   const st=localStorage.getItem("zoe_abrp_tok"),sk=localStorage.getItem("zoe_abrp_key");if(sk)document.getElementById("abkey").value=sk;if(st){document.getElementById("abtok").value=st;if(sk)fetchAbrpSoc();}restoreVault();
@@ -495,6 +495,19 @@ window.zoeOpenPlans = function(lat, lon) {
       .bindPopup("<strong>Arrivée :</strong> " + optB.text).addTo(layerGroup);
 
     var line = L.polyline(pathPts, { color: "#2563eb", weight: 4, opacity: 0.85 }).addTo(layerGroup);
+    map.invalidateSize();
+    map.fitBounds(line.getBounds(), { padding: [28, 28] });
+    var coordsStr = pathPts.map(function(p) { return p[1] + "," + p[0]; }).join(";");
+    fetch("https://project-osrm.org" + coordsStr + "?overview=full&geometries=geojson")
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (data && data.routes && data.routes[0] && data.routes[0].geometry) {
+          var roadCoords = data.routes[0].geometry.coordinates.map(function(c) { return [c[1], c[0]]; });
+          layerGroup.removeLayer(line);
+          var roadLine = L.polyline(roadCoords, { color: "#2563eb", weight: 4, opacity: 0.9 }).addTo(layerGroup);
+          map.fitBounds(roadLine.getBounds(), { padding: [28, 28] });
+        }
+      }).catch(function() {});
     map.invalidateSize();
     map.fitBounds(line.getBounds(), { padding: [28, 28] });
   }
