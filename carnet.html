@@ -128,7 +128,9 @@ input, select, textarea, button:not(.bnav button):not(.nav-bar button):not(nav b
   line-height: 1.2 !important;
 }
 
-</style><script>setInterval(()=>document.querySelectorAll('.z,.pl,.tb').forEach(b=>b.classList.toggle('is-on',b.classList.contains('act')||b.classList.contains('tact')||b.classList.contains('active'))),120);</script></head><body><div id="tst"></div><div class="w">
+</style><script>setInterval(()=>document.querySelectorAll('.z,.pl,.tb').forEach(b=>b.classList.toggle('is-on',b.classList.contains('act')||b.classList.contains('tact')||b.classList.contains('active'))),120);</script><link rel="stylesheet" href="https://unpkg.com" />
+<script src="https://unpkg.com"></script>
+</head><body><div id="tst"></div><div class="w">
 <header><span>Renault Zoé ZE40</span><div class="hctl"><button class="z" id="th-auto" onclick="setTh('auto')">Auto (Jour/Nuit)</button><button class="z" id="th-light" onclick="setTh('light')">Clair</button><button class="z" id="th-dark" onclick="setTh('dark')">Sombre</button><span style="opacity:.4">|</span><button class="z" onclick="zm(-0.08)">A-</button><button class="z" onclick="zm(0)">100%</button><button class="z" onclick="zm(0.08)">A+</button></div></header>
 <nav class="tbs"><button class="tb act" onclick="go('t',this)">Trajets T1–9</button><button class="tb" onclick="go('p',this)">Récapitulatif</button><button class="tb" onclick="go('r',this)">Règles & Tarifs</button><button class="tb" id="b6" onclick="go('c',this)">⚡ Carte & Calc</button></nav>
 <div id="app"></div></div>
@@ -209,7 +211,7 @@ function rCalc(el){
     + '</div>'
     + '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button class="bt bad" onclick="setW(140)">Été 140</button><button class="bt bgp" onclick="setW(155)">Mi-saison 155</button><button class="bt bnm" onclick="setW(187)">Hiver 187</button><label class="bt bgp" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input id="car" type="checkbox" onchange="syncCalc()"> 🔁 Aller-Retour (×2)</label><a id="cabrp" class="bt bab" target="_blank" rel="noopener">🧭 Ouvrir dans ABRP</a></div>'
     + '<div id="cr" style="margin-top:10px;padding:10px;border-radius:8px;background:rgba(37,99,235,.15);font-weight:700;line-height:1.45"></div></div>'
-    + '<div class="bx"><b>🗺️ NAVIGATION CARPLAY (GPS VERROUILLÉ)</b><div id="zoe_carplay_panel" style="display:flex;flex-direction:column;gap:8px;padding-top:4px;"><div id="zoe_nav_target_lbl" style="font-size:12.5px;opacity:0.85;">Destination sélectionnée dans <strong>Arrivée</strong> ci-dessus (GPS verrouillé) :</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button type="button" class="btn" style="background:#2563eb;color:#fff;border:none;border-radius:8px;padding:10px 8px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;" onclick="zoeNavCarPlay(1)">⚡ Guidage ABRP</button><button type="button" class="btn" style="background:transparent;color:inherit;border:1px solid currentColor;border-radius:8px;padding:10px 8px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;opacity:0.9;" onclick="zoeNavCarPlay(2)">🍎 Guidage Plans</button></div></div></div></div></div>';
+    + '<div class="bx"><b>🗺️ CARTE DE L'ITINÉRAIRE & ÉTAPES</b><div id="zoe_route_map" style="width:100%;height:280px;border-radius:8px;overflow:hidden;border:1px solid rgba(148,163,184,0.25);"></div></div></div></div></div>';
   const arrSel = document.getElementById('carr');
   for(let i=0;i<arrSel.options.length;i++){ if(arrSel.options[i].text.indexOf('Montagnat')!==-1){ arrSel.selectedIndex=i; break; } }
   const st=localStorage.getItem("zoe_abrp_tok"),sk=localStorage.getItem("zoe_abrp_key");if(sk)document.getElementById("abkey").value=sk;if(st){document.getElementById("abtok").value=st;if(sk)fetchAbrpSoc();}restoreVault();
@@ -526,28 +528,80 @@ window.zoeOpenPlans = function(lat, lon) {
 };
 
 
-window.zoeUpdateNavLabel = function() {
-  var sels = document.querySelectorAll("#p-calc select, #calc select, select");
-  var sel = sels.length >= 2 ? sels[1] : sels[0];
-  var lbl = document.getElementById("zoe_nav_target_lbl");
-  if (sel && lbl && sel.options[sel.selectedIndex]) {
-    lbl.innerHTML = "Vers : <strong>" + sel.options[sel.selectedIndex].text + "</strong>";
+
+
+// === ZOE_ROUTE_MAP_WITH_STOPS ===
+(function() {
+  var map = null, layerGroup = null;
+  function parseGps(val) {
+    var m = String(val || "").match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);
+    return m ? [parseFloat(m[1]), parseFloat(m[2])] : null;
   }
-};
-window.zoeNavCarPlay = function(mode) {
-  var sels = document.querySelectorAll("#p-calc select, #calc select, select");
-  var sel = sels.length >= 2 ? sels[1] : sels[0];
-  var opt = sel && sel.options[sel.selectedIndex];
-  var gps = (opt && opt.dataset && opt.dataset.gps) ? opt.dataset.gps : (opt ? opt.value : "");
-  var m = String(gps).match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);
-  if (m) {
-    var lat = m[1], lon = m[2];
-    if (mode === 1) window.open("https://abetterrouteplanner.com" + lat + "&lon=" + lon, "_blank");
-    else window.open("https://apple.com" + lat + "," + lon + "&dirflg=d", "_blank");
+  function distKm(a, b) {
+    var R = 6371, dLat = (b[0]-a[0])*Math.PI/180, dLon = (b[1]-a[1])*Math.PI/180;
+    var s = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(dLon/2)*Math.sin(dLon/2);
+    return 2 * R * Math.atan2(Math.sqrt(s), Math.sqrt(1-s));
   }
-};
-document.addEventListener("change", function(e) { if (e.target && e.target.tagName === "SELECT") window.zoeUpdateNavLabel(); });
-setTimeout(window.zoeUpdateNavLabel, 300);
+  function updateRouteMap() {
+    var el = document.getElementById("zoe_route_map");
+    if (!el || typeof L === "undefined") return;
+    var sels = document.querySelectorAll("#p-calc select, #calc select, select");
+    if (sels.length < 2) return;
+    var optA = sels[0].options[sels[0].selectedIndex];
+    var optB = sels[1].options[sels[1].selectedIndex];
+    var pA = parseGps((optA && optA.dataset && optA.dataset.gps) || (optA && optA.value));
+    var pB = parseGps((optB && optB.dataset && optB.dataset.gps) || (optB && optB.value));
+    if (!pA || !pB) return;
+
+    if (!map) {
+      map = L.map(el, { zoomControl: true, attributionControl: false });
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18 }).addTo(map);
+      layerGroup = L.layerGroup().addTo(map);
+    }
+    layerGroup.clearLayers();
+
+    var totalDirect = distKm(pA, pB);
+    var stops = [];
+    try {
+      var zEl = document.getElementById("zdata");
+      var d = zEl ? JSON.parse(zEl.textContent) : null;
+      var recap = (d && d.recap) || [];
+      recap.forEach(function(r) {
+        if (!Array.isArray(r) || r.length < 6) return;
+        var pt = parseGps(r[5]);
+        if (!pt) return;
+        var d1 = distKm(pA, pt), d2 = distKm(pt, pB);
+        if (d1 > 2 && d2 > 2 && (d1 + d2) <= totalDirect * 1.18) {
+          stops.push({ pt: pt, label: r[4], km: r[0], dFromStart: d1, isWC: Array.isArray(r[2]) && r[2].indexOf("WC") !== -1 && r[2].indexOf("T2S") === -1 });
+        }
+      });
+      stops.sort(function(x, y) { return x.dFromStart - y.dFromStart; });
+    } catch(_) {}
+
+    var pathPts = [pA];
+    stops.forEach(function(st) {
+      pathPts.push(st.pt);
+      var col = st.isWC ? "#06b6d4" : "#2563eb";
+      L.circleMarker(st.pt, { radius: 6, color: "#fff", weight: 1.5, fillColor: col, fillOpacity: 0.95 })
+        .bindPopup("<strong>Étape (" + st.km + ")</strong><br>" + st.label)
+        .addTo(layerGroup);
+    });
+    pathPts.push(pB);
+
+    L.circleMarker(pA, { radius: 8, color: "#fff", weight: 2, fillColor: "#10b981", fillOpacity: 1 })
+      .bindPopup("<strong>Départ :</strong> " + optA.text).addTo(layerGroup);
+    L.circleMarker(pB, { radius: 8, color: "#fff", weight: 2, fillColor: "#ef4444", fillOpacity: 1 })
+      .bindPopup("<strong>Arrivée :</strong> " + optB.text).addTo(layerGroup);
+
+    var line = L.polyline(pathPts, { color: "#2563eb", weight: 4, opacity: 0.85 }).addTo(layerGroup);
+    map.invalidateSize();
+    map.fitBounds(line.getBounds(), { padding: [28, 28] });
+  }
+  document.addEventListener("change", function(e) { if (e.target && e.target.tagName === "SELECT") setTimeout(updateRouteMap, 80); });
+  document.addEventListener("click", function() { setTimeout(updateRouteMap, 120); });
+  setTimeout(updateRouteMap, 400);
+})();
+
 </script>
 
 </body>
