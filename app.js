@@ -130,43 +130,33 @@
 /* ZOE_RECAP_CAP */
 (function(){
   let sortAsc = true;
-  const hav = (a, b) => {
+  const hav = (lat, lon) => {
     const R = 6371, r = x => x * Math.PI / 180;
-    const dLat = r(b[0]-a[0]), dLon = r(b[1]-a[1]);
-    const h = Math.sin(dLat/2)**2 + Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dLon/2)**2;
+    const dLat = r(lat - 45.2165), dLon = r(lon - 4.9065);
+    const h = Math.sin(dLat/2)**2 + Math.cos(r(45.2165))*Math.cos(r(lat))*Math.sin(dLon/2)**2;
     return Math.round(2 * R * Math.asin(Math.sqrt(h)) * 1.28);
   };
-  window.zRecapSort = (asc) => {
-    sortAsc = asc;
-    const p = document.querySelector('#recap, #tab-recap, [data-tab="recap"], .recap');
-    if (p) { p.dataset.zDirect = ''; buildDirectRecap(); }
-  };
-  const buildDirectRecap = () => {
-    const zEl = document.getElementById('zdata');
-    const panel = document.querySelector('#recap, #tab-recap, [data-tab="recap"], .recap');
-    if (!zEl || !panel || panel.dataset.zDirect === '1') return;
-    let d; try { d = JSON.parse(zEl.textContent); } catch(e) { return; }
-    const trips = d.trajets || d.trips || [];
-    const home = [45.2165, 4.9065], map = new Map();
-    const collect = (list, tag) => (list || []).forEach(s => {
-      const lbl = (s.lieu || s.nom || s.label || s.adresse || '').trim();
-      if (!lbl || /domicile|boucle|retour/i.test(lbl)) return;
-      const lat = Number(s.lat || s.latitude || (s.gps && s.gps[0]) || 0);
-      const lon = Number(s.lon || s.lng || s.longitude || (s.gps && s.gps[1]) || 0);
-      const km = (lat && lon) ? hav(home, [lat, lon]) : Number(s.km || 0);
-      const key = lbl.toLowerCase().slice(0, 28);
-      if (km > 0 && (!map.has(key) || km < map.get(key).km)) map.set(key, { lbl, km, tag });
+  window.zRecapSort = (asc) => { sortAsc = asc; patchRecap(true); };
+  const patchRecap = (force) => {
+    const activeTab = [...document.querySelectorAll('button, .tab, nav a')].find(el => /récapitulatif/i.test(el.textContent) && /act|active|sel|on/i.test(el.className + el.getAttribute('aria-selected')));
+    if (!activeTab) return;
+    const rows = [...document.querySelectorAll('.row, .card, li, tr')].filter(el => el.offsetParent && /\d{1,4}\s*km/i.test(el.textContent) && /\d{2}\.\d{4,6}\s*,\s*-?\d+\.\d{4,6}/.test(el.textContent) && !el.querySelector('.row, .card'));
+    if (!rows.length) return;
+    const parent = rows[0].parentElement;
+    if (!force && parent.dataset.zPatched === String(rows.length)) return;
+    rows.forEach(el => {
+      const gps = el.textContent.match(/(\d{2}\.\d{4,6})\s*,\s*(-?\d+\.\d{4,6})/);
+      const km = gps ? hav(parseFloat(gps[1]), parseFloat(gps[2])) : 0;
+      el.dataset.zKm = km;
+      el.innerHTML = el.innerHTML.replace(/\d{1,4}\s*km/i, km + ' km').replace(/Fin\s+Boucle\s+|\/\s*Oraison\s*\(\d+\s*km\)/gi, '');
     });
-    trips.forEach((t, i) => collect(t.etapes || t.steps, 'T'+(i+1)));
-    collect(d.recap || d.points || d.hors_itineraire || d.extra, 'Hors-T');
-    let arr = [...map.values()];
-    const cap = Math.max(...arr.filter(x => /saint[- ]porchaire|gilou/i.test(x.lbl)).map(x => x.km), 0);
-    if (cap > 0) arr = arr.filter(x => x.km <= cap);
-    arr.sort((a, b) => sortAsc ? a.km - b.km : b.km - a.km);
-    const bar = `<div style="display:flex;gap:6px;margin:8px 0"><button class="${sortAsc?'act':''}" onclick="zRecapSort(true)">⬆️ Du moins au plus</button><button class="${!sortAsc?'act':''}" onclick="zRecapSort(false)">⬇️ Du plus au moins</button></div>`;
-    panel.innerHTML = '<div class="card" style="padding:12px"><b>📍 Récapitulatif kilométrique direct réel (Domicile → Point, sans boucle)</b>' + bar +
-      arr.map(x => `<div class="row" style="display:flex;justify-content:space-between;padding:7px 0;gap:8px"><span><b>${x.km} km</b> · <span class="badge">${x.tag}</span> ${x.lbl}</span></div>`).join('') + '</div>';
-    panel.dataset.zDirect = '1';
+    const cap = Math.max(...rows.filter(el => /saint[- ]porchaire|gilou/i.test(el.textContent)).map(el => Number(el.dataset.zKm)), 0);
+    rows.sort((a, b) => sortAsc ? a.dataset.zKm - b.dataset.zKm : b.dataset.zKm - a.dataset.zKm);
+    rows.forEach(el => { el.style.display = (cap > 0 && Number(el.dataset.zKm) > cap) ? 'none' : ''; parent.appendChild(el); });
+    let bar = document.getElementById('z-recap-bar');
+    if (!bar) { bar = document.createElement('div'); bar.id = 'z-recap-bar'; bar.style.cssText = 'display:flex;gap:8px;padding:8px 0'; parent.prepend(bar); }
+    bar.innerHTML = `<button class="${sortAsc?'act':''}" onclick="zRecapSort(true)">⬆️ Du moins au plus</button><button class="${!sortAsc?'act':''}" onclick="zRecapSort(false)">⬇️ Du plus au moins</button>`;
+    parent.dataset.zPatched = String(rows.length);
   };
-  setInterval(buildDirectRecap, 400);
+  setInterval(() => patchRecap(false), 300);
 })();
