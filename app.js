@@ -888,3 +888,35 @@
   setInterval(mirrorLabels, 350);
   mirrorLabels();
 })();
+
+
+// === SYNCHRO FORCEE TITRES EDITEUR -> CARNET v-1797740019 ===
+(function(){
+  const LOGOS = [
+    [/Plug Inn Fast Charge|Plug Inn/gi, 'logos/pluginn.png', 'Plug Inn Fast Charge'],
+    [/Atlante/gi, 'logos/atlante.png', 'Atlante'],
+    [/Sowatt Solutions|Sowatt/gi, 'logos/sowatt.png', 'Sowatt Solutions'],
+    [/Powerdot/gi, 'logos/powerdot.png', 'Powerdot'],
+    [/\bLidl\b/gi, 'logos/lidl.png', 'Lidl'],
+    [/Allego/gi, 'logos/allego.png', 'Allego'],
+    [/Ionity/gi, 'logos/ionity.png', 'Ionity'],
+    [/Supercharger Tesla|Tesla Supercharger|Tesla/gi, 'logos/tesla.png', 'Tesla']
+  ];
+  const logoHtml = s => {
+    let h = String(s||'');
+    LOGOS.forEach(([rx, src, alt]) => { h = h.replace(rx, `<img src="${src}" alt="${alt}" style="width:20px;height:20px;object-fit:contain;border-radius:4px;vertical-align:middle;margin:0 4px;background:#fff;padding:1px">`); });
+    return h;
+  };
+  function syncAll() {
+    const fSel = document.getElementById('f-trip');
+    const cards = [...document.querySelectorAll('#v-trips .card')].slice(1);
+    (D.trips || []).forEach((tr, i) => {
+      const lbl = Array.isArray(tr) ? tr[0] : (tr.n || tr.t || ('Trajet '+(i+1)));
+      if (fSel && fSel.options[i+1] && fSel.options[i+1].textContent !== lbl) fSel.options[i+1].textContent = lbl;
+      const st = cards[i]?.querySelector('strong');
+      if (st && st.dataset.okLbl !== lbl) { st.innerHTML = logoHtml(lbl); st.dataset.okLbl = lbl; }
+    });
+  }
+  setInterval(syncAll, 250);
+  syncAll();
+})();
