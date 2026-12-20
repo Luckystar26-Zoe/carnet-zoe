@@ -1,7 +1,7 @@
 {
   "trips": [
     [
-      "T1 — Oytier-Saint-Oblas (WC PMR) • 144 km",
+      "Trajet 1 — WC PMR Oytier-Saint-Oblas • 144 km",
       "ITINÉRAIRE 1 — PLUG INN FAST CHARGE MONTAGNAT (139 km)",
       "T1 — MONTAGNAT (139 km)",
       [
@@ -173,7 +173,7 @@
       ]
     ],
     [
-      "T2 — Oytier-Saint-Oblas (WC PMR) • 136 km",
+      "Trajet 2 — WC PMR Oytier-Saint-Oblas • 136 km",
       "ITINÉRAIRE 2 — PLUG INN FAST CHARGE VILLEFRANCHE-SUR-SAÔNE (136 km)",
       "T2 — VILLEFRANCHE-SUR-SAÔNE (136 km)",
       [
@@ -267,7 +267,7 @@
       ]
     ],
     [
-      "T3 — Oytier-Saint-Oblas (WC PMR) • 329 km",
+      "Trajet 3 — WC PMR Oytier-Saint-Oblas • 329 km",
       "ITINÉRAIRE 3 — PLUG INN FAST CHARGE SAULIEU (329 km)",
       "T3 — SAULIEU (329 km)",
       [
@@ -471,7 +471,7 @@
       ]
     ],
     [
-      "T4 — Hauterives (WC PMR 24/24) • 204 km",
+      "Trajet 4 — WC PMR 24/24 Hauterives • 204 km",
       "ITINÉRAIRE 4 — ATLANTE ISSOIRE (204 km)",
       "T4 — ISSOIRE (204 km)",
       [
@@ -715,7 +715,7 @@
       ]
     ],
     [
-      "T5 — Oytier-Saint-Oblas (WC PMR) • 390 km",
+      "Trajet 5 — WC PMR Oytier-Saint-Oblas • 390 km",
       "ITINÉRAIRE 5 — STEVEN MONTBÉLIARD (390 km)",
       "T5 — MONTBÉLIARD (390 km)",
       [
@@ -985,7 +985,7 @@
       ]
     ],
     [
-      "T6 — Hauterives (WC PMR 24/24) • 273 km",
+      "Trajet 6 — WC PMR 24/24 Hauterives • 273 km",
       "ITINÉRAIRE 6 — VIVIEN CHAMPVERT (273 km)",
       "T6 — CHAMPVERT (273 km)",
       [
@@ -1152,7 +1152,7 @@
       ]
     ],
     [
-      "T7 — Hauterives (WC PMR 24/24) • 221 km",
+      "Trajet 7 — WC PMR 24/24 Hauterives • 221 km",
       "ITINÉRAIRE 7 — CHRICHRI CUSSET (221 km)",
       "T7 — CUSSET (221 km)",
       [
@@ -1363,7 +1363,7 @@
       ]
     ],
     [
-      "T8 — Hauterives (WC PMR 24/24) • 619 km",
+      "Trajet 8 — WC PMR 24/24 Hauterives • 619 km",
       "ITINÉRAIRE 8 — GILOU POUZAC (619  km)",
       "T8 — POUZAC (619 km)",
       [
@@ -1704,7 +1704,7 @@
       ]
     ],
     [
-      "T9 — Hauterives (WC PMR 24/24) • 275 km",
+      "Trajet 9 — WC PMR 24/24 Hauterives • 275 km",
       "ITINÉRAIRE 9 — PLUG INN FAST CHARGE DOLE (275 km)",
       "T9 — DOLE (275 km)",
       [
