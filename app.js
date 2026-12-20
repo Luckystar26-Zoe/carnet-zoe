@@ -500,3 +500,89 @@
   });
   console.log('[ZOE-AUDIT-STEP2 v-1797730807] Rules cards:', vr?.querySelectorAll('.card').length);
 })();
+
+
+// === FIX RECAP FILTRES & RELEVE TERRAIN v-1797730997 ===
+(function(){
+  let curF = 'all';
+  const savedExtra = JSON.parse(localStorage.getItem('zoe_extra_recap') || '[]');
+  if (savedExtra.length && Array.isArray(D.recap)) {
+    const ex = new Set(D.recap.map(x => String(x[4]||'').toLowerCase()));
+    savedExtra.forEach(item => { if (!ex.has(String(item[4]||'').toLowerCase())) D.recap.push(item); });
+  }
+
+  const qInput = document.getElementById('q');
+  const oldBar = document.getElementById('pro-filters');
+  if (oldBar) oldBar.remove();
+  const oldFrm = document.getElementById('add-pt-box');
+  if (oldFrm) oldFrm.remove();
+
+  if (qInput) {
+    const bar = document.createElement('div');
+    bar.id = 'pro-filters';
+    bar.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;';
+    [['all','Tous'],['t2s','⚡ Bornes AC 22kW'],['wc','♿ WC PMR 24/24'],['com','🛋️ Lounge / Com']].forEach(([k,lbl]) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.f = k;
+      btn.textContent = lbl;
+      btn.style.cssText = 'font-size:12px;cursor:pointer;';
+      if (k === 'all') btn.classList.add('act');
+      btn.onclick = function() {
+        curF = k;
+        bar.querySelectorAll('button[data-f]').forEach(x => x.classList.toggle('act', x.dataset.f === curF));
+        window.rRecap();
+      };
+      bar.appendChild(btn);
+    });
+
+    const bAdd = document.createElement('button');
+    bAdd.type = 'button';
+    bAdd.id = 'btn-add-pt';
+    bAdd.textContent = '➕ Relevé terrain';
+    bAdd.style.cssText = 'font-size:12px;color:var(--ok);font-weight:600;cursor:pointer;margin-left:auto;';
+    bar.appendChild(bAdd);
+    qInput.parentNode.appendChild(bar);
+
+    const frm = document.createElement('div');
+    frm.id = 'add-pt-box';
+    frm.className = 'hide';
+    frm.style.cssText = 'margin-top:8px;padding-top:8px;border-top:1px solid var(--bdr);display:grid;gap:6px;';
+    frm.innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><input id="np-km" placeholder="Distance (ex: 95 km)"><select id="np-type"><option value="WC">♿ WC PMR 24/24</option><option value="T2S">⚡ Borne AC 22kW</option><option value="BOTH">⚡+♿ Borne & WC</option></select></div><input id="np-lbl" placeholder="Opérateur / WC — Numéro Rue, CP Ville"><div style="display:flex;gap:6px"><input id="np-gps" placeholder="Lat, Lon (6 décimales)" style="flex:1"><button type="button" id="np-geo" style="font-size:12px">📍 GPS actuel</button></div><div style="display:flex;gap:6px"><button type="button" id="np-save" style="flex:1;background:var(--ok);color:#fff;font-weight:600">✅ Enregistrer</button><button type="button" id="np-exp" style="font-size:12px">📤 Copier JSON</button></div>`;
+    bar.after(frm);
+
+    bAdd.onclick = () => frm.classList.toggle('hide');
+    document.getElementById('np-geo').onclick = () => navigator.geolocation?.getCurrentPosition(p => { document.getElementById('np-gps').value = p.coords.latitude.toFixed(6) + ', ' + p.coords.longitude.toFixed(6); });
+    document.getElementById('np-save').onclick = () => {
+      const km = document.getElementById('np-km').value.trim() || '0 km', tp = document.getElementById('np-type').value, lbl = document.getElementById('np-lbl').value.trim(), g = document.getElementById('np-gps').value.trim();
+      if (!lbl || !g) return;
+      const row = [km, 'Terrain', tp === 'BOTH' ? ['T2S','WC'] : [tp], tp === 'WC' ? 'comm' : 'opt', lbl, g];
+      const cur = JSON.parse(localStorage.getItem('zoe_extra_recap') || '[]'); cur.push(row); localStorage.setItem('zoe_extra_recap', JSON.stringify(cur));
+      D.recap.push(row); window.rRecap(); frm.classList.add('hide');
+    };
+    document.getElementById('np-exp').onclick = async () => {
+      await navigator.clipboard?.writeText(localStorage.getItem('zoe_extra_recap') || '[]');
+      document.getElementById('np-exp').textContent = '✅ Copié !';
+      setTimeout(() => document.getElementById('np-exp').textContent = '📤 Copier JSON', 1800);
+    };
+  }
+
+  window.rRecap = function() {
+    const q = (document.getElementById('q')?.value || '').toLowerCase();
+    const list = (D.recap || []).filter(r => {
+      if (!Array.isArray(r) || r.length < 6) return false;
+      const bgs = (r[2] || []).map(x => String(x).toUpperCase());
+      if (curF === 't2s' && !bgs.includes('T2S')) return false;
+      if (curF === 'wc' && !bgs.includes('WC')) return false;
+      if (curF === 'com' && !bgs.includes('COM')) return false;
+      return !q || JSON.stringify(r).toLowerCase().includes(q);
+    });
+    document.getElementById('l-recap').innerHTML = `<div class="card"><strong>Points certifiés (${list.length})</strong>` +
+      list.map(r => {
+        const m = String(r[5]||'').match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);
+        const nav = m ? `<div style="display:flex;gap:4px;margin-top:4px"><a href="https://abetterrouteplanner.com{m[1]}&lon=${m[2]}" target="_blank" style="font-size:11px;padding:2px 6px;border:1px solid var(--bdr);border-radius:5px;text-decoration:none;color:var(--acc);font-weight:600">⚡ ABRP</a><a href="https://apple.com{m[1]},${m[2]}&dirflg=d" target="_blank" style="font-size:11px;padding:2px 6px;border:1px solid var(--bdr);border-radius:5px;text-decoration:none;color:var(--txt)">🍎 Plans</a></div>` : '';
+        return `<div class="row"><div><b>${r[0]}</b> — ${r[4]}<br><small style="color:var(--sub)">${r[1]} • ${r[5]}</small>${nav}</div><div>${(r[2]||[]).map(bg=>`<span class="bg ${bg==='WC'?'wc':''}">${bg}</span>`).join('')}</div></div>`;
+      }).join('') + `</div>`;
+  };
+  window.rRecap();
+})();
