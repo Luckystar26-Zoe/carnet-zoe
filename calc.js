@@ -271,3 +271,16 @@
   };
   setInterval(fix, 400);
 })();
+
+/* ZOE_DOMICILE_CALC */
+(function(){
+  const addDom = () => {
+    const sa = document.getElementById('sa'), sb = document.getElementById('sb');
+    if (!sa || !sb || sa.querySelector('option[value="DOM"]')) return;
+    if (typeof D !== 'undefined' && Array.isArray(D.recap) && !D.recap.some(x => x[0] === 0)) D.recap.unshift([0, 'DOMICILE', '0 km', 'Domicile', 'DOMICILE', '', '']);
+    sa.insertAdjacentHTML('afterbegin', '<option value="DOM" data-lat="45.2355" data-lon="4.9655">▶ 0 km — DOMICILE</option>');
+    sb.insertAdjacentHTML('afterbegin', '<option value="DOM" data-lat="45.2355" data-lon="4.9655">◉ 0 km — DOMICILE</option>');
+    sa.value = 'DOM'; sa.dispatchEvent(new Event('change'));
+  };
+  setInterval(addDom, 400);
+})();
