@@ -48,6 +48,7 @@
     if (tx === 'clair') btn.onclick = () => window.applyAutoTheme('light');
     if (tx === 'sombre') btn.onclick = () => window.applyAutoTheme('dark');
   });
+  window.theme = window.applyAutoTheme;
   window.applyAutoTheme();
 
   // 2. Onglet Itineraires Aller / Retour (source unique : D.trips)
