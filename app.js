@@ -126,3 +126,29 @@
   window.renderTrips('all');
   window.rRecap();
 })();
+
+/* ZOE_RECAP_CAP */
+(function(){
+  const capRecap = () => {
+    const zEl = document.getElementById('zdata');
+    if (!zEl) return;
+    let d; try { d = JSON.parse(zEl.textContent); } catch(e) { return; }
+    const trips = d.trajets || d.trips || [];
+    const maxDirect = Math.max(...trips.map(t => {
+      const steps = t.etapes || t.steps || [];
+      const dest = String(t.destination || t.titre || t.title || '').toLowerCase();
+      const words = dest.split(/[^a-z0-9àâäéèêëïîôöùûüç]+/).filter(w => w.length > 3);
+      const kd = steps.filter(s => words.some(w => JSON.stringify(s).toLowerCase().includes(w))).map(s => Number(s.km || 0));
+      return kd.length ? Math.max(...kd) : (Number(t.km) || 0);
+    }), 0);
+    if (!maxDirect) return;
+    const panel = document.querySelector('#recap, #tab-recap, [data-tab="recap"], .recap') || document.body;
+    panel.querySelectorAll('tr, .row, li, .card').forEach(el => {
+      if (el.closest('#trajets, #calc, .map-wrap')) return;
+      const m = el.textContent.match(/(\d{2,4})\s*km/i);
+      if (m && Number(m[1]) > maxDirect && !el.querySelector('tr, .row')) el.style.display = 'none';
+    });
+  };
+  new MutationObserver(capRecap).observe(document.body, {childList:true, subtree:true});
+  window.addEventListener('load', capRecap);
+})();
