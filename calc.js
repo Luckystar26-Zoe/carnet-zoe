@@ -56,5 +56,46 @@
     origCalc();
     zmap.innerHTML = `<g transform="translate(${px},${py}) scale(${sc})">` + zmap.innerHTML + `</g>`;
   };
+  
+  document.getElementById('chk-ar').onchange = () => window.uCalc();
+  document.getElementById('min-arr').oninput = () => window.uCalc();
+  const prevC = window.uCalc;
+  window.uCalc = function() {
+    prevC();
+    const isAR = !!document.getElementById('chk-ar')?.checked;
+    const minArr = +(document.getElementById('min-arr')?.value || 20);
+    const soc = +(document.getElementById('p-soc')?.value || 90);
+    const wh = +(document.getElementById('p-wh')?.value || 187);
+    const tar = +(document.getElementById('p-tar')?.value || 0.316);
+    const pts = (D.recap||[]).filter(x=>Array.isArray(x)&&x.length>=6);
+    zmap.querySelectorAll('circle').forEach(c => {
+      c.style.cursor = 'pointer';
+      c.onclick = () => {
+        const cx = +c.getAttribute('cx'), cy = +c.getAttribute('cy');
+        const tip = document.getElementById('zm-tip');
+        if (tip) tip.textContent = cx < 100 ? 'Point Arrivée' : (cx > 500 ? 'Point Départ' : 'Étape intermédiaire sur le tracé');
+      };
+    });
+    const trIdx = document.getElementById('sel-trip')?.value;
+    if (trIdx !== '' && D.trips[+trIdx]) {
+      const tr = D.trips[+trIdx], k = Object.keys(tr).find(x=>Array.isArray(tr[x])), raw = k ? tr[k] : [];
+      const steps = raw.map(s=>Array.isArray(s)?{km:parseInt(s[0])||0,n:s[4]||'',bg:s[2]||[]}:{km:parseInt(s.k||s.km||0)||0,n:s.n||s.name||'',bg:s.bg||[]});
+      if (steps.length >= 2) {
+        const maxK = steps[steps.length-1].km; let seq = [...steps];
+        if (isAR) seq = seq.concat([...steps].reverse().slice(1).map(s=>({km:maxK+(maxK-s.km),n:s.n+' (Retour)',bg:s.bg})));
+        let cSoc = soc, pK = 0, totKwh = 0;
+        const rows = seq.map((st,idx)=>{
+          const dk = Math.max(0, st.km - pK); pK = st.km;
+          const u = dk*wh/1000; totKwh += u; cSoc -= Math.round(u/33.2*100);
+          let act = st.bg.includes('WC') ? '♿ WC 24/24' : 'Passage';
+          if (idx===seq.length-1) act = cSoc>=minArr ? `🏁 OK (≥${minArr}%)` : `⚠️ < ${minArr}%`;
+          else if (st.bg.includes('T2S') && cSoc<55) { const m = Math.round(((90-cSoc)/100*33.2)/19.5*60); act = `⚡ ${cSoc}%→90% (~${m}m)`; cSoc = 90; }
+          return `<div class="row" style="font-size:12px"><div><b>${st.km} km</b> (+${dk}) — ${st.n}</div><div style="white-space:nowrap"><b>${cSoc}%</b> • ${act}</div></div>`;
+        }).join('');
+        simOut.innerHTML = `<div style="font-weight:700;margin-bottom:4px">Feuille de route ${isAR?'Aller–Retour':'Aller'} (${pK} km • ${totKwh.toFixed(1)} kWh • ${(totKwh*tar).toFixed(2)} €)</div>` + rows;
+      }
+    } else { simOut.innerHTML = ''; }
+  };
   window.uCalc();
+
 })();
