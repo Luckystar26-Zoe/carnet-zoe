@@ -203,7 +203,7 @@
       for (let ty = ty0; ty <= ty1; ty++) {
         const left = Math.round(W / 2 + (tx - cx) * 256);
         const top = Math.round(H / 2 + (ty - cy) * 256);
-        htmlTiles += `<img referrerpolicy="no-referrer" src="https://cartocdn.com{z}/${tx}/${ty}.png" style="position:absolute;left:${left}px;top:${top}px;width:256px;height:256px;max-width:none">`;
+        htmlTiles += `<img referrerpolicy="no-referrer" src="https://cartocdn.com" + z + "/" + tx + "/" + ty + ".png" style="position:absolute;left:${left}px;top:${top}px;width:256px;height:256px;max-width:none">`;
       }
     }
     tilesDiv.innerHTML = htmlTiles;
