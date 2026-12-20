@@ -203,7 +203,7 @@
       for (let ty = ty0; ty <= ty1; ty++) {
         const left = Math.round(W / 2 + (tx - cx) * 256);
         const top = Math.round(H / 2 + (ty - cy) * 256);
-      htmlTiles += `<img referrerpolicy="no-referrer" src="https://https://cartocdn.com/rastertiles/voyager" style="position:absolute;left:${left}px;top:${top}px;width:256px;height:256px;max-width:none">`;
+      htmlTiles += `<img src="${["https:/","tile.openstreetmap.org",z,tx,ty+".png"].join("/")}" style="position:absolute;left:${left}px;top:${top}px;width:256px;height:256px;max-width:none">`;
       }
     }
     tilesDiv.innerHTML = htmlTiles;
@@ -264,7 +264,7 @@
   const fix = () => {
     const w = document.getElementById('zmap-wrap'), td = document.getElementById('zmap-tiles'), svg = document.getElementById('zmap');
     if (w) w.style.cssText = 'position:relative;overflow:hidden;min-height:280px;border-radius:10px;background:#e2e8f0';
-    if (td) { td.style.cssText = 'position:absolute;inset:0;z-index:1;pointer-events:none'; td.querySelectorAll('img').forEach(im => { im.referrerPolicy = 'no-referrer'; if (im.src.includes('cartocdn') && !im.src.includes('basemaps')) im.src = im.src.replace(/https:\/\/[^\/]+/, 'https://https://cartocdn.com/rastertiles/voyager'); }); }
+    if (td) td.style.cssText = "position:absolute;inset:0;z-index:1;pointer-events:none";
     if (svg) svg.style.cssText = 'position:relative;z-index:2;width:100%;height:280px;background:transparent!important;display:block';
     const tgt = svg?.parentElement || w;
     if (tgt && !document.getElementById('z-btn-pdf-top')) tgt.insertAdjacentHTML('afterend', '<div style="margin:8px 0"><button id="z-btn-pdf-top" onclick="zExportPDF()" style="padding:7px 12px;background:#2563eb;color:#fff;border:0;border-radius:8px;font-weight:700">📄 Export PDF (1 page propre + Drive)</button></div>');
