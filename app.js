@@ -129,26 +129,30 @@
 
 /* ZOE_RECAP_CAP */
 (function(){
-  const capRecap = () => {
+  const renderRecap = () => {
     const zEl = document.getElementById('zdata');
-    if (!zEl) return;
+    const panel = document.querySelector('#recap, #tab-recap, [data-tab="recap"], .recap');
+    if (!zEl || !panel || panel.dataset.zDone === '1') return;
     let d; try { d = JSON.parse(zEl.textContent); } catch(e) { return; }
     const trips = d.trajets || d.trips || [];
-    const maxDirect = Math.max(...trips.map(t => {
+    const items = [];
+    trips.forEach((t, i) => {
       const steps = t.etapes || t.steps || [];
-      const dest = String(t.destination || t.titre || t.title || '').toLowerCase();
-      const words = dest.split(/[^a-z0-9àâäéèêëïîôöùûüç]+/).filter(w => w.length > 3);
-      const kd = steps.filter(s => words.some(w => JSON.stringify(s).toLowerCase().includes(w))).map(s => Number(s.km || 0));
-      return kd.length ? Math.max(...kd) : (Number(t.km) || 0);
-    }), 0);
-    if (!maxDirect) return;
-    const panel = document.querySelector('#recap, #tab-recap, [data-tab="recap"], .recap') || document.body;
-    panel.querySelectorAll('tr, .row, li, .card').forEach(el => {
-      if (el.closest('#trajets, #calc, .map-wrap')) return;
-      const m = el.textContent.match(/(\d{2,4})\s*km/i);
-      if (m && Number(m[1]) > maxDirect && !el.querySelector('tr, .row')) el.style.display = 'none';
+      let peakIdx = 0, maxKm = 0;
+      steps.forEach((s, idx) => { const k = Number(s.km || 0); if (k >= maxKm) { maxKm = k; peakIdx = idx; } });
+      steps.slice(0, peakIdx + 1).forEach((s, idx) => {
+        const k = Number(s.km || 0);
+        const lbl = s.lieu || s.nom || s.label || s.adresse || '';
+        if (k > 0 && !/boucle|retour/i.test(lbl)) {
+          items.push({ t: 'T'+(i+1), km: k, lbl: lbl, isMax: idx === peakIdx });
+        }
+      });
     });
+    items.sort((a, b) => a.km - b.km);
+    panel.innerHTML = '<div class="card" style="padding:12px"><b>📍 Récapitulatif direct : Domicile → Étape / Destination la plus éloignée (du plus proche au plus éloigné)</b>' +
+      items.map(x => `<div class="row" style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;gap:8px"><span><b>${x.km} km</b> · <span class="badge">${x.t}</span> ${x.lbl}</span>${x.isMax ? '<span class="badge" style="border-color:#2563eb;color:#2563eb">Max</span>' : ''}</div>`).join('') + '</div>';
+    panel.dataset.zDone = '1';
   };
-  new MutationObserver(capRecap).observe(document.body, {childList:true, subtree:true});
-  window.addEventListener('load', capRecap);
+  new MutationObserver(renderRecap).observe(document.body, {childList:true, subtree:true});
+  window.addEventListener('load', renderRecap);
 })();
