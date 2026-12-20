@@ -37,6 +37,56 @@
     };
   }
 
+  
+  // Etape Pro n° 3 : Lecture Telemetrie OBD (ABRP / Enode) + Sync Mac/iPhone
+  const cCard = document.querySelector('#v-calc .card');
+  if (cCard && !document.getElementById('obd-box')) {
+    const obd = document.createElement('div');
+    obd.id = 'obd-box';
+    obd.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px;padding:6px;border:1px dashed var(--bdr);border-radius:8px;';
+    obd.innerHTML = `
+      <input id="obd-tok" type="password" placeholder="Jeton ABRP (OBD) ou Enode..." style="flex:1;min-width:140px;font-size:12px" value="${localStorage.getItem('zoe_obd_tok')||''}" onchange="localStorage.setItem('zoe_obd_tok',this.value.trim())">
+      <button type="button" id="btn-obd" style="font-size:12px;font-weight:600;color:var(--acc)">📡 Lire SoC OBD</button>
+      <button type="button" id="btn-sync-tok" style="font-size:12px">📋 Sync</button>
+      <span id="obd-st" style="font-size:11.5px;color:var(--sub);width:100%"></span>`;
+    cCard.insertBefore(obd, cCard.children[1]);
+
+    document.getElementById('btn-obd').onclick = async function() {
+      const tok = (document.getElementById('obd-tok').value || '').trim();
+      const st = document.getElementById('obd-st');
+      if (!tok) { st.textContent = '⚠️ Renseignez votre jeton ABRP (Live Data) ou Enode.'; return; }
+      localStorage.setItem('zoe_obd_tok', tok);
+      st.textContent = '⏳ Lecture télémétrie en cours...';
+      try {
+        const res = await fetch('https://iternio.com' + encodeURIComponent(tok));
+        const j = await res.json();
+        const soc = j?.result?.soc ?? j?.soc;
+        if (soc != null) {
+          const val = Math.round(Number(soc));
+          document.getElementById('p-soc').value = val;
+          localStorage.setItem('zoe_last_soc', val);
+          st.innerHTML = '✅ Batterie réelle OBD : <b style="color:var(--ok)">' + val + ' %</b> (synchronisée)';
+          window.uCalc();
+        } else { st.textContent = '⚠️ Jeton reconnu mais aucune donnée OBD récente (utilise dernier SoC).'; }
+      } catch(_) { st.textContent = '📴 Hors-ligne : saisie manuelle active.'; }
+    };
+
+    document.getElementById('btn-sync-tok').onclick = async function() {
+      const inp = document.getElementById('obd-tok');
+      if (inp.value.trim()) {
+        await navigator.clipboard?.writeText('ZOE_TOK:' + inp.value.trim());
+        document.getElementById('obd-st').textContent = '📋 Jeton copié dans le presse-papiers (collez sur iPhone via Sync).';
+      } else {
+        const clip = await navigator.clipboard?.readText().catch(()=>'');
+        if (clip.startsWith('ZOE_TOK:')) {
+          inp.value = clip.slice(8).trim();
+          localStorage.setItem('zoe_obd_tok', inp.value);
+          document.getElementById('obd-st').textContent = '✅ Jeton collé et enregistré sur cet appareil !';
+        }
+      }
+    };
+  }
+
   window.rRecap(); };
       bar.appendChild(btn);
     });
