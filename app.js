@@ -232,6 +232,41 @@
   if (window.applyAutoTheme) window.applyAutoTheme();
   console.log('[ZOE-AUDIT-ETAPE2 v-1797729893] Swap:', !!document.getElementById('btn-swap'), '| Calc H:', document.getElementById('v-calc')?.offsetHeight);
 
+  
+  // Etape 3 : Mise en page Pro de Regles & Tarifs + Legende visuelle de la carte
+  const vRules = document.getElementById('v-rules');
+  if (vRules) {
+    vRules.innerHTML = `
+      <div class="card" style="border-left:4px solid var(--acc)">
+        <div class="ctitle">🚗 Contraintes Véhicule &amp; Itinéraires</div>
+        <div>• <b>Zoé ZE40 (41 kWh) :</b> SOH 81 % (33,2 kWh utiles) • Plafond OBD <b>90 %</b> • Conso 187 Wh/km (sec) / 215 Wh/km (pluie).<br>
+        • <b>Tracé :</b> <b>0 péage</b>, <b>0 ZFE</b>, intervalles <b>≤ 80 km</b>, bornes AC 22 kW Type 2 à <b>&lt; 0,42 €/kWh</b>.</div>
+      </div>
+      <div class="card" style="border-left:4px solid var(--ok)">
+        <div class="ctitle">♿ Sanitaires WC PMR 24/24 (Règle Éliminatoire)</div>
+        <div>• Gratuits, ouverts <b>24h/24 7j/7 toute l'année</b>, <b>hors gel permanent</b>, éclairés.<br>
+        • <b>Place PMR à &lt; 80 m</b> de la porte (plain-pied), cuvette standard + point d'eau (0 sèche/turque ; <b>0 WC chez Lidl/Aldi/Netto</b>).</div>
+      </div>
+      <div class="card">
+        <div class="ctitle">⚡ Tarifs AC 22 kW Validés (&lt; 0,42 €/kWh)</div>
+        <div class="row"><span><b>Lidl</b> (Lidl Plus)</span><b>0,180 €/kWh</b></div>
+        <div class="row"><span><b>Lidl</b> (Chargemap Boost)</span><b>0,291 €/kWh</b></div>
+        <div class="row"><span><b>Sowatt Solutions</b> (Boost)</span><b>0,300 €/kWh</b></div>
+        <div class="row"><span><b>Plug Inn / Allego / Eoliberty</b> (Promo 03/01/2027)</span><b>0,316 €/kWh</b></div>
+        <div class="row"><span><b>Powerdot</b> (Boost + Abo)</span><b>0,336 €/kWh</b></div>
+        <div class="row"><span><b>Super Partners Boost</b> (Atlante, Ionity, QoWatt…)</span><b>0,351 €/kWh</b></div>
+      </div>`;
+  }
+  const zmap = document.getElementById('zmap');
+  if (zmap && !document.getElementById('map-leg')) {
+    const leg = document.createElement('div');
+    leg.id = 'map-leg';
+    leg.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--sub);margin-top:6px;';
+    leg.innerHTML = '<span>🟢 Départ</span><span>🟠 Étape</span><span>🔵 AC 22kW</span><span>🩵 WC PMR</span><span>🔴 Arrivée</span>';
+    zmap.after(leg);
+  }
+  console.log('[ZOE-AUDIT-ETAPE3 v-1797729929] Rules H:', vRules?.offsetHeight, '| Legend:', !!document.getElementById('map-leg'));
+
   window.rRecap(); };
       bar.appendChild(btn);
     });
