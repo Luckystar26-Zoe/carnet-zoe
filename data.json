@@ -1957,16 +1957,6 @@
       "45.344800, 5.063500"
     ],
     [
-      "20 km",
-      "T1–3, 5",
-      [
-        "WC"
-      ],
-      "comm",
-      "Mairie (WC PMR 24/24) — Place de la Mairie, 38270 Saint-Barthélemy",
-      "45.344610, 5.080180"
-    ],
-    [
       "19 km",
       "",
       [
@@ -1987,43 +1977,14 @@
       "45.318650, 4.818420"
     ],
     [
-      "38 km",
-      "T4, T7",
-      [
-        "T2S",
-        "MAG"
-      ],
-      "opt",
-      "Lidl — Zone des Marlhes, 26300 Alixan",
-      "44.978420, 4.981450"
-    ],
-    [
-      "48 km",
-      "T1, T2, T3, T5, T6, T1, 3, 9",
-      [
-        "WC"
-      ],
-      "opt",
-      "WC PMR — Place de la Mairie, 38780 Oytier-Saint-Oblas",
-      "45.562410, 5.021850"
-    ],
-    [
-      "43 km",
-      "T4, T7",
-      [],
-      "opt",
-      "WC PMR 24/24 — Place de l'Hôtel de Ville, 42220 Bourg-Argental",
-      "45.297120, 4.560450"
-    ],
-    [
-      "30 km",
-      "",
+      "20 km",
+      "T1–3, 5",
       [
         "WC"
       ],
       "comm",
-      "WC PMR — 6 Place des Cordeliers, 07100 Annonay",
-      "45.240550, 4.670850"
+      "Mairie (WC PMR 24/24) — Place de la Mairie, 38270 Saint-Barthélemy",
+      "45.344610, 5.080180"
     ],
     [
       "27 km",
@@ -2034,6 +1995,16 @@
       "comm",
       "WC PMR — 38 Rue d'Ayos, 07430 Davézieux",
       "45.255950, 4.707250"
+    ],
+    [
+      "30 km",
+      "",
+      [
+        "WC"
+      ],
+      "comm",
+      "WC PMR — 6 Place des Cordeliers, 07100 Annonay",
+      "45.240550, 4.670850"
     ],
     [
       "31 km",
@@ -2057,6 +2028,17 @@
     ],
     [
       "38 km",
+      "T4, T7",
+      [
+        "T2S",
+        "MAG"
+      ],
+      "opt",
+      "Lidl — Zone des Marlhes, 26300 Alixan",
+      "44.978420, 4.981450"
+    ],
+    [
+      "38 km",
       "T1–3, 5",
       [
         "T2S",
@@ -2067,14 +2049,12 @@
       "45.388500, 5.261200"
     ],
     [
-      "50 km",
-      "",
-      [
-        "WC"
-      ],
+      "43 km",
+      "T4, T7",
+      [],
       "opt",
-      "WC PMR — Place du Général de Gaulle, 26120 Chabeuil",
-      "44.899450, 5.019820"
+      "WC PMR 24/24 — Place de l'Hôtel de Ville, 42220 Bourg-Argental",
+      "45.297120, 4.560450"
     ],
     [
       "44 km",
@@ -2098,6 +2078,26 @@
       "44.918420, 4.895120"
     ],
     [
+      "48 km",
+      "T1, T2, T3, T5, T6, T1, 3, 9",
+      [
+        "WC"
+      ],
+      "opt",
+      "WC PMR — Place de la Mairie, 38780 Oytier-Saint-Oblas",
+      "45.562410, 5.021850"
+    ],
+    [
+      "50 km",
+      "",
+      [
+        "WC"
+      ],
+      "opt",
+      "WC PMR — Place du Général de Gaulle, 26120 Chabeuil",
+      "44.899450, 5.019820"
+    ],
+    [
       "58 km",
       "T4, T8",
       [
@@ -2119,15 +2119,14 @@
       "45.366420, 5.588150"
     ],
     [
-      "75 km",
-      "T4",
+      "68 km",
+      "",
       [
-        "T2S",
-        "MAG"
+        "WC"
       ],
-      "opt",
-      "Lidl — Quartier Mazorel, 26400 Crest",
-      "44.725410, 5.018920"
+      "comm",
+      "WC PMR — 20 Avenue des Cévennes, 07320 Saint-Agrève",
+      "45.010350, 4.394720"
     ],
     [
       "70 km",
@@ -2151,45 +2150,35 @@
       "45.468450, 4.354120"
     ],
     [
-      "82 km",
+      "72 km",
       "",
-      [
-        "T2A"
-      ],
-      "comm",
-      "Atlante (Gabriel Péri) — 74 Avenue Gabriel Péri, 38400 Saint-Martin-d'Hères",
-      "45.184520, 5.758420"
-    ],
-    [
-      "107 km",
-      "T6, 7",
       [
         "WC"
       ],
-      "opt",
-      "WC PMR 24/24 — 6 Rue des Minimes, 42110 Feurs (Secours)",
-      "45.741250, 4.222850"
+      "comm",
+      "WC PMR — 1105 Chemin de Batalane, 43190 Tence",
+      "45.114450, 4.289850"
     ],
     [
-      "105 km",
-      "T6, 7",
+      "73 km",
+      "",
+      [
+        "WC"
+      ],
+      "comm",
+      "WC PMR — 3 Place du Marché, 43400 Le Chambon-sur-Lignon",
+      "45.060950, 4.303250"
+    ],
+    [
+      "75 km",
+      "T4",
       [
         "T2S",
         "MAG"
       ],
       "opt",
-      "Lidl — 12 Chemin des Sables, 42110 Feurs",
-      "45.726720, 4.226480"
-    ],
-    [
-      "68 km",
-      "",
-      [
-        "WC"
-      ],
-      "comm",
-      "WC PMR — 20 Avenue des Cévennes, 07320 Saint-Agrève",
-      "45.010350, 4.394720"
+      "Lidl — Quartier Mazorel, 26400 Crest",
+      "44.725410, 5.018920"
     ],
     [
       "77 km",
@@ -2213,14 +2202,14 @@
       "45.736420, 5.188950"
     ],
     [
-      "73 km",
+      "82 km",
       "",
       [
-        "WC"
+        "T2A"
       ],
       "comm",
-      "WC PMR — 3 Place du Marché, 43400 Le Chambon-sur-Lignon",
-      "45.060950, 4.303250"
+      "Atlante (Gabriel Péri) — 74 Avenue Gabriel Péri, 38400 Saint-Martin-d'Hères",
+      "45.184520, 5.758420"
     ],
     [
       "84 km",
@@ -2252,16 +2241,6 @@
       "45.793250, 5.412060"
     ],
     [
-      "72 km",
-      "",
-      [
-        "WC"
-      ],
-      "comm",
-      "WC PMR — 1105 Chemin de Batalane, 43190 Tence",
-      "45.114450, 4.289850"
-    ],
-    [
       "96 km",
       "T8",
       [
@@ -2270,6 +2249,89 @@
       "opt",
       "WC PMR 24/24 — Le Bourg, 43200 Le Pertuis",
       "45.095420, 4.058150"
+    ],
+    [
+      "102 km",
+      "T4",
+      [
+        "WC"
+      ],
+      "comm",
+      "WC PMR 24/24 — Route de Die, 26310 Montlaur-en-Diois",
+      "44.633420, 5.428910"
+    ],
+    [
+      "104 km",
+      "",
+      [
+        "T2S",
+        "MAG"
+      ],
+      "comm",
+      "Powerdot (Intermarché) — 84 Route de Marseille, 26200 Montélimar",
+      "44.544520, 4.748150"
+    ],
+    [
+      "105 km",
+      "T6, 7",
+      [
+        "T2S",
+        "MAG"
+      ],
+      "opt",
+      "Lidl — 12 Chemin des Sables, 42110 Feurs",
+      "45.726720, 4.226480"
+    ],
+    [
+      "107 km",
+      "T6, 7",
+      [
+        "WC"
+      ],
+      "opt",
+      "WC PMR 24/24 — 6 Rue des Minimes, 42110 Feurs (Secours)",
+      "45.741250, 4.222850"
+    ],
+    [
+      "108 km",
+      "",
+      [
+        "WC"
+      ],
+      "opt",
+      "WC PMR — Quartier Pécourte, 07200 Aubenas",
+      "44.619450, 4.390120"
+    ],
+    [
+      "111 km",
+      "T8",
+      [
+        "WC"
+      ],
+      "opt",
+      "WC PMR — Avenue Charles Dupuy (CC Auchan), 43700 Brives-Charensac",
+      "45.046820, 3.926450"
+    ],
+    [
+      "111 km",
+      "T8",
+      [
+        "T2S",
+        "MAG"
+      ],
+      "opt",
+      "Powerdot (Grand Frais) — 127B Avenue Charles Dupuy, 43700 Brives-Charensac",
+      "45.044500, 3.924200"
+    ],
+    [
+      "111 km",
+      "T7, T8",
+      [
+        "WC"
+      ],
+      "comm",
+      "WC PMR 24/24 — Route du Puy, 43800 La Voûte-sur-Loire",
+      "45.118920, 3.906410"
     ],
     [
       "112 km",
@@ -2281,6 +2343,18 @@
       "comm",
       "Powerdot (Intermarché) — 18 Rue Centrale, 73000 Bassens",
       "45.574520, 5.938420"
+    ],
+    [
+      "112 km",
+      "T2, 3, T3",
+      [
+        "T2S",
+        "LOUNGE",
+        "WC"
+      ],
+      "cible",
+      "Plug Inn Fast Charge — 117 Rue Léonard Cimetière, 69400 Villefranche-sur-Saône",
+      "45.979600, 4.731100"
     ],
     [
       "115 km",
@@ -2305,37 +2379,6 @@
       "45.975250, 5.344650"
     ],
     [
-      "102 km",
-      "T4",
-      [
-        "WC"
-      ],
-      "comm",
-      "WC PMR 24/24 — Route de Die, 26310 Montlaur-en-Diois",
-      "44.633420, 5.428910"
-    ],
-    [
-      "104 km",
-      "",
-      [
-        "T2S",
-        "MAG"
-      ],
-      "comm",
-      "Powerdot (Intermarché) — 84 Route de Marseille, 26200 Montélimar",
-      "44.544520, 4.748150"
-    ],
-    [
-      "111 km",
-      "T8",
-      [
-        "WC"
-      ],
-      "opt",
-      "WC PMR — Avenue Charles Dupuy (CC Auchan), 43700 Brives-Charensac",
-      "45.046820, 3.926450"
-    ],
-    [
       "115 km",
       "T1, 5",
       [
@@ -2345,16 +2388,6 @@
       "opt",
       "Sowatt Solutions (Intermarché) — 1 Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
       "45.975200, 5.341800"
-    ],
-    [
-      "127 km",
-      "T6, T7",
-      [
-        "WC"
-      ],
-      "opt",
-      "WC PMR 24/24 — Aire de Neulise (N82), 42590 Neulise",
-      "45.902450, 4.181200"
     ],
     [
       "117 km",
@@ -2367,25 +2400,24 @@
       "44.456120, 4.732450"
     ],
     [
-      "111 km",
-      "T8",
+      "117 km",
+      "T1–8, T7",
       [
-        "T2S",
-        "MAG"
+        "WC"
       ],
-      "opt",
-      "Powerdot (Grand Frais) — 127B Avenue Charles Dupuy, 43700 Brives-Charensac",
-      "45.044500, 3.924200"
+      "comm",
+      "WC PMR 24/24 — Le Bourg, 42130 Montverdun",
+      "45.718650, 4.066350"
     ],
     [
-      "108 km",
+      "122 km",
       "",
       [
         "WC"
       ],
       "opt",
-      "WC PMR — Quartier Pécourte, 07200 Aubenas",
-      "44.619450, 4.390120"
+      "WC PMR 24/24 — Route des Alpes (D1075), 05140 La Beaume",
+      "44.554120, 5.636820"
     ],
     [
       "124 km",
@@ -2398,98 +2430,22 @@
       "44.416820, 5.268450"
     ],
     [
-      "163 km",
-      "T4, T7, T8",
-      [
-        "T2S",
-        "MAG"
-      ],
-      "opt",
-      "Powerdot (Intermarché) — Rue du Stade, 43100 Brioude",
-      "45.291420, 3.389150"
-    ],
-    [
-      "164 km",
-      "T4, T7, T8",
-      [
-        "WC"
-      ],
+      "124 km",
+      "T1–8",
+      [],
       "comm",
-      "WC PMR 24/24 — Avenue Victor Hugo, 43100 Brioude",
-      "45.293810, 3.384920"
+      "WC PMR — Place de l'Hôtel de Ville, 42130 Boën-sur-Lignon",
+      "45.745350, 4.004650"
     ],
     [
-      "117 km",
-      "T1–8, T7",
-      [
-        "WC"
-      ],
-      "comm",
-      "WC PMR 24/24 — Le Bourg, 42130 Montverdun",
-      "45.718650, 4.066350"
-    ],
-    [
-      "134 km",
-      "T4",
-      [
-        "WC"
-      ],
-      "comm",
-      "WC PMR 24/24 — Place du Pontel, 63600 Ambert",
-      "45.549420, 3.742150"
-    ],
-    [
-      "112 km",
-      "T2, 3, T3",
-      [
-        "T2S",
-        "LOUNGE",
-        "WC"
-      ],
-      "cible",
-      "Plug Inn Fast Charge — 117 Rue Léonard Cimetière, 69400 Villefranche-sur-Saône",
-      "45.979600, 4.731100"
-    ],
-    [
-      "144 km",
-      "",
+      "127 km",
+      "T6, T7",
       [
         "WC"
       ],
       "opt",
-      "WC PMR — Avenue des Baudières (Parc des Baudières), 01000 Bourg-en-Bresse",
-      "46.204120, 5.215450"
-    ],
-    [
-      "141 km",
-      "T1, 5, T5, T1, 5, 9, T9",
-      [
-        "WC"
-      ],
-      "abrp",
-      "Mairie (Place de l’Église) — 1655 Route du Village, 01250 Montagnat",
-      "46.170450, 5.288200"
-    ],
-    [
-      "149 km",
-      "T1, T5, T9",
-      [
-        "T2S",
-        "MAG"
-      ],
-      "opt",
-      "Lidl — Zone de la Chambière, 01440 Viriat",
-      "46.234180, 5.218920"
-    ],
-    [
-      "141 km",
-      "T1, 3, 5, T1, 3, 5, 9, T9",
-      [
-        "T2S"
-      ],
-      "cible",
-      "Plug Inn Fast Charge — 60 Route du Village, 01250 Montagnat",
-      "46.171100, 5.283900"
+      "WC PMR 24/24 — Aire de Neulise (N82), 42590 Neulise",
+      "45.902450, 4.181200"
     ],
     [
       "131 km",
@@ -2502,14 +2458,14 @@
       "44.908450, 3.788120"
     ],
     [
-      "142 km",
+      "134 km",
       "T4",
       [
         "WC"
       ],
       "comm",
-      "WC PMR 24/24 (Retour) — Route de Gap, 05700 Serres",
-      "44.428410, 5.714920"
+      "WC PMR 24/24 — Place du Pontel, 63600 Ambert",
+      "45.549420, 3.742150"
     ],
     [
       "138 km",
@@ -2524,43 +2480,55 @@
       "46.143200, 5.302500"
     ],
     [
-      "124 km",
-      "T1–8",
-      [],
-      "comm",
-      "WC PMR — Place de l'Hôtel de Ville, 42130 Boën-sur-Lignon",
-      "45.745350, 4.004650"
-    ],
-    [
-      "150 km",
-      "T2, T3, T9",
+      "141 km",
+      "T1, 5, T5, T1, 5, 9, T9",
       [
-        "T2S",
-        "MAG"
+        "WC"
       ],
-      "opt",
-      "Powerdot (Intermarché Retour) — Les Bouchardes, 71680 Crêches-sur-Saône",
-      "46.246810, 4.789420"
+      "abrp",
+      "Mairie (Place de l’Église) — 1655 Route du Village, 01250 Montagnat",
+      "46.170450, 5.288200"
     ],
     [
-      "158 km",
+      "141 km",
+      "T1, 3, 5, T1, 3, 5, 9, T9",
+      [
+        "T2S"
+      ],
+      "cible",
+      "Plug Inn Fast Charge — 60 Route du Village, 01250 Montagnat",
+      "46.171100, 5.283900"
+    ],
+    [
+      "142 km",
+      "T4",
+      [
+        "WC"
+      ],
+      "comm",
+      "WC PMR 24/24 (Retour) — Route de Gap, 05700 Serres",
+      "44.428410, 5.714920"
+    ],
+    [
+      "144 km",
       "",
       [
         "WC"
       ],
       "opt",
-      "WC PMR — Place de la Mairie, 01370 Saint-Étienne-du-Bois",
-      "46.287450, 5.292120"
+      "WC PMR — Avenue des Baudières (Parc des Baudières), 01000 Bourg-en-Bresse",
+      "46.204120, 5.215450"
     ],
     [
-      "156 km",
-      "T3",
+      "149 km",
+      "T1, T5, T9",
       [
-        "T2A"
+        "T2S",
+        "MAG"
       ],
-      "comm",
-      "Atlante (Route de Lyon) — 120 Route de Lyon, 71000 Mâcon",
-      "46.294520, 4.826450"
+      "opt",
+      "Lidl — Zone de la Chambière, 01440 Viriat",
+      "46.234180, 5.218920"
     ],
     [
       "149 km",
@@ -2574,24 +2542,15 @@
       "46.038900, 4.079200"
     ],
     [
-      "154 km",
-      "T8",
+      "150 km",
+      "T2, T3, T9",
       [
-        "WC"
-      ],
-      "comm",
-      "WC PMR 24/24 — Place Aristide Briand, 43300 Langeac",
-      "45.100420, 3.494150"
-    ],
-    [
-      "166 km",
-      "",
-      [
-        "WC"
+        "T2S",
+        "MAG"
       ],
       "opt",
-      "WC PMR — Hameau de Roissiat, 01370 Courmangoux",
-      "46.331450, 5.368120"
+      "Powerdot (Intermarché Retour) — Les Bouchardes, 71680 Crêches-sur-Saône",
+      "46.246810, 4.789420"
     ],
     [
       "153 km",
@@ -2603,6 +2562,110 @@
       "opt",
       "Le Plein (Decathlon Roanne) — 12 Rue des Buttes, 42300 Mably",
       "46.063100, 4.059620"
+    ],
+    [
+      "154 km",
+      "T8",
+      [
+        "WC"
+      ],
+      "comm",
+      "WC PMR 24/24 — Place Aristide Briand, 43300 Langeac",
+      "45.100420, 3.494150"
+    ],
+    [
+      "154 km",
+      "T3",
+      [
+        "T2S",
+        "MAG",
+        "WC"
+      ],
+      "cible",
+      "Powerdot (Retail Park des Bouchardes) — 300 Rue du Beaujolais, 71680 Crêches-sur-Saône",
+      "46.277500, 4.789100"
+    ],
+    [
+      "156 km",
+      "T3",
+      [
+        "T2A"
+      ],
+      "comm",
+      "Atlante (Route de Lyon) — 120 Route de Lyon, 71000 Mâcon",
+      "46.294520, 4.826450"
+    ],
+    [
+      "158 km",
+      "",
+      [
+        "WC"
+      ],
+      "opt",
+      "WC PMR — Place de la Mairie, 01370 Saint-Étienne-du-Bois",
+      "46.287450, 5.292120"
+    ],
+    [
+      "162 km",
+      "T4",
+      [
+        "T2S",
+        "MAG"
+      ],
+      "opt",
+      "Powerdot (Intermarché) — Avenue de Provence, 05300 Laragne-Montéglin",
+      "44.311850, 5.824190"
+    ],
+    [
+      "162 km",
+      "T4",
+      [
+        "WC"
+      ],
+      "comm",
+      "WC PMR 24/24 — Place des Aires, 05300 Laragne-Montéglin",
+      "44.314920, 5.821450"
+    ],
+    [
+      "162 km",
+      "",
+      [
+        "WC"
+      ],
+      "opt",
+      "WC PMR 24/24 — Parking Véragne 2, Avenue de Provence, 05300 Laragne-Montéglin",
+      "44.315450, 5.822120"
+    ],
+    [
+      "163 km",
+      "T4, T7, T8",
+      [
+        "T2S",
+        "MAG"
+      ],
+      "opt",
+      "Powerdot (Intermarché) — Rue du Stade, 43100 Brioude",
+      "45.291420, 3.389150"
+    ],
+    [
+      "163 km",
+      "",
+      [
+        "WC"
+      ],
+      "opt",
+      "WC PMR — 11 Place Saint-Roch, 63580 Le Vernet-Chaméane",
+      "45.547450, 3.451120"
+    ],
+    [
+      "164 km",
+      "T4, T7, T8",
+      [
+        "WC"
+      ],
+      "comm",
+      "WC PMR 24/24 — Avenue Victor Hugo, 43100 Brioude",
+      "45.293810, 3.384920"
     ],
     [
       "164 km",
@@ -2636,6 +2699,16 @@
       "45.302500, 3.383200"
     ],
     [
+      "166 km",
+      "",
+      [
+        "WC"
+      ],
+      "opt",
+      "WC PMR — Hameau de Roissiat, 01370 Courmangoux",
+      "46.331450, 5.368120"
+    ],
+    [
       "176 km",
       "T3",
       [
@@ -2646,128 +2719,14 @@
       "46.431650, 4.938420"
     ],
     [
-      "162 km",
+      "181 km",
       "T4",
       [
-        "T2S",
-        "MAG"
-      ],
-      "opt",
-      "Powerdot (Intermarché) — Avenue de Provence, 05300 Laragne-Montéglin",
-      "44.311850, 5.824190"
-    ],
-    [
-      "162 km",
-      "T4",
-      [
-        "WC"
-      ],
-      "comm",
-      "WC PMR 24/24 — Place des Aires, 05300 Laragne-Montéglin",
-      "44.314920, 5.821450"
-    ],
-    [
-      "154 km",
-      "T3",
-      [
-        "T2S",
-        "MAG",
-        "WC"
+        "T2A"
       ],
       "cible",
-      "Powerdot (Retail Park des Bouchardes) — 300 Rue du Beaujolais, 71680 Crêches-sur-Saône",
-      "46.277500, 4.789100"
-    ],
-    [
-      "122 km",
-      "",
-      [
-        "WC"
-      ],
-      "opt",
-      "WC PMR 24/24 — Route des Alpes (D1075), 05140 La Beaume",
-      "44.554120, 5.636820"
-    ],
-    [
-      "202 km",
-      "",
-      [
-        "WC"
-      ],
-      "opt",
-      "WC PMR 24/24 — Place de la République, 03120 Lapalisse",
-      "46.249450, 3.631120"
-    ],
-    [
-      "162 km",
-      "",
-      [
-        "WC"
-      ],
-      "opt",
-      "WC PMR 24/24 — Parking Véragne 2, Avenue de Provence, 05300 Laragne-Montéglin",
-      "44.315450, 5.822120"
-    ],
-    [
-      "195 km",
-      "T3",
-      [
-        "WC"
-      ],
-      "comm",
-      "WC PMR 24/24 — Quai de la Marine (Parking Bord de Saône), 71700 Tournus",
-      "46.564820, 4.913450"
-    ],
-    [
-      "185 km",
-      "T4",
-      [
-        "T2S",
-        "MAG"
-      ],
-      "opt",
-      "Lidl — Allée des Genêts, 04200 Sisteron",
-      "44.178410, 5.938920"
-    ],
-    [
-      "189 km",
-      "",
-      [
-        "WC"
-      ],
-      "opt",
-      "WC PMR — Place de la République, 04150 Banon",
-      "44.038450, 5.627120"
-    ],
-    [
-      "163 km",
-      "",
-      [
-        "WC"
-      ],
-      "opt",
-      "WC PMR — 11 Place Saint-Roch, 63580 Le Vernet-Chaméane",
-      "45.547450, 3.451120"
-    ],
-    [
-      "206 km",
-      "T5, 9",
-      [
-        "WC"
-      ],
-      "comm",
-      "WC PMR 24/24 — Place de la Charité, 71500 Louhans",
-      "46.626420, 5.224850"
-    ],
-    [
-      "196 km",
-      "T4, 8",
-      [
-        "WC"
-      ],
-      "comm",
-      "WC PMR 24/24 — Allées Georges Pompidou, 15100 Saint-Flour",
-      "45.033450, 3.091240"
+      "Atlante (Le Chapeau Rouge) — 113 Route de Saint-Germain, 63500 Issoire",
+      "45.534800, 3.257200"
     ],
     [
       "182 km",
@@ -2781,58 +2740,6 @@
       "45.512500, 3.248500"
     ],
     [
-      "201 km",
-      "T8",
-      [
-        "WC"
-      ],
-      "comm",
-      "WC PMR 24/24 — Place Henri Cordesse, 48100 Marvejols",
-      "44.553120, 3.290450"
-    ],
-    [
-      "231 km",
-      "T3, T9",
-      [
-        "T2S",
-        "MAG"
-      ],
-      "opt",
-      "Lidl — Avenue de Paris, 71530 Crissey",
-      "46.808420, 4.868910"
-    ],
-    [
-      "209 km",
-      "T6",
-      [
-        "WC"
-      ],
-      "comm",
-      "WC PMR 24/24 — Place de la Grève (Canal), 71160 Digoin",
-      "46.481250, 3.980420"
-    ],
-    [
-      "181 km",
-      "T4",
-      [
-        "T2A"
-      ],
-      "cible",
-      "Atlante (Le Chapeau Rouge) — 113 Route de Saint-Germain, 63500 Issoire",
-      "45.534800, 3.257200"
-    ],
-    [
-      "220 km",
-      "T5, T9",
-      [
-        "T2S",
-        "MAG"
-      ],
-      "opt",
-      "Powerdot (Intermarché Retour) — Avenue du Maquis, 39570 Montmorot",
-      "46.678910, 5.534180"
-    ],
-    [
       "183 km",
       "",
       [
@@ -2843,24 +2750,15 @@
       "45.251450, 3.197120"
     ],
     [
-      "220 km",
-      "T5, 9",
-      [
-        "WC"
-      ],
-      "comm",
-      "WC PMR 24/24 — Place de la Liberté, 39000 Lons-le-Saunier",
-      "46.674520, 5.554180"
-    ],
-    [
-      "218 km",
+      "185 km",
       "T4",
       [
-        "WC"
+        "T2S",
+        "MAG"
       ],
-      "comm",
-      "WC PMR 24/24 — Avenue de la Gare, 04310 Peyruis",
-      "44.028410, 5.941280"
+      "opt",
+      "Lidl — Allée des Genêts, 04200 Sisteron",
+      "44.178410, 5.938920"
     ],
     [
       "185 km",
@@ -2884,25 +2782,134 @@
       "44.518450, 3.501120"
     ],
     [
-      "247 km",
-      "T5, T9",
+      "189 km",
+      "",
       [
         "WC"
       ],
       "opt",
-      "WC PMR 24/24 Poligny — Champ de Foire / Av. Foch, 39800 Poligny (Secours)",
-      "46.838200, 5.706100"
+      "WC PMR — Place de la République, 04150 Banon",
+      "44.038450, 5.627120"
     ],
     [
-      "247 km",
+      "195 km",
+      "T3",
+      [
+        "WC"
+      ],
+      "comm",
+      "WC PMR 24/24 — Quai de la Marine (Parking Bord de Saône), 71700 Tournus",
+      "46.564820, 4.913450"
+    ],
+    [
+      "196 km",
+      "T4, 8",
+      [
+        "WC"
+      ],
+      "comm",
+      "WC PMR 24/24 — Allées Georges Pompidou, 15100 Saint-Flour",
+      "45.033450, 3.091240"
+    ],
+    [
+      "201 km",
+      "T8",
+      [
+        "WC"
+      ],
+      "comm",
+      "WC PMR 24/24 — Place Henri Cordesse, 48100 Marvejols",
+      "44.553120, 3.290450"
+    ],
+    [
+      "202 km",
+      "",
+      [
+        "WC"
+      ],
+      "opt",
+      "WC PMR 24/24 — Place de la République, 03120 Lapalisse",
+      "46.249450, 3.631120"
+    ],
+    [
+      "203 km",
+      "T7",
+      [],
+      "cible",
+      "Chrichri — 11 Avenue de Vichy, 03300 Cusset",
+      "46.129800, 3.452100"
+    ],
+    [
+      "206 km",
+      "T5, 9",
+      [
+        "WC"
+      ],
+      "comm",
+      "WC PMR 24/24 — Place de la Charité, 71500 Louhans",
+      "46.626420, 5.224850"
+    ],
+    [
+      "209 km",
+      "T6",
+      [
+        "WC"
+      ],
+      "comm",
+      "WC PMR 24/24 — Place de la Grève (Canal), 71160 Digoin",
+      "46.481250, 3.980420"
+    ],
+    [
+      "218 km",
+      "T4",
+      [
+        "WC"
+      ],
+      "comm",
+      "WC PMR 24/24 — Avenue de la Gare, 04310 Peyruis",
+      "44.028410, 5.941280"
+    ],
+    [
+      "220 km",
       "T5, T9",
       [
         "T2S",
         "MAG"
       ],
       "opt",
-      "Powerdot (Super U) — 25 Route de Dole, 39800 Poligny",
-      "46.841200, 5.702500"
+      "Powerdot (Intermarché Retour) — Avenue du Maquis, 39570 Montmorot",
+      "46.678910, 5.534180"
+    ],
+    [
+      "220 km",
+      "T5, 9",
+      [
+        "WC"
+      ],
+      "comm",
+      "WC PMR 24/24 — Place de la Liberté, 39000 Lons-le-Saunier",
+      "46.674520, 5.554180"
+    ],
+    [
+      "223 km",
+      "T4, T8",
+      [
+        "WC"
+      ],
+      "comm",
+      "WC PMR 24/24 — Promenade Aubert Millot, 04100 Manosque",
+      "43.831420, 5.784910"
+    ],
+    [
+      "224 km",
+      "T4, T8",
+      [
+        "T2S",
+        "MAG"
+      ],
+      "opt",
+      "Lidl — Avenue de la Libération, 04100 Manosque",
+      "43.824180, 5.791450"
     ],
     [
       "227 km",
@@ -2926,24 +2933,6 @@
       "46.794520, 4.842150"
     ],
     [
-      "203 km",
-      "T7",
-      [],
-      "cible",
-      "Chrichri — 11 Avenue de Vichy, 03300 Cusset",
-      "46.129800, 3.452100"
-    ],
-    [
-      "230 km",
-      "T6",
-      [
-        "WC"
-      ],
-      "comm",
-      "WC PMR 24/24 — Place du Marché, 03290 Dompierre-sur-Besbre",
-      "46.522150, 3.681420"
-    ],
-    [
       "229 km",
       "T4",
       [
@@ -2965,6 +2954,27 @@
       "43.917820, 5.919450"
     ],
     [
+      "230 km",
+      "T6",
+      [
+        "WC"
+      ],
+      "comm",
+      "WC PMR 24/24 — Place du Marché, 03290 Dompierre-sur-Besbre",
+      "46.522150, 3.681420"
+    ],
+    [
+      "231 km",
+      "T3, T9",
+      [
+        "T2S",
+        "MAG"
+      ],
+      "opt",
+      "Lidl — Avenue de Paris, 71530 Crissey",
+      "46.808420, 4.868910"
+    ],
+    [
       "233 km",
       "T7",
       [
@@ -2973,6 +2983,17 @@
       "comm",
       "WC PMR 24/24 — Place Clemenceau, 03500 Saint-Pourçain-sur-Sioule",
       "46.307420, 3.289150"
+    ],
+    [
+      "235 km",
+      "T8",
+      [
+        "T2S",
+        "MAG"
+      ],
+      "opt",
+      "Lidl — Boulevard de la République / Route de Miramas, 13300 Salon-de-Provence",
+      "43.634180, 5.084920"
     ],
     [
       "237 km",
@@ -2985,35 +3006,47 @@
       "46.619450, 3.773120"
     ],
     [
-      "263 km",
-      "T3, T9",
+      "237 km",
+      "T8",
       [
         "T2S",
         "MAG"
       ],
       "opt",
-      "Lidl — 1 Rue des Vérottes, 21200 Beaune",
-      "47.024180, 4.853920"
+      "Powerdot (Intermarché) — Route de Nîmes, 30660 Gallargues-le-Montueux",
+      "43.724180, 4.174920"
     ],
     [
-      "264 km",
-      "T3, T9",
-      [
-        "WC"
-      ],
-      "comm",
-      "WC PMR 24/24 — 1 Route de Dijon, 21200 Beaune",
-      "47.028910, 4.841450"
-    ],
-    [
-      "260 km",
-      "",
+      "247 km",
+      "T5, T9",
       [
         "WC"
       ],
       "opt",
-      "WC PMR — Place de la Liberté, 03390 Montmarault",
-      "46.317450, 2.954120"
+      "WC PMR 24/24 Poligny — Champ de Foire / Av. Foch, 39800 Poligny (Secours)",
+      "46.838200, 5.706100"
+    ],
+    [
+      "247 km",
+      "T5, T9",
+      [
+        "T2S",
+        "MAG"
+      ],
+      "opt",
+      "Powerdot (Super U) — 25 Route de Dole, 39800 Poligny",
+      "46.841200, 5.702500"
+    ],
+    [
+      "252 km",
+      "T7, T8",
+      [
+        "T2S",
+        "MAG"
+      ],
+      "opt",
+      "Powerdot (Intermarché) — Avenue d'Auvergne, 12500 Espalion",
+      "44.524180, 2.761450"
     ],
     [
       "258 km",
@@ -3027,26 +3060,14 @@
       "46.906200, 5.768500"
     ],
     [
-      "260 km",
-      "T7",
+      "258 km",
+      "T8",
       [
-        "T2S",
-        "MAG"
+        "WC"
       ],
       "comm",
-      "Powerdot (Intermarché) — 98 Route de Paris, 03000 Avermes",
-      "46.584520, 3.318420"
-    ],
-    [
-      "281 km",
-      "T6",
-      [
-        "T2S",
-        "MAG"
-      ],
-      "opt",
-      "Lidl — 85 Avenue du 14 Juillet, 58300 Decize",
-      "46.835800, 3.459200"
+      "WC PMR 24/24 — Place du Mandarous, 12100 Millau",
+      "44.098450, 3.077120"
     ],
     [
       "259 km",
@@ -3059,34 +3080,25 @@
       "46.996420, 5.145830"
     ],
     [
-      "258 km",
-      "T8",
-      [
-        "WC"
-      ],
-      "comm",
-      "WC PMR 24/24 — Place du Mandarous, 12100 Millau",
-      "44.098450, 3.077120"
-    ],
-    [
-      "280 km",
-      "T6",
+      "260 km",
+      "",
       [
         "WC"
       ],
       "opt",
-      "WC PMR 24/24 — Place Guy Coquille, 58300 Decize (Secours)",
-      "46.833330, 3.466670"
+      "WC PMR — Place de la Liberté, 03390 Montmarault",
+      "46.317450, 2.954120"
     ],
     [
-      "276 km",
-      "T9",
+      "260 km",
+      "T7",
       [
-        "WC"
+        "T2S",
+        "MAG"
       ],
       "comm",
-      "WC PMR 24/24 — 2 Rue de la Liberté, 21170 Saint-Jean-de-Losne",
-      "47.102645, 5.264180"
+      "Powerdot (Intermarché) — 98 Route de Paris, 03000 Avermes",
+      "46.584520, 3.318420"
     ],
     [
       "262 km",
@@ -3111,36 +3123,35 @@
       "47.015800, 4.846500"
     ],
     [
-      "291 km",
-      "",
-      [
-        "WC",
-        "T2S"
-      ],
-      "opt",
-      "WC PMR 24/24 et T2 — Avenue Albert Thomas, 03100 Montluçon",
-      "46.340120, 2.602450"
-    ],
-    [
-      "277 km",
-      "T8",
+      "263 km",
+      "T3, T9",
       [
         "T2S",
         "MAG"
       ],
       "opt",
-      "Lidl — Avenue de la République, 19200 Ussel",
-      "45.547120, 2.312450"
+      "Lidl — 1 Rue des Vérottes, 21200 Beaune",
+      "47.024180, 4.853920"
     ],
     [
-      "278 km",
-      "T8",
+      "264 km",
+      "T3, T9",
       [
         "WC"
       ],
       "comm",
-      "WC PMR 24/24 — Avenue Marmontel, 19200 Ussel",
-      "45.548910, 2.309840"
+      "WC PMR 24/24 — 1 Route de Dijon, 21200 Beaune",
+      "47.028910, 4.841450"
+    ],
+    [
+      "272 km",
+      "",
+      [
+        "WC"
+      ],
+      "opt",
+      "WC PMR — Le Bourg, 58300 Devay",
+      "46.803450, 3.549120"
     ],
     [
       "275 km",
@@ -3152,24 +3163,6 @@
       "opt",
       "Lidl — Rue Costes et Bellonte, 39100 Dole",
       "47.078640, 5.468920"
-    ],
-    [
-      "278 km",
-      "T6",
-      [],
-      "cible",
-      "Vivien — 2B Beauregard, 58300 Champvert",
-      "46.841500, 3.511200"
-    ],
-    [
-      "277 km",
-      "T9",
-      [
-        "WC"
-      ],
-      "comm",
-      "WC PMR 24/24 — Avenue de Lahr, 39100 Dole",
-      "47.088410, 5.485120"
     ],
     [
       "275 km",
@@ -3184,47 +3177,95 @@
       "47.078560, 5.474820"
     ],
     [
-      "272 km",
-      "",
+      "275 km",
+      "T8",
+      [
+        "T2S"
+      ],
+      "opt",
+      "Powerdot (Le Géant du Meuble) — 110 Avenue Joël Pilon, 12740 Sébazac-Concourès",
+      "44.397000, 2.605300"
+    ],
+    [
+      "276 km",
+      "T9",
+      [
+        "WC"
+      ],
+      "comm",
+      "WC PMR 24/24 — 2 Rue de la Liberté, 21170 Saint-Jean-de-Losne",
+      "47.102645, 5.264180"
+    ],
+    [
+      "277 km",
+      "T8",
+      [
+        "T2S",
+        "MAG"
+      ],
+      "opt",
+      "Lidl — Avenue de la République, 19200 Ussel",
+      "45.547120, 2.312450"
+    ],
+    [
+      "277 km",
+      "T9",
+      [
+        "WC"
+      ],
+      "comm",
+      "WC PMR 24/24 — Avenue de Lahr, 39100 Dole",
+      "47.088410, 5.485120"
+    ],
+    [
+      "278 km",
+      "T8",
+      [
+        "WC"
+      ],
+      "comm",
+      "WC PMR 24/24 — Avenue Marmontel, 19200 Ussel",
+      "45.548910, 2.309840"
+    ],
+    [
+      "278 km",
+      "T6",
+      [],
+      "cible",
+      "Vivien — 2B Beauregard, 58300 Champvert",
+      "46.841500, 3.511200"
+    ],
+    [
+      "280 km",
+      "T6",
       [
         "WC"
       ],
       "opt",
-      "WC PMR — Le Bourg, 58300 Devay",
-      "46.803450, 3.549120"
+      "WC PMR 24/24 — Place Guy Coquille, 58300 Decize (Secours)",
+      "46.833330, 3.466670"
     ],
     [
-      "317 km",
-      "T5",
+      "281 km",
+      "T6",
       [
         "T2S",
         "MAG"
       ],
       "opt",
-      "Lidl — Rue de Chatillon, 25480 École-Valentin",
-      "47.274180, 5.991450"
+      "Lidl — 85 Avenue du 14 Juillet, 58300 Decize",
+      "46.835800, 3.459200"
     ],
     [
-      "302 km",
-      "T3",
+      "291 km",
+      "",
       [
-        "T2S",
-        "MAG"
+        "WC",
+        "T2S"
       ],
-      "comm",
-      "Powerdot (Intermarché) — 68 Rue de Longvic, 21300 Chenôve",
-      "47.294520, 5.012150"
-    ],
-    [
-      "310 km",
-      "T5, 9",
-      [
-        "T2S",
-        "MAG"
-      ],
-      "comm",
-      "Powerdot (Intermarché) — 132 Rue de Dole, 25000 Besançon",
-      "47.224520, 5.988420"
+      "opt",
+      "WC PMR 24/24 et T2 — Avenue Albert Thomas, 03100 Montluçon",
+      "46.340120, 2.602450"
     ],
     [
       "298 km",
@@ -3239,24 +3280,15 @@
       "47.245420, 4.581950"
     ],
     [
-      "275 km",
-      "T8",
+      "302 km",
+      "T3",
       [
-        "T2S"
-      ],
-      "opt",
-      "Powerdot (Le Géant du Meuble) — 110 Avenue Joël Pilon, 12740 Sébazac-Concourès",
-      "44.397000, 2.605300"
-    ],
-    [
-      "341 km",
-      "T5",
-      [
-        "WC"
+        "T2S",
+        "MAG"
       ],
       "comm",
-      "WC PMR 24/24 — Place de la République, 25110 Baume-les-Dames",
-      "47.352140, 6.360450"
+      "Powerdot (Intermarché) — 68 Rue de Longvic, 21300 Chenôve",
+      "47.294520, 5.012150"
     ],
     [
       "308 km",
@@ -3271,6 +3303,49 @@
       "47.274300, 4.248200"
     ],
     [
+      "310 km",
+      "T5, 9",
+      [
+        "T2S",
+        "MAG"
+      ],
+      "comm",
+      "Powerdot (Intermarché) — 132 Rue de Dole, 25000 Besançon",
+      "47.224520, 5.988420"
+    ],
+    [
+      "317 km",
+      "T5",
+      [
+        "T2S",
+        "MAG"
+      ],
+      "opt",
+      "Lidl — Rue de Chatillon, 25480 École-Valentin",
+      "47.274180, 5.991450"
+    ],
+    [
+      "330 km",
+      "T8",
+      [
+        "T2S",
+        "MAG"
+      ],
+      "opt",
+      "Lidl — Avenue du Viguier, 34500 Béziers",
+      "43.348920, 3.248150"
+    ],
+    [
+      "341 km",
+      "T5",
+      [
+        "WC"
+      ],
+      "comm",
+      "WC PMR 24/24 — Place de la République, 25110 Baume-les-Dames",
+      "47.352140, 6.360450"
+    ],
+    [
       "341 km",
       "T8",
       [
@@ -3279,6 +3354,29 @@
       "comm",
       "WC PMR 24/24 — Place Jean Jaurès, 81400 Carmaux",
       "44.047120, 2.158450"
+    ],
+    [
+      "354 km",
+      "T6, T8",
+      [
+        "T2S",
+        "MAG"
+      ],
+      "opt",
+      "Lidl — Route de Bourges, 18520 Avord",
+      "47.032410, 2.648920"
+    ],
+    [
+      "356 km",
+      "T8",
+      [
+        "T2S",
+        "WC",
+        "MAG"
+      ],
+      "opt",
+      "Atlante (La Mie de Pain) — 570 Rue des Portes d'Albi, 81000 Albi",
+      "43.913500, 2.115800"
     ],
     [
       "369 km",
@@ -3323,6 +3421,14 @@
       "47.495200, 6.843800"
     ],
     [
+      "382 km",
+      "T5",
+      [],
+      "cible",
+      "Steven — 12 Avenue du 8 Mai 1945, 25200 Montbéliard",
+      "47.508900, 6.801200"
+    ],
+    [
       "383 km",
       "T5",
       [
@@ -3333,24 +3439,59 @@
       "47.496850, 6.847120"
     ],
     [
-      "382 km",
-      "T5",
-      [],
-      "cible",
-      "Steven — 12 Avenue du 8 Mai 1945, 25200 Montbéliard",
-      "47.508900, 6.801200"
-    ],
-    [
-      "356 km",
+      "406 km",
       "T8",
       [
         "T2S",
-        "WC",
         "MAG"
       ],
       "opt",
-      "Atlante (La Mie de Pain) — 570 Rue des Portes d'Albi, 81000 Albi",
-      "43.913500, 2.115800"
+      "Powerdot (Intermarché) — Avenue du Général de Gaulle, 36130 Déols",
+      "46.828910, 1.704150"
+    ],
+    [
+      "406 km",
+      "T8",
+      [
+        "T2S",
+        "MAG"
+      ],
+      "opt",
+      "Powerdot (Intermarché) — Boulevard Henri Bouffet, 11000 Carcassonne",
+      "43.218910, 2.324150"
+    ],
+    [
+      "449 km",
+      "T8",
+      [
+        "T2S",
+        "MAG"
+      ],
+      "opt",
+      "Lidl — Route de Poitiers, 36300 Le Blanc",
+      "46.634180, 1.052490"
+    ],
+    [
+      "450 km",
+      "T8",
+      [
+        "T2S",
+        "MAG"
+      ],
+      "opt",
+      "Atlante (Norauto) — 32 Chemin de la Salvetat, 31770 Colomiers",
+      "43.606200, 1.326800"
+    ],
+    [
+      "470 km",
+      "T8",
+      [
+        "T2S",
+        "MAG"
+      ],
+      "opt",
+      "Lidl — Route de Mirepoix, 09100 Pamiers",
+      "43.112450, 1.624180"
     ],
     [
       "476 km",
@@ -3364,26 +3505,69 @@
       "45.741820, 0.391450"
     ],
     [
-      "354 km",
-      "T6, T8",
-      [
-        "T2S",
-        "MAG"
-      ],
-      "opt",
-      "Lidl — Route de Bourges, 18520 Avord",
-      "47.032410, 2.648920"
-    ],
-    [
-      "450 km",
+      "512 km",
       "T8",
       [
         "T2S",
         "MAG"
       ],
       "opt",
-      "Atlante (Norauto) — 32 Chemin de la Salvetat, 31770 Colomiers",
-      "43.606200, 1.326800"
+      "Powerdot (Intermarché) — Avenue de Paris, 86370 Vivonne",
+      "46.432810, 0.264190"
+    ],
+    [
+      "515 km",
+      "T8",
+      [
+        "WC"
+      ],
+      "comm",
+      "WC PMR 24/24 — Allées d'Étigny, 32000 Auch",
+      "43.646420, 0.585120"
+    ],
+    [
+      "540 km",
+      "T8",
+      [
+        "T2S",
+        "MAG"
+      ],
+      "opt",
+      "Powerdot (Intermarché) — Avenue de l'Europe, 33500 Libourne",
+      "44.918420, -0.228910"
+    ],
+    [
+      "545 km",
+      "T8",
+      [
+        "T2S",
+        "MAG"
+      ],
+      "opt",
+      "Powerdot (Intermarché) — Boulevard des Pyrénées, 31800 Saint-Gaudens",
+      "43.104820, 0.718910"
+    ],
+    [
+      "573 km",
+      "T8",
+      [
+        "T2S",
+        "MAG"
+      ],
+      "opt",
+      "Lidl — 149 Boulevard du Général de Gaulle, 65300 Lannemezan",
+      "43.124800, 0.388500"
+    ],
+    [
+      "573 km",
+      "T8",
+      [
+        "T2S",
+        "MAG"
+      ],
+      "opt",
+      "Lidl — Avenue de Saintes, 17400 Saint-Jean-d'Angély",
+      "45.936420, -0.521840"
     ],
     [
       "579 km",
@@ -3407,100 +3591,6 @@
       "45.746120, -0.635810"
     ],
     [
-      "515 km",
-      "T8",
-      [
-        "WC"
-      ],
-      "comm",
-      "WC PMR 24/24 — Allées d'Étigny, 32000 Auch",
-      "43.646420, 0.585120"
-    ],
-    [
-      "617 km",
-      "T8",
-      [
-        "T2S",
-        "MAG"
-      ],
-      "opt",
-      "Lidl — Avenue du 11 Novembre 1918, 17300 Rochefort",
-      "45.944820, -0.958910"
-    ],
-    [
-      "406 km",
-      "T8",
-      [
-        "T2S",
-        "MAG"
-      ],
-      "opt",
-      "Powerdot (Intermarché) — Avenue du Général de Gaulle, 36130 Déols",
-      "46.828910, 1.704150"
-    ],
-    [
-      "573 km",
-      "T8",
-      [
-        "T2S",
-        "MAG"
-      ],
-      "opt",
-      "Lidl — 149 Boulevard du Général de Gaulle, 65300 Lannemezan",
-      "43.124800, 0.388500"
-    ],
-    [
-      "599 km",
-      "T8",
-      [
-        "WC"
-      ],
-      "comm",
-      "WC PMR 24/24 — Place Lafayette, 65200 Bagnères-de-Bigorre",
-      "43.064120, 0.149450"
-    ],
-    [
-      "598 km",
-      "T8",
-      [],
-      "cible",
-      "Gilou — 1 Impasse du Coustou, 65200 Pouzac",
-      "43.084200, 0.136500"
-    ],
-    [
-      "449 km",
-      "T8",
-      [
-        "T2S",
-        "MAG"
-      ],
-      "opt",
-      "Lidl — Route de Poitiers, 36300 Le Blanc",
-      "46.634180, 1.052490"
-    ],
-    [
-      "540 km",
-      "T8",
-      [
-        "T2S",
-        "MAG"
-      ],
-      "opt",
-      "Powerdot (Intermarché) — Avenue de l'Europe, 33500 Libourne",
-      "44.918420, -0.228910"
-    ],
-    [
-      "512 km",
-      "T8",
-      [
-        "T2S",
-        "MAG"
-      ],
-      "opt",
-      "Powerdot (Intermarché) — Avenue de Paris, 86370 Vivonne",
-      "46.432810, 0.264190"
-    ],
-    [
       "592 km",
       "T8",
       [
@@ -3510,28 +3600,6 @@
       "opt",
       "Lidl — Route de Bordeaux, 40800 Aire-sur-l'Adour",
       "43.704810, -0.268420"
-    ],
-    [
-      "573 km",
-      "T8",
-      [
-        "T2S",
-        "MAG"
-      ],
-      "opt",
-      "Lidl — Avenue de Saintes, 17400 Saint-Jean-d'Angély",
-      "45.936420, -0.521840"
-    ],
-    [
-      "598 km",
-      "T8",
-      [
-        "T2S",
-        "MAG"
-      ],
-      "opt",
-      "Lidl — Route de Tarbes, 65200 Bagnères-de-Bigorre",
-      "43.071840, 0.146920"
     ],
     [
       "597 km",
@@ -3544,114 +3612,6 @@
       "45.821450, -0.785120"
     ],
     [
-      "252 km",
-      "T7, T8",
-      [
-        "T2S",
-        "MAG"
-      ],
-      "opt",
-      "Powerdot (Intermarché) — Avenue d'Auvergne, 12500 Espalion",
-      "44.524180, 2.761450"
-    ],
-    [
-      "545 km",
-      "T8",
-      [
-        "T2S",
-        "MAG"
-      ],
-      "opt",
-      "Powerdot (Intermarché) — Boulevard des Pyrénées, 31800 Saint-Gaudens",
-      "43.104820, 0.718910"
-    ],
-    [
-      "111 km",
-      "T7, T8",
-      [
-        "WC"
-      ],
-      "comm",
-      "WC PMR 24/24 — Route du Puy, 43800 La Voûte-sur-Loire",
-      "45.118920, 3.906410"
-    ],
-    [
-      "470 km",
-      "T8",
-      [
-        "T2S",
-        "MAG"
-      ],
-      "opt",
-      "Lidl — Route de Mirepoix, 09100 Pamiers",
-      "43.112450, 1.624180"
-    ],
-    [
-      "406 km",
-      "T8",
-      [
-        "T2S",
-        "MAG"
-      ],
-      "opt",
-      "Powerdot (Intermarché) — Boulevard Henri Bouffet, 11000 Carcassonne",
-      "43.218910, 2.324150"
-    ],
-    [
-      "330 km",
-      "T8",
-      [
-        "T2S",
-        "MAG"
-      ],
-      "opt",
-      "Lidl — Avenue du Viguier, 34500 Béziers",
-      "43.348920, 3.248150"
-    ],
-    [
-      "237 km",
-      "T8",
-      [
-        "T2S",
-        "MAG"
-      ],
-      "opt",
-      "Powerdot (Intermarché) — Route de Nîmes, 30660 Gallargues-le-Montueux",
-      "43.724180, 4.174920"
-    ],
-    [
-      "235 km",
-      "T8",
-      [
-        "T2S",
-        "MAG"
-      ],
-      "opt",
-      "Lidl — Boulevard de la République / Route de Miramas, 13300 Salon-de-Provence",
-      "43.634180, 5.084920"
-    ],
-    [
-      "224 km",
-      "T4, T8",
-      [
-        "T2S",
-        "MAG"
-      ],
-      "opt",
-      "Lidl — Avenue de la Libération, 04100 Manosque",
-      "43.824180, 5.791450"
-    ],
-    [
-      "223 km",
-      "T4, T8",
-      [
-        "WC"
-      ],
-      "comm",
-      "WC PMR 24/24 — Promenade Aubert Millot, 04100 Manosque",
-      "43.831420, 5.784910"
-    ],
-    [
       "597 km",
       "T1–9",
       [
@@ -3660,6 +3620,25 @@
       "comm",
       "WC PMR 24/24 — Place de la Mairie / Rue Nationale (D137), 17250 Saint-Porchaire",
       "45.255530, 5.026850"
+    ],
+    [
+      "598 km",
+      "T8",
+      [],
+      "cible",
+      "Gilou — 1 Impasse du Coustou, 65200 Pouzac",
+      "43.084200, 0.136500"
+    ],
+    [
+      "598 km",
+      "T8",
+      [
+        "T2S",
+        "MAG"
+      ],
+      "opt",
+      "Lidl — Route de Tarbes, 65200 Bagnères-de-Bigorre",
+      "43.071840, 0.146920"
     ]
   ],
   "wcs": [],
