@@ -852,3 +852,39 @@
   };
   window.renderTripsUniversal('all');
 })();
+
+
+// === DUPLICATION IDENTIQUE TITRES & SELECTEUR v-1797739036 ===
+(function(){
+  function mirrorLabels() {
+    const srcSel = document.getElementById('sel-trip');
+    const dstSel = document.getElementById('f-trip');
+    const cards = document.querySelectorAll('#v-trips .card');
+    const LOGOS = [
+      [/Plug Inn Fast Charge|Plug Inn/gi, 'logos/pluginn.png', 'Plug Inn Fast Charge'],
+      [/Atlante/gi, 'logos/atlante.png', 'Atlante'],
+      [/Sowatt Solutions|Sowatt/gi, 'logos/sowatt.png', 'Sowatt Solutions'],
+      [/Powerdot/gi, 'logos/powerdot.png', 'Powerdot'],
+      [/\bLidl\b/gi, 'logos/lidl.png', 'Lidl'],
+      [/Allego/gi, 'logos/allego.png', 'Allego'],
+      [/Ionity/gi, 'logos/ionity.png', 'Ionity'],
+      [/Supercharger Tesla|Tesla Supercharger|Tesla/gi, 'logos/tesla.png', 'Tesla']
+    ];
+    const logoize = s => {
+      let h = s;
+      LOGOS.forEach(([rx, src, alt]) => { h = h.replace(rx, `<img src="${src}" alt="${alt}" style="width:20px;height:20px;object-fit:contain;border-radius:4px;vertical-align:middle;margin:0 4px;background:#fff;padding:1px">`); });
+      return h;
+    };
+    if (srcSel && dstSel && srcSel.options.length > 1) {
+      for (let i = 1; i < srcSel.options.length; i++) {
+        const lbl = srcSel.options[i].textContent.replace(/^T(\d+)\b/, 'Trajet $1');
+        if (dstSel.options[i]) dstSel.options[i].textContent = lbl;
+        const card = cards[i]; // cards[0] est la barre de filtre
+        const st = card?.querySelector('strong');
+        if (st && st.dataset.mirrored !== lbl) { st.innerHTML = logoize(lbl); st.dataset.mirrored = lbl; }
+      }
+    }
+  }
+  setInterval(mirrorLabels, 350);
+  mirrorLabels();
+})();
