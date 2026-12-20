@@ -804,3 +804,51 @@
   new MutationObserver(applyRealLogos).observe(document.body, { childList: true, subtree: true });
   applyRealLogos();
 })();
+
+
+// === ITINERAIRES ALLER / RETOUR SYNC T1-T9 v-1797737402 ===
+(function(){
+  const LOGOS = [
+    [/Plug Inn Fast Charge|Plug Inn/gi, 'logos/pluginn.png', 'Plug Inn Fast Charge'],
+    [/Atlante/gi, 'logos/atlante.png', 'Atlante'],
+    [/Sowatt Solutions|Sowatt/gi, 'logos/sowatt.png', 'Sowatt Solutions'],
+    [/Powerdot/gi, 'logos/powerdot.png', 'Powerdot'],
+    [/\bLidl\b/gi, 'logos/lidl.png', 'Lidl'],
+    [/Allego/gi, 'logos/allego.png', 'Allego'],
+    [/Ionity/gi, 'logos/ionity.png', 'Ionity'],
+    [/Supercharger Tesla|Tesla Supercharger|Tesla/gi, 'logos/tesla.png', 'Tesla']
+  ];
+  const withLogo = txt => {
+    let h = String(txt || '');
+    LOGOS.forEach(([rx, src, alt]) => {
+      h = h.replace(rx, `<img src="${src}" alt="${alt}" title="${alt}" style="width:20px;height:20px;object-fit:contain;border-radius:4px;vertical-align:middle;margin:0 4px;background:#fff;padding:1px">`);
+    });
+    return h;
+  };
+  const getLabel = (tr, i) => Array.isArray(tr) ? (tr[0]||('Trajet '+(i+1))) : (tr.n||tr.t||('Trajet '+(i+1)));
+  const getSteps = tr => Array.isArray(tr) ? (tr.find(x=>Array.isArray(x))||[]) : (tr[Object.keys(tr).find(x=>Array.isArray(tr[x]))]||[]);
+
+  window.renderTripsUniversal = function(selVal) {
+    const vTrips = document.getElementById('v-trips');
+    if (!vTrips || !Array.isArray(D.trips)) return;
+    const f = (selVal === undefined || selVal === '' || selVal === 'all') ? 'all' : +selVal;
+    const bar = `<div class="card" style="display:flex;gap:8px;align-items:center"><select id="f-trip" style="flex:1;font-weight:600" onchange="window.renderTripsUniversal(this.value)"><option value="all" ${f==='all'?'selected':''}>📋 Tous les itinéraires Aller / Retour (${D.trips.length})</option>` +
+      D.trips.map((tr,i)=>`<option value="${i}" ${f===i?'selected':''}>${getLabel(tr,i)}</option>`).join('') + `</select></div>`;
+    const items = f === 'all' ? D.trips.map((tr,i)=>({tr,i})) : [{tr:D.trips[f],i:f}];
+    vTrips.innerHTML = bar + items.map(({tr,i}) => {
+      const titleHtml = withLogo(getLabel(tr,i));
+      const steps = getSteps(tr);
+      const rowsHtml = steps.map(st => {
+        const km = Array.isArray(st) ? (st[0]||'') : (st.k||st.km||'');
+        const nm = Array.isArray(st) ? (st[4]||st[1]||'') : (st.n||st.name||'');
+        const bgs = Array.isArray(st) ? (st[2]||[]) : (st.bg||[]);
+        return `<div class="row"><div><b>${km}</b> — ${withLogo(nm)}</div><div style="white-space:nowrap">${(Array.isArray(bgs)?bgs:[]).map(bg=>`<span class="bg ${bg==='WC'?'wc':''}">${bg}</span>`).join('')}</div></div>`;
+      }).join('');
+      return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--bdr);margin-bottom:4px">` +
+        `<div><strong style="font-size:15px">${titleHtml}</strong></div>` +
+        `<button type="button" style="font-size:12px;font-weight:600;color:var(--acc)" onclick="tab('calc');const s=document.getElementById('sel-trip');if(s){s.value='${i}';s.onchange();}">⚡ Simuler</button></div>` +
+        rowsHtml + `</div>`;
+    }).join('');
+  };
+  window.renderTripsUniversal('all');
+})();
