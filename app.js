@@ -188,3 +188,34 @@ window.zForcePurgeReload = async function() {
   const keep = sessionStorage.getItem('z_keep_tab');
   if (keep && document.getElementById(keep)) { setTimeout(() => document.getElementById(keep).click(), 80); }
 })();
+
+/* ZOE_CHARGE_LOG */
+(function(){
+  const KEY = 'zoe_charges_v1';
+  const is2027 = () => new Date() >= new Date('2027-01-04T00:00:00');
+  window.zAddCharge = () => {
+    const kwh = parseFloat(document.getElementById('zc-kwh')?.value || 0);
+    const rate = parseFloat(document.getElementById('zc-op')?.value || 0);
+    const lieu = (document.getElementById('zc-lieu')?.value || 'Borne AC 22 kW').trim();
+    if (kwh <= 0) return;
+    const arr = JSON.parse(localStorage.getItem(KEY) || '[]');
+    arr.unshift({ id: Date.now(), d: new Date().toLocaleDateString('fr-FR'), lieu, kwh, rate, eur: +(kwh * rate).toFixed(2) });
+    localStorage.setItem(KEY, JSON.stringify(arr));
+    window.zRenderCharges();
+  };
+  window.zDelCharge = (id) => {
+    localStorage.setItem(KEY, JSON.stringify(JSON.parse(localStorage.getItem(KEY) || '[]').filter(x => x.id !== id)));
+    window.zRenderCharges();
+  };
+  window.zRenderCharges = () => {
+    const sec = document.getElementById('v-rules'); if (!sec) return;
+    let box = document.getElementById('z-charge-box');
+    if (!box) { box = document.createElement('div'); box.id = 'z-charge-box'; box.className = 'card'; box.style.marginTop = '12px'; sec.appendChild(box); }
+    const arr = JSON.parse(localStorage.getItem(KEY) || '[]');
+    const totK = arr.reduce((s, x) => s + x.kwh, 0).toFixed(1), totE = arr.reduce((s, x) => s + x.eur, 0).toFixed(2);
+    const opts = [['0.180','Lidl Plus (0,180 €)'],['0.291','Lidl Chargemap (0,291 €)'],['0.300','Sowatt (0,300 €)'],...(is2027()?[]:[['0.316','Promo Plug Inn/Allego (0,316 €)']]),['0.336','Powerdot (0,336 €)'],['0.351','Super Partners (0,351 €)']].map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');
+    box.innerHTML = `<strong>⚡ Suivi des recharges & coûts (${totK} kWh · ${totE} €)</strong><div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0"><select id="zc-op">${opts}</select><input id="zc-kwh" type="number" step="0.1" placeholder="kWh" style="width:76px"><input id="zc-lieu" placeholder="Lieu / Borne" style="flex:1;min-width:120px"><button class="act" onclick="zAddCharge()">➕ Ajouter</button></div>` +
+      arr.map(x => `<div class="row" style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:12px"><span><b>${x.d}</b> · ${x.lieu} (${x.kwh} kWh)</span><span><b>${x.eur.toFixed(2)} €</b> <button onclick="zDelCharge(${x.id})" style="padding:1px 6px;margin-left:4px">✕</button></span></div>`).join('');
+  };
+  setInterval(() => { if (!document.getElementById('z-charge-box')) window.zRenderCharges(); }, 500);
+})();
