@@ -304,22 +304,37 @@
 (function(){
   const toPdfBlob = (title, meta, rows) => {
     const esc = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7E]/g,' ').replace(/\s+/g,' ').trim().replace(/[()\\]/g,'\\$&');
-    const step = rows.length > 26 ? 13 : (rows.length > 18 ? 16 : 20);
-    const fs = 7.5;
-    const ops = ['0.145 0.388 0.922 rg 30 785 535 34 re f', '1 1 1 rg BT /F1 12 Tf 42 798 Td (' + esc(title) + ') Tj ET',
-      '0.945 0.961 0.976 rg 30 752 535 26 re f', '0.118 0.161 0.231 rg BT /F1 8.5 Tf 42 762 Td (' + esc(meta).slice(0, 92) + ') Tj ET'];
-    rows.slice(0, 48).forEach((r, i) => {
-      const y = 732 - i * step;
-      if (y < 36) return;
-      ops.push(`0.85 0.88 0.92 RG 0.5 w 30 ${y - 4} m 565 ${y - 4} l S`);
-      ops.push(`0.1 0.1 0.1 rg BT /F1 ${fs} Tf 36 ${y} Td (${esc(r.left).slice(0, 82)}) Tj ET`);
-      ops.push(`0.145 0.388 0.922 rg BT /F1 ${fs} Tf 445 ${y} Td (${esc(r.right).slice(0, 24)}) Tj ET`);
+    const items = [];
+    rows.forEach(r => {
+      const gpsM = r.left.match(/(-?\d{1,2}\.\d{4,6}\s*,\s*-?\d{1,3}\.\d{4,6})/);
+      const main = r.left.replace(gpsM ? gpsM[0] : '', '').trim();
+      const parts = main.split(/\s+[—–-]\s+/);
+      const nom = parts.length > 1 ? parts.slice(0, -1).join(' - ') : main;
+      const adr = parts.length > 1 ? parts[parts.length - 1] : '';
+      items.push({ t: 'main', txt: nom, right: r.right });
+      if (adr) items.push({ t: 'sub', txt: adr });
+      if (gpsM) items.push({ t: 'gps', txt: 'GPS : ' + gpsM[1] });
+    });
+    const step = Math.min(14, Math.max(7.2, 705 / Math.max(items.length, 1)));
+    const fs = step < 9 ? 6.5 : 7.5;
+    const ops = ['0.145 0.388 0.922 rg 30 788 535 32 re f', '1 1 1 rg BT /F1 11.5 Tf 42 800 Td (' + esc(title) + ') Tj ET',
+      '0.945 0.961 0.976 rg 30 758 535 24 re f', '0.118 0.161 0.231 rg BT /F1 7.8 Tf 42 767 Td (' + esc(meta) + ') Tj ET'];
+    items.forEach((it, i) => {
+      const y = 742 - i * step;
+      if (y < 24) return;
+      if (it.t === 'main') {
+        ops.push(`0.86 0.89 0.93 RG 0.4 w 30 ${y + step - 2} m 565 ${y + step - 2} l S`);
+        ops.push(`0.08 0.1 0.14 rg BT /F1 ${fs} Tf 36 ${y} Td (${esc(it.txt)}) Tj ET`);
+        if (it.right) ops.push(`0.145 0.388 0.922 rg BT /F1 ${fs} Tf 445 ${y} Td (${esc(it.right)}) Tj ET`);
+      } else {
+        ops.push(`0.35 0.42 0.52 rg BT /F1 ${fs - 0.5} Tf 48 ${y} Td (${esc(it.txt)}) Tj ET`);
+      }
     });
     const stream = ops.join('\n');
     const objs = ['1 0 obj<< /Type /Catalog /Pages 2 0 R >>endobj', '2 0 obj<< /Type /Pages /Kids [3 0 R] /Count 1 >>endobj',
       '3 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>endobj',
       `4 0 obj<< /Length ${stream.length} >>stream\n${stream}\nendstream endobj`, '5 0 obj<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>endobj'];
-    let pdf = '%PDF-1.4\n', offs = [0];
+    let pdf = '%PDF-1.4\n', offs =;
     objs.forEach(o => { offs.push(pdf.length); pdf += o + '\n'; });
     const xref = pdf.length;
     pdf += `xref\n0 ${objs.length+1}\n0000000000 65535 f \n` + offs.slice(1).map(n => String(n).padStart(10,'0') + ' 00000 n \n').join('');
