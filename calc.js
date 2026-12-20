@@ -302,17 +302,36 @@
 
 /* ZOE_PDF_EXPORT */
 (function(){
-  const st = document.createElement('style');
-  st.textContent = '@media print{body,html,.card{background:#fff!important;color:#000!important;box-shadow:none!important}nav,button,select,input,#zmap-wrap,#z-sort-bar{display:none!important}#v-calc,#v-trips{display:block!important}}';
-  document.head.appendChild(st);
-  window.zExportPDF = function(title) {
-    const old = document.title; document.title = (title || 'Feuille_Route_Zoe_ZE40').replace(/[^a-z0-9_-]+/gi, '_');
-    window.print(); setTimeout(() => { document.title = old; }, 800);
+  const toPdfBlob = (lines) => {
+    const esc = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7E]/g,' ').replace(/[()\\]/g,'\\$&');
+    const ops = ['BT', '/F1 13 Tf', '40 800 Td', `(${esc(lines[0] || 'Feuille de route Zoe ZE40')}) Tj`, '/F1 9 Tf'];
+    lines.slice(1, 52).forEach(l => ops.push('0 -14 Td', `(${esc(l.slice(0, 95))}) Tj`));
+    ops.push('ET');
+    const stream = ops.join('\n');
+    const objs = ['1 0 obj<< /Type /Catalog /Pages 2 0 R >>endobj', '2 0 obj<< /Type /Pages /Kids [3 0 R] /Count 1 >>endobj',
+      '3 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>endobj',
+      `4 0 obj<< /Length ${stream.length} >>stream\n${stream}\nendstream endobj`, '5 0 obj<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>endobj'];
+    let pdf = '%PDF-1.4\n', offs =;
+    objs.forEach(o => { offs.push(pdf.length); pdf += o + '\n'; });
+    const xref = pdf.length;
+    pdf += `xref\n0 ${objs.length+1}\n0000000000 65535 f \n` + offs.slice(1).map(n => String(n).padStart(10,'0') + ' 00000 n \n').join('');
+    pdf += `trailer<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+    return new Blob([pdf], { type: 'application/pdf' });
+  };
+  window.zExportPDF = async function(title) {
+    const sim = document.getElementById('trip-sim-out');
+    if (!sim) return;
+    const lines = [(title || 'Feuille de route Renault Zoe ZE40') + ' - ' + new Date().toLocaleDateString('fr-FR')];
+    sim.querySelectorAll('div, tr').forEach(el => { if (!el.querySelector('div, tr')) { const t = el.textContent.replace(/\s+/g,' ').trim(); if (t && !t.includes('Export PDF') && !lines.includes(t)) lines.push(t); } });
+    const blob = toPdfBlob(lines);
+    const fname = `Feuille_Route_Zoe_${new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')}.pdf`;
+    const file = new File([blob], fname, { type: 'application/pdf' });
+    if (window.zAutoSaveDrive) { const b64 = await new Promise(ok => { const rd = new FileReader(); rd.onload = () => ok(rd.result); rd.readAsDataURL(blob); }); window.zAutoSaveDrive(fname, b64, 'application/pdf'); }
+    if (/iPhone|iPad|iPod/i.test(navigator.userAgent) && navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: fname }); return; } catch (_) {} }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; a.click();
   };
   setInterval(() => {
     const sim = document.getElementById('trip-sim-out');
-    if (sim && !document.getElementById('z-btn-pdf')) {
-      sim.insertAdjacentHTML('afterbegin', '<button id="z-btn-pdf" onclick="zExportPDF(\'Simulation_Zoe_ZE40\')" style="margin-bottom:8px;padding:7px 12px;background:#2563eb;color:#fff;border:0;border-radius:8px;font-weight:700">📄 Export PDF Feuille de route</button>');
-    }
+    if (sim && !document.getElementById('z-btn-pdf')) sim.insertAdjacentHTML('afterbegin', '<button id="z-btn-pdf" onclick="zExportPDF(\'Feuille_Route_Zoe_ZE40\')" style="margin-bottom:8px;padding:7px 12px;background:#2563eb;color:#fff;border:0;border-radius:8px;font-weight:700">📄 Export PDF (Drive + Hors-ligne)</button>');
   }, 500);
 })();
