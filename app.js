@@ -267,6 +267,50 @@
   }
   console.log('[ZOE-AUDIT-ETAPE3 v-1797729929] Rules H:', vRules?.offsetHeight, '| Legend:', !!document.getElementById('map-leg'));
 
+  
+  // Etape 4 : Carte interactive zoomable, deplacable, noms d'etapes & infobulle au clic
+  let zScale = 1, zPanX = 0, zPanY = 0;
+  const zm = document.getElementById('zmap');
+  if (zm && !document.getElementById('zmap-tools')) {
+    const tools = document.createElement('div');
+    tools.id = 'zmap-tools';
+    tools.style.cssText = 'display:flex;gap:6px;align-items:center;justify-content:space-between;margin-top:6px;';
+    tools.innerHTML = '<div><button type="button" id="zm-in" style="font-size:12px">➕ Zoom</button> <button type="button" id="zm-out" style="font-size:12px">➖</button> <button type="button" id="zm-rst" style="font-size:12px">🎯 Centrer</button></div><span id="zm-tip" style="font-size:11.5px;color:var(--acc);font-weight:600">Touchez un point sur la carte</span>';
+    zm.after(tools);
+    document.getElementById('zm-in').onclick = () => { zScale = Math.min(4, zScale * 1.35); applyZTransform(); };
+    document.getElementById('zm-out').onclick = () => { zScale = Math.max(1, zScale / 1.35); if (zScale===1){zPanX=0;zPanY=0;} applyZTransform(); };
+    document.getElementById('zm-rst').onclick = () => { zScale = 1; zPanX = 0; zPanY = 0; applyZTransform(); };
+    let drag = false, sx = 0, sy = 0;
+    zm.onpointerdown = e => { if (e.target.tagName !== 'CIRCLE') { drag = true; sx = e.clientX - zPanX; sy = e.clientY - zPanY; } };
+    window.addEventListener('pointermove', e => { if (drag) { zPanX = e.clientX - sx; zPanY = e.clientY - sy; applyZTransform(); } });
+    window.addEventListener('pointerup', () => drag = false);
+  }
+  function applyZTransform() {
+    const g = document.getElementById('zmap-g');
+    if (g) g.setAttribute('transform', `translate(${zPanX},${zPanY}) scale(${zScale})`);
+  }
+  const origCalc4 = window.uCalc;
+  window.uCalc = function() {
+    origCalc4();
+    const svg = document.getElementById('zmap');
+    if (!svg) return;
+    const pts = (D.recap||[]).filter(r=>Array.isArray(r)&&r.length>=6&&gps(r[5]));
+    const a = pts[document.getElementById('sa').value||0], b = pts[document.getElementById('sb').value||0];
+    if (!a || !b) return;
+    const pA = gps(a[5]), pB = gps(b[5]), dir = hav(pA,pB);
+    const st = pts.map(r=>({r,pt:gps(r[5]),d1:hav(pA,gps(r[5])),d2:hav(gps(r[5]),pB)})).filter(x=>x.d1>3&&x.d2>3&&x.d1+x.d2<=dir*1.16).sort((x,y)=>x.d1-y.d1);
+    const all = [{pt:pA,t:a[4].split('—')[0].trim(),full:a[0]+' — '+a[4],c:'#10b981'},...st.map(s=>({pt:s.pt,t:s.r[4].split('—')[0].trim()+' ('+s.r[0]+')',full:s.r[0]+' — '+s.r[4],c:(s.r[2]||[]).includes('WC')?'#06b6d4':'#2563eb'})),{pt:pB,t:b[4].split('—')[0].trim(),full:b[0]+' — '+b[4],c:'#ef4444'}];
+    const lats=all.map(x=>x.pt[0]),lons=all.map(x=>x.pt[1]),minLat=Math.min(...lats)-.08,maxLat=Math.max(...lats)+.08,minLon=Math.min(...lons)-.12,maxLon=Math.max(...lons)+.12;
+    const pr=p=>[45+(p[1]-minLon)/(maxLon-minLon||1)*510,205-(p[0]-minLat)/(maxLat-minLat||1)*170];
+    const xy=all.map(x=>({...x,p:pr(x.pt)}));
+    svg.innerHTML = `<g id="zmap-g" transform="translate(${zPanX},${zPanY}) scale(${zScale})"><polyline points="${xy.map(x=>x.p.join(',')).join(' ')}" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round"/>` +
+      xy.map((x,i)=>`<circle data-full="${x.full.replace(/"/g,'&quot;')}" cx="${x.p[0]}" cy="${x.p[1]}" r="${i===0||i===xy.length-1?7.5:5.5}" fill="${x.c}" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/>` +
+      (i===0||i===xy.length-1||xy.length<=7?`<text x="${x.p[0]}" y="${x.p[1]+(i%2===0?-10:16)}" font-size="10" font-weight="600" text-anchor="middle" fill="currentColor">${x.t.slice(0,22)}</text>`:'')).join('') + `</g>`;
+    svg.querySelectorAll('circle').forEach(c => c.onclick = () => { const tip = document.getElementById('zm-tip'); if (tip) tip.textContent = c.dataset.full; });
+  };
+  window.uCalc();
+  console.log('[ZOE-AUDIT-ETAPE4 v-1797730162] ZoomTools:', !!document.getElementById('zmap-tools'), '| SVG H:', zm?.getBoundingClientRect().height);
+
   window.rRecap(); };
       bar.appendChild(btn);
     });
