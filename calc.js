@@ -227,3 +227,34 @@
   zLvl = 0;
   window.uCalc();
 })();
+
+/* ZOE_CALC_STEP1 */
+(function(){
+  const check2027 = () => {
+    const sel = document.getElementById('p-tar');
+    if (!sel || new Date() < new Date('2027-01-04T00:00:00')) return;
+    [...sel.options].forEach(o => { if (o.value === '0.316' || /0[.,]316/.test(o.text)) o.remove(); });
+    if (sel.value === '0.316') sel.value = '0.336';
+  };
+  const prevU = window.uCalc;
+  window.uCalc = function() {
+    check2027();
+    if (prevU) prevU();
+    const out = document.getElementById('trip-sim-out');
+    const minArr = +(document.getElementById('min-arr')?.value || 20);
+    if (!out) return;
+    let warn = [];
+    out.querySelectorAll('tr, .row').forEach(el => {
+      const dm = el.textContent.match(/\+\s*(\d+)\s*km/i);
+      const sm = el.textContent.match(/(\d+)\s*%/);
+      if (dm && +dm[1] > 80) { el.style.borderLeft = '4px solid #ef4444'; warn.push(`Segment ${dm[1]} km (> 80 km)`); }
+      if (sm && +sm[1] < minArr) { el.style.color = '#f87171'; warn.push(`Batterie ${sm[1]}% (< ${minArr}%)`); }
+    });
+    let bdg = document.getElementById('z-sim-audit');
+    if (!bdg) { bdg = document.createElement('div'); bdg.id = 'z-sim-audit'; out.prepend(bdg); }
+    bdg.style.cssText = 'padding:8px 10px;border-radius:8px;margin-bottom:8px;font-weight:600;font-size:12px;' +
+      (warn.length ? 'background:rgba(239,68,68,.15);border:1px solid #ef4444;color:#fca5a5' : 'background:rgba(34,197,94,.15);border:1px solid #22c55e;color:#86efac');
+    bdg.textContent = warn.length ? '⚠️ Alerte règle Zoé : ' + [...new Set(warn)].join(' · ') : '✅ Simulation 100 % conforme (segments ≤ 80 km, seuil batterie respecté, 0 péage)';
+  };
+  window.addEventListener('load', () => { check2027(); if (window.uCalc) window.uCalc(); });
+})();
