@@ -129,11 +129,17 @@
 
 /* ZOE_RECAP_CAP */
 (function(){
+  let sortAsc = true;
   const hav = (a, b) => {
     const R = 6371, r = x => x * Math.PI / 180;
     const dLat = r(b[0]-a[0]), dLon = r(b[1]-a[1]);
     const h = Math.sin(dLat/2)**2 + Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dLon/2)**2;
     return Math.round(2 * R * Math.asin(Math.sqrt(h)) * 1.28);
+  };
+  window.zRecapSort = (asc) => {
+    sortAsc = asc;
+    const p = document.querySelector('#recap, #tab-recap, [data-tab="recap"], .recap');
+    if (p) { p.dataset.zDirect = ''; buildDirectRecap(); }
   };
   const buildDirectRecap = () => {
     const zEl = document.getElementById('zdata');
@@ -141,8 +147,7 @@
     if (!zEl || !panel || panel.dataset.zDirect === '1') return;
     let d; try { d = JSON.parse(zEl.textContent); } catch(e) { return; }
     const trips = d.trajets || d.trips || [];
-    const home = [45.2165, 4.9065];
-    const map = new Map();
+    const home = [45.2165, 4.9065], map = new Map();
     const collect = (list, tag) => (list || []).forEach(s => {
       const lbl = (s.lieu || s.nom || s.label || s.adresse || '').trim();
       if (!lbl || /domicile|boucle|retour/i.test(lbl)) return;
@@ -157,8 +162,9 @@
     let arr = [...map.values()];
     const cap = Math.max(...arr.filter(x => /saint[- ]porchaire|gilou/i.test(x.lbl)).map(x => x.km), 0);
     if (cap > 0) arr = arr.filter(x => x.km <= cap);
-    arr.sort((a, b) => a.km - b.km);
-    panel.innerHTML = '<div class="card" style="padding:12px"><b>📍 Récapitulatif kilométrique direct réel (Domicile → Point, sans boucle)</b>' +
+    arr.sort((a, b) => sortAsc ? a.km - b.km : b.km - a.km);
+    const bar = `<div style="display:flex;gap:6px;margin:8px 0"><button class="${sortAsc?'act':''}" onclick="zRecapSort(true)">⬆️ Du moins au plus</button><button class="${!sortAsc?'act':''}" onclick="zRecapSort(false)">⬇️ Du plus au moins</button></div>`;
+    panel.innerHTML = '<div class="card" style="padding:12px"><b>📍 Récapitulatif kilométrique direct réel (Domicile → Point, sans boucle)</b>' + bar +
       arr.map(x => `<div class="row" style="display:flex;justify-content:space-between;padding:7px 0;gap:8px"><span><b>${x.km} km</b> · <span class="badge">${x.tag}</span> ${x.lbl}</span></div>`).join('') + '</div>';
     panel.dataset.zDirect = '1';
   };
