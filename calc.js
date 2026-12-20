@@ -203,7 +203,7 @@
       for (let ty = ty0; ty <= ty1; ty++) {
         const left = Math.round(W / 2 + (tx - cx) * 256);
         const top = Math.round(H / 2 + (ty - cy) * 256);
-        htmlTiles += `<img referrerpolicy="no-referrer" src="https://cartocdn.com" + z + "/" + tx + "/" + ty + ".png" + z + "/" + tx + "/" + ty + ".png" style="position:absolute;left:${left}px;top:${top}px;width:256px;height:256px;max-width:none">`;
+      htmlTiles += `<img referrerpolicy="no-referrer" src="https://https://cartocdn.com/rastertiles/voyager/${z}/${tx}/${ty}.png" style="position:absolute;left:${left}px;top:${top}px;width:256px;height:256px;max-width:none">`;
       }
     }
     tilesDiv.innerHTML = htmlTiles;
@@ -419,7 +419,7 @@
       im.onload = () => { im.dataset.ok = '1'; td.style.backgroundImage = 'none'; };
       if (!im.src.includes('openstreetmap.org') && !im.src.includes('cartocdn.com')) {
         const m = im.outerHTML.match(/(\d+)\/(\d+)\/(\d+)/);
-        if (m) im.src = `https://cartocdn.com{m[1]}/${m[2]}/${m[3]}.png`;
+        if (m) im.src = `https://https://cartocdn.com/rastertiles/voyager/${m[1]}/${m[2]}/${m[3]}.png`;
       }
     });
   };
