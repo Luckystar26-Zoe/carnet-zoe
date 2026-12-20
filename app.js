@@ -796,3 +796,20 @@
   obs.observe(document.body, { childList: true, subtree: true });
   ['v-trips','l-recap','trip-sim-out'].forEach(id => window.formatOpBadges(document.getElementById(id)));
 })();
+
+
+// === EXPIRATION AUTO PROMO BOOST 04/01/2027 00:00 v-1797734674 ===
+(function(){
+  const expDate = new Date('2027-01-04T00:00:00');
+  if (new Date() >= expDate) {
+    const pTar = document.getElementById('p-tar');
+    if (pTar) {
+      [...pTar.options].forEach(o => { if (o.value === '0.316') o.remove(); });
+      if (!pTar.value) pTar.value = '0.351';
+    }
+    document.querySelectorAll('#v-rules .row').forEach(row => {
+      if (row.textContent.includes('0,316')) row.remove();
+    });
+    if (typeof window.uCalc === 'function') window.uCalc();
+  }
+})();
