@@ -368,14 +368,16 @@
 
 /* ZOE_OSM_VISIBLE_FIX */
 (function(){
-  const bt = document.getElementById('bt-calc');
-  if (bt) bt.addEventListener('click', () => setTimeout(() => { if (window.uCalc) window.uCalc(); }, 80));
-  setInterval(() => {
-    const card = document.querySelector('#v-calc .card');
-    if (card && !document.getElementById('z-btn-pdf-top')) {
-      card.insertAdjacentHTML('beforeend', '<div style="margin-top:8px"><button id="z-btn-pdf-top" onclick="zExportPDF()" style="padding:7px 12px;background:#2563eb;color:#fff;border:0;border-radius:8px;font-weight:700">📄 Export PDF (1 page propre + Drive)</button></div>');
+  const refreshMap = () => {
+    const td = document.getElementById('zmap-tiles'), wrap = document.getElementById('zmap-wrap');
+    if (wrap && wrap.offsetWidth > 0 && window.uCalc) window.uCalc();
+    if (wrap && !document.getElementById('z-btn-pdf-top')) {
+      wrap.insertAdjacentHTML('afterend', '<div style="margin:8px 0;display:flex;gap:8px"><button id="z-btn-pdf-top" onclick="zExportPDF()" style="padding:7px 12px;background:#2563eb;color:#fff;border:0;border-radius:8px;font-weight:700">📄 Export PDF (1 page propre + Drive)</button></div>');
     }
-    const td = document.getElementById('zmap-tiles');
-    if (td && !td.innerHTML.trim() && document.getElementById('v-calc') && !document.getElementById('v-calc').classList.contains('hide') && window.uCalc) window.uCalc();
+  };
+  document.addEventListener('click', e => { if (e.target.closest('#bt-calc')) setTimeout(refreshMap, 120); });
+  setInterval(() => {
+    const td = document.getElementById('zmap-tiles'), sec = document.getElementById('v-calc');
+    if (sec && !sec.classList.contains('hide') && td && (!td.innerHTML.trim() || td.innerHTML.includes('NaN'))) refreshMap();
   }, 500);
 })();
