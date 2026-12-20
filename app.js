@@ -13,7 +13,31 @@
       const btn = document.createElement('button');
       btn.textContent = lbl;
       btn.style.fontSize = '12px';
-      btn.onclick = () => { fFilter = k; window.rRecap(); };
+      btn.onclick = () => { fFilter = k; 
+  // Selecteur d'itineraire complet T1-T9 dans Carte & Calc
+  const cc = document.querySelector('#v-calc .card');
+  if (cc && !document.getElementById('sel-trip') && Array.isArray(D.trips)) {
+    const row = document.createElement('div');
+    row.style.marginBottom = '8px';
+    row.innerHTML = '<small style="color:var(--sub)">Charger un itinéraire enregistré (T1–T9) :</small><select id="sel-trip" style="width:100%;margin-top:2px"><option value="">— Sélection libre Départ / Arrivée —</option>' +
+      D.trips.map((t,i)=>`<option value="${i}">${t.n||t.name||('Trajet '+(i+1))} (${t.d||t.dist||''})</option>`).join('') + '</select>';
+    cc.insertBefore(row, cc.children[1]);
+    document.getElementById('sel-trip').onchange = function() {
+      if (this.value === '') return;
+      const tr = D.trips[+this.value];
+      const sts = tr.steps || tr.st || tr.etapes || [];
+      if (sts.length >= 2) {
+        const idxA = pts.findIndex(x => x[4].toLowerCase().includes((sts[0].n||sts[0].name||'').slice(0,18).toLowerCase()));
+        const last = sts[sts.length - 1];
+        const idxB = pts.findIndex(x => x[4].toLowerCase().includes((last.n||last.name||'').slice(0,18).toLowerCase()));
+        if (idxA >= 0) document.getElementById('sa').value = idxA;
+        if (idxB >= 0) document.getElementById('sb').value = idxB;
+        window.uCalc();
+      }
+    };
+  }
+
+  window.rRecap(); };
       bar.appendChild(btn);
     });
     qBox.parentNode.appendChild(bar);
