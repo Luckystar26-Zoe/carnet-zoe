@@ -299,7 +299,7 @@
     if (!tr || !tr.steps) return;
     const pts = tr.steps.map(s => (s.find(x => /^-?\d{1,2}\.\d+,\s*-?\d{1,3}\.\d+$/.test(String(x).trim())) || '').replace(/\s+/g,'')).filter(Boolean);
     if (!pts.length) return;
-    const url = 'https://abetterrouteplanner.com' + pts.join(';');
+    const u = new URL('https://abetterrouteplanner.com'); u.searchParams.set('car','renault:zoe:40:22'); u.searchParams.set('avoid_tolls','true'); u.searchParams.set('waypoints',['45.2355,4.9655',...pts].join(';')); const url = u.toString();
     window.open(url, '_blank');
   };
   setInterval(() => {
