@@ -167,6 +167,23 @@
     out.innerHTML = `<div style="font-weight:700;margin-bottom:4px">Feuille de route ${isAR ? 'Aller–Retour' : 'Aller'} (${prevKm} km • ${totKwh.toFixed(1)} kWh • ${totEur.toFixed(2)} €)</div>` + rows.join('');
   };
 
+  
+  // Mode Auto intelligent Jour/Nuit (sombre la nuit 19h-07h30 -> 0 flash blanc)
+  window.applyAutoTheme = function(mode) {
+    const m = mode || localStorage.getItem('zoe_theme') || 'auto';
+    localStorage.setItem('zoe_theme', m);
+    const h = new Date().getHours();
+    const isNight = (h >= 19 || h < 7) || window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.className = (m === 'dark' || (m === 'auto' && isNight)) ? 'dark' : '';
+  };
+  document.querySelectorAll('header button').forEach(btn => {
+    const tx = btn.textContent.trim().toLowerCase();
+    if (tx === 'auto') btn.onclick = () => window.applyAutoTheme('auto');
+    if (tx === 'clair') btn.onclick = () => window.applyAutoTheme('light');
+    if (tx === 'sombre') btn.onclick = () => window.applyAutoTheme('dark');
+  });
+  window.applyAutoTheme();
+
   window.rRecap(); };
       bar.appendChild(btn);
     });
