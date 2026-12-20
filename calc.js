@@ -306,22 +306,21 @@
     const esc = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7E]/g,' ').replace(/\s+/g,' ').trim().replace(/[()\\]/g,'\\$&');
     const items = [];
     rows.forEach(r => {
-      const gpsM = r.left.match(/(-?\d{1,2}\.\d{4,6}\s*,\s*-?\d{1,3}\.\d{4,6})/);
-      const main = r.left.replace(gpsM ? gpsM[0] : '', '').trim();
-      const parts = main.split(/\s+[—–-]\s+/);
-      const nom = parts.length > 1 ? parts.slice(0, -1).join(' - ') : main;
-      const adr = parts.length > 1 ? parts[parts.length - 1] : '';
-      items.push({ t: 'main', txt: nom, right: r.right });
-      if (adr) items.push({ t: 'sub', txt: adr });
-      if (gpsM) items.push({ t: 'gps', txt: 'GPS : ' + gpsM[1] });
+      const clean = r.left.replace(/\s+/g, ' ').trim();
+      const rec = (typeof D !== 'undefined' && Array.isArray(D.recap)) ? D.recap.find(x => clean.toLowerCase().includes(String(x[4]||'').split(/[—–-]/)[0].trim().toLowerCase().slice(0,18))) : null;
+      const gps = rec?.[5] || (clean.match(/(-?\d{1,2}\.\d{4,6}\s*,\s*-?\d{1,3}\.\d{4,6})/) || [])[1] || '';
+      const mAdr = clean.match(/^(.*?)\s+((?:\d+\s+)?(?:Place|Route|Avenue|Rue|Impasse|Boulevard|Chemin|Allee|Allée|Zone|Champ de Foire|Les |La |Le )[^]+)$/);
+      items.push({ t: 'main', txt: mAdr ? mAdr[1] : clean, right: r.right });
+      if (mAdr) items.push({ t: 'sub', txt: mAdr[2] });
+      if (gps) items.push({ t: 'gps', txt: 'GPS : ' + gps });
     });
-    const step = Math.min(14, Math.max(7.2, 705 / Math.max(items.length, 1)));
-    const fs = step < 9 ? 6.5 : 7.5;
+    const step = Math.min(13, Math.max(7.0, 705 / Math.max(items.length, 1)));
+    const fs = step < 8.5 ? 6.5 : 7.5;
     const ops = ['0.145 0.388 0.922 rg 30 788 535 32 re f', '1 1 1 rg BT /F1 11.5 Tf 42 800 Td (' + esc(title) + ') Tj ET',
       '0.945 0.961 0.976 rg 30 758 535 24 re f', '0.118 0.161 0.231 rg BT /F1 7.8 Tf 42 767 Td (' + esc(meta) + ') Tj ET'];
     items.forEach((it, i) => {
       const y = 742 - i * step;
-      if (y < 24) return;
+      if (y < 22) return;
       if (it.t === 'main') {
         ops.push(`0.86 0.89 0.93 RG 0.4 w 30 ${y + step - 2} m 565 ${y + step - 2} l S`);
         ops.push(`0.08 0.1 0.14 rg BT /F1 ${fs} Tf 36 ${y} Td (${esc(it.txt)}) Tj ET`);
@@ -348,7 +347,7 @@
     const tz = now.getTimezoneOffset() === -60 ? 'CET' : 'CEST';
     const paris = `${p.year}-${p.month}-${p.day}_${p.hour}-${p.minute}-${p.second}_${tz}`;
     const frDate = `${p.day}/${p.month}/${p.year} ${p.hour}:${p.minute} (${tz})`;
-    const meta = (document.getElementById('z-sim-audit')?.textContent || '') + ' | ' + (sim.querySelector('strong, div')?.textContent || '');
+    const meta = (document.getElementById('z-sim-audit')?.textContent || '') + ' | ' + ([...sim.querySelectorAll('strong, div')].map(x=>x.textContent).find(t=>/kWh|€/.test(t)) || '');
     const rows = [...sim.querySelectorAll('.row, tr')].map(el => {
       const ch = [...el.children];
       return { left: (ch[0]?.textContent || el.textContent).replace(/\s+/g,' ').trim(), right: (ch[1]?.textContent || '').replace(/\s+/g,' ').trim() };
