@@ -129,34 +129,44 @@
 
 /* ZOE_RECAP_CAP */
 (function(){
-  let sortAsc = true;
+  let zAsc = true;
   const hav = (lat, lon) => {
     const R = 6371, r = x => x * Math.PI / 180;
     const dLat = r(lat - 45.2165), dLon = r(lon - 4.9065);
     const h = Math.sin(dLat/2)**2 + Math.cos(r(45.2165))*Math.cos(r(lat))*Math.sin(dLon/2)**2;
     return Math.round(2 * R * Math.asin(Math.sqrt(h)) * 1.28);
   };
-  window.zRecapSort = (asc) => { sortAsc = asc; patchRecap(true); };
-  const patchRecap = (force) => {
-    const activeTab = [...document.querySelectorAll('button, .tab, nav a')].find(el => /récapitulatif/i.test(el.textContent) && /act|active|sel|on/i.test(el.className + el.getAttribute('aria-selected')));
-    if (!activeTab) return;
-    const rows = [...document.querySelectorAll('.row, .card, li, tr')].filter(el => el.offsetParent && /\d{1,4}\s*km/i.test(el.textContent) && /\d{2}\.\d{4,6}\s*,\s*-?\d+\.\d{4,6}/.test(el.textContent) && !el.querySelector('.row, .card'));
-    if (!rows.length) return;
-    const parent = rows[0].parentElement;
-    if (!force && parent.dataset.zPatched === String(rows.length)) return;
-    rows.forEach(el => {
-      const gps = el.textContent.match(/(\d{2}\.\d{4,6})\s*,\s*(-?\d+\.\d{4,6})/);
-      const km = gps ? hav(parseFloat(gps[1]), parseFloat(gps[2])) : 0;
-      el.dataset.zKm = km;
-      el.innerHTML = el.innerHTML.replace(/\d{1,4}\s*km/i, km + ' km').replace(/Fin\s+Boucle\s+|\/\s*Oraison\s*\(\d+\s*km\)/gi, '');
-    });
-    const cap = Math.max(...rows.filter(el => /saint[- ]porchaire|gilou/i.test(el.textContent)).map(el => Number(el.dataset.zKm)), 0);
-    rows.sort((a, b) => sortAsc ? a.dataset.zKm - b.dataset.zKm : b.dataset.zKm - a.dataset.zKm);
-    rows.forEach(el => { el.style.display = (cap > 0 && Number(el.dataset.zKm) > cap) ? 'none' : ''; parent.appendChild(el); });
-    let bar = document.getElementById('z-recap-bar');
-    if (!bar) { bar = document.createElement('div'); bar.id = 'z-recap-bar'; bar.style.cssText = 'display:flex;gap:8px;padding:8px 0'; parent.prepend(bar); }
-    bar.innerHTML = `<button class="${sortAsc?'act':''}" onclick="zRecapSort(true)">⬆️ Du moins au plus</button><button class="${!sortAsc?'act':''}" onclick="zRecapSort(false)">⬇️ Du plus au moins</button>`;
-    parent.dataset.zPatched = String(rows.length);
+  window.zSetSort = (asc) => { zAsc = asc; window.rRecap(); };
+  const origR = window.rRecap;
+  window.rRecap = function() {
+    if (!window._zMerged && typeof D !== 'undefined') {
+      const seen = new Map();
+      const add = (item, src) => {
+        const arr = Array.isArray(item) ? item : [item.km||item.k||0, item.nom||item.lieu||item.label||'', item.lat||0, item.lon||item.lng||0, item.op||'', item.tags||''];
+        let [km, nom, lat, lon, op, tags] = arr;
+        nom = String(nom).replace(/Fin\s+Boucle\s+|\/\s*Oraison\s*\(\d+\s*km\)|boucle/gi, '').trim();
+        if (!nom || /domicile/i.test(nom)) return;
+        const g = String(nom + ' ' + lat + ',' + lon).match(/(\d{2}\.\d{4,6})\s*,\s*(-?\d+\.\d{4,6})/);
+        if (g) { lat = parseFloat(g[1]); lon = parseFloat(g[2]); }
+        const dKm = (lat && lon) ? hav(Number(lat), Number(lon)) : Number(km || 0);
+        const key = (lat && lon) ? `${Number(lat).toFixed(3)},${Number(lon).toFixed(3)}` : nom.toLowerCase().slice(0, 24);
+        if (dKm > 0 && (!seen.has(key) || dKm < seen.get(key)[0])) seen.set(key, [dKm, nom, lat, lon, op, tags || src]);
+      };
+      (D.recap || []).forEach(x => add(x, 'Hors-T'));
+      (D.trips || []).forEach((t, i) => (t.steps || t.etapes || []).forEach(s => add(s, 'T'+(i+1))));
+      let all = [...seen.values()];
+      const cap = Math.max(...all.filter(x => /saint[- ]porchaire|gilou/i.test(x[1])).map(x => x[0]), 0);
+      if (cap > 0) all = all.filter(x => x[0] <= cap);
+      D.recap = all; window._zMerged = true;
+    }
+    if (typeof D !== 'undefined' && Array.isArray(D.recap)) {
+      D.recap.sort((a, b) => zAsc ? a[0] - b[0] : b[0] - a[0]);
+    }
+    if (origR) origR();
+    const box = document.getElementById('l-recap');
+    if (box && !document.getElementById('z-sort-bar')) {
+      box.insertAdjacentHTML('afterbegin', `<div id="z-sort-bar" style="display:flex;gap:8px;margin-bottom:10px"><button class="${zAsc?'act':''}" onclick="zSetSort(true)">⬆️ Du moins au plus</button><button class="${!zAsc?'act':''}" onclick="zSetSort(false)">⬇️ Du plus au moins</button></div>`);
+    }
   };
-  setInterval(() => patchRecap(false), 300);
+  if (document.getElementById('l-recap')) window.rRecap();
 })();
