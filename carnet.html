@@ -498,6 +498,7 @@ window.zoeOpenPlans = function(lat, lon) {
     var line = L.polyline(pathPts, { color: "#2563eb", weight: 4, opacity: 0.85 }).addTo(layerGroup);
     map.invalidateSize();
     map.fitBounds(line.getBounds(), { padding: [28, 28] });
+
     var coordsStr = pathPts.map(function(p) { return p[1] + "," + p[0]; }).join(";");
     fetch("https://project-osrm.org" + coordsStr + "?overview=full&geometries=geojson")
       .then(function(r) { return r.json(); })
@@ -509,8 +510,6 @@ window.zoeOpenPlans = function(lat, lon) {
           map.fitBounds(roadLine.getBounds(), { padding: [28, 28] });
         }
       }).catch(function() {});
-    map.invalidateSize();
-    map.fitBounds(line.getBounds(), { padding: [28, 28] });
   }
   document.addEventListener("change", function(e) { if (e.target && e.target.tagName === "SELECT") setTimeout(updateRouteMap, 80); });
   document.addEventListener("click", function() { setTimeout(updateRouteMap, 120); });
