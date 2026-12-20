@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Éditeur Carnet Zoé</title><style>
+body{font-family:-apple-system,sans-serif;background:#0b1120;color:#f1f5f9;margin:0;padding:16px;font-size:14px}
+.top{position:sticky;top:0;background:#111827;padding:10px;border-bottom:1px solid #1e293b;display:flex;gap:8px;align-items:center;z-index:10;border-radius:8px}
+button,input,select{font:13px inherit;padding:6px 10px;border-radius:6px;border:1px solid #334155;background:#1e293b;color:#fff}
+button.ok{background:#10b981;border-color:#10b981;font-weight:700;cursor:pointer}
+.card{background:#111827;border:1px solid #1e293b;border-radius:8px;padding:12px;margin-top:12px}
+.row{display:flex;gap:6px;margin-top:6px;align-items:center}
+.row input{flex:1}
+</style></head><body>
+<div class="top">
+  <strong>🛠️ Éditeur Direct Carnet Zoé</strong>
+  <button onclick="show('trips')">Itinéraires (T1–T9)</button>
+  <button onclick="show('recap')">Points Récapitulatif</button>
+  <button class="ok" onclick="exportAll()" style="margin-left:auto">📋 Copier le JSON modifié</button>
+</div>
+<div id="app"></div>
+<script>
+let D = {};
+fetch('data.json?v=' + Date.now()).then(r => r.json()).then(j => { D = j; show('trips'); });
+
+function show(tab) {
+  const el = document.getElementById('app');
+  if (tab === 'trips') {
+    el.innerHTML = (D.trips || []).map((tr, i) => {
+      const title = Array.isArray(tr) ? tr[0] : (tr.n || tr.t || '');
+      const sts = Array.isArray(tr) ? (tr.find(x=>Array.isArray(x))||[]) : (tr[Object.keys(tr).find(x=>Array.isArray(tr[x]))]||[]);
+      return `<div class="card"><b>Trajet ${i+1} — Titre exact :</b>
+        <div class="row"><input value="${title.replace(/"/g,'&quot;')}" onchange="setTripTitle(${i}, this.value)"></div>
+        <details style="margin-top:8px"><summary style="cursor:pointer;color:#38bdf8">Voir / modifier les ${sts.length} étapes</summary>` +
+        sts.map((s, j) => {
+          const km = Array.isArray(s) ? s[0] : (s.k||s.km||'');
+          const nm = Array.isArray(s) ? (s[4]||s[1]||'') : (s.n||s.name||'');
+          return `<div class="row"><input style="max-width:75px" value="${km}" onchange="setStep(${i},${j},0,this.value)"><input value="${nm.replace(/"/g,'&quot;')}" onchange="setStep(${i},${j},1,this.value)"></div>`;
+        }).join('') + `</details></div>`;
+    }).join('');
+  } else {
+    el.innerHTML = `<div class="card"><input id="q" placeholder="Rechercher un point..." style="width:100%" oninput="renderR()"></div><div id="rlist"></div>`;
+    renderR();
+  }
+}
+function renderR() {
+  const q = (document.getElementById('q')?.value || '').toLowerCase();
+  document.getElementById('rlist').innerHTML = (D.recap || []).map((r, i) => ({r, i})).filter(x => !q || JSON.stringify(x.r).toLowerCase().includes(q)).slice(0, 60).map(({r, i}) =>
+    `<div class="card"><div class="row"><input style="max-width:75px" value="${r[0]}" onchange="D.recap[${i}][0]=this.value"><input value="${String(r[4]).replace(/"/g,'&quot;')}" onchange="D.recap[${i}][4]=this.value"><input style="max-width:170px" value="${r[5]}" onchange="D.recap[${i}][5]=this.value"></div></div>`
+  ).join('');
+}
+function setTripTitle(i, val) {
+  const tr = D.trips[i];
+  if (Array.isArray(tr)) tr[0] = val;
+  else { tr.n = tr.name = tr.title = val; tr.t = val.replace(/^Trajet\s*(\d+)/i, 'T$1'); }
+}
+function setStep(i, j, col, val) {
+  const tr = D.trips[i], sts = Array.isArray(tr) ? tr.find(x=>Array.isArray(x)) : tr[Object.keys(tr).find(x=>Array.isArray(tr[x]))];
+  if (Array.isArray(sts[j])) sts[j][col === 0 ? 0 : 4] = val;
+  else sts[j][col === 0 ? 'k' : 'n'] = val;
+}
+async function exportAll() {
+  const cmd = "python3 - << 'EOF'\nimport json, pathlib, re, time\nb=pathlib.Path.home()/'Systeme_Carnet_Zoe'; r=b/'repo_gh'; ts=str(int(time.time()))\nd=" + JSON.stringify(D) + "\nfor p in (b/'data.json', r/'data.json'): p.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding='utf-8')\nraw=json.dumps(d, ensure_ascii=False, separators=(',',':'))\nfor p in (b/'carnet.html', r/'carnet.html'):\n t=re.sub(r'<script id="zdata" type="application/json">.*?</script>', f'<script id="zdata" type="application/json">{raw}</script>', p.read_text(encoding='utf-8'), count=1, flags=re.S)\n p.write_text(re.sub(r'src="(app|calc)\.js(?:\?v=\d+)?"', rf'src="\\1.js?v={ts}"', t), encoding='utf-8')\nfor s in (b/'sw.js', r/'sw.js'):\n if s.exists(): s.write_text(re.sub(r"zoe-carnet-[^']+", f'zoe-carnet-v-{ts}', s.read_text(encoding='utf-8'), 1), encoding='utf-8')\nprint('[OK] Modifications appliquées !')\nEOF";
+  await navigator.clipboard.writeText(cmd);
+  alert('✅ Commande de mise à jour copiée ! Cliquez maintenant sur ⚡ Tout-en-Un -> 📋 Coller & Exécuter le code.');
+}
+</script></body></html>
