@@ -6,7 +6,7 @@
   const bar = document.createElement('div');
   bar.style.cssText = 'display:grid;gap:6px;margin-bottom:8px;';
   const opts = (D.trips || []).map((t,i) => `<option value="${i}">${t.t||t.n||t.name||('Trajet '+(i+1))} • ${t.sub||t.d||t.dist||''}</option>`).join('');
-  bar.innerHTML = `<select id="sel-trip" style="width:100%;font-weight:600"><option value="">📋 Charger un itinéraire (T1–T10) ou sélection libre</option>${opts}</select>` +
+  bar.innerHTML = `<select id="sel-trip" style="width:100%;font-weight:600"><option value="">📋 Charger un itinéraire (T1–T11) ou sélection libre</option>${opts}</select>` +
     `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px"><button type="button" id="btn-swap">⇄ Inverser</button><label style="display:flex;align-items:center;gap:4px"><input id="chk-ar" type="checkbox"> <b>🔄 Aller–Retour</b></label><span>Min:<input id="min-arr" type="number" value="20" style="width:46px">%</span><button type="button" id="btn-copy-rt" style="color:var(--acc);font-weight:600;margin-left:auto">📋 Copier</button></div>`;
   cc.insertBefore(bar, cc.firstChild.nextSibling);
 
@@ -106,7 +106,7 @@
   const getSteps = t => Array.isArray(t) ? (t.find(x=>Array.isArray(x))||[]) : (t[Object.keys(t).find(x=>Array.isArray(t[x]))]||[]);
   const selT = document.getElementById('sel-trip');
   if (selT && Array.isArray(D.trips)) {
-    selT.innerHTML = '<option value="">📋 Choisir un itinéraire (T1–T10) ou sélection libre</option>' +
+    selT.innerHTML = '<option value="">📋 Choisir un itinéraire (T1–T11) ou sélection libre</option>' +
       D.trips.map((t,i)=>`<option value="${i}">${getTitle(t,i)}</option>`).join('');
   }
   const prevFn = window.uCalc;
