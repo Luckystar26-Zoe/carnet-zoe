@@ -148,7 +148,7 @@
         lbl = String(lbl || '').replace(/Fin\s+Boucle\s+|\/\s*Oraison\s*\(\d+\s*km\)|boucle/gi, '').trim();
         if (!lbl || /domicile/i.test(lbl)) return;
         const m = String(gps || '').match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);
-        const dKm = m ? hav(parseFloat(m[1]), parseFloat(m[2])) : numKm(row);
+        const dKm = numKm(row);
         if (dKm <= 0) return;
         const key = m ? `${parseFloat(m[1]).toFixed(4)},${parseFloat(m[2]).toFixed(4)}` : lbl.toLowerCase().slice(0, 28);
         if (!seen.has(key)) seen.set(key, [dKm + ' km', tr || tag, Array.isArray(bgs) ? bgs : [], typ || 'comm', lbl, gps || '']);
