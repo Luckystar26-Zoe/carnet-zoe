@@ -311,6 +311,64 @@
   window.uCalc();
   console.log('[ZOE-AUDIT-ETAPE4 v-1797730162] ZoomTools:', !!document.getElementById('zmap-tools'), '| SVG H:', zm?.getBoundingClientRect().height);
 
+  
+  // Etape 5 : Ajout de releve terrain en direct (iPhone/Mac) + GPS actuel + Export JSON
+  const savedExtra = JSON.parse(localStorage.getItem('zoe_extra_recap') || '[]');
+  if (savedExtra.length && Array.isArray(D.recap)) {
+    const ex = new Set(D.recap.map(x => String(x[4]||'').toLowerCase()));
+    savedExtra.forEach(item => { if (!ex.has(String(item[4]||'').toLowerCase())) D.recap.push(item); });
+  }
+  const pf = document.getElementById('pro-filters');
+  if (pf && !document.getElementById('btn-add-pt')) {
+    const bAdd = document.createElement('button');
+    bAdd.id = 'btn-add-pt';
+    bAdd.textContent = '➕ Relevé terrain';
+    bAdd.style.cssText = 'font-size:12px;color:var(--ok);font-weight:600;';
+    pf.appendChild(bAdd);
+
+    const frm = document.createElement('div');
+    frm.id = 'add-pt-box';
+    frm.className = 'hide';
+    frm.style.cssText = 'margin-top:8px;padding-top:8px;border-top:1px solid var(--bdr);display:grid;gap:6px;';
+    frm.innerHTML = `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+        <input id="np-km" placeholder="Distance (ex: 95 km)">
+        <select id="np-type"><option value="WC">♿ WC PMR 24/24</option><option value="T2S">⚡ Borne AC 22kW</option><option value="BOTH">⚡+♿ Borne & WC</option></select>
+      </div>
+      <input id="np-lbl" placeholder="Opérateur / WC — Numéro Rue, CP Ville">
+      <div style="display:flex;gap:6px">
+        <input id="np-gps" placeholder="Lat, Lon (6 décimales)" style="flex:1">
+        <button type="button" id="np-geo" style="font-size:12px">📍 GPS actuel</button>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button type="button" id="np-save" style="flex:1;background:var(--ok);color:#fff;font-weight:600">✅ Enregistrer</button>
+        <button type="button" id="np-exp" style="font-size:12px">📤 Copier JSON</button>
+      </div>`;
+    pf.after(frm);
+    bAdd.onclick = () => frm.classList.toggle('hide');
+    document.getElementById('np-geo').onclick = () => navigator.geolocation?.getCurrentPosition(p => {
+      document.getElementById('np-gps').value = p.coords.latitude.toFixed(6) + ', ' + p.coords.longitude.toFixed(6);
+    });
+    document.getElementById('np-save').onclick = () => {
+      const km = document.getElementById('np-km').value.trim() || '0 km';
+      const tp = document.getElementById('np-type').value;
+      const lbl = document.getElementById('np-lbl').value.trim();
+      const g = document.getElementById('np-gps').value.trim();
+      if (!lbl || !g) return;
+      const bgs = tp === 'BOTH' ? ['T2S','WC'] : [tp];
+      const row = [km, 'Terrain', bgs, tp === 'WC' ? 'comm' : 'opt', lbl, g];
+      const cur = JSON.parse(localStorage.getItem('zoe_extra_recap') || '[]');
+      cur.push(row); localStorage.setItem('zoe_extra_recap', JSON.stringify(cur));
+      D.recap.push(row); window.rRecap(); frm.classList.add('hide');
+    };
+    document.getElementById('np-exp').onclick = async () => {
+      await navigator.clipboard?.writeText(localStorage.getItem('zoe_extra_recap') || '[]');
+      document.getElementById('np-exp').textContent = '✅ Copié !';
+      setTimeout(() => document.getElementById('np-exp').textContent = '📤 Copier JSON', 1800);
+    };
+  }
+  console.log('[ZOE-AUDIT-ETAPE5 v-1797730300] AddBtn:', !!document.getElementById('btn-add-pt'), '| TotalRecap:', (D.recap||[]).length);
+
   window.rRecap(); };
       bar.appendChild(btn);
     });
