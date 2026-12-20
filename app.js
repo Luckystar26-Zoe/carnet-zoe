@@ -136,37 +136,35 @@
     const h = Math.sin(dLat/2)**2 + Math.cos(r(45.2165))*Math.cos(r(lat))*Math.sin(dLon/2)**2;
     return Math.round(2 * R * Math.asin(Math.sqrt(h)) * 1.28);
   };
+  const getKm = (o) => Number(o.km ?? o.k ?? o.d ?? (Array.isArray(o) ? o[0] : 0)) || 0;
   window.zSetSort = (asc) => { zAsc = asc; window.rRecap(); };
   const origR = window.rRecap;
   window.rRecap = function() {
-    if (!window._zMerged && typeof D !== 'undefined') {
-      const seen = new Map();
-      const add = (item, src) => {
-        const arr = Array.isArray(item) ? item : [item.km||item.k||0, item.nom||item.lieu||item.label||'', item.lat||0, item.lon||item.lng||0, item.op||'', item.tags||''];
-        let [km, nom, lat, lon, op, tags] = arr;
-        nom = String(nom).replace(/Fin\s+Boucle\s+|\/\s*Oraison\s*\(\d+\s*km\)|boucle/gi, '').trim();
-        if (!nom || /domicile/i.test(nom)) return;
-        const g = String(nom + ' ' + lat + ',' + lon).match(/(\d{2}\.\d{4,6})\s*,\s*(-?\d+\.\d{4,6})/);
-        if (g) { lat = parseFloat(g[1]); lon = parseFloat(g[2]); }
-        const dKm = (lat && lon) ? hav(Number(lat), Number(lon)) : Number(km || 0);
-        const key = (lat && lon) ? `${Number(lat).toFixed(3)},${Number(lon).toFixed(3)}` : nom.toLowerCase().slice(0, 24);
-        if (dKm > 0 && (!seen.has(key) || dKm < seen.get(key)[0])) seen.set(key, [dKm, nom, lat, lon, op, tags || src]);
+    if (!window._zMerged && typeof D !== 'undefined' && Array.isArray(D.recap)) {
+      const seen = new Set();
+      const norm = (item, tag) => {
+        const o = Array.isArray(item) ? { km: item[0], title: item[1], lat: item[2], lon: item[3], op: item[4], t: tag } : { ...item };
+        const raw = JSON.stringify(o);
+        if (/domicile/i.test(raw)) return null;
+        const g = raw.match(/(\d{2}\.\d{4,6})\s*[,:\"]\s*(-?\d+\.\d{4,6})/);
+        const dKm = g ? hav(parseFloat(g[1]), parseFloat(g[2])) : getKm(o);
+        for (const k of ['km', 'k', 'd', 'dist']) if (k in o) o[k] = dKm;
+        if (!('km' in o)) o.km = dKm;
+        for (const k of Object.keys(o)) if (typeof o[k] === 'string') o[k] = o[k].replace(/Fin\s+Boucle\s+|\/\s*Oraison\s*\(\d+\s*km\)/gi, '').trim();
+        const key = g ? `${parseFloat(g[1]).toFixed(3)},${parseFloat(g[2]).toFixed(3)}` : raw.slice(0, 40);
+        if (dKm <= 0 || seen.has(key)) return null;
+        seen.add(key); return o;
       };
-      (D.recap || []).forEach(x => add(x, 'Hors-T'));
-      (D.trips || []).forEach((t, i) => (t.steps || t.etapes || []).forEach(s => add(s, 'T'+(i+1))));
-      let all = [...seen.values()];
-      const cap = Math.max(...all.filter(x => /saint[- ]porchaire|gilou/i.test(x[1])).map(x => x[0]), 0);
-      if (cap > 0) all = all.filter(x => x[0] <= cap);
+      let all = D.recap.map(x => norm(x, 'Hors-T')).filter(Boolean);
+      (D.trips || []).forEach((t, i) => (t.steps || t.etapes || []).forEach(s => { const n = norm(s, 'T'+(i+1)); if (n) all.push(n); }));
+      const cap = Math.max(...all.filter(x => /saint[- ]porchaire|gilou/i.test(JSON.stringify(x))).map(getKm), 0);
+      if (cap > 0) all = all.filter(x => getKm(x) <= cap);
       D.recap = all; window._zMerged = true;
     }
-    if (typeof D !== 'undefined' && Array.isArray(D.recap)) {
-      D.recap.sort((a, b) => zAsc ? a[0] - b[0] : b[0] - a[0]);
-    }
+    if (typeof D !== 'undefined' && Array.isArray(D.recap)) D.recap.sort((a, b) => zAsc ? getKm(a) - getKm(b) : getKm(b) - getKm(a));
     if (origR) origR();
     const box = document.getElementById('l-recap');
-    if (box && !document.getElementById('z-sort-bar')) {
-      box.insertAdjacentHTML('afterbegin', `<div id="z-sort-bar" style="display:flex;gap:8px;margin-bottom:10px"><button class="${zAsc?'act':''}" onclick="zSetSort(true)">⬆️ Du moins au plus</button><button class="${!zAsc?'act':''}" onclick="zSetSort(false)">⬇️ Du plus au moins</button></div>`);
-    }
+    if (box && !document.getElementById('z-sort-bar')) box.insertAdjacentHTML('afterbegin', `<div id="z-sort-bar" style="display:flex;gap:8px;margin-bottom:10px"><button class="${zAsc?'act':''}" onclick="zSetSort(true)">⬆️ Du moins au plus</button><button class="${!zAsc?'act':''}" onclick="zSetSort(false)">⬇️ Du plus au moins</button></div>`);
   };
   if (document.getElementById('l-recap')) window.rRecap();
 })();
