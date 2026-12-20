@@ -204,6 +204,34 @@
     window.renderTripsPro('all');
   }
 
+  
+  // Etape 2 : Bouton Inverser Depart/Arrivee + Copier feuille de route + Surlignage theme actif
+  const sa = document.getElementById('sa'), sb = document.getElementById('sb');
+  if (sa && sb && !document.getElementById('btn-swap')) {
+    const bar2 = document.createElement('div');
+    bar2.style.cssText = 'display:flex;gap:6px;margin-bottom:8px;';
+    bar2.innerHTML = '<button type="button" id="btn-swap" style="flex:1;font-size:12px">⇄ Inverser Départ / Arrivée</button><button type="button" id="btn-copy-rt" style="flex:1;font-size:12px;color:var(--acc);font-weight:600">📋 Copier Feuille de Route</button>';
+    sa.parentNode.parentNode.after(bar2);
+    document.getElementById('btn-swap').onclick = () => { const tmp = sa.value; sa.value = sb.value; sb.value = tmp; window.uCalc(); };
+    document.getElementById('btn-copy-rt').onclick = async () => {
+      const txt = (document.getElementById('cres')?.innerText || '') + '\n' + (document.getElementById('trip-sim-out')?.innerText || '');
+      await navigator.clipboard?.writeText(txt.trim());
+      document.getElementById('btn-copy-rt').textContent = '✅ Copiée !';
+      setTimeout(() => document.getElementById('btn-copy-rt').textContent = '📋 Copier Feuille de Route', 1800);
+    };
+  }
+  const origTheme = window.applyAutoTheme;
+  window.applyAutoTheme = function(m) {
+    if (origTheme) origTheme(m);
+    const cur = localStorage.getItem('zoe_theme') || 'auto';
+    document.querySelectorAll('header button').forEach(btn => {
+      const k = btn.textContent.trim().toLowerCase();
+      btn.classList.toggle('act', (k==='auto'&&cur==='auto')||(k==='clair'&&cur==='light')||(k==='sombre'&&cur==='dark'));
+    });
+  };
+  if (window.applyAutoTheme) window.applyAutoTheme();
+  console.log('[ZOE-AUDIT-ETAPE2 v-1797729893] Swap:', !!document.getElementById('btn-swap'), '| Calc H:', document.getElementById('v-calc')?.offsetHeight);
+
   window.rRecap(); };
       bar.appendChild(btn);
     });
