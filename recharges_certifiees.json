@@ -1,0 +1,37 @@
+[
+  {
+    "date": "16/12/2026",
+    "lieu": "Plug Inn — Villefranche-sur-Saône",
+    "kwh": 25.81,
+    "tarif": 0.351,
+    "cout": 9.06
+  },
+  {
+    "date": "21/12/2026",
+    "lieu": "Plug Inn — Montagnat (Aller)",
+    "kwh": 27.91,
+    "tarif": 0.316,
+    "cout": 8.82
+  },
+  {
+    "date": "21/12/2026",
+    "lieu": "Plug Inn — Dole (Rue Monge)",
+    "kwh": 28.46,
+    "tarif": 0.316,
+    "cout": 8.99
+  },
+  {
+    "date": "21/12/2026",
+    "lieu": "Plug Inn — Montagnat (Retour)",
+    "kwh": 12.37,
+    "tarif": 0.316,
+    "cout": 3.91
+  },
+  {
+    "date": "21/12/2026",
+    "lieu": "Powerdot — L'Isle-d'Abeau",
+    "kwh": 17.24,
+    "tarif": 0.336,
+    "cout": 5.79
+  }
+]
