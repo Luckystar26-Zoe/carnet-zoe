@@ -55,8 +55,15 @@
         localStorage.setItem('zpp_soh', '81');
         const km = tlm.odometer ? Math.round(tlm.odometer) : (Number(localStorage.getItem('zpp_km')) || 162259);
         const wh = tlm.consumption ? Math.round(tlm.consumption) : (Number(localStorage.getItem('zpp_wh')) || 215);
-        const pwr = typeof tlm.power === 'number' ? Math.abs(tlm.power) : 0;
-        const isChg = (tlm.is_charging === 1 || tlm.is_charging === true || (typeof tlm.power === 'number' && tlm.power < -0.3));
+        const rawP = Number(tlm.power || tlm.charging_power || tlm.kw || 0);
+        let pwr = Math.abs(rawP);
+        const prevSoc = Number(localStorage.getItem('zpp_prev_soc') || 0), prevTs = Number(localStorage.getItem('zpp_prev_ts') || 0);
+        if (pwr < 0.2 && prevSoc > 0 && soc > prevSoc && prevTs > 0) {
+          const hrs = (Date.now() - prevTs) / 3600000;
+          if (hrs > 0.01 && hrs < 4) pwr = ((soc - prevSoc) / 100 * 33.2) / hrs;
+        }
+        if (soc !== prevSoc) { localStorage.setItem('zpp_prev_soc', String(soc)); localStorage.setItem('zpp_prev_ts', String(Date.now())); }
+        const isChg = (tlm.is_charging === 1 || tlm.is_charging === true || rawP < -0.2 || pwr > 0.3);
         const chgTag = isChg && pwr > 0.2 ? ` (⚡ +${pwr.toFixed(1).replace('.', ',')} kW)` : (isChg ? ' (⚡ En charge)' : '');
         localStorage.setItem('zpp_soc', String(soc));
         localStorage.setItem('zpp_km', String(km));
