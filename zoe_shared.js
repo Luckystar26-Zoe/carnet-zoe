@@ -313,7 +313,7 @@ window.addEventListener('load', () => {
     setAbrpToken: () => {
       const cur = localStorage.getItem(KEY_T) || '';
       const nv = prompt('Colle ton User Token ABRP (Paramètres > Connexion données en direct) :', cur);
-      if (nv && nv.trim()) { localStorage.setItem(KEY_T, nv.trim()); window.ZOE_SHARED.pullAbrpApi(true); }
+      if (nv && nv.trim()) { const m = nv.match(/token=([^&\s]+)/i); const clean = m ? m[1] : nv.trim(); localStorage.setItem(KEY_T, clean); window.ZOE_SHARED.pullAbrpApi(true); }
     },
     pullAbrpApi: async (notify) => {
       const tok = localStorage.getItem(KEY_T);
@@ -322,7 +322,7 @@ window.addEventListener('load', () => {
         const res = await fetch(`${API_URL}?api_key=${API_KEY}&token=${encodeURIComponent(tok)}`);
         const js = await res.json();
         const tlm = js?.result?.tlm || js?.result;
-        if (!tlm || typeof tlm.soc === 'undefined') { if (notify && confirm('Aucune télémétrie ABRP reçue. Saisir ou modifier ton User Token ABRP maintenant ?')) window.ZOE_SHARED.setAbrpToken(); return; }
+        if (!tlm || typeof tlm.soc === 'undefined') { if (notify && confirm('Réponse ABRP sans SOC (voiture en veille ou token invalide).\nRéponse brute : ' + JSON.stringify(js).slice(0,120) + '\n\nModifier le token maintenant ?')) window.ZOE_SHARED.setAbrpToken(); return; }
         const soc = Math.round(tlm.soc);
         const soh = tlm.soh ? Math.round(tlm.soh) : (Number(localStorage.getItem('zpp_soh')) || 81);
         const km  = tlm.odometer ? Math.round(tlm.odometer) : (Number(localStorage.getItem('zpp_km')) || 162259);
