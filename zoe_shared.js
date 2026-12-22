@@ -137,3 +137,67 @@ window.addEventListener('load', () => {
 })();
 
 /* ZOE_NAV_STRICT_END */
+
+/* ZOE_SYNC_START */
+
+(function(){
+  const applyData = (d) => {
+    if (d.soc) localStorage.setItem('zpp_soc', String(d.soc));
+    if (d.soh) localStorage.setItem('zpp_soh', String(d.soh));
+    if (d.km)  localStorage.setItem('zpp_km',  String(d.km));
+    if (d.wh)  localStorage.setItem('zpp_wh',  String(d.wh));
+    const st = document.getElementById('zoe-nav-st');
+    if (st) st.textContent = `🔋 ${localStorage.getItem('zpp_soc')||'28'}% · SOH ${localStorage.getItem('zpp_soh')||'81'}% · ${Number(localStorage.getItem('zpp_km')||162259).toLocaleString('fr-FR')} km`;
+    const sIn = document.getElementById('soc'); if (sIn && d.soc) { sIn.value = d.soc; if (typeof updSoc === 'function') updSoc(d.soc); }
+    const wIn = document.getElementById('wh');  if (wIn && d.wh)  { wIn.value = d.wh;  if (typeof calc === 'function') calc(); }
+  };
+  const parseSmart = (txt) => {
+    const out = {};
+    const mSoc = txt.match(/(?:soc|batterie|charge)?\s*[:=]?\s*(\d{1,3})\s*%/i); if (mSoc && +mSoc[1] <= 100) out.soc = +mSoc[1];
+    const mSoh = txt.match(/soh\s*[:=]?\s*(\d{2,3}(?:[.,]\d)?)\s*%?/i); if (mSoh) out.soh = Math.round(parseFloat(mSoh[1].replace(',','.')));
+    const mKm  = txt.match(/(\d{2,3}[\s.\u00a0]?\d{3})\s*km/i); if (mKm) out.km = parseInt(mKm[1].replace(/[^\d]/g,''), 10);
+    const mWh  = txt.match(/(\d{3})\s*wh\/km/i) || txt.match(/(\d{2}[.,]\d)\s*kwh\/100/i);
+    if (mWh) out.wh = mWh[0].toLowerCase().includes('100') ? Math.round(parseFloat(mWh[1].replace(',','.')) * 10) : +mWh[1];
+    return out;
+  };
+  window.ZOE_SHARED = Object.assign(window.ZOE_SHARED || {}, {
+    openSync: () => {
+      document.getElementById('zoe-sync-modal')?.remove();
+      const m = document.createElement('div'); m.id = 'zoe-sync-modal';
+      m.style.cssText = 'position:fixed;inset:0;z-index:999999;background:rgba(2,6,23,.92);display:flex;align-items:center;justify-content:center;padding:14px';
+      m.innerHTML = `<div style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:16px;max-width:440px;width:100%;color:#f8fafc;font-family:-apple-system,sans-serif">
+        <b style="font-size:15px">📥 Sync Véhicule (Sans API ni Token)</b>
+        <p style="font-size:12px;color:#94a3b8;margin:6px 0 10px">Colle le texte copié depuis Kelec / MyRenault / ABRP (OCR photo), ou importe un CSV ABRP :</p>
+        <textarea id="zoe-sync-txt" rows="4" placeholder="Ex: 84% SOH 81% 162 410 km 194 Wh/km" style="width:100%;background:#0f172a;color:#38bdf8;border:1px solid #475569;border-radius:8px;padding:8px;font-size:13px;box-sizing:border-box"></textarea>
+        <input type="file" id="zoe-sync-csv" accept=".csv,.txt" style="margin-top:8px;font-size:12px;color:#cbd5e1">
+        <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">
+          <button id="zoe-sync-ok" style="padding:8px 14px;border:0;border-radius:8px;background:#059669;color:#fff;font-weight:700;cursor:pointer">✅ Appliquer</button>
+          <button onclick="document.getElementById('zoe-sync-modal').remove()" style="padding:8px 14px;border:0;border-radius:8px;background:#475569;color:#fff;font-weight:700;cursor:pointer">Fermer</button>
+        </div></div>`;
+      document.body.appendChild(m);
+      document.getElementById('zoe-sync-csv').onchange = async (e) => {
+        const f = e.target.files?.[0]; if (!f) return;
+        const lines = (await f.text()).trim().split(/\r?\n/);
+        if (lines.length > 1) {
+          const hdr = lines[0].toLowerCase().split(','), last = lines[lines.length-1].split(',');
+          const d = {};
+          hdr.forEach((k,i) => { if (k.includes('soc')) d.soc = Math.round(+last[i]); if (k.includes('soh')) d.soh = Math.round(+last[i]); if (k.includes('odo')) d.km = Math.round(+last[i]); if (k.includes('cons') || k.includes('wh')) d.wh = Math.round(+last[i] < 50 ? +last[i]*10 : +last[i]); });
+          document.getElementById('zoe-sync-txt').value = JSON.stringify(d); applyData(d);
+        }
+      };
+      document.getElementById('zoe-sync-ok').onclick = () => { applyData(parseSmart(document.getElementById('zoe-sync-txt').value)); m.remove(); };
+    }
+  });
+  window.addEventListener('load', () => {
+    const p = new URLSearchParams(location.search);
+    const uData = {}; ['soc','soh','km','wh'].forEach(k => { if (p.get(k)) uData[k] = +p.get(k); });
+    applyData(uData);
+    const nav = document.getElementById('zoe-global-nav');
+    if (nav && !document.getElementById('btn-zoe-sync')) {
+      const capBtn = Array.from(nav.querySelectorAll('button')).find(x => x.textContent.includes('Capture'));
+      if (capBtn) capBtn.insertAdjacentHTML('afterend', '<button id="btn-zoe-sync" onclick="ZOE_SHARED.openSync()" style="background:#334155;color:#e2e8f0;border:1px solid #475569">📥 Sync</button>');
+    }
+  });
+})();
+
+/* ZOE_SYNC_END */
