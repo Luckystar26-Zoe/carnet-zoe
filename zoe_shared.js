@@ -198,3 +198,25 @@ window.addEventListener('load', () => {
 })();
 
 /* ZOE_ABRP_API_END */
+
+/* ZOE_FORCE_SYNC_START */
+
+(function(){
+  const TARGET_V = '1797963215';
+  if (localStorage.getItem('zoe_synced_v') === TARGET_V) return;
+  const wipeAndReload = async () => {
+    if ('caches' in window) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); }
+    if ('serviceWorker' in navigator) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r => r.unregister())); }
+    localStorage.setItem('zoe_synced_v', TARGET_V);
+    location.replace(location.pathname + '?v=' + TARGET_V);
+  };
+  const st = document.getElementById('zoe-nav-st');
+  let wait = sessionStorage.getItem('zoe_w20') ? 5 : 20;
+  sessionStorage.setItem('zoe_w20', '1');
+  const iv = setInterval(() => {
+    if (st) st.textContent = `⏳ Purge caches & synchro dans ${wait}s...`;
+    if (--wait < 0) { clearInterval(iv); wipeAndReload(); }
+  }, 1000);
+})();
+
+/* ZOE_FORCE_SYNC_END */
