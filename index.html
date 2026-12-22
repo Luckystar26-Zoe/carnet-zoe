@@ -96,7 +96,7 @@ async function cp(fromAuto = false) {
 
   if (fromAuto && hasErr) {
     bcp.textContent = "⚠️ Lire l'erreur";
-    bcp.style.background = '#dc2626';
+    bcp.style.background = '#475569';
     bcp.style.color = '#fff';
     bcp.classList.remove('copied');
     return;
@@ -118,7 +118,7 @@ async function cp(fromAuto = false) {
   lc = t;
 
   if (hasErr) {
-    el.style.border = '2px solid #dc2626';
+    el.style.border = '2px solid #475569';
     el.style.boxShadow = '0 0 12px rgba(220,38,38,0.4)';
     bcp.style.background = '#b91c1c';
     bcp.style.color = '#fff';
@@ -506,7 +506,7 @@ window.zHandleFatal = async function(msg) {
   try { await navigator.clipboard.writeText('❌ ERREUR BLOQUANTE CARNET ZOE : ' + msg); } catch (_) {}
   if (window.doCap) await window.doCap();
   const pop = document.getElementById('z-cap-pop');
-  if (pop) pop.insertAdjacentHTML('afterbegin', `<div style="padding:10px;margin-bottom:8px;border-radius:8px;background:#dc2626;color:#fff;font-weight:700">🚨 ERREUR BLOQUANTE (copiée + capturée — colle ici) : ${msg}</div>`);
+  if (pop) pop.insertAdjacentHTML('afterbegin', `<div style="padding:10px;margin-bottom:8px;border-radius:8px;background:#475569;color:#fff;font-weight:700">🚨 ERREUR BLOQUANTE (copiée + capturée — colle ici) : ${msg}</div>`);
 };
 </script>
 <script id="zoe-ergo-tui">
