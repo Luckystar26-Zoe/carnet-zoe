@@ -62,7 +62,7 @@
         localStorage.setItem('zpp_soc', String(soc)); localStorage.setItem('zpp_km', String(km)); localStorage.setItem('zpp_wh', String(wh)); localStorage.setItem('zpp_chg_tag', chgTag); localStorage.setItem('zoe_abrp_valid', '1');
         const st = document.getElementById('zoe-nav-st');
         if (st) st.textContent = `🔋 ${soc}%${chgTag} · SOH 81% · ${km.toLocaleString('fr-FR')} km (ABRP)`;
-        const sIn = document.getElementById('soc'); if (sIn) { sIn.value = soc; if (typeof updSoc === 'function') updSoc(soc); }
+        const sIn = document.getElementById('soc'); if (sIn) { sIn.value = soc; setTimeout(() => { if (typeof updSoc === 'function') updSoc(soc); }, 150); }
         const wIn = document.getElementById('wh'); if (wIn && tlm.consumption) { wIn.value = wh; if (typeof calc === 'function') calc(); }
         if (notify) alert(`✅ Sync ABRP : ${soc}%${chgTag} · SOH 81% · ${km} km\n(Puissance brute ABRP : ${rawP} kW)`);
       } catch (e) { if (notify) alert('Erreur ABRP : ' + e.message); }
@@ -90,7 +90,7 @@
         const tag = d.w > 50 ? ` (⚡ +${kw} kW Tapo · ${kwh} kWh)` : ` (🔌 Tapo · ${kwh} kWh ajd)`;
         localStorage.setItem('zpp_chg_tag', tag);
         const stEl = document.getElementById('zoe-nav-st');
-        if (stEl) stEl.textContent = `🔋 ${localStorage.getItem('zpp_soc')||'28'}%${tag} · SOH 81% · ${Number(localStorage.getItem('zpp_km')||162259).toLocaleString('fr-FR')} km`;
+        if (stEl) stEl.textContent = `🔋 ${localStorage.getItem('zpp_soc')||'42'}%${tag} · SOH 81% · ${Number(localStorage.getItem('zpp_km')||162259).toLocaleString('fr-FR')} km`;
       }
     } catch (_) {}
   };
@@ -99,7 +99,7 @@
     try {
       const res = await fetch('./etat_vehicule.json?v=' + Date.now());
       const js = await res.json();
-      if (js && js.tapo_tag && !localStorage.getItem('zpp_chg_tag')) {
+      if (js && js.tapo_tag) {
         localStorage.setItem('zpp_chg_tag', js.tapo_tag);
         const stEl = document.getElementById('zoe-nav-st');
         if (stEl) stEl.textContent = `🔋 ${localStorage.getItem('zpp_soc')||js.soc||41}%${js.tapo_tag} · SOH 81% · ${Number(localStorage.getItem('zpp_km')||js.km||162259).toLocaleString('fr-FR')} km`;
@@ -120,7 +120,7 @@
         const tag = ` (⚡ +${kw} kW SmartLife · ${kwh} kWh)`;
         localStorage.setItem('zpp_chg_tag', tag);
         const stEl = document.getElementById('zoe-nav-st');
-        if (stEl) stEl.textContent = `🔋 ${localStorage.getItem('zpp_soc')||'28'}%${tag} · SOH 81% · ${Number(localStorage.getItem('zpp_km')||162259).toLocaleString('fr-FR')} km`;
+        if (stEl) stEl.textContent = `🔋 ${localStorage.getItem('zpp_soc')||'42'}%${tag} · SOH 81% · ${Number(localStorage.getItem('zpp_km')||162259).toLocaleString('fr-FR')} km`;
       }
     } catch (_) {}
   };
