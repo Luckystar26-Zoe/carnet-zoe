@@ -15,11 +15,21 @@ window.ZOE_SHARED = Object.assign(window.ZOE_SHARED || {}, {
       const el = (ifr && ifr.contentDocument && ifr.contentDocument.body) ? ifr.contentDocument.body : (document.querySelector(targetSel || '#cap-zone') || document.body);
       const h = el.scrollHeight, w = el.scrollWidth;
       const cv = await html2canvas(el, { backgroundColor: '#0f172a', scale: 2, useCORS: true, scrollX: 0, scrollY: 0, width: w, height: h, windowWidth: w, windowHeight: h });
+      const dataUrl = cv.toDataURL('image/png');
       const fn = 'ZOE_Capture_' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.png';
-      cv.toBlob(async b => {
+      document.getElementById('zoe-snap-modal')?.remove();
+      const m = document.createElement('div');
+      m.id = 'zoe-snap-modal';
+      m.style.cssText = 'position:fixed;inset:0;z-index:999999;background:rgba(2,6,23,.96);display:flex;flex-direction:column;padding:12px;overflow:auto';
+      m.innerHTML = `<div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;position:sticky;top:0;background:#020617;padding:8px;border-radius:8px">
+        <span style="color:#38bdf8;font-weight:700;font-size:13px">📸 Appui long sur l'image → Enregistrer dans Photos</span>
+        <button id="zoe-snap-sh" style="margin-left:auto;padding:8px 12px;border:0;border-radius:8px;background:#059669;color:#fff;font-weight:700">📤 Partager</button>
+        <button onclick="document.getElementById('zoe-snap-modal').remove()" style="padding:8px 12px;border:0;border-radius:8px;background:#dc2626;color:#fff;font-weight:700">✖ Fermer</button>
+      </div><img src="${dataUrl}" style="width:100%;height:auto;border-radius:8px;border:1px solid #334155">`;
+      document.body.appendChild(m);
+      document.getElementById('zoe-snap-sh').onclick = () => cv.toBlob(async b => {
         const f = new File([b], fn, { type: 'image/png' });
         if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], title: fn });
-        else { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = fn; a.click(); }
       });
     } catch (_) { window.print(); }
     finally { if (btn) btn.textContent = old; }
