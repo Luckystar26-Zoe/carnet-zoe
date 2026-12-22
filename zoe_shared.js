@@ -95,6 +95,19 @@
     } catch (_) {}
   };
   setInterval(pullTapo, 15000); setTimeout(pullTapo, 1000);
+  const pullSharedState = async () => {
+    try {
+      const res = await fetch('./etat_vehicule.json?v=' + Date.now());
+      const js = await res.json();
+      if (js && js.tapo_tag && !localStorage.getItem('zpp_chg_tag')) {
+        localStorage.setItem('zpp_chg_tag', js.tapo_tag);
+        const stEl = document.getElementById('zoe-nav-st');
+        if (stEl) stEl.textContent = `🔋 ${localStorage.getItem('zpp_soc')||js.soc||41}%${js.tapo_tag} · SOH 81% · ${Number(localStorage.getItem('zpp_km')||js.km||162259).toLocaleString('fr-FR')} km`;
+      }
+    } catch (_) {}
+  };
+  setTimeout(pullSharedState, 600);
+
 
 
   const pullSmartLife = async () => {
