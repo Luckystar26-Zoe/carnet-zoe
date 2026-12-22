@@ -97,13 +97,14 @@ window.addEventListener('load', () => {
 
 /* ZOE_DEDUP_END */
 
+
 /* ZOE_NORM_START */
 
 (function(){
-  const s = document.createElement('style');
+  let s = document.getElementById('zoe-btn-norm') || document.createElement('style');
   s.id = 'zoe-btn-norm';
-  s.textContent = '#zoe-global-nav button, #zoe-global-nav a, .teu-actions button, .teu-actions a, .bar button, .bar a.btn { padding: 6px 10px !important; font-size: 12px !important; min-height: 30px !important; height: 30px !important; border-radius: 6px !important; line-height: 1 !important; } #zoe-global-nav { padding: 6px 8px !important; gap: 6px !important; } #zoe-nav-st, #st { font-size: 12px !important; }';
-  document.head.appendChild(s);
+  s.textContent = '#zoe-global-nav button, #zoe-global-nav a, .teu-actions button, .teu-actions a, .bar button, .bar a.btn { box-sizing: border-box !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 5px !important; padding: 0 10px !important; font-size: 12px !important; height: 32px !important; min-height: 32px !important; max-height: 32px !important; border-radius: 6px !important; line-height: 1 !important; vertical-align: middle !important; white-space: nowrap !important; } #zoe-global-nav { padding: 6px 8px !important; gap: 6px !important; align-items: center !important; } #zoe-nav-st, #st { font-size: 12px !important; line-height: 32px !important; }';
+  if (!s.parentNode) document.head.appendChild(s);
 })();
 
 /* ZOE_NORM_END */
