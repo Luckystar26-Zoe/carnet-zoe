@@ -243,3 +243,61 @@ window.addEventListener('load', () => {
 })();
 
 /* ZOE_VLINKER_END */
+
+/* ZOE_AUTO_ABRP_START */
+
+(function(){
+  let lastHash = localStorage.getItem('zpp_last_clip_hash') || '';
+  const parseAbrpElectus = (txt) => {
+    if (!txt || txt.length > 4000) return null;
+    const d = {};
+    const mSoc = txt.match(/(?:soc|batterie|charge|état)?\s*[:=]?\s*(\d{1,3})\s*%/i);
+    if (mSoc && +mSoc[1] >= 1 && +mSoc[1] <= 100) d.soc = +mSoc[1];
+    const mSoh = txt.match(/(?:soh|santé)\s*[:=]?\s*(\d{2,3}(?:[.,]\d)?)\s*%?/i);
+    if (mSoh && +mSoh[1].replace(',','.') >= 50 && +mSoh[1].replace(',','.') <= 100) d.soh = Math.round(parseFloat(mSoh[1].replace(',','.')));
+    const mKm = txt.match(/(\d{2,3}[\s.\u00a0]?\d{3})\s*km/i);
+    if (mKm) d.km = parseInt(mKm[1].replace(/[^\d]/g,''), 10);
+    const mWh = txt.match(/(\d{3})\s*wh\/km/i) || txt.match(/(\d{2}[.,]\d)\s*kwh\/100/i);
+    if (mWh) d.wh = mWh[0].toLowerCase().includes('100') ? Math.round(parseFloat(mWh[1].replace(',','.')) * 10) : +mWh[1];
+    return Object.keys(d).length >= 1 ? d : null;
+  };
+  const showBanner = (d, raw) => {
+    document.getElementById('zoe-auto-sync-bar')?.remove();
+    const parts = [];
+    if (d.soc) parts.push(`🔋 ${d.soc}%`);
+    if (d.soh) parts.push(`SOH ${d.soh}%`);
+    if (d.km) parts.push(`${d.km.toLocaleString('fr-FR')} km`);
+    if (d.wh) parts.push(`${d.wh} Wh/km`);
+    const bar = document.createElement('div');
+    bar.id = 'zoe-auto-sync-bar';
+    bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;margin:0 0 8px 0;border-radius:8px;background:#064e3b;border:1px solid #10b981;color:#ecfdf5;font-size:12px;font-weight:700';
+    bar.innerHTML = `<span>⚡ Données ABRP / Electus détectées : ${parts.join(' · ')}</span><button id="zoe-apply-auto" style="margin-left:auto;padding:4px 10px;border:0;border-radius:6px;background:#10b981;color:#022c22;font-weight:800;cursor:pointer">✅ Appliquer</button><button onclick="this.parentElement.remove()" style="padding:4px 8px;border:0;border-radius:6px;background:#065f46;color:#a7f3d0;cursor:pointer">✖</button>`;
+    const nav = document.getElementById('zoe-global-nav');
+    if (nav) nav.insertAdjacentElement('afterend', bar);
+    document.getElementById('zoe-apply-auto').onclick = () => {
+      if (d.soc) localStorage.setItem('zpp_soc', String(d.soc));
+      if (d.soh) localStorage.setItem('zpp_soh', String(d.soh));
+      if (d.km)  localStorage.setItem('zpp_km',  String(d.km));
+      if (d.wh)  localStorage.setItem('zpp_wh',  String(d.wh));
+      localStorage.setItem('zpp_last_clip_hash', raw.slice(0, 120));
+      const st = document.getElementById('zoe-nav-st');
+      if (st) st.textContent = `🔋 ${localStorage.getItem('zpp_soc')||'28'}% · SOH ${localStorage.getItem('zpp_soh')||'81'}% · ${Number(localStorage.getItem('zpp_km')||162259).toLocaleString('fr-FR')} km`;
+      const sIn = document.getElementById('soc'); if (sIn && d.soc) { sIn.value = d.soc; if (typeof updSoc === 'function') updSoc(d.soc); }
+      const wIn = document.getElementById('wh');  if (wIn && d.wh)  { wIn.value = d.wh;  if (typeof calc === 'function') calc(); }
+      bar.remove();
+    };
+  };
+  const checkClip = async () => {
+    try {
+      const txt = await navigator.clipboard.readText();
+      if (!txt || txt.slice(0, 120) === lastHash) return;
+      const d = parseAbrpElectus(txt);
+      if (d) showBanner(d, txt);
+    } catch (_) {}
+  };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkClip(); });
+  window.addEventListener('focus', checkClip);
+  window.addEventListener('load', () => setTimeout(checkClip, 600));
+})();
+
+/* ZOE_AUTO_ABRP_END */
