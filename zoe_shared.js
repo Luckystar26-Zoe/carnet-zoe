@@ -223,7 +223,7 @@ window.addEventListener('load', () => {
     const nav = document.getElementById('zoe-global-nav');
     if (nav && !document.getElementById('btn-abrp-api')) {
       const sy = Array.from(nav.querySelectorAll('button')).find(x => x.textContent.includes('Capture'));
-      if (sy) sy.insertAdjacentHTML('afterend', '<button id="btn-abrp-api" onclick="ZOE_SHARED.pullAbrpApi(true)" oncontextmenu="ZOE_SHARED.setAbrpToken();return false;" style="background:#334155;color:#e2e8f0;border:1px solid #475569">📡 ABRP Live</button>');
+      if (sy) sy.insertAdjacentHTML('afterend', '<button id="btn-abrp-api" onclick="ZOE_SHARED.pullAbrpApi(true)" oncontextmenu="ZOE_SHARED.setAbrpToken();return false;" style="background:#334155;color:#e2e8f0;border:1px solid #475569">📡 ABRP Live</button><button id="btn-abrp-tok" onclick="ZOE_SHARED.setAbrpToken()" title="Modifier le User Token ABRP" style="background:#334155;color:#e2e8f0;border:1px solid #475569">🔑 Token</button>');
     }
     window.ZOE_SHARED.pullAbrpApi(false);
     setInterval(() => window.ZOE_SHARED.pullAbrpApi(false), 300000);
