@@ -171,7 +171,7 @@ window.addEventListener('load', () => {
         const tlm = js?.result?.telemetry || js?.result?.tlm || js?.result;
         if (!tlm || typeof tlm.soc === 'undefined') { localStorage.setItem('zoe_abrp_valid', '0'); const bA = document.getElementById('btn-abrp-api'); if (bA) bA.textContent = '🟠 ABRP Live'; const bT = document.getElementById('btn-abrp-tok'); if (bT) bT.textContent = '🔑 Token !'; if (notify && confirm('Réponse ABRP sans SOC (voiture en veille ou token invalide).\nRéponse brute : ' + JSON.stringify(js).slice(0,120) + '\n\nModifier le token maintenant ?')) window.ZOE_SHARED.setAbrpToken(); return; }
         const soc = Math.round(tlm.soc);
-        const soh = Number(localStorage.getItem('zpp_soh')) || 81;
+        const soh = 81; localStorage.setItem('zpp_soh', '81');
         const km  = tlm.odometer ? Math.round(tlm.odometer) : (Number(localStorage.getItem('zpp_km')) || 162259);
         const wh  = tlm.consumption ? Math.round(tlm.consumption) : (Number(localStorage.getItem('zpp_wh')) || 215);
         localStorage.setItem('zpp_soc', String(soc));
