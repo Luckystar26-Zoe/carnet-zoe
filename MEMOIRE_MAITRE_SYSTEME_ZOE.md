@@ -32,3 +32,4 @@
 - **Évolution future (après pose d'une prise renforcée dédiée 16 A)** :
   - Chargeur mobile **dé 3,7 kW (7 m, réglable 6–16 A, Type 2 Schuko)** piloté via l'application **Smart Life (Tuya)**.
   - À brancher directement sur la prise renforcée (sans prise connectée intermédiaire), puis à intégrer au serveur local `8888` via `tinytuya` pour afficher la puissance en direct (`⚡ +3,65 kW SmartLife`).
+- **Commande vocale Siri & Widget Apple Raccourcis** : nommée **`Infos Zoé`** (seul libellé reconnu sans ambiguïté par Siri en français, relié à `http://192.168.1`).
