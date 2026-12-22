@@ -121,3 +121,19 @@ window.addEventListener('load', () => {
 })();
 
 /* ZOE_LAYOUT_END */
+
+/* ZOE_NAV_STRICT_START */
+
+(function(){
+  let s = document.getElementById('zoe-nav-align-strict') || document.createElement('style');
+  s.id = 'zoe-nav-align-strict';
+  s.textContent = '#zoe-global-nav { display: flex !important; flex-wrap: wrap !important; align-items: center !important; justify-content: flex-start !important; gap: 6px !important; padding: 6px 8px !important; margin: 0 0 8px 0 !important; width: 100% !important; box-sizing: border-box !important; } #zoe-global-nav > button, #zoe-global-nav > a { flex: 0 0 auto !important; margin: 0 !important; } #zoe-nav-st { margin-left: auto !important; }';
+  if (!s.parentNode) document.head.appendChild(s);
+  window.addEventListener('load', () => {
+    const cp = document.getElementById('btn-copy-log');
+    const act = document.querySelector('.teu-actions');
+    if (cp && act && cp.parentElement.id === 'zoe-global-nav') act.insertBefore(cp, act.lastElementChild);
+  });
+})();
+
+/* ZOE_NAV_STRICT_END */
