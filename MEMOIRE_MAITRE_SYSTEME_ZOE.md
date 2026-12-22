@@ -15,7 +15,6 @@
   - Menu supérieur unique aligné au pixel près (`32 px`) sur les 3 PWA.
   - Capture d'écran pleine hauteur défilable (`html2canvas`) avec `📋 Copier l'image` et `📤 Partager`.
   - Télémétrie temps réel via API ABRP (`https://iternio.com`, clé `result.telemetry`) alimentée par Enode/MyRenault et dongle `Vgate vLinker MC+`.
-  - Secours sans API (`📥 Sync` OCR/CSV ABRP/Electus) + BLE direct (`🔌 vLinker`).
 
 ## 3. PROCÉDURE STANDARD DE MISE À JOUR (FILS PASSÉS, PRÉSENTS ET FUTURS)
 - Toute évolution sur Mac s'exécute via `http://localhost:8888/multitool.html` (`📋 Coller & Exécuter le code`) :
