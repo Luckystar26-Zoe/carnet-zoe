@@ -50,10 +50,13 @@ if(pts.length>1)document.getElementById('sb').selectedIndex=Math.min(10,pts.leng
 function uCalc(){const a=pts[document.getElementById('sa').value||0],b=pts[document.getElementById('sb').value||0];if(!a||!b)return;const pA=gps(a[5]),pB=gps(b[5]),d=Math.round(hav(pA,pB)*1.22),arr=90-Math.round((d*187/1000)/33.2*100);document.getElementById('cres').innerHTML=`Distance : <b>${d} km</b> • Arrivée (départ 90%) : <b style="color:${arr<20?'var(--err)':'var(--ok)'}">${arr} %</b>`;const dir=hav(pA,pB),st=pts.map(r=>({r,pt:gps(r[5]),d1:hav(pA,gps(r[5])),d2:hav(gps(r[5]),pB)})).filter(x=>x.d1>3&&x.d2>3&&x.d1+x.d2<=dir*1.16).sort((x,y)=>x.d1-y.d1);const all=[{pt:pA,t:'Départ',c:'#10b981'},...st.map(s=>({pt:s.pt,t:s.r[0],c:(s.r[2]||[]).includes('WC')?'#06b6d4':'#2563eb'})),{pt:pB,t:'Arrivée',c:'#ef4444'}];const lats=all.map(x=>x.pt[0]),lons=all.map(x=>x.pt[1]),minLat=Math.min(...lats)-.08,maxLat=Math.max(...lats)+.08,minLon=Math.min(...lons)-.12,maxLon=Math.max(...lons)+.12;const pr=p=>[40+(p[1]-minLon)/(maxLon-minLon||1)*520,210-(p[0]-minLat)/(maxLat-minLat||1)*180];const xy=all.map(x=>({...x,p:pr(x.pt)}));document.getElementById('zmap').innerHTML=`<polyline points="${xy.map(x=>x.p.join(',')).join(' ')}" fill="none" stroke="#2563eb" stroke-width="3.5"/>`+xy.map((x,i)=>`<circle cx="${x.p[0]}" cy="${x.p[1]}" r="${i===0||i===xy.length-1?7:5}" fill="${x.c}" stroke="#fff" stroke-width="1.5"/>`+(i===0||i===xy.length-1?`<text x="${x.p[0]}" y="${x.p[1]-10}" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">${x.t}</text>`:'')).join('');}
 rRecap();uCalc();
 </script><script src="app.js?v=1797888932" defer></script><script src="calc.js?v=1797888932" defer></script>
-<div id="zoe-points-repli" style="margin:12px 8px;padding:12px;border-radius:10px;background:#0f172a;border:1px solid #334155;color:#e2e8f0;font-size:13px;line-height:1.5">
-  <b>🛡️ Points de repli vérifiés (Axe Bugey / Nord-Isère) :</b><br>
-  • <b>WC PMR 24/24 Lagnieu (01150)</b> : Place de la Mairie / Esplanade Ch. de Gaulle (11 km sud Ambérieu, axe D1075)<br>
-  • <b>WC PMR 24/24 Pont-d'Ain (01160)</b> : Place de la Mairie / Rue du Pont (13 km nord Ambérieu, avant bouchons)<br>
-  • <b>Powerdot Kempower 22,1 kW — Villefontaine (38090)</b> : 20 Rue Antoine Condorcet (0,336 €/kWh, repli hors bouchons Ambérieu &amp; hypercentre Bourgoin)
+<div id="zoe-points-repli" style="margin:12px 8px;padding:12px;border-radius:10px;background:#0f172a;border:1px solid #334155;color:#e2e8f0;font-size:13px;line-height:1.55">
+  <b>🛡️ Points de repli &amp; Emplacements précis WC PMR 24/24 vérifiés :</b><br><br>
+  • <b>WC PMR 24/24 Oytier-Saint-Oblas (38780)</b> : Place de la Mairie / Esplanade Espace-Jeunes — bordure ouest du parking mairie, face D75, à 15 m de l'entrée (GPS : <code>45.55942, 5.02385</code> — cabine auto PMR plain-pied, gratuit 24/24).<br>
+  • <b>WC PMR 24/24 Tignieu-Jameyzieu (38230)</b> : Place de la Mairie / Square du Souvenir — angle nord-est du parking Hôtel de Ville, le long Rue des Écoles / D517 (GPS : <code>45.73368, 5.18842</code> — cabine auto PMR plain-pied, gratuit 24/24, à 1,2 km au sud du Lidl).<br>
+  • <b>WC PMR 24/24 Lagnieu (01150)</b> : Place de la Mairie / Esplanade Ch. de Gaulle (11 km sud Ambérieu, axe D1075, gratuit 24/24).<br>
+  • <b>WC PMR 24/24 Pont-d'Ain (01160)</b> : Place de la Mairie / Rue du Pont (13 km nord Ambérieu, avant bouchons, gratuit 24/24).<br>
+  • <b>Powerdot Kempower 22,1 kW — Villefontaine (38090)</b> : Mercure Lyon L'Isle-d'Abeau, 20 Rue Antoine Condorcet (0,336 €/kWh, repli hors bouchons Ambérieu &amp; hypercentre Bourgoin).
 </div>
+
  </body></html>
