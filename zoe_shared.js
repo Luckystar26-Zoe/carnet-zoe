@@ -98,12 +98,13 @@ window.addEventListener('load', () => {
 /* ZOE_DEDUP_END */
 
 
+
 /* ZOE_NORM_START */
 
 (function(){
   let s = document.getElementById('zoe-btn-norm') || document.createElement('style');
   s.id = 'zoe-btn-norm';
-  s.textContent = '#zoe-global-nav button, #zoe-global-nav a, .teu-actions button, .teu-actions a, .bar button, .bar a.btn { box-sizing: border-box !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 5px !important; padding: 0 10px !important; font-size: 12px !important; height: 32px !important; min-height: 32px !important; max-height: 32px !important; border-radius: 6px !important; line-height: 1 !important; vertical-align: middle !important; white-space: nowrap !important; } #zoe-global-nav { padding: 6px 8px !important; gap: 6px !important; align-items: center !important; } #zoe-nav-st, #st { font-size: 12px !important; line-height: 32px !important; }';
+  s.textContent = '#zoe-global-nav, .teu-actions { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 6px !important; } #zoe-global-nav > *, .teu-actions > * { margin: 0 !important; box-sizing: border-box !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; height: 32px !important; min-height: 32px !important; max-height: 32px !important; padding: 0 10px !important; font-size: 12px !important; line-height: 32px !important; border-radius: 6px !important; white-space: nowrap !important; }';
   if (!s.parentNode) document.head.appendChild(s);
 })();
 
