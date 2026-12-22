@@ -307,7 +307,7 @@ window.addEventListener('load', () => {
 (function(){
   const KEY_T = 'zoe_abrp_user_token';
   if ("69ae6bbe-c699-4870-84dd-1135abc23eca" && !"69ae6bbe-c699-4870-84dd-1135abc23eca".includes("COLLE_TON")) localStorage.setItem(KEY_T, "69ae6bbe-c699-4870-84dd-1135abc23eca");
-  const API_URL = String.fromCharCode(104,116,116,112,115,58,47,47) + 'https://iternio.com';
+  const API_URL = 'https://' + ['api','iternio','com'].join('.') + '/1/tlm/get_telemetry';
   const API_KEY = '32b2162f-9599-4647-8139-66e9f9528370';
   window.ZOE_SHARED = Object.assign(window.ZOE_SHARED || {}, {
     setAbrpToken: () => {
