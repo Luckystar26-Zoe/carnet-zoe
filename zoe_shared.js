@@ -79,4 +79,21 @@
     setInterval(() => window.ZOE_SHARED.pullAbrpApi(false), 30000);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+
+  const pullTapo = async () => {
+    try {
+      const r = await fetch('http://' + 'localhost:8888/tapo');
+      const d = await r.json();
+      if (d && typeof d.w === 'number' && d.w > 50) {
+        const kw = (d.w / 1000).toFixed(2).replace('.', ',');
+        const kwh = (d.kwh || 0).toFixed(2).replace('.', ',');
+        const tag = ` (⚡ +${kw} kW Tapo · ${kwh} kWh)`;
+        localStorage.setItem('zpp_chg_tag', tag);
+        const stEl = document.getElementById('zoe-nav-st');
+        if (stEl) stEl.textContent = `🔋 ${localStorage.getItem('zpp_soc')||'28'}%${tag} · SOH 81% · ${Number(localStorage.getItem('zpp_km')||162259).toLocaleString('fr-FR')} km`;
+      }
+    } catch (_) {}
+  };
+  setInterval(pullTapo, 15000); setTimeout(pullTapo, 1000);
+
 })();
