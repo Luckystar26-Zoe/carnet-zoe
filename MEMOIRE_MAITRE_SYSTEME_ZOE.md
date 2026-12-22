@@ -24,3 +24,11 @@
   4. Exécution de `zoe_auto_heal.py` (contrôle d'intégrité + double sauvegarde ZIP).
   5. `git add -A && git commit && git push origin main` sur les deux dépôts GitHub.
   6. Pour rappeler ce contexte dans n'importe quel fil futur, il suffit d'indiquer : *"Applique la méthode verrouillée dans MEMOIRE_MAITRE_SYSTEME_ZOE.md"*.
+
+## 4. ÉQUIPEMENT DE CHARGE DOMESTIQUE & ÉVOLUTION PRÉVUE
+- **Configuration actuelle (prise standard sécurisée à 10 A)** :
+  - Prise connectée **TP-Link Tapo P110/P115** (`192.168.1.176`) connectée au serveur local Mac (`http://localhost:8888/tapo`) : mesure en temps réel `~2 185 W` (`2,19 kW`) et le cumul journalier (`kWh`).
+  - Limite stricte maintenue à **10 A (`2,2 kW`)** tant qu'aucune prise renforcée dédiée n'est installée.
+- **Évolution future (après pose d'une prise renforcée dédiée 16 A)** :
+  - Chargeur mobile **dé 3,7 kW (7 m, réglable 6–16 A, Type 2 Schuko)** piloté via l'application **Smart Life (Tuya)**.
+  - À brancher directement sur la prise renforcée (sans prise connectée intermédiaire), puis à intégrer au serveur local `8888` via `tinytuya` pour afficher la puissance en direct (`⚡ +3,65 kW SmartLife`).
