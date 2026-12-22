@@ -201,3 +201,45 @@ window.addEventListener('load', () => {
 })();
 
 /* ZOE_SYNC_END */
+
+/* ZOE_VLINKER_START */
+
+(function(){
+  window.ZOE_SHARED = Object.assign(window.ZOE_SHARED || {}, {
+    connectVLinker: async (btn) => {
+      if (!navigator.bluetooth) { alert('Sur iPhone Safari, utilise Car Scanner avec ton vLinker MC+ puis importe le CSV ou copie le texte via 📥 Sync. Le Bluetooth direct fonctionne dans Vivaldi/Chrome sur Mac.'); return; }
+      const old = btn.textContent; btn.textContent = '⏳ vLinker...';
+      try {
+        const dev = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: 'vLinker' }, { namePrefix: 'Vgate' }, { namePrefix: 'IOS-Vlink' }], optionalServices: ['000018f0-0000-1000-8000-00805f9b34fb', '0000fff0-0000-1000-8000-00805f9b34fb'] });
+        const srv = await dev.gatt.connect();
+        const svcs = await srv.getPrimaryServices();
+        const chars = await svcs[0].getCharacteristics();
+        const tx = chars.find(c => c.properties.write || c.properties.writeWithoutResponse);
+        const rx = chars.find(c => c.properties.notify);
+        let buf = '';
+        await rx.startNotifications();
+        rx.addEventListener('characteristicvaluechanged', e => {
+          buf += new TextDecoder().decode(e.target.value);
+          const mSoc = buf.match(/62\s*20\s*02\s*([0-9A-F]{2})\s*([0-9A-F]{2})/i);
+          if (mSoc) { const soc = Math.round(parseInt(mSoc[1]+mSoc[2], 16) * 0.02); localStorage.setItem('zpp_soc', soc); }
+          const mSoh = buf.match(/62\s*32\s*06\s*([0-9A-F]{2})/i);
+          if (mSoh) { const soh = parseInt(mSoh[1], 16); localStorage.setItem('zpp_soh', soh); }
+          const st = document.getElementById('zoe-nav-st');
+          if (st) st.textContent = `🔋 ${localStorage.getItem('zpp_soc')||'28'}% · SOH ${localStorage.getItem('zpp_soh')||'81'}% · vLinker`;
+        });
+        const send = async (c) => { await tx.writeValue(new TextEncoder().encode(c + '\r')); await new Promise(r => setTimeout(r, 250)); };
+        for (const cmd of ['ATZ', 'ATE0', 'ATSP6', 'ATSH 79B', 'ATCRA 7BB', '22 2002', '22 3206']) await send(cmd);
+        btn.textContent = '🟢 vLinker';
+      } catch (e) { btn.textContent = old; alert('vLinker MC+ : ' + e.message); }
+    }
+  });
+  window.addEventListener('load', () => {
+    const nav = document.getElementById('zoe-global-nav');
+    if (nav && !document.getElementById('btn-vlinker')) {
+      const sy = document.getElementById('btn-zoe-sync');
+      if (sy) sy.insertAdjacentHTML('afterend', '<button id="btn-vlinker" onclick="ZOE_SHARED.connectVLinker(this)" style="background:#334155;color:#e2e8f0;border:1px solid #475569">🔌 vLinker</button>');
+    }
+  });
+})();
+
+/* ZOE_VLINKER_END */
