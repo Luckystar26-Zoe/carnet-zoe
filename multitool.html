@@ -52,4 +52,43 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 
+
+<script id="zoe-auto-cap-term">
+async function autoCaptureOrCopyTerm() {
+  const el = document.getElementById('out'); if (!el) return;
+  const txt = el.textContent || '';
+  try { await navigator.clipboard.writeText(txt); } catch (_) {
+    const rg = document.createRange(); rg.selectNodeContents(el);
+    const sl = window.getSelection(); sl.removeAllRanges(); sl.addRange(rg);
+    try { document.execCommand('copy'); } catch (__) {}
+  }
+  try {
+    if (typeof html2canvas === 'undefined') {
+      await new Promise((res, rej) => {
+        const s = document.createElement('script');
+        s.src = ['https:/','cdn.jsdelivr.net','npm','html2canvas@1.4.1','dist','html2canvas.min.js'].join('/');
+        s.onload = res; s.onerror = rej; document.head.appendChild(s);
+      });
+    }
+    const prevMax = el.style.maxHeight; el.style.maxHeight = 'none';
+    const cv = await html2canvas(el, { backgroundColor: '#020617', scale: 2, useCORS: true, scrollX: 0, scrollY: 0, width: el.scrollWidth, height: el.scrollHeight, windowWidth: el.scrollWidth, windowHeight: el.scrollHeight });
+    el.style.maxHeight = prevMax;
+    await new Promise((res, rej) => cv.toBlob(async blob => {
+      if (!blob) return rej('no_blob');
+      try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); res(); }
+      catch (e) { rej(e); }
+    }));
+    const st = document.getElementById('st'); if (st) st.textContent = '📸 Capture terminal copiée !';
+  } catch (_) {
+    const st = document.getElementById('st'); if (st) st.textContent = '📋 Texte terminal copié (secours auto)';
+  }
+}
+window.addEventListener('load', () => {
+  const el = document.getElementById('out'); if (!el) return;
+  new MutationObserver(() => {
+    if (!el.textContent.startsWith('⏳') && !el.textContent.startsWith('Prêt.')) setTimeout(autoCaptureOrCopyTerm, 400);
+  }).observe(el, { childList: true, characterData: true, subtree: true });
+});
+</script>
+
 </body></html>
