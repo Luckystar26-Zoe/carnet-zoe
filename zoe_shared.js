@@ -26,3 +26,11 @@ window.ZOE_SHARED = Object.assign(window.ZOE_SHARED || {}, {
   }
 });
 
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('button');
+  if (btn && btn.textContent.includes('Capture')) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    window.ZOE_SHARED.snap(btn);
+  }
+}, true);
