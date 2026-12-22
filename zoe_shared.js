@@ -52,3 +52,31 @@ document.addEventListener('click', function(e) {
     window.ZOE_SHARED.snap(btn);
   }
 }, true);
+
+/* ZOE_GLOBAL_NAV_START */
+
+(function(){
+  const loc = /^(localhost|127\.|192\.168\.)/.test(location.hostname);
+  const host = location.hostname || 'localhost';
+  const uCar = loc ? `http://${host}:8888/index.html` : 'https://luckystar26-zoe.github.io/carnet-zoe/index.html';
+  const uZpp = loc ? `http://${host}:8770/` : 'https://luckystar26-zoe.github.io/zoe-planner-pro/';
+  const uTeu = loc ? `http://${host}:8888/multitool.html` : 'https://luckystar26-zoe.github.io/carnet-zoe/multitool.html';
+  const bar = `<div id="zoe-global-nav" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;background:#020617;border-bottom:1px solid #334155;margin-bottom:10px;font-family:-apple-system,sans-serif">
+    <button onclick="ZOE_SHARED.refresh()" style="padding:8px 12px;border-radius:8px;border:0;background:#059669;color:#fff;font-weight:700;font-size:13px;min-height:36px;cursor:pointer">🔄 Actualiser</button>
+    <a href="${uCar}" style="padding:8px 12px;border-radius:8px;background:#7c3aed;color:#fff;text-decoration:none;font-weight:700;font-size:13px;min-height:36px;display:inline-flex;align-items:center">📒 Carnet Zoé</a>
+    <a href="${uZpp}" style="padding:8px 12px;border-radius:8px;background:#0284c7;color:#fff;text-decoration:none;font-weight:700;font-size:13px;min-height:36px;display:inline-flex;align-items:center">🚀 ZOE Planner Pro</a>
+    <a href="${uTeu}" style="padding:8px 12px;border-radius:8px;background:#ea580c;color:#fff;text-decoration:none;font-weight:700;font-size:13px;min-height:36px;display:inline-flex;align-items:center">⚡ Tout-en-Un</a>
+    <button onclick="ZOE_SHARED.snap(this)" style="padding:8px 12px;border-radius:8px;border:0;background:#2563eb;color:#fff;font-weight:700;font-size:13px;min-height:36px;cursor:pointer">📸 Capture</button>
+    <span id="zoe-nav-st" style="margin-left:auto;font-weight:700;font-size:13px;color:#38bdf8">🔋 ${localStorage.getItem('zpp_soc')||'28'}% · SOH 81%</span>
+  </div>`;
+  window.ZOE_SHARED = Object.assign(window.ZOE_SHARED || {}, {
+    refresh: async () => { try { for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); for (const k of await caches.keys()) await caches.delete(k); } catch(_){} location.href = location.pathname + '?v=' + Date.now(); }
+  });
+  window.addEventListener('DOMContentLoaded', () => {
+    if (document.getElementById('zoe-global-nav')) return;
+    document.querySelectorAll('.bar, #z-sim-dock').forEach(el => el.remove());
+    document.body.insertAdjacentHTML('afterbegin', bar);
+  });
+})();
+
+/* ZOE_GLOBAL_NAV_END */
