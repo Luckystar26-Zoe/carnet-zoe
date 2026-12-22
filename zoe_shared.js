@@ -58,7 +58,7 @@
         if (pwr < 0.2 && pSoc > 0 && soc > pSoc && pTs > 0) { const hrs = (Date.now() - pTs) / 3600000; if (hrs > 0.01 && hrs < 4) pwr = ((soc - pSoc) / 100 * 33.2) / hrs; }
         if (soc !== pSoc) { localStorage.setItem('zpp_prev_soc', String(soc)); localStorage.setItem('zpp_prev_ts', String(Date.now())); }
         const isChg = (tlm.is_charging === 1 || tlm.is_charging === true || rawP < -0.2 || pwr > 0.3);
-        const chgTag = isChg && pwr > 0.2 ? ` (⚡ +${pwr.toFixed(1).replace('.', ',')} kW)` : (isChg ? ' (⚡ En charge · mesure kW...)' : '');
+        const chgTag = isChg && pwr > 0.2 ? ` (⚡ +${pwr.toFixed(1).replace('.', ',')} kW AC)` : (isChg ? ' (⚡ Borne AC · mesure kW...)' : '');
         localStorage.setItem('zpp_soc', String(soc)); localStorage.setItem('zpp_km', String(km)); localStorage.setItem('zpp_wh', String(wh)); localStorage.setItem('zpp_chg_tag', chgTag); localStorage.setItem('zoe_abrp_valid', '1');
         const st = document.getElementById('zoe-nav-st');
         if (st) st.textContent = `🔋 ${soc}%${chgTag} · SOH 81% · ${km.toLocaleString('fr-FR')} km (ABRP)`;
@@ -84,7 +84,7 @@
     try {
       const r = await fetch('http://' + 'localhost:8888/tapo');
       const d = await r.json();
-      if (d && typeof d.w === 'number' && (d.w > 50 || d.kwh > 0.1)) {
+      if (d && typeof d.w === 'number' && (d.w > 50 || (d.kwh > 0.1 && !(localStorage.getItem('zpp_chg_tag')||'').includes('AC')))) {
         const kw = (d.w / 1000).toFixed(2).replace('.', ',');
         const kwh = (d.kwh || 0).toFixed(2).replace('.', ',');
         const tag = d.w > 50 ? ` (⚡ +${kw} kW Tapo · ${kwh} kWh)` : ` (🔌 Tapo · ${kwh} kWh ajd)`;
