@@ -317,7 +317,7 @@ window.addEventListener('load', () => {
     },
     pullAbrpApi: async (notify) => {
       const tok = localStorage.getItem(KEY_T);
-      if (!tok) return;
+      if (!tok) { if (notify) window.ZOE_SHARED.setAbrpToken(); return; }
       try {
         const res = await fetch(`${API_URL}?api_key=${API_KEY}&token=${encodeURIComponent(tok)}`);
         const js = await res.json();
