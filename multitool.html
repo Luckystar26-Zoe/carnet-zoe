@@ -35,30 +35,16 @@ window.addEventListener('load', () => {
 });
 async function execCode(code) {
   const out = document.getElementById('out');
-  if (!code || !code.trim()) { out.textContent = '⚠️ Presse-papiers ou zone de texte vide.'; return; }
+  if (code === '__PBPASTE__') code = ''; if (!code && !isLocal) { out.textContent = '⚠️ Presse-papiers ou zone de texte vide.'; return; }
   if (!isLocal) { out.textContent = 'ℹ️ Exécution réservée à l\'accès local Mac (http://localhost:8888/multitool.html).'; return; }
   out.textContent = '⏳ Exécution en cours...';
   try {
-    const res = await fetch('/run', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({cmd:code}) });
+    const res = await fetch('/run', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({cmd:code === '__PBPASTE__' ? '' : code}) });
     const js = await res.json(); setTimeout(selectAndCopyOut, 80);
     out.textContent = (js.code === 0 ? '✅ SUCCÈS (code 0)\n\n' : `⚠️ TERMINÉ (code ${js.code})\n\n`) + (js.out || '') + (js.err ? '\n' + js.err : '');
   } catch (e) { out.textContent = '❌ Erreur serveur 8888 : ' + e.message; }
 }
-async function runClip() {
-  const ta = document.getElementById('cmd');
-  let t = '';
-  try { t = await navigator.clipboard.readText(); } catch (_) {}
-  if (!t) { ta.focus(); ta.select(); document.execCommand('paste'); t = ta.value; }
-  else { ta.value = t; }
-  await execCode(t);
-}
-async function runArea() { await execCode(document.getElementById('cmd').value); }
-async function oldCopy() {
-  const txt = document.getElementById('out').textContent;
-  await navigator.clipboard.writeText(txt);
-  const b = document.getElementById('btn-copy-log'); b.textContent = '✅ Log copié !';
-  setTimeout(() => b.textContent = '📋 Copier le log', 1800);
-}
+async function runClip() { await execCode("__PBPASTE__"); }
 function selectAndCopyOut(){const o=document.getElementById('out'),g=document.createRange(),s=window.getSelection();g.selectNodeContents(o);s.removeAllRanges();s.addRange(g);try{navigator.clipboard.writeText(o.textContent)}catch(_){document.execCommand('copy')}const b=document.getElementById('btn-copy-log');if(b){b.textContent='✅ Log sélectionné & copié !';setTimeout(()=>b.textContent='📋 Copier le log',2200)}}
 function copyLog(){selectAndCopyOut()}
 </script>
