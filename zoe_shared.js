@@ -22,7 +22,7 @@ window.ZOE_SHARED = Object.assign(window.ZOE_SHARED || {}, {
       m.id = 'zoe-snap-modal';
       m.style.cssText = 'position:fixed;inset:0;z-index:999999;background:rgba(2,6,23,.96);display:flex;flex-direction:column;padding:12px;overflow:auto';
       m.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;position:sticky;top:0;background:#020617;padding:8px;border-radius:8px">
-        <button id="zoe-snap-cp" style="padding:8px 12px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-weight:700">📋 Copier l'image</button>
+        <button id="zoe-snap-cp" style="padding:8px 12px;border:0;border-radius:8px;background:#1e293b;color:#38bdf8;border:1px solid #334155;font-weight:700">📋 Copier l'image</button>
         <button id="zoe-snap-sh" style="padding:8px 12px;border:0;border-radius:8px;background:#059669;color:#fff;font-weight:700">📤 Partager</button>
         <button onclick="document.getElementById('zoe-snap-modal').remove()" style="margin-left:auto;padding:8px 12px;border:0;border-radius:8px;background:#475569;color:#fff;font-weight:700">✖ Fermer</button>
       </div><img src="${dataUrl}" style="width:100%;height:auto;border-radius:8px;border:1px solid #334155">`;
@@ -62,11 +62,11 @@ document.addEventListener('click', function(e) {
   const uZpp = loc ? `http://${host}:8770/` : 'https://luckystar26-zoe.github.io/zoe-planner-pro/';
   const uTeu = loc ? `http://${host}:8888/multitool.html` : 'https://luckystar26-zoe.github.io/carnet-zoe/multitool.html';
   const bar = `<div id="zoe-global-nav" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;background:#020617;border-bottom:1px solid #334155;margin-bottom:10px;font-family:-apple-system,sans-serif">
-    <button onclick="ZOE_SHARED.refresh()" style="padding:8px 12px;border-radius:8px;border:0;background:#059669;color:#fff;font-weight:700;font-size:13px;min-height:36px;cursor:pointer">🔄 Actualiser</button>
+    <button onclick="ZOE_SHARED.refresh()" style="padding:8px 12px;border-radius:8px;border:0;background:#334155;color:#e2e8f0;border:1px solid #475569;font-weight:700;font-size:13px;min-height:36px;cursor:pointer">🔄 Actualiser</button>
     <a href="${uCar}" style="padding:8px 12px;border-radius:8px;background:#059669;color:#fff;text-decoration:none;font-weight:700;font-size:13px;min-height:36px;display:inline-flex;align-items:center">📒 Carnet Zoé</a>
     <a href="${uZpp}" style="padding:8px 12px;border-radius:8px;background:#0284c7;color:#fff;text-decoration:none;font-weight:700;font-size:13px;min-height:36px;display:inline-flex;align-items:center">🚀 ZOE Planner Pro</a>
     <a href="${uTeu}" style="padding:8px 12px;border-radius:8px;background:#ea580c;color:#fff;text-decoration:none;font-weight:700;font-size:13px;min-height:36px;display:inline-flex;align-items:center">⚡ Tout-en-Un</a>
-    <button onclick="ZOE_SHARED.snap(this)" style="padding:8px 12px;border-radius:8px;border:0;background:#2563eb;color:#fff;font-weight:700;font-size:13px;min-height:36px;cursor:pointer">📸 Capture</button>
+    <button onclick="ZOE_SHARED.snap(this)" style="padding:8px 12px;border-radius:8px;border:0;background:#1e293b;color:#38bdf8;border:1px solid #334155;font-weight:700;font-size:13px;min-height:36px;cursor:pointer">📸 Capture</button>
     <span id="zoe-nav-st" style="margin-left:auto;font-weight:700;font-size:13px;color:#38bdf8">🔋 ${localStorage.getItem('zpp_soc')||'28'}% · SOH 81%</span>
   </div>`;
   window.ZOE_SHARED = Object.assign(window.ZOE_SHARED || {}, {
@@ -105,7 +105,7 @@ window.addEventListener('load', () => {
 (function(){
   let s = document.getElementById('zoe-btn-norm') || document.createElement('style');
   s.id = 'zoe-btn-norm';
-  s.textContent = '#zoe-global-nav, .teu-actions { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 6px !important; padding: 6px 8px !important; margin: 0 0 8px 0 !important; border-radius: 8px !important; background: #020617 !important; border: 1px solid #1e293b !important; } #zoe-global-nav > button, #zoe-global-nav > a, .teu-actions > button, .teu-actions > a { -webkit-appearance: none !important; appearance: none !important; border: 0 !important; margin: 0 !important; box-sizing: border-box !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 5px !important; height: 32px !important; min-height: 32px !important; max-height: 32px !important; padding: 0 11px !important; font-family: -apple-system, sans-serif !important; font-size: 12px !important; font-weight: 700 !important; line-height: 1 !important; border-radius: 6px !important; white-space: nowrap !important; vertical-align: middle !important; } #zoe-nav-st, #st { display: inline-flex !important; align-items: center !important; height: 32px !important; font-size: 12px !important; font-weight: 700 !important; padding: 0 6px !important; }';
+  s.textContent = '#zoe-global-nav, .teu-actions { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 6px !important; padding: 6px 8px !important; margin: 0 0 8px 0 !important; border-radius: 8px !important; background: #020617 !important; border: 1px solid #1e293b !important; } #zoe-global-nav > button, #zoe-global-nav > a, .teu-actions > button, .teu-actions > a { -webkit-appearance: none !important; appearance: none !important; border: 1px solid rgba(255,255,255,0.12) !important; margin: 0 !important; box-sizing: border-box !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 5px !important; height: 32px !important; min-height: 32px !important; max-height: 32px !important; padding: 0 11px !important; font-family: -apple-system, sans-serif !important; font-size: 12px !important; font-weight: 700 !important; line-height: 1 !important; border-radius: 6px !important; white-space: nowrap !important; vertical-align: middle !important; } #zoe-nav-st, #st { display: inline-flex !important; align-items: center !important; height: 32px !important; font-size: 12px !important; font-weight: 700 !important; padding: 0 6px !important; }';
   if (!s.parentNode) document.head.appendChild(s);
 })();
 
