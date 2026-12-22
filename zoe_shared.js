@@ -207,7 +207,7 @@ window.addEventListener('load', () => {
 (function(){
   window.ZOE_SHARED = Object.assign(window.ZOE_SHARED || {}, {
     connectVLinker: async (btn) => {
-      if (!navigator.bluetooth) { alert('Sur iPhone Safari, utilise Car Scanner avec ton vLinker MC+ puis importe le CSV ou copie le texte via 📥 Sync. Le Bluetooth direct fonctionne dans Vivaldi/Chrome sur Mac.'); return; }
+      if (!navigator.bluetooth) { alert('Sur iPhone Safari, connecte CanZE, Electus ou ABRP à ton vLinker MC+ puis importe le CSV ABRP ou copie l écran (OCR) via 📥 Sync. Le Bluetooth direct fonctionne dans Vivaldi/Chrome sur Mac.'); return; }
       const old = btn.textContent; btn.textContent = '⏳ vLinker...';
       try {
         const dev = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: 'vLinker' }, { namePrefix: 'Vgate' }, { namePrefix: 'IOS-Vlink' }], optionalServices: ['000018f0-0000-1000-8000-00805f9b34fb', '0000fff0-0000-1000-8000-00805f9b34fb'] });
