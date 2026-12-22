@@ -43,8 +43,12 @@ async function execCode(code) {
   } catch (e) { out.textContent = '❌ Erreur serveur 8888 : ' + e.message; }
 }
 async function runClip() {
-  try { const t = await navigator.clipboard.readText(); document.getElementById('cmd').value = t; await execCode(t); }
-  catch (e) { await runArea(); }
+  const ta = document.getElementById('cmd');
+  let t = '';
+  try { t = await navigator.clipboard.readText(); } catch (_) {}
+  if (!t) { ta.focus(); ta.select(); document.execCommand('paste'); t = ta.value; }
+  else { ta.value = t; }
+  await execCode(t);
 }
 async function runArea() { await execCode(document.getElementById('cmd').value); }
 async function copyLog() {
