@@ -99,12 +99,13 @@ window.addEventListener('load', () => {
 
 
 
+
 /* ZOE_NORM_START */
 
 (function(){
   let s = document.getElementById('zoe-btn-norm') || document.createElement('style');
   s.id = 'zoe-btn-norm';
-  s.textContent = '#zoe-global-nav, .teu-actions { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 6px !important; } #zoe-global-nav > *, .teu-actions > * { margin: 0 !important; box-sizing: border-box !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; height: 32px !important; min-height: 32px !important; max-height: 32px !important; padding: 0 10px !important; font-size: 12px !important; line-height: 32px !important; border-radius: 6px !important; white-space: nowrap !important; }';
+  s.textContent = '#zoe-global-nav, .teu-actions { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 6px !important; padding: 6px 8px !important; margin: 0 0 8px 0 !important; border-radius: 8px !important; background: #020617 !important; border: 1px solid #1e293b !important; } #zoe-global-nav > button, #zoe-global-nav > a, .teu-actions > button, .teu-actions > a { -webkit-appearance: none !important; appearance: none !important; border: 0 !important; margin: 0 !important; box-sizing: border-box !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 5px !important; height: 32px !important; min-height: 32px !important; max-height: 32px !important; padding: 0 11px !important; font-family: -apple-system, sans-serif !important; font-size: 12px !important; font-weight: 700 !important; line-height: 1 !important; border-radius: 6px !important; white-space: nowrap !important; vertical-align: middle !important; } #zoe-nav-st, #st { display: inline-flex !important; align-items: center !important; height: 32px !important; font-size: 12px !important; font-weight: 700 !important; padding: 0 6px !important; }';
   if (!s.parentNode) document.head.appendChild(s);
 })();
 
