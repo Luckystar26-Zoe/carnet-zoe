@@ -80,3 +80,19 @@ document.addEventListener('click', function(e) {
 })();
 
 /* ZOE_GLOBAL_NAV_END */
+
+/* ZOE_DEDUP_START */
+
+window.addEventListener('load', () => {
+  document.querySelectorAll('.bar, #z-sim-dock, .top-bar').forEach(el => { if (el.id !== 'zoe-global-nav') el.remove(); });
+  document.querySelectorAll('.teu-actions a, .teu-actions button').forEach(el => {
+    if (/Carnet Zoé|ZOE Planner Pro|Capture|Actualiser/.test(el.textContent)) el.remove();
+  });
+  const seen = new Set();
+  document.querySelectorAll('#zoe-global-nav a, #zoe-global-nav button').forEach(el => {
+    const k = el.textContent.trim();
+    if (seen.has(k)) el.remove(); else seen.add(k);
+  });
+});
+
+/* ZOE_DEDUP_END */
