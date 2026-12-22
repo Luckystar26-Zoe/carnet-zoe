@@ -180,6 +180,9 @@ window.addEventListener('load', () => {
         localStorage.setItem('zpp_wh',  String(wh)); const pwr = typeof tlm.power === 'number' ? Math.abs(tlm.power) : 0;
         const isChg = (tlm.is_charging === 1 || tlm.is_charging === true || (typeof tlm.power === 'number' && tlm.power < -0.3));
         const chgTag = isChg && pwr > 0.2 ? ` (⚡ +${pwr.toFixed(1).replace('.', ',')} kW)` : (isChg ? ' (⚡ En charge)' : '');
+        localStorage.setItem('zpp_chg_tag', chgTag); const pwr = typeof tlm.power === 'number' ? Math.abs(tlm.power) : 0;
+        const isChg = (tlm.is_charging === 1 || tlm.is_charging === true || (typeof tlm.power === 'number' && tlm.power < -0.3));
+        const chgTag = isChg && pwr > 0.2 ? ` (⚡ +${pwr.toFixed(1).replace('.', ',')} kW)` : (isChg ? ' (⚡ En charge)' : '');
         localStorage.setItem('zpp_chg_tag', chgTag); localStorage.setItem('zoe_abrp_valid', '1'); const bA = document.getElementById('btn-abrp-api'); if (bA) bA.textContent = '🟢 ABRP Live'; const bT = document.getElementById('btn-abrp-tok'); if (bT) bT.textContent = '🔑 Token ✓';
         const st = document.getElementById('zoe-nav-st');
         if (st) st.textContent = `🔋 ${soc}%${chgTag} · SOH ${soh}% · ${km.toLocaleString('fr-FR')} km (ABRP)`;
