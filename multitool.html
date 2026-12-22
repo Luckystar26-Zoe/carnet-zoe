@@ -91,4 +91,16 @@ window.addEventListener('load', () => {
 });
 </script>
 
+
+<script id="zoe-mt-pwa">
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=' + Date.now()).catch(() => {});
+window.addEventListener('load', async () => {
+  const st = document.getElementById('st'); if (!st) return;
+  if (!/^(localhost|127\.|192\.168\.)/.test(location.hostname)) {
+    st.textContent = navigator.onLine ? '🌐 PWA En ligne (GitHub)' : '📴 PWA Hors-ligne';
+    st.style.color = '#38bdf8';
+  }
+});
+</script>
+
 </body></html>
