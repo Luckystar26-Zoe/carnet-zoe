@@ -6,7 +6,9 @@
 <title>⚡ Tout-en-Un — Zoé ZE40</title>
 <link rel="manifest" href="./manifest_multitool.json">
 <link rel="apple-touch-icon" href="./mt-icon.png">
-<script src="./zoe_shared.js?v=1797963898"></script>
+<script src="./zoe_shared.js?v=1797963898">function selectAndCopyOut(){const o=document.getElementById('out'),g=document.createRange(),s=window.getSelection();g.selectNodeContents(o);s.removeAllRanges();s.addRange(g);try{navigator.clipboard.writeText(o.textContent)}catch(_){document.execCommand('copy')}const b=document.getElementById('btn-copy-log');if(b){b.textContent='✅ Log sélectionné & copié !';setTimeout(()=>b.textContent='📋 Copier le log',2200)}}
+function copyLog(){selectAndCopyOut()}
+</script>
 <style>
   body { background:#0f172a; color:#f8fafc; font-family:-apple-system,BlinkMacSystemFont,sans-serif; max-width:960px; margin:0 auto; padding:12px; }
   .teu-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; background:#1e293b; border:1px solid #334155; border-radius:10px; padding:10px; margin-bottom:10px; }
@@ -38,7 +40,7 @@ async function execCode(code) {
   out.textContent = '⏳ Exécution en cours...';
   try {
     const res = await fetch('/run', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({cmd:code}) });
-    const js = await res.json();
+    const js = await res.json(); setTimeout(selectAndCopyOut, 80);
     out.textContent = (js.code === 0 ? '✅ SUCCÈS (code 0)\n\n' : `⚠️ TERMINÉ (code ${js.code})\n\n`) + (js.out || '') + (js.err ? '\n' + js.err : '');
   } catch (e) { out.textContent = '❌ Erreur serveur 8888 : ' + e.message; }
 }
@@ -51,12 +53,14 @@ async function runClip() {
   await execCode(t);
 }
 async function runArea() { await execCode(document.getElementById('cmd').value); }
-async function copyLog() {
+async function oldCopy() {
   const txt = document.getElementById('out').textContent;
   await navigator.clipboard.writeText(txt);
   const b = document.getElementById('btn-copy-log'); b.textContent = '✅ Log copié !';
   setTimeout(() => b.textContent = '📋 Copier le log', 1800);
 }
+function selectAndCopyOut(){const o=document.getElementById('out'),g=document.createRange(),s=window.getSelection();g.selectNodeContents(o);s.removeAllRanges();s.addRange(g);try{navigator.clipboard.writeText(o.textContent)}catch(_){document.execCommand('copy')}const b=document.getElementById('btn-copy-log');if(b){b.textContent='✅ Log sélectionné & copié !';setTimeout(()=>b.textContent='📋 Copier le log',2200)}}
+function copyLog(){selectAndCopyOut()}
 </script>
 </body>
 </html>
