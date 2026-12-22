@@ -110,3 +110,14 @@ window.addEventListener('load', () => {
 })();
 
 /* ZOE_NORM_END */
+
+/* ZOE_LAYOUT_START */
+
+(function(){
+  let s = document.getElementById('zoe-layout-norm') || document.createElement('style');
+  s.id = 'zoe-layout-norm';
+  s.textContent = 'html, body { background: #0f172a !important; color: #f8fafc !important; font-family: -apple-system, BlinkMacSystemFont, sans-serif !important; overflow-x: hidden !important; } body { max-width: 960px !important; width: 100% !important; margin: 0 auto !important; padding: 12px !important; box-sizing: border-box !important; } #zoe-global-nav, .teu-actions, .card, #cap-zone { width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; }';
+  if (!s.parentNode) document.head.appendChild(s);
+})();
+
+/* ZOE_LAYOUT_END */
