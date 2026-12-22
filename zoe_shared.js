@@ -301,3 +301,53 @@ window.addEventListener('load', () => {
 })();
 
 /* ZOE_AUTO_ABRP_END */
+
+/* ZOE_ABRP_API_START */
+
+(function(){
+  const KEY_T = 'zoe_abrp_user_token';
+  if ("69ae6bbe-c699-4870-84dd-1135abc23eca" && !"69ae6bbe-c699-4870-84dd-1135abc23eca".includes("COLLE_TON")) localStorage.setItem(KEY_T, "69ae6bbe-c699-4870-84dd-1135abc23eca");
+  const API_URL = ['https:/','https://iternio.com','1','tlm','get_telemetry'].join('/');
+  const API_KEY = '32b2162f-9599-4647-8139-66e9f9528370';
+  window.ZOE_SHARED = Object.assign(window.ZOE_SHARED || {}, {
+    setAbrpToken: () => {
+      const cur = localStorage.getItem(KEY_T) || '';
+      const nv = prompt('Colle ton User Token ABRP (Paramètres > Connexion données en direct) :', cur);
+      if (nv && nv.trim()) { localStorage.setItem(KEY_T, nv.trim()); window.ZOE_SHARED.pullAbrpApi(true); }
+    },
+    pullAbrpApi: async (notify) => {
+      const tok = localStorage.getItem(KEY_T);
+      if (!tok) return;
+      try {
+        const res = await fetch(`${API_URL}?api_key=${API_KEY}&token=${encodeURIComponent(tok)}`);
+        const js = await res.json();
+        const tlm = js?.result?.tlm || js?.result;
+        if (!tlm || typeof tlm.soc === 'undefined') { if (notify) alert('ABRP API : aucune télémétrie reçue (vérifie le token).'); return; }
+        const soc = Math.round(tlm.soc);
+        const soh = tlm.soh ? Math.round(tlm.soh) : (Number(localStorage.getItem('zpp_soh')) || 81);
+        const km  = tlm.odometer ? Math.round(tlm.odometer) : (Number(localStorage.getItem('zpp_km')) || 162259);
+        const wh  = tlm.consumption ? Math.round(tlm.consumption) : (Number(localStorage.getItem('zpp_wh')) || 215);
+        localStorage.setItem('zpp_soc', String(soc));
+        localStorage.setItem('zpp_soh', String(soh));
+        localStorage.setItem('zpp_km',  String(km));
+        localStorage.setItem('zpp_wh',  String(wh));
+        const st = document.getElementById('zoe-nav-st');
+        if (st) st.textContent = `🔋 ${soc}% · SOH ${soh}% · ${km.toLocaleString('fr-FR')} km (ABRP)`;
+        const sIn = document.getElementById('soc'); if (sIn) { sIn.value = soc; if (typeof updSoc === 'function') updSoc(soc); }
+        const wIn = document.getElementById('wh');  if (wIn && tlm.consumption) { wIn.value = wh; if (typeof calc === 'function') calc(); }
+        if (notify) alert(`✅ Sync ABRP réussie : ${soc}% · SOH ${soh}% · ${km} km`);
+      } catch (e) { if (notify) alert('Erreur réseau ABRP API : ' + e.message); }
+    }
+  });
+  window.addEventListener('load', () => {
+    const nav = document.getElementById('zoe-global-nav');
+    if (nav && !document.getElementById('btn-abrp-api')) {
+      const sy = document.getElementById('btn-zoe-sync');
+      if (sy) sy.insertAdjacentHTML('afterend', '<button id="btn-abrp-api" onclick="ZOE_SHARED.pullAbrpApi(true)" oncontextmenu="ZOE_SHARED.setAbrpToken();return false;" style="background:#334155;color:#e2e8f0;border:1px solid #475569">📡 ABRP Live</button>');
+    }
+    window.ZOE_SHARED.pullAbrpApi(false);
+    setInterval(() => window.ZOE_SHARED.pullAbrpApi(false), 300000);
+  });
+})();
+
+/* ZOE_ABRP_API_END */
