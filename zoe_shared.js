@@ -321,7 +321,7 @@ window.addEventListener('load', () => {
       try {
         const res = await fetch(`${API_URL}?api_key=${API_KEY}&token=${encodeURIComponent(tok)}`);
         const js = await res.json();
-        const tlm = js?.result?.tlm || js?.result;
+        const tlm = js?.result?.telemetry || js?.result?.tlm || js?.result;
         if (!tlm || typeof tlm.soc === 'undefined') { if (notify && confirm('Réponse ABRP sans SOC (voiture en veille ou token invalide).\nRéponse brute : ' + JSON.stringify(js).slice(0,120) + '\n\nModifier le token maintenant ?')) window.ZOE_SHARED.setAbrpToken(); return; }
         const soc = Math.round(tlm.soc);
         const soh = tlm.soh ? Math.round(tlm.soh) : (Number(localStorage.getItem('zpp_soh')) || 81);
