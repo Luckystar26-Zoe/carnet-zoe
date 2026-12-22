@@ -174,7 +174,7 @@ window.addEventListener('load', () => {
         const soh = 81; localStorage.setItem('zpp_soh', '81');
         const km  = tlm.odometer ? Math.round(tlm.odometer) : (Number(localStorage.getItem('zpp_km')) || 162259);
         const wh  = tlm.consumption ? Math.round(tlm.consumption) : (Number(localStorage.getItem('zpp_wh')) || 215);
-        localStorage.setItem('zpp_soc', String(soc));
+        const pwr=typeof tlm.power==='number'?Math.abs(tlm.power):0;const isChg=(tlm.is_charging===1||tlm.is_charging===true||(typeof tlm.power==='number'&&tlm.power<-0.3));const chgTag=isChg&&pwr>0.2?' (⚡ +'+pwr.toFixed(1).replace('.',',')+' kW)':(isChg?' (⚡ En charge)':'');localStorage.setItem('zpp_chg_tag',chgTag);localStorage.setItem('zpp_soc', String(soc));
         localStorage.setItem('zpp_soh', String(soh));
         localStorage.setItem('zpp_km',  String(km));
         localStorage.setItem('zpp_wh',  String(wh)); const pwr = typeof tlm.power === 'number' ? Math.abs(tlm.power) : 0;
@@ -188,7 +188,7 @@ window.addEventListener('load', () => {
         if (st) st.textContent = `🔋 ${soc}%${chgTag} · SOH ${soh}% · ${km.toLocaleString('fr-FR')} km (ABRP)`;
         const sIn = document.getElementById('soc'); if (sIn) { sIn.value = soc; if (typeof updSoc === 'function') updSoc(soc); }
         const wIn = document.getElementById('wh');  if (wIn && tlm.consumption) { wIn.value = wh; if (typeof calc === 'function') calc(); }
-        if (notify) alert(`✅ Sync ABRP réussie : ${soc}%${chgTag} · SOH ${soh}% · ${km} km`);
+        if (notify) alert(`✅ Sync ABRP réussie : ${soc}% · SOH ${soh}% · ${km} km`);
       } catch (e) { if (notify) alert('Erreur réseau ABRP API : ' + e.message); }
     }
   });
