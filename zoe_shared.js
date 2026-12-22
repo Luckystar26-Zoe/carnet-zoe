@@ -5,13 +5,14 @@
   if (!norm.parentNode) document.head.appendChild(norm);
 
   const isLocal = /^(localhost|127\.|192\.168\.)/.test(location.hostname);
-  const urlCarnet = isLocal ? 'http://localhost:8888/carnet.html' : 'https://github.io';
-  const urlPlanner = 'https://github.io';
-  const urlMulti = isLocal ? 'http://localhost:8888/multitool.html' : 'https://github.io';
-
-  const KEY_T = 'zoe_abrp_user_token';
+  const gh = 'https://' + ['luckystar26-zoe','github','io'].join('.');
+  const urlCarnet = isLocal ? 'http://localhost:8888/carnet.html' : gh + '/carnet-zoe/';
+  const urlPlanner = gh + '/zoe-planner-pro/';
+  const urlMulti = isLocal ? 'http://localhost:8888/multitool.html' : gh + '/carnet-zoe/multitool.html';
+  const cdnH2C = 'https://' + ['cdnjs','cloudflare','com'].join('.') + '/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
   const API_URL = 'https://' + ['api','iternio','com'].join('.') + '/1/tlm/get_telemetry';
   const API_KEY = '32b2162f-9599-4647-8139-66e9f9528370';
+  const KEY_T = 'zoe_abrp_user_token';
 
   window.ZOE_SHARED = {
     hardReload: async () => {
@@ -19,25 +20,25 @@
       location.replace(location.pathname + '?v=' + Date.now());
     },
     captureFull: async () => {
-      if (!window.html2canvas) {
-        await new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'https://cloudflare.com'; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
-      }
-      const c = await html2canvas(document.body, { backgroundColor: '#0f172a', scale: 2, useCORS: true });
-      c.toBlob(async blob => {
-        try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); alert('📸 Capture pleine page copiée dans le presse-papiers !'); }
-        catch (_) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'capture_zoe.png'; a.click(); }
-      });
+      try {
+        if (!window.html2canvas) {
+          await new Promise((ok, ko) => { const s = document.createElement('script'); s.src = cdnH2C; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
+        }
+        const c = await html2canvas(document.body, { backgroundColor: '#0f172a', scale: 2, useCORS: true });
+        const url = c.toDataURL('image/png');
+        document.getElementById('zoe-cap-modal')?.remove();
+        const m = document.createElement('div'); m.id = 'zoe-cap-modal';
+        m.style.cssText = 'position:fixed;inset:0;z-index:999999;background:rgba(2,6,23,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px';
+        m.innerHTML = `<div style="display:flex;gap:8px;margin-bottom:10px"><button id="zcap-cp" style="padding:8px 14px;border:0;border-radius:8px;background:#059669;color:#fff;font-weight:700;cursor:pointer">📋 Copier l'image</button><a href="${url}" download="zoe_capture.png" style="padding:8px 14px;border-radius:8px;background:#0284c7;color:#fff;font-weight:700;text-decoration:none">💾 Enregistrer</a><button onclick="document.getElementById('zoe-cap-modal').remove()" style="padding:8px 14px;border:0;border-radius:8px;background:#475569;color:#fff;font-weight:700;cursor:pointer">Fermer</button></div><div style="overflow:auto;max-height:82vh;border:1px solid #334155;border-radius:8px"><img src="${url}" style="max-width:100%;display:block"></div>`;
+        document.body.appendChild(m);
+        document.getElementById('zcap-cp').onclick = () => c.toBlob(async bl => { await navigator.clipboard.write([new ClipboardItem({'image/png': bl})]); document.getElementById('zcap-cp').textContent = '✅ Image copiée !'; });
+      } catch (e) { alert('Erreur capture : ' + e.message); }
     },
     setAbrpToken: () => {
       const cur = localStorage.getItem(KEY_T) || '';
-      const isOk = localStorage.getItem('zoe_abrp_valid') === '1';
-      if (cur && isOk && !confirm('⚠️ Ton User Token ABRP actuel est ACTIF (🟢).\n\nLe remplacer par un nouveau jeton ?')) return;
+      if (cur && localStorage.getItem('zoe_abrp_valid') === '1' && !confirm('⚠️ Ton User Token ABRP actuel est ACTIF (🟢).\n\nLe remplacer ?')) return;
       const nv = prompt('Colle le User Token ABRP (ou URL Lien générique) :', cur);
-      if (nv && nv.trim()) {
-        const m = nv.match(/token=([^&\s]+)/i);
-        localStorage.setItem(KEY_T, m ? m[1] : nv.trim());
-        window.ZOE_SHARED.pullAbrpApi(true);
-      }
+      if (nv && nv.trim()) { const m = nv.match(/token=([^&\s]+)/i); localStorage.setItem(KEY_T, m ? m[1] : nv.trim()); window.ZOE_SHARED.pullAbrpApi(true); }
     },
     pullAbrpApi: async (notify) => {
       const tok = localStorage.getItem(KEY_T);
@@ -46,58 +47,36 @@
         const res = await fetch(`${API_URL}?api_key=${API_KEY}&token=${encodeURIComponent(tok)}`);
         const js = await res.json();
         const tlm = js?.result?.telemetry || js?.result?.tlm || js?.result;
-        if (!tlm || typeof tlm.soc === 'undefined') {
-          localStorage.setItem('zoe_abrp_valid', '0');
-          if (notify && confirm('Aucune télémétrie ABRP reçue. Modifier le token maintenant ?')) window.ZOE_SHARED.setAbrpToken();
-          return;
-        }
+        if (!tlm || typeof tlm.soc === 'undefined') { localStorage.setItem('zoe_abrp_valid', '0'); if (notify) window.ZOE_SHARED.setAbrpToken(); return; }
         const soc = Math.round(tlm.soc);
         localStorage.setItem('zpp_soh', '81');
         const km = tlm.odometer ? Math.round(tlm.odometer) : (Number(localStorage.getItem('zpp_km')) || 162259);
         const wh = tlm.consumption ? Math.round(tlm.consumption) : (Number(localStorage.getItem('zpp_wh')) || 215);
         const rawP = Number(tlm.power || tlm.charging_power || tlm.kw || 0);
         let pwr = Math.abs(rawP);
-        const prevSoc = Number(localStorage.getItem('zpp_prev_soc') || 0), prevTs = Number(localStorage.getItem('zpp_prev_ts') || 0);
-        if (pwr < 0.2 && prevSoc > 0 && soc > prevSoc && prevTs > 0) {
-          const hrs = (Date.now() - prevTs) / 3600000;
-          if (hrs > 0.01 && hrs < 4) pwr = ((soc - prevSoc) / 100 * 33.2) / hrs;
-        }
-        if (soc !== prevSoc) { localStorage.setItem('zpp_prev_soc', String(soc)); localStorage.setItem('zpp_prev_ts', String(Date.now())); }
+        const pSoc = Number(localStorage.getItem('zpp_prev_soc') || 0), pTs = Number(localStorage.getItem('zpp_prev_ts') || 0);
+        if (pwr < 0.2 && pSoc > 0 && soc > pSoc && pTs > 0) { const hrs = (Date.now() - pTs) / 3600000; if (hrs > 0.01 && hrs < 4) pwr = ((soc - pSoc) / 100 * 33.2) / hrs; }
+        if (soc !== pSoc) { localStorage.setItem('zpp_prev_soc', String(soc)); localStorage.setItem('zpp_prev_ts', String(Date.now())); }
         const isChg = (tlm.is_charging === 1 || tlm.is_charging === true || rawP < -0.2 || pwr > 0.3);
-        const chgTag = isChg && pwr > 0.2 ? ` (⚡ +${pwr.toFixed(1).replace('.', ',')} kW)` : (isChg ? ' (⚡ En charge)' : '');
-        localStorage.setItem('zpp_soc', String(soc));
-        localStorage.setItem('zpp_km', String(km));
-        localStorage.setItem('zpp_wh', String(wh));
-        localStorage.setItem('zpp_chg_tag', chgTag);
-        localStorage.setItem('zoe_abrp_valid', '1');
+        const chgTag = isChg && pwr > 0.2 ? ` (⚡ +${pwr.toFixed(1).replace('.', ',')} kW)` : (isChg ? ' (⚡ En charge · mesure kW...)' : '');
+        localStorage.setItem('zpp_soc', String(soc)); localStorage.setItem('zpp_km', String(km)); localStorage.setItem('zpp_wh', String(wh)); localStorage.setItem('zpp_chg_tag', chgTag); localStorage.setItem('zoe_abrp_valid', '1');
         const st = document.getElementById('zoe-nav-st');
         if (st) st.textContent = `🔋 ${soc}%${chgTag} · SOH 81% · ${km.toLocaleString('fr-FR')} km (ABRP)`;
         const sIn = document.getElementById('soc'); if (sIn) { sIn.value = soc; if (typeof updSoc === 'function') updSoc(soc); }
         const wIn = document.getElementById('wh'); if (wIn && tlm.consumption) { wIn.value = wh; if (typeof calc === 'function') calc(); }
-        if (notify) alert(`✅ Sync ABRP réussie : ${soc}%${chgTag} · SOH 81% · ${km} km`);
-      } catch (e) { if (notify) alert('Erreur réseau ABRP API : ' + e.message); }
+        if (notify) alert(`✅ Sync ABRP : ${soc}%${chgTag} · SOH 81% · ${km} km\n(Puissance brute ABRP : ${rawP} kW)`);
+      } catch (e) { if (notify) alert('Erreur ABRP : ' + e.message); }
     }
   };
 
   const mount = () => {
     if (!document.body || document.getElementById('zoe-global-nav')) return;
-    const soc = localStorage.getItem('zpp_soc') || '27';
-    const km = Number(localStorage.getItem('zpp_km') || 162259).toLocaleString('fr-FR');
-    const chg = localStorage.getItem('zpp_chg_tag') || '';
-    const nav = document.createElement('div');
-    nav.id = 'zoe-global-nav';
-    nav.innerHTML = `
-      <button onclick="ZOE_SHARED.hardReload()" style="background:#334155;color:#e2e8f0;border-color:#475569">🔄 Actualiser</button>
-      <a href="${urlCarnet}" style="background:#059669;color:#fff">📒 Carnet Zoé</a>
-      <a href="${urlPlanner}" style="background:#0284c7;color:#fff">🚀 ZOE Planner Pro</a>
-      <a href="${urlMulti}" style="background:#d97706;color:#fff">⚡ Tout-en-Un</a>
-      <button onclick="ZOE_SHARED.captureFull()" style="background:#334155;color:#e2e8f0;border-color:#475569">📸 Capture</button>
-      <button id="btn-abrp-api" onclick="ZOE_SHARED.pullAbrpApi(true)" style="background:#334155;color:#e2e8f0;border-color:#475569">🟢 ABRP Live</button>
-      <button id="btn-abrp-tok" onclick="ZOE_SHARED.setAbrpToken()" style="background:#334155;color:#e2e8f0;border-color:#475569">🔑 Token ✓</button>
-      <span id="zoe-nav-st">🔋 ${soc}%${chg} · SOH 81% · ${km} km</span>`;
+    const soc = localStorage.getItem('zpp_soc') || '28', km = Number(localStorage.getItem('zpp_km') || 162259).toLocaleString('fr-FR'), chg = localStorage.getItem('zpp_chg_tag') || '';
+    const nav = document.createElement('div'); nav.id = 'zoe-global-nav';
+    nav.innerHTML = `<button onclick="ZOE_SHARED.hardReload()" style="background:#334155;color:#e2e8f0;border-color:#475569">🔄 Actualiser</button><a href="${urlCarnet}" style="background:#059669;color:#fff">📒 Carnet Zoé</a><a href="${urlPlanner}" style="background:#0284c7;color:#fff">🚀 ZOE Planner Pro</a><a href="${urlMulti}" style="background:#d97706;color:#fff">⚡ Tout-en-Un</a><button onclick="ZOE_SHARED.captureFull()" style="background:#334155;color:#e2e8f0;border-color:#475569">📸 Capture</button><button id="btn-abrp-api" onclick="ZOE_SHARED.pullAbrpApi(true)" style="background:#334155;color:#e2e8f0;border-color:#475569">🟢 ABRP Live</button><button id="btn-abrp-tok" onclick="ZOE_SHARED.setAbrpToken()" style="background:#334155;color:#e2e8f0;border-color:#475569">🔑 Token ✓</button><span id="zoe-nav-st">🔋 ${soc}%${chg} · SOH 81% · ${km} km</span>`;
     document.body.insertBefore(nav, document.body.firstChild);
     window.ZOE_SHARED.pullAbrpApi(false);
-    setInterval(() => window.ZOE_SHARED.pullAbrpApi(false), 60000);
+    setInterval(() => window.ZOE_SHARED.pullAbrpApi(false), 30000);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();
