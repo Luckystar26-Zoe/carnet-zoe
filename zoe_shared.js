@@ -84,10 +84,10 @@
     try {
       const r = await fetch('http://' + 'localhost:8888/tapo');
       const d = await r.json();
-      if (d && typeof d.w === 'number' && d.w > 50) {
+      if (d && typeof d.w === 'number' && (d.w > 50 || d.kwh > 0.1)) {
         const kw = (d.w / 1000).toFixed(2).replace('.', ',');
         const kwh = (d.kwh || 0).toFixed(2).replace('.', ',');
-        const tag = ` (⚡ +${kw} kW Tapo · ${kwh} kWh)`;
+        const tag = d.w > 50 ? ` (⚡ +${kw} kW Tapo · ${kwh} kWh)` : ` (🔌 Tapo · ${kwh} kWh ajd)`;
         localStorage.setItem('zpp_chg_tag', tag);
         const stEl = document.getElementById('zoe-nav-st');
         if (stEl) stEl.textContent = `🔋 ${localStorage.getItem('zpp_soc')||'28'}%${tag} · SOH 81% · ${Number(localStorage.getItem('zpp_km')||162259).toLocaleString('fr-FR')} km`;
