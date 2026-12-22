@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>📊 Widgets Live — Zoé ZE40</title>
+<link rel="manifest" href="./manifest.json">
+<script src="./zoe_shared.js?v=1797977832"></script>
+<style>
+  .w-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; margin-top:8px; }
+  .w-card { background:#1e293b; border:1px solid #334155; border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:8px; }
+  .w-hdr { font-size:12px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; display:flex; justify-content:space-between; align-items:center; }
+  .w-big { font-size:26px; font-weight:800; color:#f8fafc; }
+  .w-sub { font-size:13px; color:#cbd5e1; }
+  .w-mut { font-size:12px; color:#94a3b8; }
+  .w-btn { margin-top:auto; display:inline-block; text-align:center; padding:8px 12px; border-radius:8px; font-size:12px; font-weight:700; color:#fff; text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="w-grid">
+  <div class="w-card" style="border-top:4px solid #f59e0b">
+    <div class="w-hdr" style="color:#fbbf24"><span>⚡ Charge en direct</span><span id="w-src">Tapo / ABRP</span></div>
+    <div class="w-big" id="w-soc">🔋 41% · SOH 81%</div>
+    <div class="w-sub" id="w-pwr">🔌 En attente · Mesure temps réel</div>
+    <div class="w-mut" id="w-eta">Capacité utile certifiée : 33,2 kWh</div>
+    <a class="w-btn" style="background:#d97706" href="http://localhost:8888/multitool.html">Ouvrir ⚡ Tout-en-Un</a>
+  </div>
+  <div class="w-card" style="border-top:4px solid #0284c7">
+    <div class="w-hdr" style="color:#38bdf8"><span>🚀 Trajet & Autonomie</span><span>T1–T11</span></div>
+    <div class="w-big" id="w-km">~78 km dispo</div>
+    <div class="w-sub" id="w-odo">Odomètre : 162 259 km</div>
+    <div class="w-mut">Marge sécurité : ≥ 20% · Bornes AC 22 kW + WC PMR</div>
+    <a class="w-btn" style="background:#0284c7" href="https://github.io">Ouvrir 🚀 ZOE Planner Pro</a>
+  </div>
+  <div class="w-card" style="border-top:4px solid #059669">
+    <div class="w-hdr" style="color:#34d399"><span>💶 Tarifs & Coût 100 km</span><span>AC 22 kW</span></div>
+    <div class="w-big" id="w-cost">~2,80 € / 100 km</div>
+    <div class="w-sub">Domicile HC : ~0,16 €/kWh · Lidl : 0,29 €/kWh</div>
+    <div class="w-mut">Plug Inn / Sowatt : 0,30 – 0,45 €/kWh</div>
+    <a class="w-btn" style="background:#059669" href="./carnet.html">Ouvrir 📒 Carnet Zoé</a>
+  </div>
+</div>
+<script>
+function refreshWidgets() {
+  const soc = Number(localStorage.getItem('zpp_soc') || 41);
+  const km = Number(localStorage.getItem('zpp_km') || 162259);
+  const wh = Number(localStorage.getItem('zpp_wh') || 175);
+  const tag = localStorage.getItem('zpp_chg_tag') || ' (🔌 Tapo / ABRP)';
+  const kwhDisp = (soc / 100) * 33.2;
+  const autoKm = Math.round((kwhDisp / (wh / 1000)));
+  const cost100 = ((wh / 1000) * 0.16).toFixed(2).replace('.', ',');
+  document.getElementById('w-soc').textContent = `🔋 ${soc}% · SOH 81%`;
+  document.getElementById('w-pwr').textContent = tag.replace(/[()]/g, '').trim();
+  document.getElementById('w-km').textContent = `~${autoKm} km dispo`;
+  document.getElementById('w-odo').textContent = `Odomètre : ${km.toLocaleString('fr-FR')} km · Conso : ${wh} Wh/km`;
+  document.getElementById('w-cost').textContent = `~${cost100} € / 100 km (HC)`;
+}
+setInterval(refreshWidgets, 3000); window.addEventListener('load', refreshWidgets);
+</script>
+</body>
+</html>
