@@ -322,7 +322,7 @@ window.addEventListener('load', () => {
         const res = await fetch(`${API_URL}?api_key=${API_KEY}&token=${encodeURIComponent(tok)}`);
         const js = await res.json();
         const tlm = js?.result?.tlm || js?.result;
-        if (!tlm || typeof tlm.soc === 'undefined') { if (notify) alert('ABRP API : aucune télémétrie reçue (vérifie le token).'); return; }
+        if (!tlm || typeof tlm.soc === 'undefined') { if (notify && confirm('Aucune télémétrie ABRP reçue. Veux-tu saisir ou corriger ton User Token ABRP maintenant ?')) window.ZOE_SHARED.setAbrpToken(); return; }
         const soc = Math.round(tlm.soc);
         const soh = tlm.soh ? Math.round(tlm.soh) : (Number(localStorage.getItem('zpp_soh')) || 81);
         const km  = tlm.odometer ? Math.round(tlm.odometer) : (Number(localStorage.getItem('zpp_km')) || 162259);
