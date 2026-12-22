@@ -1,4 +1,4 @@
-const CACHE = 'zoe-carnet-v-1797966572';
+const CACHE = 'zoe-carnet-v-1797966573';
 const ASSETS = ['./', 'index.html', 'carnet.html', 'app.js', 'calc.js?v=1797801440', 'data.json', 'editeur.html', 'manifest.json'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS).catch(()=>{}))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
