@@ -5,11 +5,11 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#059669",
-  "theme_color": "#059669",
+  "background_color": "#10b981",
+  "theme_color": "#10b981",
   "icons": [
     {
-      "src": "./carnet-icon.png?v=1798052587",
+      "src": "./carnet-icon.png?v=1798053024",
       "sizes": "512x512",
       "type": "image/png"
     }
