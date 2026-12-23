@@ -74,7 +74,7 @@ function fmtOp(txt,isEnd){
   if(isAdm)tags+=btn('adm','Administration',iA,'ADMIN');
   if(/\babrp\b/i.test(s))tags+=btn('','Itinéraire ABRP',iN,'ABRP');
   if(/\bopt\b/i.test(s))tags+=btn('','Borne optionnelle',iO,'OPT');
-  let addr=s.replace(/^(?:term|cible|comm|MAG|opt|abrp|WC\s+PMR(?:\s+24\/24)?)\s*/gi,'').replace(/^(?:term|cible|comm|MAG|opt|abrp|WC\s+PMR(?:\s+24\/24)?)\s*/gi,'').replace(/^—\s*/,'').replace(/^(?:Lidl|Supercharger Tesla|Sowatt Solutions|Plug Inn Fast Charge|Intermarch[eé]|E\.?Leclerc|Carrefour|Auchan|Super\s*U|Powerdot|Atlante|Ionity|Fastned)\s*(?:—|-)?\s*/i,'').trim();
+  let addr=s.replace(/\((?:Intermarch[eé]|E\.?Leclerc|Carrefour|Auchan|Super\s*U|Syst[eè]me\s*U|Lidl|Aldi|Sowatt|Powerdot|Atlante|Plug\s*Inn)[^)]*\)/gi,'').replace(/\b(?:term|cible|comm|MAG|opt|abrp|ADMIN)\b/gi,'').replace(/WC\s+PMR(?:\s+24\/24)?/gi,'').replace(/\b(?:Lidl|Aldi|Supercharger\s+Tesla|Tesla|Sowatt(?:\s+Solutions)?|Plug\s*Inn(?:\s+Fast\s+Charge)?|Intermarch[eé]|E\.?Leclerc|Carrefour|Auchan|Super\s*U|Syst[eè]me\s*U|Powerdot|Atlante|Ionity|Fastned)\b/gi,'').replace(/[()—-]+/g,' ').replace(/\s{2,}/g,' ').trim();
   return op+tags+(addr?'<span>'+addr+'</span>':'');
 }
 function renderIt(){
