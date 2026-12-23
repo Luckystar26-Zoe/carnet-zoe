@@ -187,7 +187,7 @@
   const renderStatus = () => {
     const stEl = document.getElementById('zoe-nav-st');
     if (!stEl) return;
-    stEl.textContent = `🔋 ${state.soc}% · ${state.chgTxt} · SOH ${state.soh}% · ${state.km.toLocaleString('fr-FR')} km`;
+    stEl.textContent = [`🔋 ${state.soc}%`, state.chgTxt, `SOH ${state.soh}%`, `${state.km.toLocaleString('fr-FR')} km`].filter(Boolean).join(' · ');
   };
 
   // 1. Vitesse de charge : Tapo (local) ou etat_vehicule.json (distant), repli Borne AC ABRP
@@ -201,7 +201,7 @@
         gotTapo = true;
         const kw = (t.w / 1000).toFixed(2).replace('.', ',');
         const kwh = Number(t.kwh || 0).toFixed(2).replace('.', ',');
-        state.chgTxt = t.w > 50 ? `⚡ +${kw} kW Tapo (8A)` : `🔌 Tapo`;
+        state.chgTxt = t.w > 50 ? `⚡ +${kw} kW` : '';
         localStorage.setItem('zpp_tapo_txt', state.chgTxt);
       }
     } catch (_) {}
@@ -211,7 +211,7 @@
         const res = await fetch('./etat_vehicule.json?v=' + Date.now());
         const ev = await res.json();
         if (ev && ev.tapo_tag) {
-          state.chgTxt = ev.tapo_tag.replace(/[()]/g, '').replace(/\s*·\s*[\d,]+\s*kWh(?:\s*ajd)?/gi, '').trim();
+          const mKw = ev.tapo_tag.match(/\+[\d,]+\s*kW/i); state.chgTxt = mKw ? `⚡ ${mKw[0]}` : '';
           localStorage.setItem('zpp_tapo_txt', state.chgTxt);
           gotTapo = true;
         }
@@ -220,7 +220,7 @@
 
     if (!gotTapo || (state.chgTxt.includes('0,00 kWh') && (abrpPower > 0.2 || abrpCharging))) {
       if (abrpPower > 0.2 || abrpCharging) {
-        state.chgTxt = abrpPower > 0.2 ? `⚡ +${abrpPower.toFixed(1).replace('.', ',')} kW Borne AC` : '⚡ En charge (Borne AC)';
+        state.chgTxt = abrpPower > 0.2 ? `⚡ +${abrpPower.toFixed(1).replace('.', ',')} kW` : '';
       }
     }
     renderStatus();
