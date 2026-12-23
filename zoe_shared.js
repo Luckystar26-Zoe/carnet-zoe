@@ -176,15 +176,17 @@
 (function() {
   
   // Pont anti-0% : OBD -> Enode -> Dernière mesure réelle certifiée
-  const resolveValidSoc = (rawSoc) => {
-    const n = Math.round(Number(rawSoc));
-    if (Number.isFinite(n) && n >= 1 && n <= 100) {
-      localStorage.setItem('zpp_last_valid_soc', String(n));
-      localStorage.setItem('zpp_soc', String(n));
-      return n;
+  const resolveValidSoc = (rawSoc, hasActiveFrame = true) => {
+    if (rawSoc !== null && rawSoc !== undefined && rawSoc !== '' && hasActiveFrame) {
+      const n = Math.round(Number(rawSoc));
+      if (Number.isFinite(n) && n >= 0 && n <= 100) {
+        localStorage.setItem('zpp_last_valid_soc', String(n));
+        localStorage.setItem('zpp_soc', String(n));
+        return n;
+      }
     }
-    const cached = Number(localStorage.getItem('zpp_last_valid_soc') || localStorage.getItem('zpp_soc') || 0);
-    return (cached >= 1 && cached <= 100) ? cached : 68;
+    const cached = localStorage.getItem('zpp_last_valid_soc') ?? localStorage.getItem('zpp_soc');
+    return (cached !== null && cached !== '') ? Number(cached) : 68;
   };
 
   const state = {
@@ -252,8 +254,9 @@
       const tlm = js?.result?.telemetry || js?.result || js;
       if (tlm && typeof tlm === 'object') {
         const candSoc = tlm.soc ?? tlm.battery_soc ?? js?.result?.last_telemetry?.soc;
-        if (Number(candSoc) >= 1 && Number(candSoc) <= 100) {
-          state.soc = resolveValidSoc(candSoc);
+        const activeFrame = Boolean(tlm.utc || tlm.odometer || tlm.voltage || tlm.is_charging !== undefined);
+        if (candSoc !== null && candSoc !== undefined && candSoc !== '' && activeFrame) {
+          state.soc = resolveValidSoc(candSoc, true);
           state.socSrc = 'ABRP/OBD';
           localStorage.setItem('zpp_soc', String(state.soc));
           if (typeof window.updSoc === 'function') window.updSoc(state.soc);
