@@ -6,7 +6,7 @@
   const U = isLoc
     ? { c: B + "/carnet.html", p: GH + "/zoe-planner-pro/", m: B + "/multitool.html", w: B + "/widgets.html" }
     : { c: B + "/carnet-zoe/carnet.html", p: B + "/zoe-planner-pro/", m: B + "/carnet-zoe/multitool.html", w: B + "/carnet-zoe/widgets.html" };
-  const TC = { c: "#1d9bf0", p: "#0284c7", m: "#0891b2", w: "#1d9bf0" };
+  const TC = { c: "#1d4ed8", p: "#0284c7", m: "#0891b2", w: "#1d4ed8" };
   let curUrl = location.origin + location.pathname;
   const st = { soc: Number(localStorage.getItem("zpp_last_valid_soc") || localStorage.getItem("zpp_soc") || 98), chg: "", km: Number(localStorage.getItem("zpp_km") || 162259) };
   const setMT = (hex) => {
