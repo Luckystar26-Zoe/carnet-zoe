@@ -17,6 +17,8 @@
   .opgrp,.taggrp{display:inline-flex;align-items:center;gap:5px;flex-wrap:nowrap}
   .op,.bdg{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:26px;padding:0 9px;border-radius:6px;font-size:11px;font-weight:800;white-space:nowrap;box-sizing:border-box}
   .op{background:#ffffff;color:#0f172a;border:1px solid #cbd5e1}.op img{height:17px;width:auto;max-width:82px;object-fit:contain;display:block}
+  .op.sq{width:26px;height:26px;padding:2px;justify-content:center}
+  .op.sq img{width:20px;height:20px;max-width:20px;object-fit:contain}
   .bdg{background:rgba(56,189,248,0.14);color:var(--blue);border:1px solid rgba(56,189,248,0.35)}
   .bdg.dom{background:rgba(29,78,216,0.25);color:#93c5fd;border-color:#3b82f6;width:fit-content;justify-self:start}.bdg.dst{background:rgba(217,119,6,0.22);color:#fbbf24;border-color:#f59e0b}
   .bdg.lng{background:rgba(8,145,178,0.25);color:#67e8f9;border-color:#06b6d4}.bdg.wc{background:rgba(13,148,136,0.22);color:#5eead4;border-color:#14b8a6}
@@ -59,12 +61,10 @@ function fmtOp(txt,isEnd){
   let s=(txt||'').replace(/\s*·\s*/g,' ').replace(/^\s*—\s*/,'').trim();
   if(isEnd&&/term|domicile/i.test(s))return btn('dom','Domicile (Départ / Retour)',iH,'Domicile');
   const chargeOps=[['pluginn','Plug Inn',false],['powerdot','Powerdot',false],['atlante','Atlante',false],['sowatt','Sowatt',false],['izivia','Izivia',false],['freshmile','Freshmile',false],['driveco','Driveco',false],['total','TotalEnergies',false],['engie','Engie',false],['chargepoint','ChargePoint',false],['allego','Allego',false],['ionity','Ionity',false],['fastned','Fastned',false],['tesla','Tesla',true]];
-  const storeOps=[['lidl','Lidl',true],['aldi','Aldi',true],['intermarche','Intermarché',false],['leclerc','E.Leclerc',false],['carrefour','Carrefour',false],['auchan','Auchan',false],['superu','Super U',false]];
-  const mkBtn=(k,lbl,sq)=>AVAIL[k]?'<span class="op" title="'+lbl+'"><img src="./logos/'+AVAIL[k]+'" alt="'+lbl+'" onerror="this.parentNode.textContent=\''+lbl+'\'">'+(sq?'<span>'+lbl+'</span>':'')+'</span>':'<span class="op">'+lbl+'</span>';
-  let op='',hasStore=false;
-  for(const [k,lbl,sq] of chargeOps){
-    const rx=new RegExp(k.replace('pluginn','plug\s*inn'),'i');
-    if(rx.test(s)){op+=mkBtn(k,lbl,sq);break;}
+  const storeOps=[['lidl','Lidl'],['aldi','Aldi'],['intermarche','Intermarché'],['leclerc','E.Leclerc'],['carrefour','Carrefour'],['auchan','Auchan'],['superu','Super U'],['netto','Netto'],['casino','Casino'],['monoprix','Monoprix']];
+  for(const [k,lbl] of storeOps){
+    const rx=new RegExp(k.replace('intermarche','intermarch[eé]').replace('superu','(?:super\s*u|syst[eè]me\s*u)'),'i');
+    if(rx.test(s)){hasStore=true;op+=AVAIL[k]?'<span class="op sq" title="'+lbl+'"><img src="./logos/'+AVAIL[k]+'" alt="'+lbl+'"></span>':'<span class="op">'+lbl+'</span>';break;}
   }
   for(const [k,lbl,sq] of storeOps){
     const rx=new RegExp(k.replace('intermarche','intermarch[eé]').replace('superu','(?:super\s*u|syst[eè]me\s*u)'),'i');
