@@ -16,3 +16,4 @@
 - **Nom de fichier d'icône dédié (`carnet-icon.png`)** : éviter le nom générique `icon.png` que macOS Sequoia teinte automatiquement en monochrome sombre ; utiliser un nom dédié (`carnet-icon.png`, `mt-icon.png`) avec le même dessin `in_box` PNG 512x512.
 - **Luminance d'icône < 50 % (`#1d4ed8`, RGB `4, 120, 87`)** : empêche macOS d'assombrir automatiquement l'icône verte en mode d'icônes « Sombre » (tout comme `#0284c7` et `#0891b2`).
 - **Pictogrammes & Trajets certifiés (`carnet.html` & `trips_zoe.json`)** : trajet `libre` supprimé ; pictogrammes unifiés `🏠 Domicile` (départ/retour), `🎯 Destination`, `🚻♿ WC PMR` + `🕒 24h/24`, `🏪 Commerce`, `🔌 Option`, `🧭 ABRP`, et mentions `T2A` / `T2S` conservées en clair.
+- **Badge `LOUNGE` sélectif (`carnet.html`)** : affiché uniquement pour les stations **Plug Inn Fast Charge** équipées d'un lounge (**Saulieu**, **Villefranche-sur-Saône**, **Dole**) avec WC PMR 24/24 et distributeurs (`MAG`).
