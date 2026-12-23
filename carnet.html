@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1d4ed8"><link rel="manifest" href="./manifest.json?v=1798063039">
-<link rel="apple-touch-icon" sizes="512x512" href="./carnet-icon.png?v=1798063058"><link rel="icon" type="image/png" href="./carnet-icon.png?v=1798063058">
+<link rel="apple-touch-icon" sizes="512x512" href="./carnet-icon.png?v=1798063230"><link rel="icon" type="image/png" href="./carnet-icon.png?v=1798063230">
 <title>Carnet Zoé ZE40</title><script src="./zoe_shared.js"></script><link rel="stylesheet" href="./zoe_theme.css">
 <style>
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
@@ -58,12 +58,12 @@ function fmtOp(txt,isEnd){
   let op='',hasStore=false;
   for(const [k,lbl,sq] of ops){
     const rx=new RegExp(k.replace('pluginn','plug\\s*inn').replace('intermarche','intermarch[eé]').replace('superu','(?:super\\s*u|syst[eè]me\\s*u)'),'i');
-    if(rx.test(s)){if(['lidl','aldi','intermarche','leclerc','carrefour','auchan','superu'].includes(k))hasStore=true;op=AVAIL[k]?'<span class="op" title="'+lbl+'"><img src="./logos/'+AVAIL[k]+'" alt="'+lbl+'" onerror="this.parentNode.textContent=\''+lbl+'\'">'+(sq?'<span>'+lbl+'</span>':'')+'</span>':'<span class="op">'+lbl+'</span>';break;}
+    if(rx.test(s)){if(/lidl|aldi|intermarch[eé]|leclerc|carrefour|auchan|super\s*u|syst[eè]me\s*u|netto|casino|monoprix/i.test(s))hasStore=true;op=AVAIL[k]?'<span class="op" title="'+lbl+'"><img src="./logos/'+AVAIL[k]+'" alt="'+lbl+'" onerror="this.parentNode.textContent=\''+lbl+'\'">'+(sq?'<span>'+lbl+'</span>':'')+'</span>':'<span class="op">'+lbl+'</span>';break;}
   }
   const isLng=/plug\s*inn\s*fast\s*charge/i.test(s)&&/saulieu|villefranche|dole/i.test(s),isAdm=/\bADMIN\b/i.test(s);
   let tags='';
   if(/\bcible\b/i.test(s))tags+=btn('dst','Destination',iD,'');
-  if(isLng)tags+=btn('lng','Lounge Plug Inn : WC PMR 24/24 + Distributeurs',iL,'LOUNGE')+btn('mag','Distributeurs / Commerce',iM,'MAG');
+  if(isLng)tags+=btn('lng','Lounge Plug Inn : WC PMR 24/24 + Distributeurs',iL,'LOUNGE');
   else{if(/WC\s+PMR\s+24\/24/i.test(s))tags+=btn('wc','WC PMR 24/24',iW,'24/24');else if(/WC\s+PMR/i.test(s))tags+=btn('wc','WC PMR',iW,'');if(/\b(?:comm|MAG)\b/i.test(s)&&!hasStore)tags+=btn('mag','Magasin / Commerce',iM,'MAG');}
   if(isAdm)tags+=btn('adm','Administration',iA,'ADMIN');
   if(/\babrp\b/i.test(s))tags+=btn('','Itinéraire ABRP',iN,'ABRP');
