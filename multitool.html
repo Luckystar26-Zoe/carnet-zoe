@@ -32,7 +32,7 @@ async function runCmd(cmd){
     const d=await r.json(),txt=(d.code===0?'✅ SUCCES (code 0)':'⚠️ TERMINE (code '+d.code+')')+'\n\n'+(d.out||'')+(d.err?'\n'+d.err:'');
     out.textContent=txt;try{await navigator.clipboard.writeText(txt);}catch(_){}
     if(d.code!==0){lastErr=txt;btn.style.display='inline-block';}
-    else{let s=20;const iv=setInterval(()=>{out.textContent=txt+'\n⏳ Actualisation auto des PWA dans '+s+'s...';if(--s<0){clearInterval(iv);localStorage.setItem('zoe_rel',Date.now());location.reload();}},1000);}
+    else if(txt.includes('OK_SAUVEGARDE_CERTIFIEE')){let s=20;const iv=setInterval(()=>{out.textContent=txt+'\n⏳ Actualisation auto des PWA dans '+s+'s...';if(--s<0){clearInterval(iv);localStorage.setItem('zoe_rel',Date.now());location.reload();}},1000);}
   }catch(e){lastErr='❌ Serveur 8888 inaccessible : '+e.message;out.textContent=lastErr;btn.style.display='inline-block';}
 }
 </script></body></html>
