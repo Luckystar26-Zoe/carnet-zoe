@@ -190,7 +190,7 @@
   const state = {
     soc: resolveValidSoc(localStorage.getItem('zpp_last_valid_soc') || localStorage.getItem('zpp_soc')),
     socSrc: 'ABRP/OBD',
-    chgTxt: localStorage.getItem('zpp_tapo_txt') || '🔌 Tapo · en attente',
+    chgTxt: '',
     soh: 81,
     sohSrc: 'Electus/Enode',
     km: Number(localStorage.getItem('zpp_km') || 162259),
@@ -215,7 +215,7 @@
         const kw = (t.w / 1000).toFixed(2).replace('.', ',');
         const kwh = Number(t.kwh || 0).toFixed(2).replace('.', ',');
         state.chgTxt = t.w > 50 ? `⚡ +${kw} kW` : '';
-        localStorage.setItem('zpp_tapo_txt', state.chgTxt);
+        localStorage.removeItem('zpp_tapo_txt');
       }
     } catch (_) {}
 
@@ -225,8 +225,8 @@
         const ev = await res.json();
         if (ev && Number(ev.soc) >= 1 && Number(ev.soc) <= 100 && !localStorage.getItem('zpp_last_valid_soc')) { state.soc = resolveValidSoc(ev.soc); }
         if (ev && ev.tapo_tag) {
-          const mKw = ev.tapo_tag.match(/\+[\d,]+\s*kW/i); state.chgTxt = mKw ? `⚡ ${mKw[0]}` : '';
-          localStorage.setItem('zpp_tapo_txt', state.chgTxt);
+          const mKw = (ev.tapo_tag || '').match(/\+[\d,]+\s*kW/i); state.chgTxt = mKw ? `⚡ ${mKw[0]}` : '';
+          localStorage.removeItem('zpp_tapo_txt');
           gotTapo = true;
         }
       } catch (_) {}
