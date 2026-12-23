@@ -33,3 +33,15 @@
   - Chargeur mobile **dé 3,7 kW (7 m, réglable 6–16 A, Type 2 Schuko)** piloté via l'application **Smart Life (Tuya)**.
   - À brancher directement sur la prise renforcée (sans prise connectée intermédiaire), puis à intégrer au serveur local `8888` via `tinytuya` pour afficher la puissance en direct (`⚡ +3,65 kW SmartLife`).
 - **Commande vocale Siri & Widget Apple Raccourcis** : nommée **`Infos Zoé`** (seul libellé reconnu sans ambiguïté par Siri en français, relié à `http://192.168.1`).
+
+## Mise à jour système & fichier de transfert (23/12/2026)
+- **3 PWA unifiées & harmonisées** :
+  - `Carnet Zoé` (Vert Émeraude `#059669`) : carnet d'entretien, recharges certifiées (`recharges_certifiees.json`, coût moyen réel `0,33 €/kWh`), kilométrage (`162 259 km`), SOH certifié `81 %` (`33,2 kWh` utiles).
+  - `ZOE Planner Pro` (Bleu Azur `#0284c7`) : base d'origine `752ab21` reconstituée avec les **11 vrais trajets certifiés** de `Carnet Zoé` + `Libre`, curseur `Batterie départ (%)` synchronisé en temps réel avec `🟢 ABRP Live` (bascule automatique `🟢 ABRP Live` / `✏️ Manuel (simulation)`), liens non fonctionnels supprimés.
+  - `⚡ Tout-en-Un` (`multitool.html`, Orange Ambre `#d97706`) : exécution directe serveur `8888`, bouton `💾 Sauvegarde immédiate`, et **actualisation automatique sécurisée après 25 secondes** (`zoeScheduleAutoReload`) purgeant les caches Service Worker sur toutes les fenêtres ouvertes.
+- **Widgets & Raccourcis** :
+  - Page PWA dédiée `widgets.html` (`📊 Widgets`) avec 3 cartes Live (`Charge`, `Trajet`, `Tarifs réels`).
+  - Widget permanent macOS `Lucile Live` (ScriptWidget, thème sombre PWA, jauge batterie + ABRP + Tapo + coût réel `0,33 €/kWh`) exporté et archivé dans `~/Systeme_Carnet_Zoe`.
+  - Commande vocale Siri & Apple Raccourcis **`Infos Zoé`** reliée à `http://localhost:8888/widget_txt` (Tapo + ABRP live).
+- **Sauvegardes & Transfert** :
+  - Dossier maître unique `~/Sauvegardes_Zoe_Certifiees` + réplication automatique (plafonnée à 20 sauvegardes + `INDEX_20_DERNIERES_SAUVEGARDES.md`) vers Google Drive (`Mon Drive/Sauvegardes_Systeme_Zoe_Cloud`) et GitHub (`carnet-zoe` & `zoe-planner-pro`).
