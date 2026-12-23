@@ -24,10 +24,17 @@ let lastErr='';
 function showErr(){if(!lastErr)return;try{navigator.clipboard.writeText(lastErr);}catch(_){}document.getElementById('errBody').textContent=lastErr;document.getElementById('errTip').style.display='block';document.getElementById('box').value='';document.getElementById('out').textContent='Pret.';document.getElementById('btnErr').style.display='none';}
 async function runCmd(cmd){
   const out=document.getElementById('out'),btn=document.getElementById('btnErr');
-  btn.style.display='none';out.textContent='🚀 Démarrage exécution verbeuse ('+new Date().toLocaleTimeString('fr-FR')+')...\n';
+  btn.style.display='none';out.textContent='🚀 Exécution en cours sur Mac ('+new Date().toLocaleTimeString('fr-FR')+')...';
   try{
     const h=['local','host'].join('');
-    const r=await fetch('http://'+h+':8888/run_stream',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cmd:cmd||''})});
+    const r=await fetch('http://'+h+':8888/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cmd:cmd||''})});
+    const d=await r.json();
+    const txt=(d.code===0?'✅ SUCCES (code 0)':'⚠️ TERMINE (code '+d.code+')')+'\n\n'+(d.out||'')+(d.err?'\n'+d.err:'');
+    out.textContent=txt;try{await navigator.clipboard.writeText(txt);}catch(_){}
+    if(d.code!==0){lastErr=txt;btn.style.display='inline-block';}
+    else{let s=20;const iv=setInterval(()=>{out.textContent=txt+'\n⏳ Actualisation auto des PWA dans '+s+'s...';if(--s<0){clearInterval(iv);localStorage.setItem('zoe_rel',Date.now());location.reload();}},1000);}
+  }catch(e){lastErr='❌ Serveur 8888 inaccessible : '+e.message;out.textContent=lastErr;btn.style.display='inline-block';}
+},body:JSON.stringify({cmd:cmd||''})});
     const rd=r.body.getReader(),dec=new TextDecoder();let full='',rc=0;
     while(true){
       const {value,done}=await rd.read();if(done)break;
