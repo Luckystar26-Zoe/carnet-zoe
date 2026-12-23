@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1d4ed8">
 <link rel="manifest" href="./manifest.json?v=1798058839">
-<link rel="apple-touch-icon" sizes="512x512" href="./carnet-icon.png?v=1798059170">
-<link rel="icon" type="image/png" href="./carnet-icon.png?v=1798059170">
+<link rel="apple-touch-icon" sizes="512x512" href="./carnet-icon.png?v=1798059432">
+<link rel="icon" type="image/png" href="./carnet-icon.png?v=1798059432">
 <title>Carnet Zoé ZE40</title><script src="./zoe_shared.js"></script><link rel="stylesheet" href="./zoe_theme.css">
 <style>
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
@@ -52,7 +52,7 @@ function fmtOp(txt,isEnd){
   const btn=(c,t,i,l)=>'<span class="bdg '+c+'" title="'+t+'">'+i+(l?'<span>'+l+'</span>':'')+'</span>';
   const iH=svg('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>'),iD=svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>'),iL=svg('<path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>'),iW=svg('<circle cx="9" cy="5" r="2"/><path d="M7 10h4l1 5h3v5"/><circle cx="10" cy="17" r="3"/>'),iM=svg('<path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/>'),iA=svg('<polygon points="12 2 2 7 22 7 12 2"/><line x1="6" y1="10" x2="6" y2="18"/><line x1="12" y1="10" x2="12" y2="18"/><line x1="18" y1="10" x2="18" y2="18"/><line x1="2" y1="21" x2="22" y2="21"/>'),iO=svg('<path d="M12 2v6"/><path d="M8 8h8v4a4 4 0 0 1-8 0V8z"/><path d="M12 16v6"/>'),iN=svg('<polygon points="3 11 22 2 13 21 11 13 3 11"/>');
   let s=(txt||'').replace(/\s*·\s*/g,' ').replace(/^\s*—\s*/,'').trim();
-  if(isEnd&&/term|domicile/i.test(s))return btn('dom','Domicile (Départ / Retour)',iH,'');if(!isEnd&&/term|domicile/i.test(s))return btn('dst','Destination Aller / Départ Retour',iD,'');
+  if(isEnd&&/term|domicile/i.test(s))return btn('dom','Domicile (Départ / Retour)',iH,'Domicile');if(!isEnd&&/term|domicile/i.test(s))return btn('dst','Destination Aller / Départ Retour',iD,'');
   const isLng=/plug\s*inn\s*fast\s*charge/i.test(s)&&/saulieu|villefranche|dole/i.test(s),isAdm=/mairie|poste|imp[oô]ts/i.test(s),isLidl=/lidl/i.test(s);
   let tags='';
   if(/\bcible\b/i.test(s))tags+=btn('dst','Destination',iD,'');
