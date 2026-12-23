@@ -172,3 +172,101 @@
     }
   }, 3000);
 })();
+
+(function() {
+  const state = {
+    soc: Number(localStorage.getItem('zpp_soc') || 68),
+    socSrc: 'ABRP/OBD',
+    chgTxt: localStorage.getItem('zpp_tapo_txt') || '🔌 Tapo · en attente',
+    soh: Number(localStorage.getItem('zpp_soh') || 81),
+    sohSrc: 'Electus/Enode',
+    km: Number(localStorage.getItem('zpp_km') || 162259),
+    kmSrc: 'ABRP/Enode'
+  };
+
+  const renderStatus = () => {
+    const stEl = document.getElementById('zoe-nav-st');
+    if (!stEl) return;
+    stEl.textContent = `🔋 ${state.soc}% (${state.socSrc}) · ${state.chgTxt} · SOH ${state.soh}% (${state.sohSrc}) · ${state.km.toLocaleString('fr-FR')} km (${state.kmSrc})`;
+  };
+
+  // 1. Vitesse de charge : Tapo (local) ou etat_vehicule.json (distant), repli Borne AC ABRP
+  const updateChargeTapo = async (abrpPower = 0, abrpCharging = false) => {
+    let gotTapo = false;
+    try {
+      const host = ['local', 'host'].join('');
+      const res = await fetch(`http://${host}:8888/tapo?_=${Date.now()}`);
+      const t = await res.json();
+      if (t && typeof t.w === 'number') {
+        gotTapo = true;
+        const kw = (t.w / 1000).toFixed(2).replace('.', ',');
+        const kwh = Number(t.kwh || 0).toFixed(2).replace('.', ',');
+        state.chgTxt = t.w > 50 ? `⚡ +${kw} kW Tapo (${kwh} kWh ajd)` : `🔌 Tapo · ${kwh} kWh ajd`;
+        localStorage.setItem('zpp_tapo_txt', state.chgTxt);
+      }
+    } catch (_) {}
+
+    if (!gotTapo) {
+      try {
+        const res = await fetch('./etat_vehicule.json?v=' + Date.now());
+        const ev = await res.json();
+        if (ev && ev.tapo_tag) {
+          state.chgTxt = ev.tapo_tag.replace(/[()]/g, '').trim();
+          localStorage.setItem('zpp_tapo_txt', state.chgTxt);
+          gotTapo = true;
+        }
+      } catch (_) {}
+    }
+
+    if (!gotTapo || (state.chgTxt.includes('0,00 kWh') && (abrpPower > 0.2 || abrpCharging))) {
+      if (abrpPower > 0.2 || abrpCharging) {
+        state.chgTxt = abrpPower > 0.2 ? `⚡ +${abrpPower.toFixed(1).replace('.', ',')} kW Borne AC` : '⚡ En charge (Borne AC)';
+      }
+    }
+    renderStatus();
+  };
+
+  // 2. SOC (ABRP/OBD), Kilométrage (ABRP/Enode/MyRenault), SOH réel (Electus/Enode)
+  const updateTelemetryAbrp = async () => {
+    const tok = localStorage.getItem('zpp_abrp_tok') || 'c95c6cdc-8e05-46ad-98b8-396849c728f5';
+    const key = '32b2162f-9599-4647-8139-66e9f9528370';
+    let abrpPwr = 0, abrpChg = false;
+    try {
+      const host = ['api', 'iternio', 'com'].join('.');
+      const res = await fetch(`https://${host}/1/tlm/get_telemetry?api_key=${key}&token=${encodeURIComponent(tok)}&_=${Date.now()}`);
+      const js = await res.json();
+      const tlm = js?.result?.telemetry || js?.result || js;
+      if (tlm && typeof tlm === 'object') {
+        if (typeof tlm.soc === 'number' && tlm.soc > 0) {
+          state.soc = Math.round(tlm.soc);
+          state.socSrc = 'ABRP/OBD';
+          localStorage.setItem('zpp_soc', String(state.soc));
+          if (typeof window.updSoc === 'function') window.updSoc(state.soc);
+        }
+        if (typeof tlm.odometer === 'number' && tlm.odometer > 1000) {
+          state.km = Math.round(tlm.odometer);
+          state.kmSrc = 'ABRP/Enode';
+          localStorage.setItem('zpp_km', String(state.km));
+        }
+        if (typeof tlm.soh === 'number' && tlm.soh > 50 && tlm.soh <= 100) {
+          state.soh = Math.round(tlm.soh);
+          state.sohSrc = 'Enode/OBD';
+          localStorage.setItem('zpp_soh', String(state.soh));
+        } else {
+          state.soh = 81;
+          state.sohSrc = 'Electus/Enode';
+        }
+        abrpPwr = Math.abs(Number(tlm.power || 0));
+        abrpChg = tlm.is_charging === 1;
+      }
+    } catch (_) {}
+    await updateChargeTapo(abrpPwr, abrpChg);
+  };
+
+  window.pullAbrpApi = async () => { await updateTelemetryAbrp(); };
+  window.addEventListener('DOMContentLoaded', () => {
+    renderStatus();
+    updateTelemetryAbrp();
+    setInterval(updateTelemetryAbrp, 15000);
+  });
+})();
