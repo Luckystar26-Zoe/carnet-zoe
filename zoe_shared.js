@@ -187,7 +187,7 @@
   const renderStatus = () => {
     const stEl = document.getElementById('zoe-nav-st');
     if (!stEl) return;
-    stEl.textContent = `🔋 ${state.soc}% (${state.socSrc}) · ${state.chgTxt} · SOH ${state.soh}% (${state.sohSrc}) · ${state.km.toLocaleString('fr-FR')} km (${state.kmSrc})`;
+    stEl.textContent = `🔋 ${state.soc}% · ${state.chgTxt} · SOH ${state.soh}% · ${state.km.toLocaleString('fr-FR')} km`;
   };
 
   // 1. Vitesse de charge : Tapo (local) ou etat_vehicule.json (distant), repli Borne AC ABRP
