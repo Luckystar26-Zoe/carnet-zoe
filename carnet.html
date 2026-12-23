@@ -1,14 +1,14 @@
 <!DOCTYPE html><html lang="fr" ><head>
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#1d4ed8">
 <link rel="manifest" href="./manifest.json?v=1798053024">
-<link rel="apple-touch-icon" sizes="512x512" href="./carnet-icon.png?v=1798054762">
-<link rel="icon" type="image/png" href="./carnet-icon.png?v=1798054762">
+<link rel="apple-touch-icon" sizes="512x512" href="./carnet-icon.png?v=1798055140">
+<link rel="icon" type="image/png" href="./carnet-icon.png?v=1798055140">
 
 <script src="./zoe_shared.js?v=1798035070"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Carnet Zoé ZE40</title><style>
-:root{--bg:#f8fafc;--card:#ffffff;--txt:#0f172a;--sub:#475569;--bdr:#cbd5e1;--acc:#0f766e;--ok:#0f766e;--err:#ef4444}html.dark{--bg:#0b1120;--card:#111827;--txt:#f1f5f9;--sub:#94a3b8;--bdr:#1e293b;--acc:#38bdf8;--ok:#34d399;--err:#f87171}
+:root{--bg:#f8fafc;--card:#ffffff;--txt:#0f172a;--sub:#475569;--bdr:#cbd5e1;--acc:#1d4ed8;--ok:#1d4ed8;--err:#ef4444}html.dark{--bg:#0b1120;--card:#111827;--txt:#f1f5f9;--sub:#94a3b8;--bdr:#1e293b;--acc:#38bdf8;--ok:#34d399;--err:#f87171}
 
-:root.dark{--bg:#0b1120;--card:#111827;--txt:#f1f5f9;--sub:#94a3b8;--bdr:#1e293b;--acc:#0f766e}
+:root.dark{--bg:#0b1120;--card:#111827;--txt:#f1f5f9;--sub:#94a3b8;--bdr:#1e293b;--acc:#1d4ed8}
 *{box-sizing:border-box;-webkit-text-size-adjust:100%}body{margin:0;font:14px/1.4 -apple-system,sans-serif;background:var(--bg);color:var(--txt);padding-bottom:64px}
 header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--bdr);padding:8px 12px;display:flex;justify-content:space-between;align-items:center}
 select,input{min-width:0;max-width:100%}button,select,input{font:13px inherit;border:1px solid var(--bdr);background:var(--card);color:var(--txt);border-radius:7px;padding:6px 8px}
@@ -19,7 +19,7 @@ button.act{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:
 .bnav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--bdr);display:flex;gap:4px;padding:6px}.bnav button{flex:1;font-size:11.5px;font-weight:600;padding:8px 4px}
 .hide{display:none!important}svg{width:100%;height:240px;background:var(--bg);border:1px solid var(--bdr);border-radius:8px;display:block}
 </style><style id="zoe-theme-force">
-html:not(.dark) { --bg:#eef2f6 !important; --card:#f8fafc !important; --txt:#1e293b !important; --sub:#475569 !important; --bdr:#cbd5e1 !important; --acc:#0f766e !important; }
+html:not(.dark) { --bg:#eef2f6 !important; --card:#f8fafc !important; --txt:#1e293b !important; --sub:#475569 !important; --bdr:#cbd5e1 !important; --acc:#1d4ed8 !important; }
 html:not(.dark), html:not(.dark) body { background:#eef2f6 !important; color:#1e293b !important; }
 html:not(.dark) .card, html:not(.dark) header, html:not(.dark) nav { background:#f8fafc !important; color:#1e293b !important; border-color:#cbd5e1 !important; }
 html:not(.dark) .row { border-color:#e2e8f0 !important; color:#1e293b !important; }
@@ -55,7 +55,7 @@ function rRecap(){const q=(document.getElementById('q').value||'').toLowerCase()
 const pts=(D.recap||[]).filter(r=>Array.isArray(r)&&r.length>=6&&gps(r[5]));
 document.getElementById('sa').innerHTML=document.getElementById('sb').innerHTML=pts.map((r,i)=>`<option value="${i}">${r[0]} — ${r[4]}</option>`).join('');
 if(pts.length>1)document.getElementById('sb').selectedIndex=Math.min(10,pts.length-1);
-function uCalc(){const a=pts[document.getElementById('sa').value||0],b=pts[document.getElementById('sb').value||0];if(!a||!b)return;const pA=gps(a[5]),pB=gps(b[5]),d=Math.round(hav(pA,pB)*1.22),arr=90-Math.round((d*187/1000)/33.2*100);document.getElementById('cres').innerHTML=`Distance : <b>${d} km</b> • Arrivée (départ 90%) : <b style="color:${arr<20?'var(--err)':'var(--ok)'}">${arr} %</b>`;const dir=hav(pA,pB),st=pts.map(r=>({r,pt:gps(r[5]),d1:hav(pA,gps(r[5])),d2:hav(gps(r[5]),pB)})).filter(x=>x.d1>3&&x.d2>3&&x.d1+x.d2<=dir*1.16).sort((x,y)=>x.d1-y.d1);const all=[{pt:pA,t:'Départ',c:'#0f766e'},...st.map(s=>({pt:s.pt,t:s.r[0],c:(s.r[2]||[]).includes('WC')?'#06b6d4':'#0f766e'})),{pt:pB,t:'Arrivée',c:'#ef4444'}];const lats=all.map(x=>x.pt[0]),lons=all.map(x=>x.pt[1]),minLat=Math.min(...lats)-.08,maxLat=Math.max(...lats)+.08,minLon=Math.min(...lons)-.12,maxLon=Math.max(...lons)+.12;const pr=p=>[40+(p[1]-minLon)/(maxLon-minLon||1)*520,210-(p[0]-minLat)/(maxLat-minLat||1)*180];const xy=all.map(x=>({...x,p:pr(x.pt)}));document.getElementById('zmap').innerHTML=`<polyline points="${xy.map(x=>x.p.join(',')).join(' ')}" fill="none" stroke="#0f766e" stroke-width="3.5"/>`+xy.map((x,i)=>`<circle cx="${x.p[0]}" cy="${x.p[1]}" r="${i===0||i===xy.length-1?7:5}" fill="${x.c}" stroke="#fff" stroke-width="1.5"/>`+(i===0||i===xy.length-1?`<text x="${x.p[0]}" y="${x.p[1]-10}" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">${x.t}</text>`:'')).join('');}
+function uCalc(){const a=pts[document.getElementById('sa').value||0],b=pts[document.getElementById('sb').value||0];if(!a||!b)return;const pA=gps(a[5]),pB=gps(b[5]),d=Math.round(hav(pA,pB)*1.22),arr=90-Math.round((d*187/1000)/33.2*100);document.getElementById('cres').innerHTML=`Distance : <b>${d} km</b> • Arrivée (départ 90%) : <b style="color:${arr<20?'var(--err)':'var(--ok)'}">${arr} %</b>`;const dir=hav(pA,pB),st=pts.map(r=>({r,pt:gps(r[5]),d1:hav(pA,gps(r[5])),d2:hav(gps(r[5]),pB)})).filter(x=>x.d1>3&&x.d2>3&&x.d1+x.d2<=dir*1.16).sort((x,y)=>x.d1-y.d1);const all=[{pt:pA,t:'Départ',c:'#1d4ed8'},...st.map(s=>({pt:s.pt,t:s.r[0],c:(s.r[2]||[]).includes('WC')?'#06b6d4':'#1d4ed8'})),{pt:pB,t:'Arrivée',c:'#ef4444'}];const lats=all.map(x=>x.pt[0]),lons=all.map(x=>x.pt[1]),minLat=Math.min(...lats)-.08,maxLat=Math.max(...lats)+.08,minLon=Math.min(...lons)-.12,maxLon=Math.max(...lons)+.12;const pr=p=>[40+(p[1]-minLon)/(maxLon-minLon||1)*520,210-(p[0]-minLat)/(maxLat-minLat||1)*180];const xy=all.map(x=>({...x,p:pr(x.pt)}));document.getElementById('zmap').innerHTML=`<polyline points="${xy.map(x=>x.p.join(',')).join(' ')}" fill="none" stroke="#1d4ed8" stroke-width="3.5"/>`+xy.map((x,i)=>`<circle cx="${x.p[0]}" cy="${x.p[1]}" r="${i===0||i===xy.length-1?7:5}" fill="${x.c}" stroke="#fff" stroke-width="1.5"/>`+(i===0||i===xy.length-1?`<text x="${x.p[0]}" y="${x.p[1]-10}" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">${x.t}</text>`:'')).join('');}
 rRecap();uCalc();
 </script><script src="app.js?v=1797888932" defer></script><script src="calc.js?v=1797888932" defer></script>
 <div id="zoe-points-repli" style="margin:12px 8px;padding:12px;border-radius:10px;background:#0f172a;border:1px solid #334155;color:#e2e8f0;font-size:13px;line-height:1.55">
