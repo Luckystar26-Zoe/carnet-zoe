@@ -54,11 +54,17 @@ function fmtOp(txt,isEnd){
   const iO=svg('<path d="M12 2v6"/><path d="M8 8h8v4a4 4 0 0 1-8 0V8z"/><path d="M12 16v6"/>'),iN=svg('<polygon points="3 11 22 2 13 21 11 13 3 11"/>');
   let s=(txt||'').replace(/\s*·\s*/g,' ').replace(/^\s*—\s*/,'').trim();
   if(isEnd&&/term|domicile/i.test(s))return btn('dom','Domicile (Départ / Retour)',iH,'Domicile');
-  const ops=[['lidl','Lidl',true],['tesla','Tesla',true],['aldi','Aldi',true],['intermarche','Intermarché',false],['leclerc','E.Leclerc',false],['carrefour','Carrefour',false],['auchan','Auchan',false],['superu','Super U',false],['powerdot','Powerdot',false],['atlante','Atlante',false],['sowatt','Sowatt',false],['pluginn','Plug Inn',false],['ionity','Ionity',false],['fastned','Fastned',false]];
+  const chargeOps=[['powerdot','Powerdot',false],['atlante','Atlante',false],['sowatt','Sowatt',false],['pluginn','Plug Inn',false],['ionity','Ionity',false],['fastned','Fastned',false],['tesla','Tesla',true]];
+  const storeOps=[['lidl','Lidl',true],['aldi','Aldi',true],['intermarche','Intermarché',false],['leclerc','E.Leclerc',false],['carrefour','Carrefour',false],['auchan','Auchan',false],['superu','Super U',false]];
+  const mkBtn=(k,lbl,sq)=>AVAIL[k]?'<span class="op" title="'+lbl+'"><img src="./logos/'+AVAIL[k]+'" alt="'+lbl+'" onerror="this.parentNode.textContent=\''+lbl+'\'">'+(sq?'<span>'+lbl+'</span>':'')+'</span>':'<span class="op">'+lbl+'</span>';
   let op='',hasStore=false;
-  for(const [k,lbl,sq] of ops){
-    const rx=new RegExp(k.replace('pluginn','plug\\s*inn').replace('intermarche','intermarch[eé]').replace('superu','(?:super\\s*u|syst[eè]me\\s*u)'),'i');
-    if(rx.test(s)){if(/lidl|aldi|intermarch[eé]|leclerc|carrefour|auchan|super\s*u|syst[eè]me\s*u|netto|casino|monoprix/i.test(s))hasStore=true;op=AVAIL[k]?'<span class="op" title="'+lbl+'"><img src="./logos/'+AVAIL[k]+'" alt="'+lbl+'" onerror="this.parentNode.textContent=\''+lbl+'\'">'+(sq?'<span>'+lbl+'</span>':'')+'</span>':'<span class="op">'+lbl+'</span>';break;}
+  for(const [k,lbl,sq] of chargeOps){
+    const rx=new RegExp(k.replace('pluginn','plug\s*inn'),'i');
+    if(rx.test(s)){op+=mkBtn(k,lbl,sq);break;}
+  }
+  for(const [k,lbl,sq] of storeOps){
+    const rx=new RegExp(k.replace('intermarche','intermarch[eé]').replace('superu','(?:super\s*u|syst[eè]me\s*u)'),'i');
+    if(rx.test(s)){hasStore=true;op+=mkBtn(k,lbl,sq);break;}
   }
   const isLng=/plug\s*inn\s*fast\s*charge/i.test(s)&&/saulieu|villefranche|dole/i.test(s),isAdm=/\bADMIN\b/i.test(s);
   let tags='';
