@@ -10,7 +10,11 @@
   .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
   .tab{padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-weight:700;font-size:13px;cursor:pointer;text-align:center}
   .tab.act{background:#1d9bf0;color:#fff;border-color:#38bdf8}.tbox{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:16px}
-  td{vertical-align:middle !important}.rowline{display:flex;flex-wrap:wrap;align-items:center;gap:6px;line-height:1.35}
+  table{width:100%;border-collapse:collapse;table-layout:fixed}
+  td,th{vertical-align:middle !important;padding:9px 8px}
+  .rowline{display:grid;grid-template-columns:215px auto 1fr;align-items:center;gap:8px}
+  @media(max-width:860px){.rowline{display:flex;flex-wrap:wrap}}
+  .opgrp,.taggrp{display:inline-flex;align-items:center;gap:5px;flex-wrap:nowrap}
   .op,.bdg{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:26px;padding:0 9px;border-radius:6px;font-size:11px;font-weight:800;white-space:nowrap;box-sizing:border-box}
   .op{background:#ffffff;color:#0f172a;border:1px solid #cbd5e1}.op img{height:17px;width:auto;max-width:82px;object-fit:contain;display:block}
   .bdg{background:rgba(56,189,248,0.14);color:var(--blue);border:1px solid rgba(56,189,248,0.35)}
@@ -54,7 +58,7 @@ function fmtOp(txt,isEnd){
   const iO=svg('<path d="M12 2v6"/><path d="M8 8h8v4a4 4 0 0 1-8 0V8z"/><path d="M12 16v6"/>'),iN=svg('<polygon points="3 11 22 2 13 21 11 13 3 11"/>');
   let s=(txt||'').replace(/\s*·\s*/g,' ').replace(/^\s*—\s*/,'').trim();
   if(isEnd&&/term|domicile/i.test(s))return btn('dom','Domicile (Départ / Retour)',iH,'Domicile');
-  const chargeOps=[['powerdot','Powerdot',false],['atlante','Atlante',false],['sowatt','Sowatt',false],['pluginn','Plug Inn',false],['ionity','Ionity',false],['fastned','Fastned',false],['tesla','Tesla',true]];
+  const chargeOps=[['pluginn','Plug Inn',false],['powerdot','Powerdot',false],['atlante','Atlante',false],['sowatt','Sowatt',false],['izivia','Izivia',false],['freshmile','Freshmile',false],['driveco','Driveco',false],['total','TotalEnergies',false],['engie','Engie',false],['chargepoint','ChargePoint',false],['allego','Allego',false],['ionity','Ionity',false],['fastned','Fastned',false],['tesla','Tesla',true]];
   const storeOps=[['lidl','Lidl',true],['aldi','Aldi',true],['intermarche','Intermarché',false],['leclerc','E.Leclerc',false],['carrefour','Carrefour',false],['auchan','Auchan',false],['superu','Super U',false]];
   const mkBtn=(k,lbl,sq)=>AVAIL[k]?'<span class="op" title="'+lbl+'"><img src="./logos/'+AVAIL[k]+'" alt="'+lbl+'" onerror="this.parentNode.textContent=\''+lbl+'\'">'+(sq?'<span>'+lbl+'</span>':'')+'</span>':'<span class="op">'+lbl+'</span>';
   let op='',hasStore=false;
@@ -75,7 +79,7 @@ function fmtOp(txt,isEnd){
   if(/\babrp\b/i.test(s))tags+=btn('','Itinéraire ABRP',iN,'ABRP');
   if(/\bopt\b/i.test(s))tags+=btn('','Borne optionnelle',iO,'OPT');
   let addr=s.replace(/\((?:Intermarch[eé]|E\.?Leclerc|Carrefour|Auchan|Super\s*U|Syst[eè]me\s*U|Lidl|Aldi|Sowatt|Powerdot|Atlante|Plug\s*Inn)[^)]*\)/gi,'').replace(/\b(?:term|cible|comm|MAG|opt|abrp|ADMIN)\b/gi,'').replace(/WC\s+PMR(?:\s+24\/24)?/gi,'').replace(/\b(?:Lidl|Aldi|Supercharger\s+Tesla|Tesla|Sowatt(?:\s+Solutions)?|Plug\s*Inn(?:\s+Fast\s+Charge)?|Intermarch[eé]|E\.?Leclerc|Carrefour|Auchan|Super\s*U|Syst[eè]me\s*U|Powerdot|Atlante|Ionity|Fastned)\b/gi,'').replace(/[()—-]+/g,' ').replace(/\s{2,}/g,' ').trim();
-  return op+tags+(addr?'<span>'+addr+'</span>':'');
+  return '<span class="opgrp">'+op+'</span><span class="taggrp">'+tags+'</span>'+(addr?'<span>'+addr+'</span>':'');
 }
 function renderIt(){
   const k=document.getElementById('selTr').value,v=TRIPS[k];if(!v)return;
