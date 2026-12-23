@@ -1,0 +1,39 @@
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --border: #334155;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --blue: #38bdf8;
+  --green: #4ade80;
+  --amber: #fbbf24;
+  --red: #f87171;
+}
+html, body {
+  margin: 0;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap, .container, main { max-width: 1040px; margin: 14px auto; padding: 0 12px 24px; box-sizing: border-box; }
+.card, section.box, .panel {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 14px !important;
+  padding: 16px !important;
+  margin-bottom: 12px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+select, input[type="number"], input[type="text"], textarea {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  font-family: inherit;
+  font-size: 13px !important;
+}
+select, input[type="number"], input[type="text"] { height: 40px !important; padding: 0 10px !important; font-weight: 700 !important; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { color: var(--muted) !important; font-size: 11px !important; text-transform: uppercase; letter-spacing: 0.04em; padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+td { padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
