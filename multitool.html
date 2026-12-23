@@ -25,6 +25,7 @@ async function runCmd(cmd){
     const r=await fetch('http://'+h+':8888/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cmd:cmd||''})});
     const d=await r.json();
     out.textContent=(d.code===0?'SUCCES (code 0)':'TERMINE (code '+d.code+')')+'\n\n'+(d.out||'')+(d.err?'\n'+d.err:'');
+  if(d.code===0){let s=20;const iv=setInterval(()=>{out.textContent=out.textContent.replace(/\n⏳.*/,'')+'\n⏳ Deploiement GitHub Pages & actualisation auto dans '+s+'s...';if(--s<0){clearInterval(iv);localStorage.setItem('zoe_auto_rel',Date.now());location.reload();}},1000);}
   }catch(e){out.textContent='Erreur: '+e.message;}
 }
 </script></body></html>
