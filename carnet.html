@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1d4ed8">
 <link rel="manifest" href="./manifest.json?v=1798058839">
-<link rel="apple-touch-icon" sizes="512x512" href="./carnet-icon.png?v=1798061084">
-<link rel="icon" type="image/png" href="./carnet-icon.png?v=1798061084">
+<link rel="apple-touch-icon" sizes="512x512" href="./carnet-icon.png?v=1798062742">
+<link rel="icon" type="image/png" href="./carnet-icon.png?v=1798062742">
 <title>Carnet Zoé ZE40</title><script src="./zoe_shared.js"></script><link rel="stylesheet" href="./zoe_theme.css">
 <style>
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
@@ -13,9 +13,12 @@
   .tab{padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-weight:700;font-size:13px;cursor:pointer;text-align:center}
   .tab.act{background:#1d4ed8;color:#fff;border-color:#38bdf8}
   .tbox{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:16px}
-  .op{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:6px;margin-right:6px;background:#1e3a8a;color:#93c5fd}
-  .op.lidl{background:#fef08a;color:#1e3a8a}.op.tesla{background:#991b1b;color:#fecaca}.op.sowatt{background:#075985;color:#bae6fd}.op.pluginn{background:#1e293b;color:#38bdf8;border-color:#38bdf8}
-  .bdg{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:24px;font-size:10.5px;font-weight:800;padding:0 8px;border-radius:6px;margin:2px 5px 2px 0;background:rgba(56,189,248,0.14);color:var(--blue);border:1px solid rgba(56,189,248,0.35);vertical-align:middle;white-space:nowrap}
+  td{vertical-align:middle !important}
+  .rowline{display:flex;flex-wrap:wrap;align-items:center;gap:6px;line-height:1.35}
+  .op,.bdg{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:26px;padding:0 9px;border-radius:6px;font-size:11px;font-weight:800;white-space:nowrap;box-sizing:border-box}
+  .op{background:#ffffff;color:#0f172a;border:1px solid #cbd5e1}
+  .op img{height:17px;width:auto;max-width:84px;object-fit:contain;display:block}
+  .bdg{background:rgba(56,189,248,0.14);color:var(--blue);border:1px solid rgba(56,189,248,0.35)}
   .bdg.dom{background:rgba(29,78,216,0.25);color:#93c5fd;border-color:#3b82f6}.bdg.dst{background:rgba(217,119,6,0.22);color:#fbbf24;border-color:#f59e0b}
   .bdg.lng{background:rgba(8,145,178,0.25);color:#67e8f9;border-color:#06b6d4}.bdg.wc{background:rgba(13,148,136,0.22);color:#5eead4;border-color:#14b8a6}
   .bdg.mag{background:rgba(5,150,105,0.22);color:#6ee7b7;border-color:#10b981}.bdg.adm{background:rgba(71,85,105,0.3);color:#e2e8f0;border-color:#94a3b8}
@@ -57,17 +60,18 @@ function fmtOp(txt,isEnd){
   let tags='';
   if(/\bcible\b/i.test(s))tags+=btn('dst','Destination',iD,'');
   if(isLng)tags+=btn('lng','Lounge Plug Inn : WC PMR 24/24 + Distributeurs',iL,'LOUNGE')+btn('mag','Distributeurs / Commerce',iM,'MAG');
-  else{if(/WC\s+PMR\s+24\/24/i.test(s))tags+=btn('wc','WC PMR 24/24',iW,'24/24');else if(/WC\s+PMR/i.test(s))tags+=btn('wc','WC PMR',iW,'');if(/\b(?:comm|MAG)\b/i.test(s)&&!isLidl)tags+=btn('mag','Magasin / Commerce',iM,'MAG');}
+  else{if(/WC\s+PMR\s+24\/24/i.test(s))tags+=btn('wc','WC PMR 24/24',iW,'24/24');else if(/WC\s+PMR/i.test(s))tags+=btn('wc','WC PMR',iW,'');if(/\b(?:comm|MAG)\b/i.test(s)&&!hasStore)tags+=btn('mag','Magasin / Commerce',iM,'MAG');}
   if(isAdm)tags+=btn('adm','Administration (Mairie, Poste, Impôts)',iA,'ADMIN');
   if(/\babrp\b/i.test(s))tags+=btn('','Itinéraire ABRP',iN,'ABRP');
   if(/\bopt\b/i.test(s))tags+=btn('','Borne optionnelle',iO,'OPT');
-    const AVAIL={'powerdot': 'powerdot.svg', 'lidl': 'lidl.png', 'tesla': 'tesla.png', 'ionity': 'ionity.svg', 'atlante': 'atlante.png', 'pluginn': 'pluginn.png', 'fastned': 'fastned.svg', 'sowatt': 'sowatt.png', 'allego': 'allego.png'};
-  const ops=[['lidl','Lidl',true],['tesla','Tesla',true],['powerdot','Powerdot',false],['atlante','Atlante',false],['sowatt','Sowatt',false],['pluginn','Plug Inn',false],['ionity','Ionity',false],['fastned','Fastned',false]];
-  let op='';
+      const AVAIL={'powerdot': 'powerdot.svg', 'lidl': 'lidl.png', 'tesla': 'tesla.png', 'ionity': 'ionity.svg', 'atlante': 'atlante.png', 'pluginn': 'pluginn.png', 'fastned': 'fastned.svg', 'sowatt': 'sowatt.png', 'allego': 'allego.png'};
+  const ops=[['lidl','Lidl',true],['tesla','Tesla',true],['aldi','Aldi',true],['intermarche','Intermarché',false],['leclerc','E.Leclerc',false],['carrefour','Carrefour',false],['auchan','Auchan',false],['superu','Super U',false],['powerdot','Powerdot',false],['atlante','Atlante',false],['sowatt','Sowatt',false],['pluginn','Plug Inn',false],['ionity','Ionity',false],['fastned','Fastned',false]];
+  let op='',hasStore=false;
   for(const [k,lbl,sq] of ops){
-    if(new RegExp(k.replace('pluginn','plug\\s*inn'),'i').test(s)){
-      if(AVAIL[k]) op='<span class="op" title="'+lbl+'"><img src="./logos/'+AVAIL[k]+'" alt="'+lbl+'">'+(sq?'<span>'+lbl+'</span>':'')+'</span>';
-      else op='<span class="op">'+lbl+'</span>';
+    const rx=new RegExp(k.replace('pluginn','plug\\s*inn').replace('intermarche','intermarch[eé]').replace('superu','(?:super\\s*u|syst[eè]me\\s*u)'),'i');
+    if(rx.test(s)){
+      if(['lidl','aldi','intermarche','leclerc','carrefour','auchan','superu'].includes(k))hasStore=true;
+      op=AVAIL[k]?'<span class="op" title="'+lbl+'"><img src="./logos/'+AVAIL[k]+'" alt="'+lbl+'">'+(sq?'<span>'+lbl+'</span>':'')+'</span>':'<span class="op">'+lbl+'</span>';
       break;
     }
   }
@@ -76,7 +80,7 @@ function fmtOp(txt,isEnd){
 }
 function renderIt(){
   const k=document.getElementById('selTr').value,v=TRIPS[k];if(!v)return;
-  document.getElementById('listIt').innerHTML='<div class="tbox"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font-size:15px;font-weight:800;color:var(--text)">'+v.t+'</span><button type="button" onclick="simTrip(\''+k+'\')" style="background:#0284c7;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-weight:700;font-size:12.5px;cursor:pointer">⚡ Simuler dans Planner</button></div><table><thead><tr><th style="width:72px">Km</th><th>Étape &amp; Adresse de la borne</th><th style="width:150px;text-align:right">Bornes</th></tr></thead><tbody>'+v.steps.map((s,idx,arr)=>'<tr><td><b>'+s.k+' km</b></td><td>'+fmtOp(s.r,idx===0||idx===arr.length-1)+'</td><td style="text-align:right">'+(s.n||'-').split(/\s+/).map(x=>'<span class="bdg">'+x+'</span>').join('')+'</td></tr>').join('')+'</tbody></table></div>';
+  document.getElementById('listIt').innerHTML='<div class="tbox"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font-size:15px;font-weight:800;color:var(--text)">'+v.t+'</span><button type="button" onclick="simTrip(\''+k+'\')" style="background:#0284c7;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-weight:700;font-size:12.5px;cursor:pointer">⚡ Simuler dans Planner</button></div><table><thead><tr><th style="width:72px">Km</th><th>Étape &amp; Adresse de la borne</th><th style="width:150px;text-align:right">Bornes</th></tr></thead><tbody>'+v.steps.map((s,idx,arr)=>'<tr><td><b>'+s.k+' km</b></td><td><div class="rowline">'+fmtOp(s.r,idx===0||idx===arr.length-1)+'</div></td><td style="text-align:right">'+(s.n||'-').split(/\s+/).map(x=>'<span class="bdg">'+x+'</span>').join('')+'</td></tr>').join('')+'</tbody></table></div>';
 }
 (function(){
   const s=document.getElementById('selTr'),ks=Object.entries(TRIPS).filter(([k,v])=>v.km>0&&k!=='libre'),rows=Array.isArray(RECH)?RECH:(RECH.items||[]);
