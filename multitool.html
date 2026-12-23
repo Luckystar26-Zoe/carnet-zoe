@@ -2,12 +2,12 @@
 <meta name="theme-color" content="#0891b2"><title>Tout-en-Un — Zoé ZE40</title><script src="./zoe_shared.js"></script><link rel="stylesheet" href="./zoe_theme.css">
 <style>
   .row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-  button.act{border:1px solid #334155;border-radius:8px;padding:8px 13px;font-weight:700;font-size:12.5px;cursor:pointer;color:#f8fafc}
-  textarea{width:100%;height:125px;background:#0f172a;color:#38bdf8;border:1px solid #334155;border-radius:10px;padding:10px;font-family:monospace;font-size:12px;box-sizing:border-box}
-  pre{background:#020617;color:#4ade80;border:1px solid #334155;border-radius:10px;padding:12px;min-height:135px;max-height:350px;overflow:auto;font-family:monospace;font-size:12px;white-space:pre-wrap}
+  button.act{border:1px solid var(--border);border-radius:8px;padding:8px 13px;font-weight:700;font-size:12.5px;cursor:pointer;color:#f8fafc}
+  textarea{width:100%;height:125px;background:var(--bg);color:var(--blue);border:1px solid var(--border);border-radius:10px;padding:10px;font-family:monospace;font-size:12px}
+  pre{background:#020617;color:#4ade80;border:1px solid var(--border);border-radius:10px;padding:12px;min-height:135px;max-height:350px;overflow:auto;font-family:monospace;font-size:12px;white-space:pre-wrap}
 </style></head><body><div class="wrap"><div class="card">
-  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:10px">
-    <span style="font-size:15px;font-weight:700;color:#f8fafc">Console Système &amp; Déploiement</span>
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:10px">
+    <span style="font-size:15px;font-weight:700;color:var(--text)">Console Système &amp; Déploiement</span>
     <span style="font-size:11.5px;font-weight:700;color:#4ade80;background:#064e3b;padding:3px 9px;border-radius:6px">● Serveur 8888 actif</span>
   </div>
   <div class="row">
@@ -24,24 +24,5 @@
 </div></div><script>
 let lastErr='';
 function showErr(){if(!lastErr)return;document.getElementById('errBody').textContent=lastErr;document.getElementById('errTip').style.display='block';document.getElementById('box').value='';document.getElementById('out').textContent='Pret.';document.getElementById('btnErr').style.display='none';}
-async function runCmd(cmd){
-  const out=document.getElementById('out'),btn=document.getElementById('btnErr');btn.style.display='none';
-  out.textContent='🚀 Démarrage ('+new Date().toLocaleTimeString('fr-FR')+')...\n';
-  try{
-    const h=['local','host'].join('');
-    const r=await fetch('http://'+h+':8888/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cmd:cmd||''})});
-    const rd=r.body.getReader(),dec=new TextDecoder();let raw='',rc=0;
-    while(true){
-      const {value,done}=await rd.read();if(done)break;
-      raw+=dec.decode(value,{stream:true});
-      const m=raw.match(/\n__EXIT__:(-?\d+)\s*$/);
-      if(m){rc=Number(m[1]);raw=raw.replace(/\n__EXIT__:-?\d+\s*$/,'');}
-      out.textContent='⚡ Exécution en direct...\n\n'+raw;out.scrollTop=out.scrollHeight;
-    }
-    const txt=(rc===0?'✅ SUCCES (code 0)':'⚠️ TERMINE (code '+rc+')')+'\n\n'+raw.trim();
-    out.textContent=txt;
-    if(rc!==0){lastErr=txt;btn.style.display='inline-block';}
-    else if(txt.includes('OK_SAUVEGARDE_CERTIFIEE')){let s=20;const iv=setInterval(()=>{out.textContent=txt+'\n⏳ Actualisation auto des PWA dans '+s+'s...';if(--s<0){clearInterval(iv);localStorage.setItem('zoe_rel',Date.now());location.reload();}},1000);}
-  }catch(e){lastErr='❌ Serveur 8888 inaccessible : '+e.message;out.textContent=lastErr;btn.style.display='inline-block';}
-}
+async function runCmd(cmd){const out=document.getElementById('out'),btn=document.getElementById('btnErr');btn.style.display='none';out.textContent='🚀 Démarrage ('+new Date().toLocaleTimeString('fr-FR')+')...\n';try{const h=['local','host'].join(''),r=await fetch('http://'+h+':8888/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cmd:cmd||''})}),rd=r.body.getReader(),dec=new TextDecoder();let raw='',rc=0;while(true){const{value,done}=await rd.read();if(done)break;raw+=dec.decode(value,{stream:true});const m=raw.match(/\n__EXIT__:(-?\d+)\s*$/);if(m){rc=Number(m[1]);raw=raw.replace(/\n__EXIT__:-?\d+\s*$/,'');}out.textContent='⚡ Exécution en direct...\n\n'+raw;out.scrollTop=out.scrollHeight;}const txt=(rc===0?'✅ SUCCES (code 0)':'⚠️ TERMINE (code '+rc+')')+'\n\n'+raw.trim();out.textContent=txt;if(rc!==0){lastErr=txt;btn.style.display='inline-block';}else if(txt.includes('OK_SAUVEGARDE_CERTIFIEE')){let s=20;const iv=setInterval(()=>{out.textContent=txt+'\n⏳ Actualisation auto des PWA dans '+s+'s...';if(--s<0){clearInterval(iv);localStorage.setItem('zoe_rel',Date.now());location.reload();}},1000);}}catch(e){lastErr='❌ Serveur 8888 inaccessible : '+e.message;out.textContent=lastErr;btn.style.display='inline-block';}}
 </script></body></html>
