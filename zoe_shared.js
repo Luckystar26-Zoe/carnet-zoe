@@ -87,7 +87,7 @@
       if (d && typeof d.w === 'number' && (d.w > 50 || (d.kwh > 0.1 && !(localStorage.getItem('zpp_chg_tag')||'').includes('AC')))) {
         const kw = (d.w / 1000).toFixed(2).replace('.', ',');
         const kwh = (d.kwh || 0).toFixed(2).replace('.', ',');
-        const tag = d.w > 50 ? ` (⚡ +${kw} kW Tapo · ${kwh} kWh)` : ` (🔌 Tapo · ${kwh} kWh ajd)`;
+        const tag = d.w > 50 ? ` (⚡ +${kw} kW Tapo )` : ` (🔌 Tapo )`;
         localStorage.setItem('zpp_chg_tag', tag);
         const stEl = document.getElementById('zoe-nav-st');
         if (stEl) stEl.textContent = `🔋 ${localStorage.getItem('zpp_soc')||'42'}%${tag} · SOH 81% · ${Number(localStorage.getItem('zpp_km')||162259).toLocaleString('fr-FR')} km`;
@@ -117,7 +117,7 @@
       if (d && d.enabled && typeof d.w === 'number' && d.w > 50) {
         const kw = (d.w / 1000).toFixed(2).replace('.', ',');
         const kwh = (d.kwh || 0).toFixed(2).replace('.', ',');
-        const tag = ` (⚡ +${kw} kW SmartLife · ${kwh} kWh)`;
+        const tag = ` (⚡ +${kw} kW SmartLife )`;
         localStorage.setItem('zpp_chg_tag', tag);
         const stEl = document.getElementById('zoe-nav-st');
         if (stEl) stEl.textContent = `🔋 ${localStorage.getItem('zpp_soc')||'42'}%${tag} · SOH 81% · ${Number(localStorage.getItem('zpp_km')||162259).toLocaleString('fr-FR')} km`;

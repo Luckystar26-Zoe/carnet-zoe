@@ -1,7 +1,1 @@
-{
-  "soc": 28,
-  "soh": 81,
-  "kwh_utiles": 33.2,
-  "odometer_km": 162259,
-  "maj": "22/12/2026 15:40"
-}
+{"soc": 28, "soh": 81, "kwh_utiles": 33.2, "odometer_km": 162259, "maj": "22/12/2026 15:40", "tapo_tag": ""}
