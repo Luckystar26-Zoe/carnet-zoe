@@ -1,57 +1,34 @@
-<!DOCTYPE html><html lang="fr"><head>
-<script src="./zoe_shared.js?v=1798035070"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#d97706"><title>Tout-en-Un — Zoe ZE40</title><style>
-body{margin:0;background:#0f172a;color:#f8fafc;font-family:-apple-system,sans-serif}
-.wrap{max-width:920px;margin:16px auto;padding:16px;background:#1e293b;border:1px solid #334155;border-radius:14px}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-button.act{border:none;border-radius:9px;padding:10px 14px;font-weight:700;font-size:13px;cursor:pointer;color:#fff}
-textarea{width:100%;height:130px;background:#0f172a;color:#38bdf8;border:1px solid #334155;border-radius:10px;padding:10px;font-family:monospace;font-size:12px;box-sizing:border-box}
-pre{background:#020617;color:#4ade80;border:1px solid #334155;border-radius:10px;padding:12px;min-height:130px;max-height:340px;overflow:auto;font-family:monospace;font-size:12px;white-space:pre-wrap}
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#d97706"><title>⚡ Tout-en-Un — Zoé ZE40</title><script src="./zoe_shared.js"></script>
+<style>
+  body{margin:0;background:#0f172a;color:#f8fafc;font-family:-apple-system,sans-serif}
+  .wrap{max-width:920px;margin:16px auto;padding:16px;background:#1e293b;border:1px solid #334155;border-radius:14px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  button.act{border:none;border-radius:9px;padding:10px 14px;font-weight:700;font-size:13px;cursor:pointer;color:#fff}
+  textarea{width:100%;height:130px;background:#0f172a;color:#38bdf8;border:1px solid #334155;border-radius:10px;padding:10px;font-family:monospace;font-size:12px;box-sizing:border-box}
+  pre{background:#020617;color:#4ade80;border:1px solid #334155;border-radius:10px;padding:12px;min-height:140px;max-height:360px;overflow:auto;font-family:monospace;font-size:12px;white-space:pre-wrap}
 </style></head><body><div class="wrap">
-<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;color:#fbbf24">Tout-en-Un — Zoe ZE40</h2><span style="font-size:12px;font-weight:700;color:#4ade80">Serveur 8888 connecte</span></div>
-<div class="row">
-<button class="act" style="background:#0284c7" onclick="runCmd('')">Coller &amp; Executer le code</button>
-<button class="act" style="background:#059669" onclick="runCmd(document.getElementById('box').value)">Executer la zone ci-dessous</button>
-<button class="act" style="background:#d97706" onclick="runCmd('bash ~/Systeme_Carnet_Zoe/zoe_backup_now.sh')">Sauvegarde immediate</button>
-<button id="btnErr" class="act" style="background:#dc2626;display:none" onclick="showErr()">🔴 Lire l'erreur</button>
-</div>
-<div id="errTip" style="display:none;margin:10px 0;padding:12px;background:#450a0a;border:1px solid #ef4444;border-radius:10px">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><strong style="color:#fca5a5">🔴 Détail de l'erreur (copiée)</strong><button type="button" onclick="document.getElementById('errTip').style.display='none'" style="background:#991b1b;color:#fff;border:none;border-radius:6px;padding:4px 10px;font-weight:700;cursor:pointer">✖ Fermer</button></div>
-<pre id="errBody" style="margin:0;background:transparent;border:none;padding:0;color:#fecaca;min-height:0;max-height:240px"></pre></div>
-<textarea id="box" placeholder="Optionnel : colle un script ici..."></textarea><pre id="out">Pret.</pre></div>
-<script>
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;color:#fbbf24">⚡ Tout-en-Un — Zoé ZE40</h2><span style="font-size:12px;font-weight:700;color:#4ade80">● Serveur 8888 connecté</span></div>
+  <div class="row">
+    <button type="button" class="act" style="background:#0284c7" onclick="runCmd('')">📋 Coller &amp; Executer le code</button>
+    <button type="button" class="act" style="background:#059669" onclick="runCmd(document.getElementById('box').value)">▶️ Executer la zone ci-dessous</button>
+    <button type="button" class="act" style="background:#d97706" onclick="runCmd('bash ~/Systeme_Carnet_Zoe/zoe_backup_now.sh')">💾 Sauvegarde immediate</button>
+    <button type="button" id="btnErr" class="act" style="background:#dc2626;display:none" onclick="showErr()">🔴 Lire l'erreur</button>
+  </div>
+  <div id="errTip" style="display:none;margin:10px 0;padding:12px;background:#450a0a;border:1px solid #ef4444;border-radius:10px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><strong style="color:#fca5a5">🔴 Détail de l'erreur (copiée dans le presse-papiers)</strong><button type="button" onclick="document.getElementById('errTip').style.display='none'" style="background:#991b1b;color:#fff;border:none;border-radius:6px;padding:4px 10px;font-weight:700;cursor:pointer">✖ Fermer</button></div>
+    <pre id="errBody" style="margin:0;background:transparent;border:none;padding:0;color:#fecaca;min-height:0;max-height:240px"></pre>
+  </div>
+  <textarea id="box" placeholder="Optionnel : colle un script ici..."></textarea><pre id="out">Pret.</pre>
+</div><script>
 let lastErr='';
 function showErr(){if(!lastErr)return;try{navigator.clipboard.writeText(lastErr);}catch(_){}document.getElementById('errBody').textContent=lastErr;document.getElementById('errTip').style.display='block';document.getElementById('box').value='';document.getElementById('out').textContent='Pret.';document.getElementById('btnErr').style.display='none';}
 async function runCmd(cmd){
-  const out=document.getElementById('out'),btn=document.getElementById('btnErr');
-  btn.style.display='none';out.textContent='🚀 Exécution en cours sur Mac ('+new Date().toLocaleTimeString('fr-FR')+')...';
+  const out=document.getElementById('out'),btn=document.getElementById('btnErr');btn.style.display='none';out.textContent='⏳ Execution en cours ('+new Date().toLocaleTimeString('fr-FR')+')...';
   try{
     const h=['local','host'].join('');
     const r=await fetch('http://'+h+':8888/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cmd:cmd||''})});
-    const d=await r.json();
-    const txt=(d.code===0?'✅ SUCCES (code 0)':'⚠️ TERMINE (code '+d.code+')')+'\n\n'+(d.out||'')+(d.err?'\n'+d.err:'');
-    out.textContent=txt;try{await navigator.clipboard.writeText(txt);}catch(_){}
-    if(d.code!==0){lastErr=txt;btn.style.display='inline-block';}
-    else{let s=20;const iv=setInterval(()=>{out.textContent=txt+'\n⏳ Actualisation auto des PWA dans '+s+'s...';if(--s<0){clearInterval(iv);localStorage.setItem('zoe_rel',Date.now());location.reload();}},1000);}
-  }catch(e){lastErr='❌ Serveur 8888 inaccessible : '+e.message;out.textContent=lastErr;btn.style.display='inline-block';}
-},body:JSON.stringify({cmd:cmd||''})});
-    const rd=r.body.getReader(),dec=new TextDecoder();let full='',rc=0;
-    while(true){
-      const {value,done}=await rd.read();if(done)break;
-      full+=dec.decode(value,{stream:true});
-      const m=full.match(/\n__EXIT__:(-?\d+)\s*$/);
-      if(m){rc=Number(m[1]);full=full.replace(/\n__EXIT__:-?\d+\s*$/,'');}
-      out.textContent=full;out.scrollTop=out.scrollHeight;
-    }
-    const head=rc===0?'✅ SUCCES (code 0)\n\n':'⚠️ TERMINE (code '+rc+')\n\n';
-    const txt=head+full.trim();out.textContent=txt;
-    try{await navigator.clipboard.writeText(txt);}catch(_){}
-    if(rc!==0){lastErr=txt;btn.style.display='inline-block';}
-    else{let s=20;const iv=setInterval(()=>{out.textContent=txt+'\n⏳ Actualisation auto des PWA dans '+s+'s...';if(--s<0){clearInterval(iv);localStorage.setItem('zoe_rel',Date.now());location.reload();}},1000);}
-  }catch(e){lastErr='❌ Serveur 8888 inaccessible : '+e.message;out.textContent=lastErr;btn.style.display='inline-block';}
-},body:JSON.stringify({cmd:cmd||''})});
-    const d=await r.json();
-    const txt=(d.code===0?'✅ SUCCES (code 0)':'⚠️ TERMINE (code '+d.code+')')+'\n\n'+(d.out||'')+(d.err?'\n'+d.err:'');
+    const d=await r.json(),txt=(d.code===0?'✅ SUCCES (code 0)':'⚠️ TERMINE (code '+d.code+')')+'\n\n'+(d.out||'')+(d.err?'\n'+d.err:'');
     out.textContent=txt;try{await navigator.clipboard.writeText(txt);}catch(_){}
     if(d.code!==0){lastErr=txt;btn.style.display='inline-block';}
     else{let s=20;const iv=setInterval(()=>{out.textContent=txt+'\n⏳ Actualisation auto des PWA dans '+s+'s...';if(--s<0){clearInterval(iv);localStorage.setItem('zoe_rel',Date.now());location.reload();}},1000);}
