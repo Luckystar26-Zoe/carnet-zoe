@@ -3,53 +3,44 @@
   const isLoc = location.hostname === "localhost" || location.hostname === "127.0.0.1";
   const GH = "https://" + ["luckystar26-zoe", "github", "io"].join(".");
   const B = isLoc ? location.origin : GH;
-  const U = isLoc
-    ? { c: B + "/carnet.html", p: GH + "/zoe-planner-pro/", m: B + "/multitool.html", w: B + "/widgets.html" }
-    : { c: B + "/carnet-zoe/carnet.html", p: B + "/zoe-planner-pro/", m: B + "/carnet-zoe/multitool.html", w: B + "/carnet-zoe/widgets.html" };
+  const U = isLoc ? { c: B + "/carnet.html", p: GH + "/zoe-planner-pro/", m: B + "/multitool.html", w: B + "/widgets.html" } : { c: B + "/carnet-zoe/carnet.html", p: B + "/zoe-planner-pro/", m: B + "/carnet-zoe/multitool.html", w: B + "/carnet-zoe/widgets.html" };
   let curUrl = location.origin + location.pathname;
   const st = { soc: Number(localStorage.getItem("zpp_last_valid_soc") || localStorage.getItem("zpp_soc") || 98), chg: "", km: Number(localStorage.getItem("zpp_km") || 162259) };
+  const applyTh = (m) => {
+    localStorage.setItem("zoe_theme", m);
+    const dark = m === "dark" || (m === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    const fr = document.getElementById("zoe-cap-frame");
+    if (fr && fr.contentDocument) fr.contentDocument.documentElement.dataset.theme = dark ? "dark" : "light";
+    const sel = document.getElementById("zoe-th-sel"); if (sel) sel.value = m;
+  };
   const okSoc = (v, act) => {
-    if (v !== null && v !== undefined && v !== "" && act) {
-      const n = Math.round(Number(v));
-      if (Number.isFinite(n) && n >= 0 && n <= 100) { localStorage.setItem("zpp_last_valid_soc", String(n)); localStorage.setItem("zpp_soc", String(n)); return n; }
-    }
-    const c = localStorage.getItem("zpp_last_valid_soc") ?? localStorage.getItem("zpp_soc");
-    return (c !== null && c !== "") ? Number(c) : 98;
+    if (v !== null && v !== undefined && v !== "" && act) { const n = Math.round(Number(v)); if (Number.isFinite(n) && n >= 0 && n <= 100) { localStorage.setItem("zpp_last_valid_soc", String(n)); localStorage.setItem("zpp_soc", String(n)); return n; } }
+    const c = localStorage.getItem("zpp_last_valid_soc") ?? localStorage.getItem("zpp_soc"); return (c !== null && c !== "") ? Number(c) : 98;
   };
   const draw = () => {
-    const e = document.getElementById("zoe-nav-st");
-    if (e) e.textContent = ["🔋 " + st.soc + "%", st.chg, "SOH 81%", st.km.toLocaleString("fr-FR") + " km"].filter(Boolean).join(" · ");
+    const e = document.getElementById("zoe-nav-st"); if (e) e.textContent = ["🔋 " + st.soc + "%", st.chg, "SOH 81%", st.km.toLocaleString("fr-FR") + " km"].filter(Boolean).join(" · ");
     const net = document.getElementById("zoe-net-st"), adr = document.getElementById("zoe-addr-txt");
     if (net) { const on = navigator.onLine; net.textContent = on ? "🟢 EN LIGNE" : "🟠 HORS LIGNE"; net.style.color = on ? "#4ade80" : "#fbbf24"; }
     if (adr) adr.textContent = curUrl;
-  };
-  const setAct = (key) => {
-    ["c", "p", "m", "w"].forEach(k => {
-      const b = document.getElementById("zbtn-" + k);
-      if (b) { b.style.borderColor = k === key ? "#f8fafc" : "#334155"; b.style.background = k === key ? b.dataset.bg : "#1e293b"; }
-    });
   };
   const go = (key) => {
     const target = U[key], tObj = new URL(target);
     const sameScope = (tObj.origin === location.origin) && (isLoc || tObj.pathname.split("/")[1] === location.pathname.split("/")[1]);
     const oldFr = document.getElementById("zoe-cap-frame");
     if (sameScope) { if (oldFr) oldFr.remove(); location.assign(target); return; }
-    curUrl = tObj.origin + tObj.pathname; setAct(key); draw();
-    Array.from(document.body.children).forEach(el => { if (el.id !== "zoe-top-bar" && el.id !== "zoe-cap-frame") el.style.display = "none"; });
-    let fr = oldFr || document.createElement("iframe"); fr.id = "zoe-cap-frame";
-    fr.style.cssText = "width:100%;height:calc(100vh - 68px);border:none;display:block;background:#0f172a;";
-    fr.src = target; if (!oldFr) document.body.appendChild(fr);
+    curUrl = tObj.origin + tObj.pathname;
+    ["c", "p", "m", "w"].forEach(k => { const b = document.getElementById("zbtn-" + k); if (b) { b.style.borderColor = k === key ? "#f8fafc" : "#334155"; b.style.background = k === key ? b.dataset.bg : "#1e293b"; } });
+    draw(); Array.from(document.body.children).forEach(el => { if (el.id !== "zoe-top-bar" && el.id !== "zoe-cap-frame") el.style.display = "none"; });
+    let fr = oldFr || document.createElement("iframe"); fr.id = "zoe-cap-frame"; fr.style.cssText = "width:100%;height:calc(100vh - 68px);border:none;display:block;"; fr.src = target;
+    fr.onload = () => applyTh(localStorage.getItem("zoe_theme") || "dark"); if (!oldFr) document.body.appendChild(fr);
   };
-  const reload = async () => {
-    try { if ("serviceWorker" in navigator) for (const g of await navigator.serviceWorker.getRegistrations()) await g.unregister(); if ("caches" in window) for (const k of await caches.keys()) await caches.delete(k); } catch (_) {}
-    const u = new URL(location.href); u.searchParams.set("v", Date.now()); location.replace(u.toString());
-  };
+  const reload = async () => { try { if ("serviceWorker" in navigator) for (const g of await navigator.serviceWorker.getRegistrations()) await g.unregister(); if ("caches" in window) for (const k of await caches.keys()) await caches.delete(k); } catch (_) {} const u = new URL(location.href); u.searchParams.set("v", Date.now()); location.replace(u.toString()); };
   const doSnap = async (ev) => {
     const btn = ev.currentTarget, old = btn.textContent; btn.textContent = "⏳ Capture...";
     try {
       if (!window.html2canvas) await new Promise((ok, ko) => { const s = document.createElement("script"); s.src = "./html2canvas.min.js"; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
-      window.scrollTo(0, 0); const fr = document.getElementById("zoe-cap-frame");
-      const el = (fr && fr.contentDocument && fr.contentDocument.body) ? fr.contentDocument.body : document.body;
+      window.scrollTo(0, 0); const fr = document.getElementById("zoe-cap-frame"), el = (fr && fr.contentDocument && fr.contentDocument.body) ? fr.contentDocument.body : document.body;
       const w = el.scrollWidth, ht = el.scrollHeight;
       const cv = await window.html2canvas(el, { backgroundColor: "#0f172a", scale: 2, useCORS: true, scrollX: 0, scrollY: 0, width: w, height: ht, windowWidth: w, windowHeight: ht });
       const fn = "ZOE_Capture_" + new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-") + ".png";
@@ -64,12 +55,14 @@
     const wrap = document.createElement("div"); wrap.id = "zoe-top-bar"; wrap.style.cssText = "position:sticky;top:0;z-index:99999;background:#0f172a;border-bottom:1px solid #334155;font-family:-apple-system,sans-serif;";
     const d = document.createElement("div"); d.style.cssText = "padding:6px 8px;display:flex;flex-wrap:nowrap;overflow-x:auto;align-items:center;gap:5px;scrollbar-width:none;";
     const btn = (id, t, bg, act, fn) => { const x = document.createElement("button"); if (id) x.id = id; x.dataset.bg = bg; x.type = "button"; x.textContent = t; x.style.cssText = "border:1px solid " + (act ? "#f8fafc" : "#334155") + ";background:" + (act ? bg : "#1e293b") + ";color:#f8fafc;padding:4px 8px;border-radius:7px;font-size:11.5px;flex-shrink:0;font-weight:700;cursor:pointer;"; x.onclick = fn; return x; };
-    d.append(btn("", "🔄 Actualiser", "#334155", false, reload), btn("zbtn-c", "📒 Carnet Zoé", "#059669", curK === "c", () => go("c")), btn("zbtn-p", "🚀 ZOE Planner Pro", "#0284c7", curK === "p", () => go("p")), btn("zbtn-m", "⚡ Tout-en-Un", "#d97706", curK === "m", () => go("m")), btn("zbtn-w", "📊 Widgets", "#7c3aed", curK === "w", () => go("w")), btn("", "📸 Capture", "#334155", false, doSnap));
+    const thSel = document.createElement("select"); thSel.id = "zoe-th-sel"; thSel.style.cssText = "border:1px solid #334155;background:#1e293b;color:#f8fafc;padding:3px 6px;border-radius:7px;font-size:11.5px;font-weight:700;height:27px !important;width:auto !important;flex-shrink:0;cursor:pointer;";
+    thSel.innerHTML = '<option value="auto">🌓 Auto</option><option value="light">☀️ Clair</option><option value="dark">🌙 Sombre</option>'; thSel.onchange = () => applyTh(thSel.value);
+    d.append(btn("", "🔄 Actualiser", "#334155", false, reload), btn("zbtn-c", "📒 Carnet Zoé", "#059669", curK === "c", () => go("c")), btn("zbtn-p", "🚀 ZOE Planner Pro", "#0284c7", curK === "p", () => go("p")), btn("zbtn-m", "⚡ Tout-en-Un", "#d97706", curK === "m", () => go("m")), btn("zbtn-w", "📊 Widgets", "#7c3aed", curK === "w", () => go("w")), thSel, btn("", "📸 Capture", "#334155", false, doSnap));
     const s = document.createElement("div"); s.id = "zoe-nav-st"; s.style.cssText = "margin-left:auto;color:#e2e8f0;font-size:11.5px;font-weight:700;padding:4px 8px;flex-shrink:0;white-space:nowrap;background:#1e293b;border:1px solid #334155;border-radius:8px;";
     d.appendChild(s);
     const ab = document.createElement("div"); ab.id = "zoe-addr-bar"; ab.style.cssText = "display:flex;align-items:center;gap:8px;padding:3px 10px;background:#020617;border-top:1px solid #1e293b;font-size:11px;color:#94a3b8;font-family:ui-monospace,monospace;overflow:hidden;";
     ab.innerHTML = '<span id="zoe-net-st" style="font-weight:700;flex-shrink:0"></span><span style="color:#475569">|</span><span id="zoe-addr-txt" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cbd5e1"></span>';
-    wrap.append(d, ab); document.body.insertBefore(wrap, document.body.firstChild); draw();
+    wrap.append(d, ab); document.body.insertBefore(wrap, document.body.firstChild); applyTh(localStorage.getItem("zoe_theme") || "dark"); draw();
   };
   window.addEventListener("online", draw); window.addEventListener("offline", draw);
   const chg = async () => { try { const r = await fetch("http://" + ["local", "host"].join("") + ":8888/tapo?_=" + Date.now()); const t = await r.json(); if (t && typeof t.w === "number") { st.chg = t.w > 50 ? "⚡ +" + (t.w / 1000).toFixed(2).replace(".", ",") + " kW" : ""; draw(); return; } } catch (_) {} draw(); };
