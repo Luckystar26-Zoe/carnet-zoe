@@ -52,7 +52,7 @@ const TRIPS={"t1": {"t": "Trajet 1 — Plug Inn Fast Charge Montagnat • 144 km
 function swTab(t){['it','rc','rg'].forEach(k=>{document.getElementById('v-'+k).style.display=k===t?'block':'none';document.getElementById('tb-'+k).classList.toggle('act',k===t);});}
 function simTrip(k){localStorage.setItem('zpp_trip',k);const b=document.getElementById('zbtn-p');if(b)b.click();}
 function fmtOp(txt,isEnd){
-  const svg=p=>'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+  const svg=p=>'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
   const btn=(c,t,i,l)=>'<span class="bdg '+c+'" title="'+t+'">'+i+(l?'<span>'+l+'</span>':'')+'</span>';
   const iH=svg('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>'),iD=svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>');
   const iL=svg('<path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>'),iW='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4.5" r="2.2" fill="currentColor" stroke="none"/><path d="M11 8.5v6h5.5l2 5"/><path d="M11 11.5h4.5"/><path d="M13.5 17.5a4.5 4.5 0 1 1-4.2-6.1"/></svg>';
@@ -60,17 +60,12 @@ function fmtOp(txt,isEnd){
   const iO=svg('<path d="M12 2v6"/><path d="M8 8h8v4a4 4 0 0 1-8 0V8z"/><path d="M12 16v6"/>'),iN=svg('<polygon points="3 11 22 2 13 21 11 13 3 11"/>');
   let s=(txt||'').replace(/\s*·\s*/g,' ').replace(/^\s*—\s*/,'').trim();
   if(isEnd&&/term|domicile/i.test(s))return btn('dom','Domicile (Départ / Retour)',iH,'Domicile');
-  const chargeOps=[['pluginn','Plug Inn',false],['powerdot','Powerdot',false],['atlante','Atlante',false],['sowatt','Sowatt',false],['izivia','Izivia',false],['freshmile','Freshmile',false],['driveco','Driveco',false],['total','TotalEnergies',false],['engie','Engie',false],['chargepoint','ChargePoint',false],['allego','Allego',false],['ionity','Ionity',false],['fastned','Fastned',false],['tesla','Tesla',true]];
-  const storeOps=[['lidl','Lidl'],['aldi','Aldi'],['intermarche','Intermarché'],['leclerc','E.Leclerc'],['carrefour','Carrefour'],['auchan','Auchan'],['superu','Super U'],['netto','Netto'],['casino','Casino'],['monoprix','Monoprix']];
-  for(const [k,lbl] of storeOps){
-    const rx=new RegExp(k.replace('intermarche','intermarch[eé]').replace('superu','(?:super\s*u|syst[eè]me\s*u)'),'i');
-    if(rx.test(s)){hasStore=true;op+=AVAIL[k]?'<span class="op sq" title="'+lbl+'"><img src="./logos/'+AVAIL[k]+'" alt="'+lbl+'"></span>':'<span class="op">'+lbl+'</span>';break;}
-  }
-  for(const [k,lbl,sq] of storeOps){
-    const rx=new RegExp(k.replace('intermarche','intermarch[eé]').replace('superu','(?:super\s*u|syst[eè]me\s*u)'),'i');
-    if(rx.test(s)){hasStore=true;op+=mkBtn(k,lbl,sq);break;}
-  }
-  const isLng=/plug\s*inn\s*fast\s*charge/i.test(s)&&/saulieu|villefranche|dole/i.test(s),isAdm=/\bADMIN\b/i.test(s);
+  const cOps=[['pluginn','Plug Inn',/plug\s*inn|60\s*route\s*du\s*village|39100\s*dole|21210\s*saulieu|69400\s*villefranche/i],['powerdot','Powerdot',/powerdot/i],['atlante','Atlante',/atlante/i],['sowatt','Sowatt',/sowatt/i],['izivia','Izivia',/izivia/i],['freshmile','Freshmile',/freshmile/i],['driveco','Driveco',/driveco/i],['total','TotalEnergies',/total/i],['engie','Engie',/engie/i],['chargepoint','ChargePoint',/charge\s*point/i],['allego','Allego',/allego/i],['ionity','Ionity',/ionity/i],['fastned','Fastned',/fastned/i],['tesla','Tesla',/tesla/i]];
+  const sOps=[['lidl','Lidl',/lidl/i],['aldi','Aldi',/aldi/i],['intermarche','Intermarché',/intermarch[eé]/i],['leclerc','E.Leclerc',/leclerc/i],['carrefour','Carrefour',/carrefour/i],['auchan','Auchan',/auchan/i],['superu','Super U',/super\s*u|syst[eè]me\s*u/i],['netto','Netto',/netto/i],['casino','Casino',/casino/i],['monoprix','Monoprix',/monoprix/i]];
+  let op='',hasStore=false;
+  for(const [k,l,rx] of cOps){if(rx.test(s)){op+=AVAIL[k]?'<span class="op" title="'+l+'"><img src="./logos/'+AVAIL[k]+'" alt="'+l+'"></span>':'<span class="op">'+l+'</span>';break;}}
+  for(const [k,l,rx] of sOps){if(rx.test(s)){hasStore=true;op+=AVAIL[k]?'<span class="op sq" title="'+l+'"><img src="./logos/'+AVAIL[k]+'" alt="'+l+'"></span>':'<span class="op">'+l+'</span>';break;}}
+  const isLng=/plug\s*inn/i.test(s)&&/saulieu|villefranche|dole/i.test(s),isAdm=/\bADMIN\b/i.test(s);
   let tags='';
   if(/\bcible\b/i.test(s))tags+=btn('dst','Destination',iD,'Destination');
   if(isLng)tags+=btn('lng','Lounge Plug Inn : WC PMR 24/24 + Distributeurs',iL,'LOUNGE');
@@ -78,13 +73,13 @@ function fmtOp(txt,isEnd){
   if(isAdm)tags+=btn('adm','Administration',iA,'ADMIN');
   if(/\babrp\b/i.test(s))tags+=btn('','Itinéraire ABRP',iN,'ABRP');
   if(/\bopt\b/i.test(s))tags+=btn('','Borne optionnelle',iO,'OPT');
-  let addr=s.replace(/\((?:Intermarch[eé]|E\.?Leclerc|Carrefour|Auchan|Super\s*U|Syst[eè]me\s*U|Lidl|Aldi|Sowatt|Powerdot|Atlante|Plug\s*Inn)[^)]*\)/gi,'').replace(/\b(?:term|cible|comm|MAG|opt|abrp|ADMIN)\b/gi,'').replace(/WC\s+PMR(?:\s+24\/24)?/gi,'').replace(/\b(?:Lidl|Aldi|Supercharger\s+Tesla|Tesla|Sowatt(?:\s+Solutions)?|Plug\s*Inn(?:\s+Fast\s+Charge)?|Intermarch[eé]|E\.?Leclerc|Carrefour|Auchan|Super\s*U|Syst[eè]me\s*U|Powerdot|Atlante|Ionity|Fastned)\b/gi,'').replace(/[()—-]+/g,' ').replace(/\s{2,}/g,' ').trim();
+  let addr=s.replace(/\((?:Intermarch[eé]|E\.?Leclerc|Carrefour|Auchan|Super\s*U|Syst[eè]me\s*U|Lidl|Aldi|Sowatt|Powerdot|Atlante|Plug\s*Inn)[^)]*\)/gi,'').replace(/\b(?:term|cible|comm|MAG|opt|abrp|ADMIN)\b/gi,'').replace(/WC\s+PMR(?:\s+24\/24)?/gi,'').replace(/\b(?:Lidl|Aldi|Supercharger\s+Tesla|Tesla|Sowatt(?:\s+Solutions)?|Plug\s*Inn(?:\s+Fast\s+Charge)?|Intermarch[eé]|E\.?Leclerc|Carrefour|Auchan|Super\s*U|Syst[eè]me\s*U|Powerdot|Atlante|Ionity|Fastned|Netto|Casino|Monoprix)\b/gi,'').replace(/[()—-]+/g,' ').replace(/\s(2,)/g,' ').trim();
   return '<span class="opgrp">'+op+'</span><span class="taggrp">'+tags+'</span>'+(addr?'<span>'+addr+'</span>':'');
 }
 function renderIt(){
   const k=document.getElementById('selTr').value,v=TRIPS[k];if(!v)return;
   const rows=v.steps.map((s,i,a)=>'<tr><td><b>'+s.k+' km</b></td><td><div class="rowline">'+fmtOp(s.r,i===0||i===a.length-1)+'</div></td><td style="text-align:right">'+(s.n||'-').split(/\s+/).map(x=>'<span class="bdg">'+x+'</span>').join('')+'</td></tr>').join('');
-  document.getElementById('listIt').innerHTML='<div class="tbox"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font-size:15px;font-weight:800;color:var(--text)">'+v.t+'</span><button type="button" onclick="simTrip(\''+k+'\')" style="background:#0284c7;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-weight:700;font-size:12.5px;cursor:pointer">⚡ Simuler dans Planner</button></div><table><thead><tr><th style="width:72px">Km</th><th>Étape &amp; Adresse de la borne</th><th style="width:150px;text-align:right">Bornes</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  document.getElementById('listIt').innerHTML='<div class="tbox"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font-size:15px;font-weight:800;color:var(--text)">'+v.t+'</span><button type="button" onclick="simTrip(\''+k+'\')" style="background:#0284c7;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-weight:700;font-size:12.5px;cursor:pointer">⚡ Simuler dans Planner</button></div><table><thead><tr><th style="width:72px">Km</th><th>Étape &amp; Adresse de la borne</th><th style="width:120px;text-align:right">Bornes</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
 }
 (function(){
   const s=document.getElementById('selTr'),ks=Object.entries(TRIPS).filter(([k,v])=>v.km>0&&k!=='libre'),rows=Array.isArray(RECH)?RECH:(RECH.items||[]);
