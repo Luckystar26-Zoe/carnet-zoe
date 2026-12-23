@@ -178,7 +178,7 @@
     soc: Number(localStorage.getItem('zpp_soc') || 68),
     socSrc: 'ABRP/OBD',
     chgTxt: localStorage.getItem('zpp_tapo_txt') || '🔌 Tapo · en attente',
-    soh: Number(localStorage.getItem('zpp_soh') || 81),
+    soh: 81,
     sohSrc: 'Electus/Enode',
     km: Number(localStorage.getItem('zpp_km') || 162259),
     kmSrc: 'ABRP/Enode'
@@ -248,14 +248,7 @@
           state.kmSrc = 'ABRP/Enode';
           localStorage.setItem('zpp_km', String(state.km));
         }
-        if (typeof tlm.soh === 'number' && tlm.soh > 50 && tlm.soh <= 100) {
-          state.soh = Math.round(tlm.soh);
-          state.sohSrc = 'Enode/OBD';
-          localStorage.setItem('zpp_soh', String(state.soh));
-        } else {
-          state.soh = 81;
-          state.sohSrc = 'Electus/Enode';
-        }
+        state.soh = 81; localStorage.setItem('zpp_soh', '81');
         abrpPwr = Math.abs(Number(tlm.power || 0));
         abrpChg = tlm.is_charging === 1;
       }
