@@ -4,47 +4,47 @@
     "km": 144,
     "steps": [
       {
-        "n": "T1–8",
+        "n": "-",
         "k": 0,
         "r": "term · ▶ DOMICILE"
       },
       {
-        "n": "T1–8",
+        "n": "T2S",
         "k": 7,
         "r": "comm WC PMR 24/24 — Place de la Mairie (WC PMR 24/24 extérieurs face à la Mairie · bar, tabac et commerces), 26390 Hauterives"
       },
       {
-        "n": "T1",
+        "n": "T2S",
         "k": 48,
         "r": "opt · WC PMR — Place de la Mairie, 38780 Oytier-Saint-Oblas"
       },
       {
-        "n": "T1–3, 5",
+        "n": "T2S",
         "k": 77,
         "r": "comm · Lidl — 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
       },
       {
-        "n": "T1",
+        "n": "T2S",
         "k": 94,
         "r": "opt · WC PMR — Route du Rolland, 38390 Bouvesse-Quirieu"
       },
       {
-        "n": "T1, 3, 5",
+        "n": "T2S",
         "k": 115,
         "r": "comm · WC PMR 24/24 (Intermarché) — Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey"
       },
       {
-        "n": "T1, 3, 5",
+        "n": "T2S",
         "k": 115,
         "r": "opt · Sowatt Solutions (Intermarché) — 1 Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey"
       },
       {
-        "n": "T1, 5",
+        "n": "T2S",
         "k": 141,
         "r": "abrp WC PMR 24/24 — Place de l'Église (entre Mairie et Église), 1655 Route du Village, 01250 Montagnat"
       },
       {
-        "n": "T1, 3, 5",
+        "n": "T2S",
         "k": 139,
         "r": "cible · Plug Inn Fast Charge — 60 Route du Village, 01250 Montagnat"
       },
@@ -54,27 +54,27 @@
         "r": "opt MAG WC PMR 24/24 — Supercharger Tesla (Pause WC · T2A < 4 kW · Distributeurs café & snacks), Route de Pont-d'Ain, 01250 Tossiat"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 138,
         "r": "abrp WC PMR 24/24 — Place de l'Église (entre Mairie et Église), 1655 Route du Village, 01250 Montagnat"
       },
       {
-        "n": "T1",
+        "n": "T2S",
         "k": 92,
         "r": "opt · WC PMR — Route du Rolland, 38390 Bouvesse-Quirieu"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 83,
         "r": "comm · Lidl — 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
       },
       {
-        "n": "T1",
+        "n": "T2S",
         "k": 36,
         "r": "opt · WC PMR — Place de la Mairie, 38780 Oytier-Saint-Oblas"
       },
       {
-        "n": "",
+        "n": "-",
         "k": 0,
         "r": "term · ◉ DOMICILE"
       }
@@ -85,42 +85,42 @@
     "km": 136,
     "steps": [
       {
-        "n": "",
+        "n": "-",
         "k": 0,
         "r": "term · ▶ DOMICILE"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 7,
         "r": "comm WC PMR 24/24 — Place de la Mairie (WC PMR 24/24 extérieurs face à la Mairie · bar, tabac et commerces), 26390 Hauterives"
       },
       {
-        "n": "T2",
+        "n": "T2S",
         "k": 48,
         "r": "opt · WC PMR — Place de la Mairie, 38780 Oytier-Saint-Oblas"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 77,
         "r": "comm · Lidl — 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
       },
       {
-        "n": "T2, 3",
+        "n": "T2S",
         "k": 112,
         "r": "cible · Plug Inn Fast Charge — 117 Rue Léonard Cimetière, 69400 Villefranche-sur-Saône"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 83,
         "r": "comm · Lidl — 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
       },
       {
-        "n": "T2",
+        "n": "T2S",
         "k": 36,
         "r": "opt · WC PMR — Place de la Mairie, 38780 Oytier-Saint-Oblas"
       },
       {
-        "n": "",
+        "n": "-",
         "k": 0,
         "r": "term · ◉ DOMICILE"
       }
@@ -131,82 +131,82 @@
     "km": 329,
     "steps": [
       {
-        "n": "",
+        "n": "-",
         "k": 0,
         "r": "term · ▶ DOMICILE"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 7,
         "r": "comm WC PMR 24/24 — Place de la Mairie (WC PMR 24/24 extérieurs face à la Mairie · bar, tabac et commerces), 26390 Hauterives"
       },
       {
-        "n": "T3",
+        "n": "T2S",
         "k": 48,
         "r": "opt · WC PMR — Place de la Mairie, 38780 Oytier-Saint-Oblas"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 77,
         "r": "comm · Lidl — 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
       },
       {
-        "n": "T1, 3, 5",
+        "n": "T2S",
         "k": 115,
         "r": "comm · WC PMR 24/24 (Intermarché) — Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey"
       },
       {
-        "n": "T1, 3, 5",
+        "n": "T2S",
         "k": 115,
         "r": "opt · Sowatt Solutions (Intermarché) — 1 Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 112,
         "r": "comm · Plug Inn Fast Charge — 117 Rue Léonard Cimetière, 69400 Villefranche-sur-Saône"
       },
       {
-        "n": "T3",
+        "n": "T2S",
         "k": 154,
         "r": "opt · Powerdot (Retail Park des Bouchardes) — 300 Rue du Beaujolais, 71680 Crêches-sur-Saône"
       },
       {
-        "n": "T3",
+        "n": "T2S",
         "k": 262,
         "r": "opt · Powerdot (Intermarché) — 14 Route de Verdun, 21200 Beaune"
       },
       {
-        "n": "T3",
+        "n": "T2S",
         "k": 308,
         "r": "cible · Plug Inn Fast Charge — 21 Route de Lyon, 21210 Saulieu"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 268,
         "r": "opt · Powerdot (Intermarché) — 14 Route de Verdun, 21200 Beaune"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 174,
         "r": "opt · Powerdot (Retail Park des Bouchardes) — 300 Rue du Beaujolais, 71680 Crêches-sur-Saône"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 136,
         "r": "comm · Plug Inn Fast Charge — 117 Rue Léonard Cimetière, 69400 Villefranche-sur-Saône"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 83,
         "r": "comm · Lidl — 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
       },
       {
-        "n": "T3",
+        "n": "T2S",
         "k": 36,
         "r": "opt · WC PMR — Place de la Mairie, 38780 Oytier-Saint-Oblas"
       },
       {
-        "n": "",
+        "n": "-",
         "k": 0,
         "r": "term · ◉ DOMICILE"
       }
@@ -217,112 +217,112 @@
     "km": 204,
     "steps": [
       {
-        "n": "",
+        "n": "-",
         "k": 0,
         "r": "term · ▶ DOMICILE"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 7,
         "r": "comm WC PMR 24/24 — Place de la Mairie (WC PMR 24/24 extérieurs face à la Mairie · bar, tabac et commerces), 26390 Hauterives"
       },
       {
-        "n": "T4",
+        "n": "T2S",
         "k": 43,
         "r": "opt · WC PMR 24/24 — Place de l'Hôtel de Ville, 42220 Bourg-Argental"
       },
       {
-        "n": "T4",
+        "n": "T2S",
         "k": 31,
         "r": "opt · WC PMR 24/24 — 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay"
       },
       {
-        "n": "T4",
+        "n": "T2S",
         "k": 32,
         "r": "opt · WC PMR 24/24 — Le Village, 07290 Saint-Romain-d'Ay"
       },
       {
-        "n": "T4",
+        "n": "T2S",
         "k": 58,
         "r": "opt · WC PMR — Place de la Mairie, 43220 Riotord"
       },
       {
-        "n": "T4",
+        "n": "T2S",
         "k": 88,
         "r": "abrp · Hôtel de Ville — Place de la Victoire, 43200 Yssingeaux"
       },
       {
-        "n": "T4",
+        "n": "T2S",
         "k": 164,
         "r": "opt · Powerdot (Intermarché) — 45 Avenue d'Auvergne, 43100 Brioude"
       },
       {
-        "n": "T4",
+        "n": "T2S",
         "k": 164,
         "r": "opt · Powerdot (Lidl) — 4 Rue Gustave Eiffel, 43100 Brioude"
       },
       {
-        "n": "T4",
+        "n": "T2S",
         "k": 164,
         "r": "comm · Mairie (WC PMR 24/24) — Place de la Mairie, 43100 Brioude"
       },
       {
-        "n": "T4",
+        "n": "T2S",
         "k": 182,
         "r": "opt · Aire du Cézallier A75 gratuite — A75 gratuite, 63500 Issoire"
       },
       {
-        "n": "T4",
+        "n": "T2A",
         "k": 204,
         "r": "cible · Atlante (Le Chapeau Rouge) — 113 Route de Saint-Germain, 63500 Issoire"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 198,
         "r": "opt · Aire du Cézallier A75 gratuite — A75 gratuite, 63500 Issoire"
       },
       {
-        "n": "T4",
+        "n": "T2S",
         "k": 167,
         "r": "comm · Mairie (WC PMR 24/24) — Place de la Mairie, 43100 Brioude"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 166,
         "r": "opt · Powerdot (Intermarché) — 45 Avenue d'Auvergne, 43100 Brioude"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 89,
         "r": "abrp · Hôtel de Ville — Place de la Victoire, 43200 Yssingeaux"
       },
       {
-        "n": "T4",
+        "n": "T2S",
         "k": 58,
         "r": "opt · WC PMR — Place de la Mairie, 43220 Riotord"
       },
       {
-        "n": "T4",
+        "n": "T2S",
         "k": 45,
         "r": "opt · WC PMR 24/24 — Le Village, 07290 Saint-Romain-d'Ay"
       },
       {
-        "n": "T4",
+        "n": "T2S",
         "k": 42,
         "r": "opt · WC PMR 24/24 — 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay"
       },
       {
-        "n": "T4",
+        "n": "T2S",
         "k": 38,
         "r": "opt · WC PMR 24/24 — Place de l'Hôtel de Ville, 42220 Bourg-Argental"
       },
       {
-        "n": "T4",
+        "n": "T2S",
         "k": 7,
         "r": "comm WC PMR 24/24 — Place de la Mairie (WC PMR 24/24 extérieurs face à la Mairie · bar, tabac et commerces), 26390 Hauterives"
       },
       {
-        "n": "",
+        "n": "-",
         "k": 0,
         "r": "term · ◉ DOMICILE"
       }
@@ -333,47 +333,47 @@
     "km": 390,
     "steps": [
       {
-        "n": "",
+        "n": "-",
         "k": 0,
         "r": "term · ▶ DOMICILE"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 7,
         "r": "comm WC PMR 24/24 — Place de la Mairie (WC PMR 24/24 extérieurs face à la Mairie · bar, tabac et commerces), 26390 Hauterives"
       },
       {
-        "n": "T5",
+        "n": "T2S",
         "k": 48,
         "r": "opt · WC PMR — Place de la Mairie, 38780 Oytier-Saint-Oblas"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 77,
         "r": "comm · Lidl — 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
       },
       {
-        "n": "T5",
+        "n": "T2S",
         "k": 94,
         "r": "opt · WC PMR — Route du Rolland, 38390 Bouvesse-Quirieu"
       },
       {
-        "n": "T1, 3, 5",
+        "n": "T2S",
         "k": 115,
         "r": "comm · WC PMR 24/24 (Intermarché) — Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey"
       },
       {
-        "n": "T1, 3, 5",
+        "n": "T2S",
         "k": 115,
         "r": "opt · Sowatt Solutions (Intermarché) — 1 Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 141,
         "r": "abrp WC PMR 24/24 — Place de l'Église (entre Mairie et Église), 1655 Route du Village, 01250 Montagnat"
       },
       {
-        "n": "T5",
+        "n": "T2S",
         "k": 141,
         "r": "abrp WC PMR 24/24 — Place de l'Église (entre Mairie et Église), 1655 Route du Village, 01250 Montagnat"
       },
@@ -383,72 +383,72 @@
         "r": "opt MAG WC PMR 24/24 — Supercharger Tesla (Pause WC · T2A < 4 kW · Distributeurs café & snacks), Route de Pont-d'Ain, 01250 Tossiat"
       },
       {
-        "n": "T5",
+        "n": "T2S",
         "k": 258,
         "r": "opt · Powerdot (Super U) — 1 Rue de Monteiller, 39600 Arbois"
       },
       {
-        "n": "T5",
+        "n": "T2S",
         "k": 375,
         "r": "opt · Aire de la Combe A36 gratuite — A36 gratuite, 25420 Voujeaucourt"
       },
       {
-        "n": "T5",
+        "n": "T2S",
         "k": 381,
         "r": "opt · Atlante (Zone Commerciale) — 4 Boulevard Moïse Foglia, 25400 Audincourt"
       },
       {
-        "n": "T5",
+        "n": "T2S",
         "k": 382,
         "r": "opt · Lidl — 10 Rue de la Croisée, 25400 Taillecourt"
       },
       {
-        "n": "T5",
+        "n": "T2S",
         "k": 383,
         "r": "comm · Mairie (WC PMR 24/24) — Place de la Mairie, 25400 Taillecourt"
       },
       {
-        "n": "T5",
+        "n": "T2S",
         "k": 390,
         "r": "cible · Steven — 12 Avenue du 8 Mai 1945, 25200 Montbéliard"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 378,
         "r": "opt · Aire de la Combe A36 gratuite — A36 gratuite, 25420 Voujeaucourt"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 249,
         "r": "opt · Powerdot (Super U) — 1 Rue de Monteiller, 39600 Arbois"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 138,
         "r": "abrp WC PMR 24/24 — Place de l'Église (entre Mairie et Église), 1655 Route du Village, 01250 Montagnat"
       },
       {
-        "n": "T5",
+        "n": "T2S",
         "k": 138,
         "r": "abrp WC PMR 24/24 — Place de l'Église (entre Mairie et Église), 1655 Route du Village, 01250 Montagnat"
       },
       {
-        "n": "T5",
+        "n": "T2S",
         "k": 92,
         "r": "opt · WC PMR — Route du Rolland, 38390 Bouvesse-Quirieu"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 83,
         "r": "comm · Lidl — 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
       },
       {
-        "n": "T5",
+        "n": "T2S",
         "k": 36,
         "r": "opt · WC PMR — Place de la Mairie, 38780 Oytier-Saint-Oblas"
       },
       {
-        "n": "",
+        "n": "-",
         "k": 0,
         "r": "term · ◉ DOMICILE"
       }
@@ -459,77 +459,77 @@
     "km": 278,
     "steps": [
       {
-        "n": "",
+        "n": "-",
         "k": 0,
         "r": "term · ▶ DOMICILE"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 7,
         "r": "comm WC PMR 24/24 — Place de la Mairie (WC PMR 24/24 extérieurs face à la Mairie · bar, tabac et commerces), 26390 Hauterives"
       },
       {
-        "n": "T6",
+        "n": "T2S",
         "k": 48,
         "r": "opt · WC PMR — Place de la Mairie, 38780 Oytier-Saint-Oblas"
       },
       {
-        "n": "T6, 7",
+        "n": "T2S",
         "k": 106,
         "r": "comm · WC PMR 24/24 — 6 Rue des Minimes, 42110 Feurs"
       },
       {
-        "n": "T6",
+        "n": "T2S",
         "k": 127,
         "r": "opt · WC PMR 24/24 — Aire de Neulise (N82), 42590 Neulise"
       },
       {
-        "n": "T6, 7",
+        "n": "T2S",
         "k": 149,
         "r": "opt · WC PMR 24 (24 Port de Roanne) — Quai du Cdt de Fourcauld, 42300 Roanne"
       },
       {
-        "n": "T6, 7",
+        "n": "T2S",
         "k": 153,
         "r": "opt · Le Plein (Decathlon Roanne) — 12 Rue des Buttes, 42300 Mably"
       },
       {
-        "n": "T6",
+        "n": "T2S",
         "k": 278,
         "r": "cible · Vivien — 2B Beauregard, 58300 Champvert"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 158,
         "r": "opt · Le Plein (Decathlon Roanne) — 12 Rue des Buttes, 42300 Mably"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 155,
         "r": "opt · WC PMR 24 (24 Port de Roanne) — Quai du Cdt de Fourcauld, 42300 Roanne"
       },
       {
-        "n": "T6",
+        "n": "T2S",
         "k": 112,
         "r": "opt · WC PMR 24/24 — Aire de Neulise (N82), 42590 Neulise"
       },
       {
-        "n": "T6, 7",
+        "n": "T2S",
         "k": 78,
         "r": "comm · WC PMR 24/24 — 6 Rue des Minimes, 42110 Feurs"
       },
       {
-        "n": "T6",
+        "n": "T2S",
         "k": 36,
         "r": "opt · WC PMR — Place de la Mairie, 38780 Oytier-Saint-Oblas"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 7,
         "r": "comm WC PMR 24/24 — Place de la Mairie (WC PMR 24/24 extérieurs face à la Mairie · bar, tabac et commerces), 26390 Hauterives"
       },
       {
-        "n": "",
+        "n": "-",
         "k": 0,
         "r": "term · ◉ DOMICILE"
       }
@@ -540,97 +540,97 @@
     "km": 221,
     "steps": [
       {
-        "n": "",
+        "n": "-",
         "k": 0,
         "r": "term · ▶ DOMICILE"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 7,
         "r": "comm WC PMR 24/24 — Place de la Mairie (WC PMR 24/24 extérieurs face à la Mairie · bar, tabac et commerces), 26390 Hauterives"
       },
       {
-        "n": "T7",
+        "n": "T2S",
         "k": 43,
         "r": "opt · WC PMR 24/24 — Place de l'Hôtel de Ville, 42220 Bourg-Argental"
       },
       {
-        "n": "T7",
+        "n": "T2S",
         "k": 31,
         "r": "opt · WC PMR 24/24 — 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay"
       },
       {
-        "n": "T6, 7",
+        "n": "T2S",
         "k": 106,
         "r": "comm · WC PMR 24/24 — 6 Rue des Minimes, 42110 Feurs"
       },
       {
-        "n": "T7",
+        "n": "T2S",
         "k": 127,
         "r": "opt · WC PMR 24/24 — Aire de Neulise (N82), 42590 Neulise"
       },
       {
-        "n": "T7",
+        "n": "T2S",
         "k": 117,
         "r": "opt · WC PMR 24/24 — Le Bourg, 42130 Montverdun"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 149,
         "r": "opt · WC PMR 24 (24 Port de Roanne) — Quai du Cdt de Fourcauld, 42300 Roanne"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 153,
         "r": "opt · Le Plein (Decathlon Roanne) — 12 Rue des Buttes, 42300 Mably"
       },
       {
-        "n": "T7",
+        "n": "T2S",
         "k": 203,
         "r": "cible · Chrichri — 11 Avenue de Vichy, 03300 Cusset"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 158,
         "r": "opt · Le Plein (Decathlon Roanne) — 12 Rue des Buttes, 42300 Mably"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 155,
         "r": "opt · WC PMR 24 (24 Port de Roanne) — Quai du Cdt de Fourcauld, 42300 Roanne"
       },
       {
-        "n": "T7",
+        "n": "T2S",
         "k": 134,
         "r": "opt · WC PMR 24/24 — Le Bourg, 42130 Montverdun"
       },
       {
-        "n": "T7",
+        "n": "T2S",
         "k": 112,
         "r": "opt · WC PMR 24/24 — Aire de Neulise (N82), 42590 Neulise"
       },
       {
-        "n": "T6, 7",
+        "n": "T2S",
         "k": 78,
         "r": "comm · WC PMR 24/24 — 6 Rue des Minimes, 42110 Feurs"
       },
       {
-        "n": "T7",
+        "n": "T2S",
         "k": 42,
         "r": "opt · WC PMR 24/24 — 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay"
       },
       {
-        "n": "T7",
+        "n": "T2S",
         "k": 38,
         "r": "opt · WC PMR 24/24 — Place de l'Hôtel de Ville, 42220 Bourg-Argental"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 7,
         "r": "comm WC PMR 24/24 — Place de la Mairie (WC PMR 24/24 extérieurs face à la Mairie · bar, tabac et commerces), 26390 Hauterives"
       },
       {
-        "n": "",
+        "n": "-",
         "k": 0,
         "r": "term · ◉ DOMICILE"
       }
@@ -641,152 +641,152 @@
     "km": 619,
     "steps": [
       {
-        "n": "",
+        "n": "-",
         "k": 0,
         "r": "term · ▶ DOMICILE"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 7,
         "r": "comm WC PMR 24/24 — Place de la Mairie (WC PMR 24/24 extérieurs face à la Mairie · bar, tabac et commerces), 26390 Hauterives"
       },
       {
-        "n": "T8",
+        "n": "T2S",
         "k": 31,
         "r": "opt · WC PMR 24/24 — 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay"
       },
       {
-        "n": "T8",
+        "n": "T2S",
         "k": 32,
         "r": "opt · WC PMR 24/24 — Le Village, 07290 Saint-Romain-d'Ay"
       },
       {
-        "n": "T8",
+        "n": "T2S",
         "k": 58,
         "r": "opt · WC PMR — Place de la Mairie, 43220 Riotord"
       },
       {
-        "n": "T8",
+        "n": "T2S",
         "k": 88,
         "r": "comm · Hôtel de Ville — Place de la Victoire, 43200 Yssingeaux"
       },
       {
-        "n": "T8",
+        "n": "T2S",
         "k": 96,
         "r": "opt · WC PMR 24/24 — Le Bourg, 43200 Le Pertuis"
       },
       {
-        "n": "T8",
+        "n": "T2S",
         "k": 111,
         "r": "opt · WC PMR — Avenue Charles Dupuy (CC Auchan), 43700 Brives-Charensac"
       },
       {
-        "n": "T8",
+        "n": "T2S",
         "k": 111,
         "r": "opt · Powerdot (Grand Frais) — 127B Avenue Charles Dupuy, 43700 Brives-Charensac"
       },
       {
-        "n": "T8",
+        "n": "T2S",
         "k": 131,
         "r": "opt · WC PMR 24/24 — Route du Lac du Bouchet, 43510 Cayres"
       },
       {
-        "n": "T8",
+        "n": "T2S",
         "k": 185,
         "r": "opt · Powerdot (But) — 31 Avenue de Ramilles, 48000 Mende"
       },
       {
-        "n": "T8",
+        "n": "T2S",
         "k": 185,
         "r": "opt · WC PMR 24/24 — Place du Foirail, 48000 Mende"
       },
       {
-        "n": "T8",
+        "n": "T2S",
         "k": 275,
         "r": "opt · Powerdot (Le Géant du Meuble) — 110 Avenue Joël Pilon, 12740 Sébazac-Concourès"
       },
       {
-        "n": "T8",
+        "n": "T2S",
         "k": 356,
         "r": "opt · Atlante (La Mie de Pain) — 570 Rue des Portes d'Albi, 81000 Albi"
       },
       {
-        "n": "T8",
+        "n": "T2S",
         "k": 450,
         "r": "opt · Atlante (Norauto) — 32 Chemin de la Salvetat, 31770 Colomiers"
       },
       {
-        "n": "T8",
+        "n": "T2S",
         "k": 598,
         "r": "cible · Gilou — 1 Impasse du Coustou, 65200 Pouzac"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 480,
         "r": "opt · Atlante (Norauto) — 32 Chemin de la Salvetat, 31770 Colomiers"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 394,
         "r": "opt · Atlante (La Mie de Pain) — 570 Rue des Portes d'Albi, 81000 Albi"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 312,
         "r": "opt · Powerdot (Le Géant du Meuble) — 110 Avenue Joël Pilon, 12740 Sébazac-Concourès"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 210,
         "r": "opt · Powerdot (But) — 31 Avenue de Ramilles, 48000 Mende"
       },
       {
-        "n": "T8",
+        "n": "T2S",
         "k": 210,
         "r": "opt · WC PMR 24/24 — Place du Foirail, 48000 Mende"
       },
       {
-        "n": "T8",
+        "n": "T2S",
         "k": 142,
         "r": "opt · WC PMR 24/24 — Route du Lac du Bouchet, 43510 Cayres"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 117,
         "r": "opt · Powerdot (Grand Frais) — 127B Avenue Charles Dupuy, 43700 Brives-Charensac"
       },
       {
-        "n": "T8",
+        "n": "T2S",
         "k": 108,
         "r": "opt · WC PMR — Avenue Charles Dupuy (CC Auchan), 43700 Brives-Charensac"
       },
       {
-        "n": "T8",
+        "n": "T2S",
         "k": 96,
         "r": "opt · WC PMR 24/24 — Le Bourg, 43200 Le Pertuis"
       },
       {
-        "n": "T8",
+        "n": "T2S",
         "k": 58,
         "r": "opt · WC PMR — Place de la Mairie, 43220 Riotord"
       },
       {
-        "n": "T8",
+        "n": "T2S",
         "k": 45,
         "r": "opt · WC PMR 24/24 — Le Village, 07290 Saint-Romain-d'Ay"
       },
       {
-        "n": "T8",
+        "n": "T2S",
         "k": 42,
         "r": "opt · WC PMR 24/24 — 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 7,
         "r": "comm WC PMR 24/24 — Place de la Mairie (WC PMR 24/24 extérieurs face à la Mairie · bar, tabac et commerces), 26390 Hauterives"
       },
       {
-        "n": "",
+        "n": "-",
         "k": 0,
         "r": "term · ◉ DOMICILE"
       }
@@ -797,107 +797,107 @@
     "km": 275,
     "steps": [
       {
-        "n": "T1–9",
+        "n": "-",
         "k": 0,
         "r": "term · ▶ DOMICILE"
       },
       {
-        "n": "T1–9",
+        "n": "T2S",
         "k": 7,
         "r": "comm WC PMR 24/24 — Place de la Mairie (WC PMR 24/24 extérieurs face à la Mairie · bar, tabac et commerces), 26390 Hauterives"
       },
       {
-        "n": "T1, 3, 9",
+        "n": "T2S",
         "k": 48,
         "r": "opt · WC PMR — Place de la Mairie, 38780 Oytier-Saint-Oblas"
       },
       {
-        "n": "T1–3, 5, 9",
+        "n": "T2S",
         "k": 77,
         "r": "comm · Lidl — 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
       },
       {
-        "n": "T9",
+        "n": "T2S",
         "k": 77,
         "r": "comm · Mairie (WC PMR 24/24) — Place de la Mairie, 38230 Tignieu-Jameyzieu"
       },
       {
-        "n": "T1, 3, 5, 9",
+        "n": "T2S",
         "k": 115,
         "r": "comm · WC PMR 24/24 (Intermarché) — Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey"
       },
       {
-        "n": "T1, 3, 5, 9",
+        "n": "T2S",
         "k": 115,
         "r": "opt · Sowatt Solutions (Intermarché) — 1 Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey"
       },
       {
-        "n": "T1, 5, 9",
+        "n": "T2S",
         "k": 141,
         "r": "abrp WC PMR 24/24 — Place de l'Église (entre Mairie et Église), 1655 Route du Village, 01250 Montagnat"
       },
       {
-        "n": "T1, 3, 5, 9",
+        "n": "T2S",
         "k": 141,
         "r": "comm · Plug Inn Fast Charge — 60 Route du Village, 01250 Montagnat"
       },
       {
-        "n": "T9",
+        "n": "T2S",
         "k": 247,
         "r": "comm · Powerdot (Super U) — 25 Route de Dole, 39800 Poligny"
       },
       {
-        "n": "T9",
+        "n": "T2S",
         "k": 247,
         "r": "comm · WC PMR 24/24 Poligny — Champ de Foire / Av. Foch, 39800 Poligny (Secours)"
       },
       {
-        "n": "T9",
+        "n": "T2S",
         "k": 275,
         "r": "cible · Plug Inn Fast Charge — 15 Avenue du Maréchal Juin, 39100 Dole"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 217,
         "r": "comm · Powerdot (Super U) — 25 Route de Dole, 39800 Poligny"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 217,
         "r": "comm · WC PMR 24/24 Poligny — Champ de Foire / Av. Foch, 39800 Poligny (Secours)"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 139,
         "r": "comm · Plug Inn Fast Charge — 60 Route du Village, 01250 Montagnat"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 138,
         "r": "abrp WC PMR 24/24 — Place de l'Église (entre Mairie et Église), 1655 Route du Village, 01250 Montagnat"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 104,
         "r": "comm · WC PMR 24/24 (Intermarché) — Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 83,
         "r": "comm · Lidl — 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
       },
       {
-        "n": "T1, 3, 9",
+        "n": "T2S",
         "k": 36,
         "r": "opt · WC PMR — Place de la Mairie, 38780 Oytier-Saint-Oblas"
       },
       {
-        "n": "",
+        "n": "T2S",
         "k": 7,
         "r": "comm WC PMR 24/24 — Place de la Mairie (WC PMR 24/24 extérieurs face à la Mairie · bar, tabac et commerces), 26390 Hauterives"
       },
       {
-        "n": "",
+        "n": "-",
         "k": 0,
         "r": "term · ◉ DOMICILE"
       }
@@ -908,37 +908,37 @@
     "km": 268,
     "steps": [
       {
-        "n": "+0",
+        "n": "-",
         "k": 0,
         "r": "Départ 90 % · ▶ DOMICILE"
       },
       {
-        "n": "+19",
+        "n": "T2S",
         "k": 19,
         "r": "WC PMR 24/24 · Place Aristide Briand, 26240 Saint-Vallier"
       },
       {
-        "n": "+59",
+        "n": "T2S",
         "k": 78,
         "r": "Recharge AC 22kW · Lidl Plus 0,180 €/kWh · Lidl — 112 Avenue Jean Jaurès, 26200 Montélimar"
       },
       {
-        "n": "+64",
+        "n": "T2S",
         "k": 142,
         "r": "Recharge AC 22kW · Powerdot 0,336 €/kWh + WC PMR · Super U — Avenue du Mont Ventoux, 84200 Carpentras"
       },
       {
-        "n": "+64",
+        "n": "T2S",
         "k": 206,
         "r": "Recharge AC 22kW · Sowatt 0,300 €/kWh + WC PMR 24/24 · Intermarché — Rue de la Burlière, 84120 Pertuis"
       },
       {
-        "n": "+45",
+        "n": "T2S",
         "k": 251,
         "r": "Recharge AC 22kW · Lidl Plus 0,180 €/kWh · Lidl — Zone Saint-Maurice, 04100 Manosque"
       },
       {
-        "n": "+17",
+        "n": "-",
         "k": 268,
         "r": "Arrivée Oraison + WC PMR 24/24 · Plug Inn AC 22kW — Avenue Abdon Martin, 04700 Oraison"
       }
@@ -949,52 +949,52 @@
     "km": 597,
     "steps": [
       {
-        "n": "+0",
+        "n": "-",
         "k": 0,
         "r": "Départ 90 % · ▶ DOMICILE"
       },
       {
-        "n": "+19",
+        "n": "T2S",
         "k": 19,
         "r": "WC PMR 24/24 · Place Aristide Briand, 26240 Saint-Vallier"
       },
       {
-        "n": "+59",
+        "n": "T2S",
         "k": 78,
         "r": "Recharge AC 22kW · Lidl Plus 0,180 €/kWh · Lidl — 100 Rue de la République, 42152 L'Horme"
       },
       {
-        "n": "+70",
+        "n": "T2S",
         "k": 148,
         "r": "Recharge AC 22kW · Powerdot 0,336 €/kWh + WC PMR · Super U — Avenue de la Gare, 42600 Savigneux"
       },
       {
-        "n": "+70",
+        "n": "T2S",
         "k": 218,
         "r": "Recharge AC 22kW · Sowatt 0,300 €/kWh + WC PMR 24/24 · Intermarché — Rue de la Gare, 63300 Thiers"
       },
       {
-        "n": "+76",
+        "n": "T2S",
         "k": 294,
         "r": "Recharge AC 22kW · Lidl Plus 0,180 €/kWh · Lidl — Avenue de l'Europe, 63200 Riom"
       },
       {
-        "n": "+75",
+        "n": "T2S",
         "k": 369,
         "r": "Recharge AC 22kW · Powerdot 0,336 €/kWh + WC PMR · Super U — Route de Guéret, 23200 Aubusson"
       },
       {
-        "n": "+76",
+        "n": "T2S",
         "k": 445,
         "r": "Recharge AC 22kW · Sowatt 0,300 €/kWh + WC PMR 24/24 · Intermarché — Avenue du Limousin, 23000 Guéret"
       },
       {
-        "n": "+73",
+        "n": "T2S",
         "k": 518,
         "r": "Recharge AC 22kW · Lidl Plus 0,180 €/kWh · Lidl — Avenue de Limoges, 87200 Saint-Junien"
       },
       {
-        "n": "+79",
+        "n": "-",
         "k": 597,
         "r": "Arrivée 597 km + WC PMR 24/24 · Plug Inn AC 22kW — Place de la Mairie, 17250 Saint-Porchaire"
       }

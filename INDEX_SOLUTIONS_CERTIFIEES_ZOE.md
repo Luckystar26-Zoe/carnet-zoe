@@ -19,3 +19,4 @@
 - **Badge `LOUNGE` sélectif (`carnet.html`)** : affiché uniquement pour les stations **Plug Inn Fast Charge** équipées d'un lounge (**Saulieu**, **Villefranche-sur-Saône**, **Dole**) avec WC PMR 24/24 et distributeurs (`MAG`).
 - **Écriture en 2 blocs courts (`carnet.html`)** : éviter les remplacements regex complexes sur 1 ligne ; écrire le HTML en tête puis concaténer le script JSON/JS proprement pour prévenir toute troncature ou `SyntaxError`.
 - **Règle position `🏠 Domicile` (`carnet.html`)** : bouton avec pictogramme maison + libellé `Domicile` affiché uniquement en première (`idx === 0`) et dernière (`idx === last`) étape ; toute étape intermédiaire porte soit ses équipements d'étape soit `🎯 Destination`.
+- **Règle connecteurs `T2S` / `T2A` (`trips_zoe.json`)** : toutes les bornes de recharge sont en `T2S` par défaut, sauf **Atlante Issoire** et **Atlante Chanas** (`T2A`), et **Tesla** (pause WC / distributeurs uniquement, hors calcul de recharge).
