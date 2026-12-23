@@ -201,7 +201,7 @@
         gotTapo = true;
         const kw = (t.w / 1000).toFixed(2).replace('.', ',');
         const kwh = Number(t.kwh || 0).toFixed(2).replace('.', ',');
-        state.chgTxt = t.w > 50 ? `⚡ +${kw} kW Tapo (${kwh} kWh ajd)` : `🔌 Tapo · ${kwh} kWh ajd`;
+        state.chgTxt = t.w > 50 ? `⚡ +${kw} kW Tapo (8A)` : `🔌 Tapo`;
         localStorage.setItem('zpp_tapo_txt', state.chgTxt);
       }
     } catch (_) {}
@@ -211,7 +211,7 @@
         const res = await fetch('./etat_vehicule.json?v=' + Date.now());
         const ev = await res.json();
         if (ev && ev.tapo_tag) {
-          state.chgTxt = ev.tapo_tag.replace(/[()]/g, '').trim();
+          state.chgTxt = ev.tapo_tag.replace(/[()]/g, '').replace(/\s*·\s*[\d,]+\s*kWh(?:\s*ajd)?/gi, '').trim();
           localStorage.setItem('zpp_tapo_txt', state.chgTxt);
           gotTapo = true;
         }
