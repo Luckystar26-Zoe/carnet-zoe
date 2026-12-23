@@ -61,7 +61,7 @@
         const chgTag = isChg && pwr > 0.2 ? ` (⚡ +${pwr.toFixed(1).replace('.', ',')} kW AC)` : (isChg ? ' (⚡ Borne AC · mesure kW...)' : '');
         localStorage.setItem('zpp_soc', String(soc)); localStorage.setItem('zpp_km', String(km)); localStorage.setItem('zpp_wh', String(wh)); localStorage.setItem('zpp_chg_tag', chgTag); localStorage.setItem('zoe_abrp_valid', '1');
         const st = document.getElementById('zoe-nav-st');
-        if (st) st.textContent = `🔋 ${soc}%${chgTag} · SOH 81% · ${km.toLocaleString('fr-FR')} km (ABRP)`;
+        if (st) // rendu unifié géré par renderStatus()
         const sIn = document.getElementById('soc'); if (sIn) { sIn.value = soc; setTimeout(() => { if (typeof updSoc === 'function') updSoc(soc); }, 150); }
         const wIn = document.getElementById('wh'); if (wIn && tlm.consumption) { wIn.value = wh; if (typeof calc === 'function') calc(); }
         if (notify) alert(`✅ Sync ABRP : ${soc}%${chgTag} · SOH 81% · ${km} km\n(Puissance brute ABRP : ${rawP} kW)`);
@@ -175,7 +175,7 @@
 
 (function() {
   
-  // Pont anti-0% : OBD -> Enode (ABRP) -> Dernière mesure réelle certifiée
+  // Pont anti-0% : OBD -> Enode -> Dernière mesure réelle certifiée
   const resolveValidSoc = (rawSoc) => {
     const n = Math.round(Number(rawSoc));
     if (Number.isFinite(n) && n >= 1 && n <= 100) {
