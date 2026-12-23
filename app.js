@@ -14,7 +14,7 @@
     let h = String(s || '');
     LOGOS.forEach(([rx, src, alt]) => {
       const shortName = alt.replace(' Fast Charge','').replace(' Solutions','');
-      h = h.replace(rx, `<span style="display:inline-flex;align-items:center;gap:5px;background:#ffffff;color:#0f172a;padding:2px 7px 2px 4px;border-radius:6px;border:1px solid #94a3b8;font-weight:800;font-size:12px;vertical-align:middle;margin:1px 4px;box-shadow:0 1px 3px rgba(0,0,0,.4)"><img src="${src}" alt="${alt}" style="width:22px;height:22px;object-fit:contain">${shortName}</span>`);
+      h = h.replace(rx, `<span style="display:inline-flex;align-items:center;gap:5px;background:#ffffff;color:#10b981;padding:2px 7px 2px 4px;border-radius:6px;border:1px solid #94a3b8;font-weight:800;font-size:12px;vertical-align:middle;margin:1px 4px;box-shadow:0 1px 3px rgba(0,0,0,.4)"><img src="${src}" alt="${alt}" style="width:22px;height:22px;object-fit:contain">${shortName}</span>`);
     });
     return h;
   };
@@ -31,7 +31,7 @@
     if (!useDark) {
       document.documentElement.style.setProperty('--bg', '#f8fafc');
       document.documentElement.style.setProperty('--card', '#ffffff');
-      document.documentElement.style.setProperty('--txt', '#0f172a');
+      document.documentElement.style.setProperty('--txt', '#10b981');
       document.documentElement.style.setProperty('--sub', '#475569');
       document.documentElement.style.setProperty('--bdr', '#cbd5e1');
     } else {
