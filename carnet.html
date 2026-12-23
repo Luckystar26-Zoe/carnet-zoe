@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1d4ed8">
 <link rel="manifest" href="./manifest.json?v=1798058839">
-<link rel="apple-touch-icon" sizes="512x512" href="./carnet-icon.png?v=1798060778">
-<link rel="icon" type="image/png" href="./carnet-icon.png?v=1798060778">
+<link rel="apple-touch-icon" sizes="512x512" href="./carnet-icon.png?v=1798061084">
+<link rel="icon" type="image/png" href="./carnet-icon.png?v=1798061084">
 <title>Carnet Zoé ZE40</title><script src="./zoe_shared.js"></script><link rel="stylesheet" href="./zoe_theme.css">
 <style>
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
@@ -61,8 +61,16 @@ function fmtOp(txt,isEnd){
   if(isAdm)tags+=btn('adm','Administration (Mairie, Poste, Impôts)',iA,'ADMIN');
   if(/\babrp\b/i.test(s))tags+=btn('','Itinéraire ABRP',iN,'ABRP');
   if(/\bopt\b/i.test(s))tags+=btn('','Borne optionnelle',iO,'OPT');
+    const AVAIL={'powerdot': 'powerdot.svg', 'lidl': 'lidl.png', 'tesla': 'tesla.png', 'ionity': 'ionity.svg', 'atlante': 'atlante.png', 'pluginn': 'pluginn.png', 'fastned': 'fastned.svg', 'sowatt': 'sowatt.png', 'allego': 'allego.png'};
+  const ops=[['lidl','Lidl',true],['tesla','Tesla',true],['powerdot','Powerdot',false],['atlante','Atlante',false],['sowatt','Sowatt',false],['pluginn','Plug Inn',false],['ionity','Ionity',false],['fastned','Fastned',false]];
   let op='';
-  if(isLidl)op='<span class="op lidl">Lidl</span>';else if(/tesla/i.test(s))op='<span class="op tesla">Tesla</span>';else if(/sowatt/i.test(s))op='<span class="op sowatt">Sowatt</span>';else if(/plug\s*inn/i.test(s))op='<span class="op pluginn">Plug Inn</span>';
+  for(const [k,lbl,sq] of ops){
+    if(new RegExp(k.replace('pluginn','plug\\s*inn'),'i').test(s)){
+      if(AVAIL[k]) op='<span class="op" title="'+lbl+'"><img src="./logos/'+AVAIL[k]+'" alt="'+lbl+'">'+(sq?'<span>'+lbl+'</span>':'')+'</span>';
+      else op='<span class="op">'+lbl+'</span>';
+      break;
+    }
+  }
   let addr=s.replace(/^(?:term|cible|comm|MAG|opt|abrp|WC\s+PMR(?:\s+24\/24)?)\s*/gi,'').replace(/^(?:term|cible|comm|MAG|opt|abrp|WC\s+PMR(?:\s+24\/24)?)\s*/gi,'').replace(/^—\s*/,'').replace(/^(?:Lidl|Supercharger Tesla|Sowatt Solutions|Plug Inn Fast Charge)\s*(?:—|-)?\s*/i,'').trim();
   return op+tags+(addr?'<span style="margin-left:4px">'+addr+'</span>':'');
 }
