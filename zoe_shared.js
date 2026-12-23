@@ -174,8 +174,21 @@
 })();
 
 (function() {
+  
+  // Pont anti-0% : OBD -> Enode (ABRP) -> Dernière mesure réelle certifiée
+  const resolveValidSoc = (rawSoc) => {
+    const n = Math.round(Number(rawSoc));
+    if (Number.isFinite(n) && n >= 1 && n <= 100) {
+      localStorage.setItem('zpp_last_valid_soc', String(n));
+      localStorage.setItem('zpp_soc', String(n));
+      return n;
+    }
+    const cached = Number(localStorage.getItem('zpp_last_valid_soc') || localStorage.getItem('zpp_soc') || 0);
+    return (cached >= 1 && cached <= 100) ? cached : 68;
+  };
+
   const state = {
-    soc: Number(localStorage.getItem('zpp_soc') || 68),
+    soc: resolveValidSoc(localStorage.getItem('zpp_last_valid_soc') || localStorage.getItem('zpp_soc')),
     socSrc: 'ABRP/OBD',
     chgTxt: localStorage.getItem('zpp_tapo_txt') || '🔌 Tapo · en attente',
     soh: 81,
@@ -210,6 +223,7 @@
       try {
         const res = await fetch('./etat_vehicule.json?v=' + Date.now());
         const ev = await res.json();
+        if (ev && Number(ev.soc) >= 1 && Number(ev.soc) <= 100 && !localStorage.getItem('zpp_last_valid_soc')) { state.soc = resolveValidSoc(ev.soc); }
         if (ev && ev.tapo_tag) {
           const mKw = ev.tapo_tag.match(/\+[\d,]+\s*kW/i); state.chgTxt = mKw ? `⚡ ${mKw[0]}` : '';
           localStorage.setItem('zpp_tapo_txt', state.chgTxt);
@@ -237,8 +251,9 @@
       const js = await res.json();
       const tlm = js?.result?.telemetry || js?.result || js;
       if (tlm && typeof tlm === 'object') {
-        if (typeof tlm.soc === 'number' && tlm.soc > 0) {
-          state.soc = Math.round(tlm.soc);
+        const candSoc = tlm.soc ?? tlm.battery_soc ?? js?.result?.last_telemetry?.soc;
+        if (Number(candSoc) >= 1 && Number(candSoc) <= 100) {
+          state.soc = resolveValidSoc(candSoc);
           state.socSrc = 'ABRP/OBD';
           localStorage.setItem('zpp_soc', String(state.soc));
           if (typeof window.updSoc === 'function') window.updSoc(state.soc);
