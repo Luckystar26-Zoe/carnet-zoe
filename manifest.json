@@ -9,7 +9,7 @@
   "theme_color": "#059669",
   "icons": [
     {
-      "src": "./icon.png?v=1798051634",
+      "src": "./carnet-icon.png?v=1798051927",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
