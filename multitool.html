@@ -42,7 +42,7 @@ async function execCode(code) {
   try {
     const res = await fetch('/run', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({cmd:code === '__PBPASTE__' ? '' : code}) });
     const js = await res.json(); setTimeout(selectAndCopyOut, 80);
-    out.textContent = (js.code === 0 ? '✅ SUCCÈS (code 0)\n\n' : `⚠️ TERMINÉ (code ${js.code})\n\n`) + (js.out || '') + (js.err ? '\n' + js.err : '');
+    out.textContent = (js.code === 0 ? '✅ SUCCÈS (code 0)` + ''; if (window.zoeScheduleAutoReload) window.zoeScheduleAutoReload(25); //\n\n' : `⚠️ TERMINÉ (code ${js.code})\n\n`) + (js.out || '') + (js.err ? '\n' + js.err : '');
   } catch (e) { out.textContent = '❌ Erreur serveur 8888 : ' + e.message; }
 }
 async function runClip() { await execCode("__PBPASTE__"); }

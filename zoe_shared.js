@@ -127,3 +127,48 @@
   setInterval(pullSmartLife, 15000); setTimeout(pullSmartLife, 1500);
 
 })();
+
+(function() {
+  const cleanReload = async () => {
+    try {
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        for (const reg of regs) await reg.unregister();
+      }
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        for (const k of keys) await caches.delete(k);
+      }
+    } catch (_) {}
+    const u = new URL(window.location.href);
+    u.searchParams.set('v', Date.now());
+    window.location.replace(u.toString());
+  };
+
+  window.zoeScheduleAutoReload = (sec = 25) => {
+    const out = document.getElementById('out') || document.querySelector('pre');
+    let rem = sec;
+    const iv = setInterval(() => {
+      if (out) {
+        const lines = out.textContent.split('\n').filter(l => !l.startsWith('⏳ Actualisation'));
+        lines.push(`⏳ Actualisation automatique sécurisée dans ${rem}s (déploiement GitHub Pages)...`);
+        out.textContent = lines.join('\n');
+      }
+      rem -= 1;
+      if (rem < 0) {
+        clearInterval(iv);
+        localStorage.setItem('zoe_global_reload', String(Date.now()));
+        cleanReload();
+      }
+    }, 1000);
+  };
+
+  let lastSeen = localStorage.getItem('zoe_global_reload') || '0';
+  setInterval(() => {
+    const cur = localStorage.getItem('zoe_global_reload') || '0';
+    if (cur !== lastSeen && Number(cur) > 0) {
+      lastSeen = cur;
+      setTimeout(cleanReload, 1500);
+    }
+  }, 3000);
+})();
