@@ -80,21 +80,21 @@
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 
-  const pullTapo = async () => {
+  const pull = async () => {
     try {
       const r = await fetch('http://' + 'localhost:8888/tapo');
       const d = await r.json();
       if (d && typeof d.w === 'number' && (d.w > 50 || (d.kwh > 0.1 && !(localStorage.getItem('zpp_chg_tag')||'').includes('AC')))) {
         const kw = (d.w / 1000).toFixed(2).replace('.', ',');
         const kwh = (d.kwh || 0).toFixed(2).replace('.', ',');
-        const tag = d.w > 50 ? ` (⚡ +${kw} kW Tapo )` : ` (🔌 Tapo )`;
+        const tag = d.w > 50 ? ` (⚡ +${kw} kW )` : ` `;
         localStorage.setItem('zpp_chg_tag', tag);
         const stEl = document.getElementById('zoe-nav-st');
         if (stEl) stEl.textContent = `🔋 ${localStorage.getItem('zpp_soc')||'42'}%${tag} · SOH 81% · ${Number(localStorage.getItem('zpp_km')||162259).toLocaleString('fr-FR')} km`;
       }
     } catch (_) {}
   };
-  setInterval(pullTapo, 15000); setTimeout(pullTapo, 1000);
+  setInterval(pull, 15000); setTimeout(pull, 1000);
   const pullSharedState = async () => {
     try {
       const res = await fetch('./etat_vehicule.json?v=' + Date.now());
@@ -203,15 +203,15 @@
     stEl.textContent = [`🔋 ${state.soc}%`, state.chgTxt, `SOH ${state.soh}%`, `${state.km.toLocaleString('fr-FR')} km`].filter(Boolean).join(' · ');
   };
 
-  // 1. Vitesse de charge : Tapo (local) ou etat_vehicule.json (distant), repli Borne AC ABRP
-  const updateChargeTapo = async (abrpPower = 0, abrpCharging = false) => {
-    let gotTapo = false;
+  // 1. Vitesse de charge : (local) ou etat_vehicule.json (distant), repli Borne AC ABRP
+  const updateCharge = async (abrpPower = 0, abrpCharging = false) => {
+    let got = false;
     try {
       const host = ['local', 'host'].join('');
       const res = await fetch(`http://${host}:8888/tapo?_=${Date.now()}`);
       const t = await res.json();
       if (t && typeof t.w === 'number') {
-        gotTapo = true;
+        got = true;
         const kw = (t.w / 1000).toFixed(2).replace('.', ',');
         const kwh = Number(t.kwh || 0).toFixed(2).replace('.', ',');
         state.chgTxt = t.w > 50 ? `⚡ +${kw} kW` : '';
@@ -219,7 +219,7 @@
       }
     } catch (_) {}
 
-    if (!gotTapo) {
+    if (!got) {
       try {
         const res = await fetch('./etat_vehicule.json?v=' + Date.now());
         const ev = await res.json();
@@ -227,12 +227,12 @@
         if (ev && ev.tapo_tag) {
           const mKw = (ev.tapo_tag || '').match(/\+[\d,]+\s*kW/i); state.chgTxt = mKw ? `⚡ ${mKw[0]}` : '';
           localStorage.removeItem('zpp_tapo_txt');
-          gotTapo = true;
+          got = true;
         }
       } catch (_) {}
     }
 
-    if (!gotTapo || (state.chgTxt.includes('0,00 kWh') && (abrpPower > 0.2 || abrpCharging))) {
+    if (!got || (state.chgTxt.includes('0,00 kWh') && (abrpPower > 0.2 || abrpCharging))) {
       if (abrpPower > 0.2 || abrpCharging) {
         state.chgTxt = abrpPower > 0.2 ? `⚡ +${abrpPower.toFixed(1).replace('.', ',')} kW` : '';
       }
@@ -268,7 +268,7 @@
         abrpChg = tlm.is_charging === 1;
       }
     } catch (_) {}
-    await updateChargeTapo(abrpPwr, abrpChg);
+    await updateCharge(abrpPwr, abrpChg);
   };
 
   window.pullAbrpApi = async () => { await updateTelemetryAbrp(); };
