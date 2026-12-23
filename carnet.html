@@ -62,7 +62,7 @@ function fmtOp(txt,isEnd){
   }
   const isLng=/plug\s*inn\s*fast\s*charge/i.test(s)&&/saulieu|villefranche|dole/i.test(s),isAdm=/\bADMIN\b/i.test(s);
   let tags='';
-  if(/\bcible\b/i.test(s))tags+=btn('dst','Destination',iD,'');
+  if(/\bcible\b/i.test(s))tags+=btn('dst','Destination',iD,'Destination');
   if(isLng)tags+=btn('lng','Lounge Plug Inn : WC PMR 24/24 + Distributeurs',iL,'LOUNGE');
   else{if(/WC\s+PMR\s+24\/24/i.test(s))tags+=btn('wc','WC PMR 24/24',iW,'24/24');else if(/WC\s+PMR/i.test(s))tags+=btn('wc','WC PMR',iW,'');if(/\b(?:comm|MAG)\b/i.test(s)&&!hasStore)tags+=btn('mag','Magasin / Commerce',iM,'MAG');}
   if(isAdm)tags+=btn('adm','Administration',iA,'ADMIN');
