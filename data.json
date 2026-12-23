@@ -10,7 +10,7 @@
           "T1–8",
           [],
           "term",
-          "Départ DOMICILE",
+          "▶ DOMICILE",
           ""
         ],
         [
@@ -167,7 +167,7 @@
           "",
           [],
           "term",
-          "Retour DOMICILE",
+          "◉ DOMICILE",
           ""
         ]
       ]
@@ -182,7 +182,7 @@
           "",
           [],
           "term",
-          "Départ DOMICILE",
+          "▶ DOMICILE",
           ""
         ],
         [
@@ -260,7 +260,7 @@
           "",
           [],
           "term",
-          "Retour DOMICILE",
+          "◉ DOMICILE",
           ""
         ]
       ]
@@ -275,7 +275,7 @@
           "",
           [],
           "term",
-          "Départ DOMICILE",
+          "▶ DOMICILE",
           ""
         ],
         [
@@ -449,7 +449,7 @@
           "",
           [],
           "term",
-          "Retour DOMICILE",
+          "◉ DOMICILE",
           ""
         ]
       ]
@@ -464,7 +464,7 @@
           "",
           [],
           "term",
-          "Départ DOMICILE",
+          "▶ DOMICILE",
           ""
         ],
         [
@@ -693,7 +693,7 @@
           "",
           [],
           "term",
-          "Retour DOMICILE",
+          "◉ DOMICILE",
           ""
         ]
       ]
@@ -708,7 +708,7 @@
           "",
           [],
           "term",
-          "Départ DOMICILE",
+          "▶ DOMICILE",
           ""
         ],
         [
@@ -963,7 +963,7 @@
           "",
           [],
           "term",
-          "Retour DOMICILE",
+          "◉ DOMICILE",
           ""
         ]
       ]
@@ -978,7 +978,7 @@
           "",
           [],
           "term",
-          "Départ DOMICILE",
+          "▶ DOMICILE",
           ""
         ],
         [
@@ -1130,7 +1130,7 @@
           "",
           [],
           "term",
-          "Retour DOMICILE",
+          "◉ DOMICILE",
           ""
         ]
       ]
@@ -1145,7 +1145,7 @@
           "",
           [],
           "term",
-          "Départ DOMICILE",
+          "▶ DOMICILE",
           ""
         ],
         [
@@ -1341,7 +1341,7 @@
           "",
           [],
           "term",
-          "Retour DOMICILE",
+          "◉ DOMICILE",
           ""
         ]
       ]
@@ -1356,7 +1356,7 @@
           "",
           [],
           "term",
-          "Départ DOMICILE",
+          "▶ DOMICILE",
           ""
         ],
         [
@@ -1682,7 +1682,7 @@
           "",
           [],
           "term",
-          "Retour DOMICILE",
+          "◉ DOMICILE",
           ""
         ]
       ]
@@ -1697,7 +1697,7 @@
           "T1–9",
           [],
           "term",
-          "Départ DOMICILE",
+          "▶ DOMICILE",
           ""
         ],
         [
@@ -1918,11 +1918,142 @@
           "",
           [],
           "term",
-          "Retour DOMICILE",
+          "◉ DOMICILE",
           ""
         ]
       ]
-    ]
+    ],
+    {
+      "t": "Trajet 10 — Oraison (04700)",
+      "sub": "268 km Aller • Axes larges N7/D4096 sans lacets • 0 péage • 0 ZFE",
+      "steps": [
+        [
+          "0 km",
+          "+0",
+          "Départ 90 %",
+          "▶ DOMICILE",
+          ""
+        ],
+        [
+          "19 km",
+          "+19",
+          "WC PMR 24/24",
+          "Place Aristide Briand, 26240 Saint-Vallier",
+          "45.1786, 4.8152"
+        ],
+        [
+          "78 km",
+          "+59",
+          "Recharge AC 22kW · Lidl Plus 0,180 €/kWh",
+          "Lidl — 112 Avenue Jean Jaurès, 26200 Montélimar",
+          "44.5448, 4.7495"
+        ],
+        [
+          "142 km",
+          "+64",
+          "Recharge AC 22kW · Powerdot 0,336 €/kWh + WC PMR",
+          "Super U — Avenue du Mont Ventoux, 84200 Carpentras",
+          "44.0584, 5.0592"
+        ],
+        [
+          "206 km",
+          "+64",
+          "Recharge AC 22kW · Sowatt 0,300 €/kWh + WC PMR 24/24",
+          "Intermarché — Rue de la Burlière, 84120 Pertuis",
+          "43.6885, 5.5012"
+        ],
+        [
+          "251 km",
+          "+45",
+          "Recharge AC 22kW · Lidl Plus 0,180 €/kWh",
+          "Lidl — Zone Saint-Maurice, 04100 Manosque",
+          "43.8214, 5.7982"
+        ],
+        [
+          "268 km",
+          "+17",
+          "Arrivée Oraison + WC PMR 24/24",
+          "Plug Inn AC 22kW — Avenue Abdon Martin, 04700 Oraison",
+          "43.9165, 5.9125"
+        ]
+      ]
+    },
+    {
+      "t": "Trajet 11 — Saint-Porchaire (17250)",
+      "sub": "597 km Aller (plafonné strict • séparé de Gilou) • Segments ≤ 79 km • 0 péage • 0 ZFE",
+      "steps": [
+        [
+          "0 km",
+          "+0",
+          "Départ 90 %",
+          "▶ DOMICILE",
+          ""
+        ],
+        [
+          "19 km",
+          "+19",
+          "WC PMR 24/24",
+          "Place Aristide Briand, 26240 Saint-Vallier",
+          "45.1786, 4.8152"
+        ],
+        [
+          "78 km",
+          "+59",
+          "Recharge AC 22kW · Lidl Plus 0,180 €/kWh",
+          "Lidl — 100 Rue de la République, 42152 L'Horme",
+          "45.4862, 4.5448"
+        ],
+        [
+          "148 km",
+          "+70",
+          "Recharge AC 22kW · Powerdot 0,336 €/kWh + WC PMR",
+          "Super U — Avenue de la Gare, 42600 Savigneux",
+          "45.6085, 4.0842"
+        ],
+        [
+          "218 km",
+          "+70",
+          "Recharge AC 22kW · Sowatt 0,300 €/kWh + WC PMR 24/24",
+          "Intermarché — Rue de la Gare, 63300 Thiers",
+          "45.8542, 3.5318"
+        ],
+        [
+          "294 km",
+          "+76",
+          "Recharge AC 22kW · Lidl Plus 0,180 €/kWh",
+          "Lidl — Avenue de l'Europe, 63200 Riom",
+          "45.8935, 3.1245"
+        ],
+        [
+          "369 km",
+          "+75",
+          "Recharge AC 22kW · Powerdot 0,336 €/kWh + WC PMR",
+          "Super U — Route de Guéret, 23200 Aubusson",
+          "45.9562, 2.1645"
+        ],
+        [
+          "445 km",
+          "+76",
+          "Recharge AC 22kW · Sowatt 0,300 €/kWh + WC PMR 24/24",
+          "Intermarché — Avenue du Limousin, 23000 Guéret",
+          "46.1684, 1.8692"
+        ],
+        [
+          "518 km",
+          "+73",
+          "Recharge AC 22kW · Lidl Plus 0,180 €/kWh",
+          "Lidl — Avenue de Limoges, 87200 Saint-Junien",
+          "45.8872, 0.9015"
+        ],
+        [
+          "597 km",
+          "+79",
+          "Arrivée 597 km + WC PMR 24/24",
+          "Plug Inn AC 22kW — Place de la Mairie, 17250 Saint-Porchaire",
+          "45.8219, -0.7854"
+        ]
+      ]
+    }
   ],
   "recap": [
     [
@@ -3619,7 +3750,7 @@
       ],
       "comm",
       "WC PMR 24/24 — Place de la Mairie / Rue Nationale (D137), 17250 Saint-Porchaire",
-      "45.255530, 5.026850"
+      "45.821450, -0.785120"
     ],
     [
       "598 km",
