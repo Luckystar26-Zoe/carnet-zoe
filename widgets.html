@@ -44,7 +44,7 @@
 function refreshWidgets() {
   const soc = Number(localStorage.getItem('zpp_soc') || 41);
   const km = Number(localStorage.getItem('zpp_km') || 162259);
-  const wh = Number(localStorage.getItem('zpp_wh') || 175);
+  const wh = Number(localStorage.getItem('zpp_wh') || 145);
   const tag = localStorage.getItem('zpp_chg_tag') || ' (🔌 Tapo / ABRP)';
   const kwhDisp = (soc / 100) * 33.2;
   const autoKm = Math.round((kwhDisp / (wh / 1000)));
