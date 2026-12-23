@@ -9,9 +9,10 @@
   "theme_color": "#0891b2",
   "icons": [
     {
-      "src": "./mt-icon.svg?v=1798050321",
+      "src": "./mt-icon.png?v=1798050702",
       "sizes": "512x512",
-      "type": "image/svg+xml"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
