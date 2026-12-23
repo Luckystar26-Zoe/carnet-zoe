@@ -49,9 +49,9 @@
         "r": "cible · Plug Inn Fast Charge — 60 Route du Village, 01250 Montagnat"
       },
       {
-        "n": "T1, 5",
+        "n": "T2A",
         "k": 144,
-        "r": "opt · WC PMR 24/24 — Supercharger Tesla, Route de Pont-d'Ain, 01250 Tossiat"
+        "r": "opt MAG WC PMR 24/24 — Supercharger Tesla (Pause WC · T2A < 4 kW · Distributeurs café & snacks), Route de Pont-d'Ain, 01250 Tossiat"
       },
       {
         "n": "",
@@ -378,9 +378,9 @@
         "r": "abrp WC PMR 24/24 — Place de l'Église (entre Mairie et Église), 1655 Route du Village, 01250 Montagnat"
       },
       {
-        "n": "",
+        "n": "T2A",
         "k": 138,
-        "r": "opt · WC PMR 24/24 — Supercharger Tesla, Route de Pont-d'Ain, 01250 Tossiat"
+        "r": "opt MAG WC PMR 24/24 — Supercharger Tesla (Pause WC · T2A < 4 kW · Distributeurs café & snacks), Route de Pont-d'Ain, 01250 Tossiat"
       },
       {
         "n": "T5",
