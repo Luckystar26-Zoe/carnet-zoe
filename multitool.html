@@ -13,18 +13,30 @@ pre{background:#020617;color:#4ade80;border:1px solid #334155;border-radius:10px
 <button class="act" style="background:#0284c7" onclick="runCmd('')">Coller &amp; Executer le code</button>
 <button class="act" style="background:#059669" onclick="runCmd(document.getElementById('box').value)">Executer la zone ci-dessous</button>
 <button class="act" style="background:#d97706" onclick="runCmd('bash ~/Systeme_Carnet_Zoe/zoe_backup_now.sh')">Sauvegarde immediate</button>
-<button class="act" style="background:#334155" onclick="navigator.clipboard.writeText(document.getElementById('out').textContent)">Copier le log</button>
+<button class="act" style="background:#dc2626" onclick="readAndClear(true)">🔴 Lire &amp; Copier l'erreur</button><button class="act" style="background:#334155" onclick="readAndClear(false)">🗑️ Copier &amp; Vider</button>
 </div>
 <textarea id="box" placeholder="Optionnel : colle un script ici..."></textarea>
 <pre id="out">Pret.</pre></div>
 <script>
+
+async function readAndClear(onlyErr) {
+  const out = document.getElementById('out');
+  const txt = out.textContent.trim();
+  if (!txt || txt === 'Pret.') return;
+  try { await navigator.clipboard.writeText(txt); } catch (_) {}
+  document.getElementById('box').value = '';
+  out.textContent = onlyErr ? '✅ Erreur copiée dans le presse-papiers et fenêtre vidée.' : '✅ Résultat copié dans le presse-papiers et fenêtre vidée.';
+}
+
 async function runCmd(cmd){
   const out=document.getElementById('out');out.textContent='Execution...';
   try{
     const h=['local','host'].join('');
     const r=await fetch('http://'+h+':8888/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cmd:cmd||''})});
     const d=await r.json();
-    out.textContent=(d.code===0?'SUCCES (code 0)':'TERMINE (code '+d.code+')')+'\n\n'+(d.out||'')+(d.err?'\n'+d.err:'');
+    const fullRes=(d.code===0?'SUCCES (code 0)':'TERMINE (code '+d.code+')')+'\n\n'+(d.out||'')+(d.err?'\n'+d.err:'');
+    out.textContent=fullRes;
+    try{await navigator.clipboard.writeText(fullRes);}catch(_){}
   if(d.code===0){let s=20;const iv=setInterval(()=>{out.textContent=out.textContent.replace(/\n⏳.*/,'')+'\n⏳ Deploiement GitHub Pages & actualisation auto dans '+s+'s...';if(--s<0){clearInterval(iv);localStorage.setItem('zoe_auto_rel',Date.now());location.reload();}},1000);}
   }catch(e){out.textContent='Erreur: '+e.message;}
 }
