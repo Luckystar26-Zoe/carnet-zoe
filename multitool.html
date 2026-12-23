@@ -13,11 +13,22 @@ pre{background:#020617;color:#4ade80;border:1px solid #334155;border-radius:10px
 <button class="act" style="background:#0284c7" onclick="runCmd('')">Coller &amp; Executer le code</button>
 <button class="act" style="background:#059669" onclick="runCmd(document.getElementById('box').value)">Executer la zone ci-dessous</button>
 <button class="act" style="background:#d97706" onclick="runCmd('bash ~/Systeme_Carnet_Zoe/zoe_backup_now.sh')">Sauvegarde immediate</button>
-<button class="act" style="background:#dc2626" onclick="readAndClear(true)">🔴 Lire &amp; Copier l'erreur</button><button class="act" style="background:#334155" onclick="readAndClear(false)">🗑️ Copier &amp; Vider</button>
+<button id="btnSmartClear" class="act" style="background:#334155" onclick="smartCopyAndClear()">🗑️ Copier &amp; Vider</button>
 </div>
 <textarea id="box" placeholder="Optionnel : colle un script ici..."></textarea>
 <pre id="out">Pret.</pre></div>
 <script>
+
+
+async function smartCopyAndClear() {
+  const out = document.getElementById('out'), btn = document.getElementById('btnSmartClear');
+  const txt = out.textContent.trim();
+  if (!txt || txt === 'Pret.') return;
+  try { await navigator.clipboard.writeText(txt); } catch (_) {}
+  document.getElementById('box').value = '';
+  out.textContent = '✅ Copié dans le presse-papiers et fenêtre vidée.';
+  if (btn) { btn.style.background = '#334155'; btn.textContent = '🗑️ Copier & Vider'; }
+}
 
 async function readAndClear(onlyErr) {
   const out = document.getElementById('out');
@@ -37,6 +48,7 @@ async function runCmd(cmd){
     const fullRes=(d.code===0?'SUCCES (code 0)':'TERMINE (code '+d.code+')')+'\n\n'+(d.out||'')+(d.err?'\n'+d.err:'');
     out.textContent=fullRes;
     try{await navigator.clipboard.writeText(fullRes);}catch(_){}
+    const b=document.getElementById('btnSmartClear');if(b){b.style.background=d.code===0?'#059669':'#dc2626';b.textContent=d.code===0?'✅ Copier & Vider le résultat':'🔴 Lire & Copier l\'erreur';}
   if(d.code===0){let s=20;const iv=setInterval(()=>{out.textContent=out.textContent.replace(/\n⏳.*/,'')+'\n⏳ Deploiement GitHub Pages & actualisation auto dans '+s+'s...';if(--s<0){clearInterval(iv);localStorage.setItem('zoe_auto_rel',Date.now());location.reload();}},1000);}
   }catch(e){out.textContent='Erreur: '+e.message;}
 }
