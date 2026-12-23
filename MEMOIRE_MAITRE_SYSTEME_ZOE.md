@@ -34,14 +34,19 @@
   - À brancher directement sur la prise renforcée (sans prise connectée intermédiaire), puis à intégrer au serveur local `8888` via `tinytuya` pour afficher la puissance en direct (`⚡ +3,65 kW SmartLife`).
 - **Commande vocale Siri & Widget Apple Raccourcis** : nommée **`Infos Zoé`** (seul libellé reconnu sans ambiguïté par Siri en français, relié à `http://192.168.1`).
 
-## Mise à jour système & fichier de transfert (23/12/2026)
-- **3 PWA unifiées & harmonisées** :
-  - `Carnet Zoé` (Vert Émeraude `#059669`) : carnet d'entretien, recharges certifiées (`recharges_certifiees.json`, coût moyen réel `0,33 €/kWh`), kilométrage (`162 259 km`), SOH certifié `81 %` (`33,2 kWh` utiles).
-  - `ZOE Planner Pro` (Bleu Azur `#0284c7`) : base d'origine `752ab21` reconstituée avec les **11 vrais trajets certifiés** de `Carnet Zoé` + `Libre`, curseur `Batterie départ (%)` synchronisé en temps réel avec `🟢 ABRP Live` (bascule automatique `🟢 ABRP Live` / `✏️ Manuel (simulation)`), liens non fonctionnels supprimés.
-  - `⚡ Tout-en-Un` (`multitool.html`, Orange Ambre `#d97706`) : exécution directe serveur `8888`, bouton `💾 Sauvegarde immédiate`, et **actualisation automatique sécurisée après 25 secondes** (`zoeScheduleAutoReload`) purgeant les caches Service Worker sur toutes les fenêtres ouvertes.
-- **Widgets & Raccourcis** :
-  - Page PWA dédiée `widgets.html` (`📊 Widgets`) avec 3 cartes Live (`Charge`, `Trajet`, `Tarifs réels`).
-  - Widget permanent macOS `Lucile Live` (ScriptWidget, thème sombre PWA, jauge batterie + ABRP + Tapo + coût réel `0,33 €/kWh`) exporté et archivé dans `~/Systeme_Carnet_Zoe`.
-  - Commande vocale Siri & Apple Raccourcis **`Infos Zoé`** reliée à `http://localhost:8888/widget_txt` (Tapo + ABRP live).
-- **Sauvegardes & Transfert** :
-  - Dossier maître unique `~/Sauvegardes_Zoe_Certifiees` + réplication automatique (plafonnée à 20 sauvegardes + `INDEX_20_DERNIERES_SAUVEGARDES.md`) vers Google Drive (`Mon Drive/Sauvegardes_Systeme_Zoe_Cloud`) et GitHub (`carnet-zoe` & `zoe-planner-pro`).
+## Règles permanentes harmonisées & non bloquantes (23/12/2026)
+- **Bandeau supérieur minimaliste sur une seule ligne (3 PWA)** :
+  - Format strict : `🔋 SOC% · ⚡ +X,XX kW (uniquement si en charge) · SOH 81% · 162 259 km`.
+  - Aucune mention de source entre parenthèses, aucun cumul journalier Tapo, aucune mention `Tapo` ou `ABRP` à l'arrêt, alignement sur une seule ligne (`flex-wrap: nowrap`).
+- **Télémétrie OBD & Enode (ABRP) + Verrouillage SOH** :
+  - **SOH réel certifié `81 %`** (`33,2 kWh` utiles) strictement verrouillé (aucun écrasement par les estimations variables d'ABRP).
+  - **Gestion intelligente du SOC** : accepte un vrai `0 %` si la trame télémétrique OBD/Enode est active (`utc`, `odometer`, `voltage` ou `is_charging`), et conserve la dernière mesure réelle valide (`zpp_last_valid_soc`) lors des trous de remontée MyRenault/Enode.
+- **Planificateur `ZOE Planner Pro` (`zoe-planner-pro`)** :
+  - Basé sur la structure d'origine `752ab21` avec les **11 vrais itinéraires certifiés** importés de `Carnet Zoé` + `Libre` (zéro donnée fictive, zéro lien externe non fonctionnel).
+  - Consommation réelle calibrée à **`145 Wh/km`** par défaut (`130`, `145`, `160`, `175 Wh/km`), bascule cliquable **`Automatique` / `Manuel`** sur `Batterie départ (%)` et **Verdict OBD étape par étape** (marge sécurité `≥ 20 %`).
+- **Automatisation `⚡ Tout-en-Un` (`multitool.html`) & Règles d'exécution** :
+  - Copie automatique du log dans le presse-papiers + bouton unique dynamique (`✅ Copier & Vider le résultat` / `🔴 Lire & Copier l'erreur`).
+  - Pause automatique de **20 secondes** après chaque exécution (Terminal Mac et `⚡ Tout-en-Un`) suivie de la purge des caches et du rechargement automatique des fenêtres ouvertes.
+  - Blocs de code strictement limités à **moins de 200 lignes**, `localhost` privilégié (zéro IP numérique littérale tronquable).
+- **Sauvegardes certifiées non bloquantes** :
+  - Dossier unique `~/Sauvegardes_Zoe_Certifiees` (rotation automatique à 20 archives avec déverrouillage `chflags nouchg` préalable) + réplication vers Google Drive (`Mon Drive/Sauvegardes_Systeme_Zoe_Cloud`) et GitHub (`carnet-zoe` & `zoe-planner-pro`).
