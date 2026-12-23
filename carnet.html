@@ -49,7 +49,7 @@ function fmtOp(txt,isEnd){
   const svg=p=>'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
   const btn=(c,t,i,l)=>'<span class="bdg '+c+'" title="'+t+'">'+i+(l?'<span>'+l+'</span>':'')+'</span>';
   const iH=svg('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>'),iD=svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>');
-  const iL=svg('<path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>'),iW=svg('<circle cx="9" cy="5" r="2"/><path d="M7 10h4l1 5h3v5"/><circle cx="10" cy="17" r="3"/>');
+  const iL=svg('<path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>'),iW='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4.5" r="2.2" fill="currentColor" stroke="none"/><path d="M11 8.5v6h5.5l2 5"/><path d="M11 11.5h4.5"/><path d="M13.5 17.5a4.5 4.5 0 1 1-4.2-6.1"/></svg>';
   const iM=svg('<path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/>'),iA=svg('<polygon points="12 2 2 7 22 7 12 2"/><line x1="6" y1="10" x2="6" y2="18"/><line x1="12" y1="10" x2="12" y2="18"/><line x1="18" y1="10" x2="18" y2="18"/><line x1="2" y1="21" x2="22" y2="21"/>');
   const iO=svg('<path d="M12 2v6"/><path d="M8 8h8v4a4 4 0 0 1-8 0V8z"/><path d="M12 16v6"/>'),iN=svg('<polygon points="3 11 22 2 13 21 11 13 3 11"/>');
   let s=(txt||'').replace(/\s*·\s*/g,' ').replace(/^\s*—\s*/,'').trim();
@@ -64,7 +64,7 @@ function fmtOp(txt,isEnd){
   let tags='';
   if(/\bcible\b/i.test(s))tags+=btn('dst','Destination',iD,'Destination');
   if(isLng)tags+=btn('lng','Lounge Plug Inn : WC PMR 24/24 + Distributeurs',iL,'LOUNGE');
-  else{if(/WC\s+PMR\s+24\/24/i.test(s))tags+=btn('wc','WC PMR 24/24',iW,'24/24');else if(/WC\s+PMR/i.test(s))tags+=btn('wc','WC PMR',iW,'');if(/\b(?:comm|MAG)\b/i.test(s)&&!hasStore)tags+=btn('mag','Magasin / Commerce',iM,'MAG');}
+  else{if(/WC\s+PMR\s+24\/24/i.test(s))tags+=btn('wc','WC PMR 24/24',iW,'WC PMR · 24/24');else if(/WC\s+PMR/i.test(s))tags+=btn('wc','WC PMR',iW,'WC PMR');if(/\b(?:comm|MAG)\b/i.test(s)&&!hasStore)tags+=btn('mag','Magasin / Commerce',iM,'MAG');}
   if(isAdm)tags+=btn('adm','Administration',iA,'ADMIN');
   if(/\babrp\b/i.test(s))tags+=btn('','Itinéraire ABRP',iN,'ABRP');
   if(/\bopt\b/i.test(s))tags+=btn('','Borne optionnelle',iO,'OPT');
