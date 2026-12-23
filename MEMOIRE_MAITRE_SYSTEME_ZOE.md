@@ -50,3 +50,7 @@
   - Blocs de code strictement limités à **moins de 200 lignes**, `localhost` privilégié (zéro IP numérique littérale tronquable).
 - **Sauvegardes certifiées non bloquantes** :
   - Dossier unique `~/Sauvegardes_Zoe_Certifiees` (rotation automatique à 20 archives avec déverrouillage `chflags nouchg` préalable) + réplication vers Google Drive (`Mon Drive/Sauvegardes_Systeme_Zoe_Cloud`) et GitHub (`carnet-zoe` & `zoe-planner-pro`).
+
+## Règle de vérification systématique & Index prioritaire (23/12/2026)
+- **Consultation prioritaire de `INDEX_SOLUTIONS_CERTIFIEES_ZOE.md`** avant toute proposition de code.
+- **Exécution systématique de `zoe_verify_all.py`** après chaque déploiement (contrôle réel HTTP des 3 PWA, syntaxe JavaScriptCore, présence des 6 boutons, capture pleine page `html2canvas` et serveur `8888`) avant toute confirmation de conformité.
