@@ -237,17 +237,27 @@ window.ZOE_FMT=fmtOp;
 
     var parts = res.split('|||');
     var brand = isAlpine ? 'Alpine' : 'Renault';
-    var logo = isAlpine ? 'alpine.svg?v=1798153122' : 'renault.svg?v=1798153122';
+    var logo = isAlpine ? 'alpine.svg?v=1798153197' : 'renault.svg?v=1798153197';
 
-    var cleanAddr = s
-      .replace(/^(?:🏁|⚡|🔋|📍|⭐|★|\s)+/g, '')
-      .replace(/\b(?:Concession\s+Renault|Renault|Alpine\s+Store|Alpine)\b\s*/i, '')
-      .replace(/\s*[·—-]\s*(?:WC\s*PMR|24\/24|Restauration|Toilettes|Wifi|Café).*$/i, '')
-      .replace(/^\s*[·—,-]\s*/, '')
-      .trim();
-
+    // Extraire le tag de priorité (cible, comm, opt) s'il n'est pas déjà dans parts[0]
     var prioMatch = parts[0].match(/<span class="taggrp">.*?<\/span>/);
     var prioHtml = prioMatch ? prioMatch[0] : '';
+    if (!prioHtml) {
+      var mTag = s.match(/^\s*(cible|comm|opt)\b/i);
+      if (mTag) {
+        var lbl = mTag[1].toLowerCase() === 'cible' ? '🎯 Cible' : (mTag[1].toLowerCase() === 'comm' ? '🛒 Commerces' : '🔄 Option');
+        prioHtml = '<span class="taggrp">' + lbl + '</span>';
+      }
+    }
+
+    // Nettoyer l'adresse postale pure pour la 2ème ligne
+    var cleanAddr = s
+      .replace(/^\s*(?:cible|comm|opt)\s*[·—-]\s*/i, '')
+      .replace(/\b(?:Concession\s+Renault|Renault|Alpine\s+Store|Alpine)\b\s*/i, '')
+      .replace(/^([^·—-]+?)\s*[·—-]\s*(.+)$/, function(_, ville, reste) {
+        return reste.toLowerCase().indexOf(ville.trim().toLowerCase()) === -1 ? (ville.trim() + ' · ' + reste.trim()) : reste.trim();
+      })
+      .trim();
 
     var line1 = '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'
               + '<span title="' + brand + '" style="' + btnStyle + '"><img src="./logos/' + logo + '" alt="' + brand + '" style="' + imgStyle + '"></span>'
@@ -259,7 +269,7 @@ window.ZOE_FMT=fmtOp;
 
     var cUp = String(conn || '').trim().toUpperCase();
     if ((cUp === 'T2S' || cUp === 'T2A') && !pauseOnly && (!parts[3] || parts[3].indexOf('pluginn') === -1)) {
-      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=1798153122" alt="Plug Inn" style="' + imgStyle + '"></span>';
+      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=1798153197" alt="Plug Inn" style="' + imgStyle + '"></span>';
     }
     return parts.join('|||');
   };
