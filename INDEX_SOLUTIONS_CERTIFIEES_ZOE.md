@@ -75,3 +75,12 @@
 - **Protocole permanent obligatoire & Batterie de tests intégrale (`zoe_test_suite.py`)** : exécution automatique avant chaque sauvegarde/déploiement dans `zoe_backup_now.sh` (audit syntaxique JS de toutes les PWA, simulation DOM `globalThis` de `ZOE_FMT` et `ZOE_SAFE_SOC`, contrôle des logos SVG sans bordure `renault.svg`/`alpine.svg` et des 11 trajets).
 
 - **Référentiel IRVE certifié (`stations_irve.json` + `/live_bornes` + repli `zoe_shared.js`)** : 12 stations T1–T8 synchronisées (`38230` Lidl Tignieu-Jameyzieu, `01250` Plug Inn Rest. Le Pétrin Montagnat, `21210` Plug Inn Concession Renault Saulieu, `63500` Atlante `FRATL` Rest. Le Chapeau Rouge Issoire) avec pastilles vertes `🟢 X/Y PDC` synchronisées sur `carnet-zoe` et `zoe-planner-pro`.
+
+## PROCÉDURE EXHAUSTIVE UNIFIÉE DE TRANSFERT & SYNCHRONISATION (`sync_systeme_zoe.py`)
+1. **Déverrouillage système macOS** : Exécution systématique de `chflags -R nouchg` sur `~/Systeme_Carnet_Zoe`, `repo_gh` et `ZoePlanner_PWA` avant toute opération Git ou écriture de fichier.
+2. **Miroir des fichiers maîtres (`carnet-zoe` -> `zoe-planner-pro`)** : Copie atomique de `zoe_shared.js`, `zoe_theme.css`, `etat_vehicule.json`, `recharges_certifiees.json`, `trips_zoe.json`, `INDEX_SOLUTIONS_CERTIFIEES_ZOE.md`, `MEMOIRE_MAITRE_SYSTEME_ZOE.md` et du dossier `logos/` vers les deux dépôts.
+3. **Invalidation anti-écran blanc PWA (`sw.js`)** : Horodatage automatique du cache Service Worker (`cache-zoe-YYYYMMDD-HHMMSS`) sur les deux dépôts pour forcer la mise à jour immédiate sur Mac et iPhone.
+4. **Référentiel IRVE certifié (`stations_irve.json` + `/live_bornes`)** : Validation des 12 stations T1–T8 (`38230` Lidl Tignieu-Jameyzieu, `01250` Plug Inn Rest. Le Pétrin Montagnat, `21210` Plug Inn Concession Renault Saulieu, `63500` Atlante `FRATL` Rest. Le Chapeau Rouge Issoire) avec pastilles `🟢 X/Y PDC` en direct (`127.0.0.1:8888`) et repli autonome HTTPS.
+5. **Double déploiement GitHub Pages** : `git add -A && git commit && git push` séquentiel sur `Luckystar26-Zoe/carnet-zoe` puis `Luckystar26-Zoe/zoe-planner-pro`.
+6. **Redémarrage serveur & Verrouillage final** : Relance de `zoe_toolkit_srv.py` (port `8888`), application de `chflags -R uchg` sur l'ensemble de l'arborescence (synchronisée Google Drive) et nettoyage via `clean_win.py`.
+7. **Purge navigateur** : Clic sur le bouton **Actualiser** (`Cmd+Option+E` + `Cmd+Option+R`) après 25 secondes de déploiement GitHub Pages.
