@@ -51,7 +51,7 @@
       {
         "n": "T2A",
         "k": 144,
-        "r": "opt — Étape Tossiat · MAG — Supercharger Tesla, Route de Pont-d'Ain, 01250 Tossiat · WC PMR · 24/24",
+        "r": "opt — Supercharger Tesla · Route de Pont d'Ain, 01250 Tossiat · WC PMR · 24/24",
         "pause_only": true
       },
       {
@@ -230,17 +230,17 @@
       {
         "n": "-",
         "k": 43,
-        "r": "opt — Étape Bourg-Argental · Place de l'Hôtel de Ville, 42220 Bourg-Argental · WC PMR · 24/24"
+        "r": "opt — Mairie de Bourg-Argental · Place de l'Hôtel de Ville, 42220 Bourg-Argental · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 31,
-        "r": "opt — Étape Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay · WC PMR · 24/24"
+        "r": "opt — Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 32,
-        "r": "opt — Étape Saint-Romain-d'Ay · Le Village, 07290 Saint-Romain-d'Ay · WC PMR · 24/24"
+        "r": "opt — Mairie de Saint-Romain-d'Ay · Le Village, 07290 Saint-Romain-d'Ay · WC PMR · 24/24"
       },
       {
         "n": "-",
@@ -270,7 +270,7 @@
       {
         "n": "-",
         "k": 182,
-        "r": "opt — Étape Issoire · Aire du Cézallier A75 gratuite — A75 gratuite, 63500 Issoire"
+        "r": "opt — Aire du Cézallier (A75 gratuite) · 63500 Issoire"
       },
       {
         "n": "T2A",
@@ -280,7 +280,7 @@
       {
         "n": "-",
         "k": 198,
-        "r": "opt — Étape Issoire · Aire du Cézallier A75 gratuite — A75 gratuite, 63500 Issoire"
+        "r": "opt — Aire du Cézallier (A75 gratuite) · 63500 Issoire"
       },
       {
         "n": "-",
@@ -305,17 +305,17 @@
       {
         "n": "-",
         "k": 45,
-        "r": "opt — Étape Saint-Romain-d'Ay · Le Village, 07290 Saint-Romain-d'Ay · WC PMR · 24/24"
+        "r": "opt — Mairie de Saint-Romain-d'Ay · Le Village, 07290 Saint-Romain-d'Ay · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 42,
-        "r": "opt — Étape Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay · WC PMR · 24/24"
+        "r": "opt — Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 38,
-        "r": "opt — Étape Bourg-Argental · Place de l'Hôtel de Ville, 42220 Bourg-Argental · WC PMR · 24/24"
+        "r": "opt — Mairie de Bourg-Argental · Place de l'Hôtel de Ville, 42220 Bourg-Argental · WC PMR · 24/24"
       },
       {
         "n": "-",
@@ -381,7 +381,7 @@
       {
         "n": "T2A",
         "k": 138,
-        "r": "opt — Étape Tossiat · MAG — Supercharger Tesla, Route de Pont-d'Ain, 01250 Tossiat · WC PMR · 24/24",
+        "r": "opt — Supercharger Tesla · Route de Pont d'Ain, 01250 Tossiat · WC PMR · 24/24",
         "pause_only": true
       },
       {
@@ -392,12 +392,12 @@
       {
         "n": "-",
         "k": 375,
-        "r": "opt — Étape Voujeaucourt · Aire de la Combe A36 gratuite — A36 gratuite, 25420 Voujeaucourt"
+        "r": "opt — Aire de la Combe (A36 gratuite) · 25420 Voujeaucourt"
       },
       {
         "n": "T2S",
         "k": 381,
-        "r": "opt — Étape Audincourt · Atlante (Zone Commerciale) — 4 Boulevard Moïse Foglia, 25400 Audincourt"
+        "r": "opt — Station Atlante (Zone Commerciale) · 4 Boulevard Moïse Foglia, 25400 Audincourt"
       },
       {
         "n": "T2S",
@@ -417,7 +417,7 @@
       {
         "n": "-",
         "k": 378,
-        "r": "opt — Étape Voujeaucourt · Aire de la Combe A36 gratuite — A36 gratuite, 25420 Voujeaucourt"
+        "r": "opt — Aire de la Combe (A36 gratuite) · 25420 Voujeaucourt"
       },
       {
         "n": "T2S",
@@ -478,17 +478,17 @@
       {
         "n": "-",
         "k": 106,
-        "r": "comm — Étape Feurs · 6 Rue des Minimes, 42110 Feurs · WC PMR · 24/24"
+        "r": "comm — Mairie de Feurs · 6 Rue des Minimes, 42110 Feurs · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 127,
-        "r": "opt — Étape Neulise · Aire de Neulise (N82), 42590 Neulise · WC PMR · 24/24"
+        "r": "opt — Aire de Neulise (N82) · 42590 Neulise · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 149,
-        "r": "opt — Étape Roanne · 24 (24 Port de Roanne) — Quai du Cdt de Fourcauld, 42300 Roanne · WC PMR"
+        "r": "opt — Port de Roanne · Quai du Commandant de Fourcauld, 42300 Roanne · WC PMR"
       },
       {
         "n": "-",
@@ -508,17 +508,17 @@
       {
         "n": "-",
         "k": 155,
-        "r": "opt — Étape Roanne · 24 (24 Port de Roanne) — Quai du Cdt de Fourcauld, 42300 Roanne · WC PMR"
+        "r": "opt — Port de Roanne · Quai du Commandant de Fourcauld, 42300 Roanne · WC PMR"
       },
       {
         "n": "-",
         "k": 112,
-        "r": "opt — Étape Neulise · Aire de Neulise (N82), 42590 Neulise · WC PMR · 24/24"
+        "r": "opt — Aire de Neulise (N82) · 42590 Neulise · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 78,
-        "r": "comm — Étape Feurs · 6 Rue des Minimes, 42110 Feurs · WC PMR · 24/24"
+        "r": "comm — Mairie de Feurs · 6 Rue des Minimes, 42110 Feurs · WC PMR · 24/24"
       },
       {
         "n": "-",
@@ -554,32 +554,32 @@
       {
         "n": "-",
         "k": 43,
-        "r": "opt — Étape Bourg-Argental · Place de l'Hôtel de Ville, 42220 Bourg-Argental · WC PMR · 24/24"
+        "r": "opt — Mairie de Bourg-Argental · Place de l'Hôtel de Ville, 42220 Bourg-Argental · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 31,
-        "r": "opt — Étape Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay · WC PMR · 24/24"
+        "r": "opt — Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 106,
-        "r": "comm — Étape Feurs · 6 Rue des Minimes, 42110 Feurs · WC PMR · 24/24"
+        "r": "comm — Mairie de Feurs · 6 Rue des Minimes, 42110 Feurs · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 127,
-        "r": "opt — Étape Neulise · Aire de Neulise (N82), 42590 Neulise · WC PMR · 24/24"
+        "r": "opt — Aire de Neulise (N82) · 42590 Neulise · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 117,
-        "r": "opt — Étape Montverdun · Le Bourg, 42130 Montverdun · WC PMR · 24/24"
+        "r": "opt — Mairie de Montverdun · Le Bourg, 42130 Montverdun · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 149,
-        "r": "opt — Étape Roanne · 24 (24 Port de Roanne) — Quai du Cdt de Fourcauld, 42300 Roanne · WC PMR"
+        "r": "opt — Port de Roanne · Quai du Commandant de Fourcauld, 42300 Roanne · WC PMR"
       },
       {
         "n": "-",
@@ -599,32 +599,32 @@
       {
         "n": "-",
         "k": 155,
-        "r": "opt — Étape Roanne · 24 (24 Port de Roanne) — Quai du Cdt de Fourcauld, 42300 Roanne · WC PMR"
+        "r": "opt — Port de Roanne · Quai du Commandant de Fourcauld, 42300 Roanne · WC PMR"
       },
       {
         "n": "-",
         "k": 134,
-        "r": "opt — Étape Montverdun · Le Bourg, 42130 Montverdun · WC PMR · 24/24"
+        "r": "opt — Mairie de Montverdun · Le Bourg, 42130 Montverdun · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 112,
-        "r": "opt — Étape Neulise · Aire de Neulise (N82), 42590 Neulise · WC PMR · 24/24"
+        "r": "opt — Aire de Neulise (N82) · 42590 Neulise · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 78,
-        "r": "comm — Étape Feurs · 6 Rue des Minimes, 42110 Feurs · WC PMR · 24/24"
+        "r": "comm — Mairie de Feurs · 6 Rue des Minimes, 42110 Feurs · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 42,
-        "r": "opt — Étape Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay · WC PMR · 24/24"
+        "r": "opt — Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 38,
-        "r": "opt — Étape Bourg-Argental · Place de l'Hôtel de Ville, 42220 Bourg-Argental · WC PMR · 24/24"
+        "r": "opt — Mairie de Bourg-Argental · Place de l'Hôtel de Ville, 42220 Bourg-Argental · WC PMR · 24/24"
       },
       {
         "n": "-",
@@ -655,12 +655,12 @@
       {
         "n": "-",
         "k": 31,
-        "r": "opt — Étape Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay · WC PMR · 24/24"
+        "r": "opt — Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 32,
-        "r": "opt — Étape Saint-Romain-d'Ay · Le Village, 07290 Saint-Romain-d'Ay · WC PMR · 24/24"
+        "r": "opt — Mairie de Saint-Romain-d'Ay · Le Village, 07290 Saint-Romain-d'Ay · WC PMR · 24/24"
       },
       {
         "n": "-",
@@ -675,12 +675,12 @@
       {
         "n": "-",
         "k": 96,
-        "r": "opt — Étape Le Pertuis · Le Bourg, 43200 Le Pertuis · WC PMR · 24/24"
+        "r": "opt — Mairie du Pertuis · Le Bourg, 43200 Le Pertuis · WC PMR · 24/24"
       },
       {
         "n": "T2S",
         "k": 111,
-        "r": "opt — Étape Brives-Charensac · Avenue Charles Dupuy (CC Auchan), 43700 Brives-Charensac · WC PMR"
+        "r": "opt — Auchan · Avenue Charles Dupuy, 43700 Brives-Charensac · WC PMR"
       },
       {
         "n": "T2S",
@@ -690,7 +690,7 @@
       {
         "n": "-",
         "k": 131,
-        "r": "opt — Étape Cayres · Route du Lac du Bouchet, 43510 Cayres · WC PMR · 24/24"
+        "r": "opt — Mairie de Cayres · Route du Lac du Bouchet, 43510 Cayres · WC PMR · 24/24"
       },
       {
         "n": "T2S",
@@ -700,7 +700,7 @@
       {
         "n": "-",
         "k": 185,
-        "r": "opt — Étape Mende · Place du Foirail, 48000 Mende · WC PMR · 24/24"
+        "r": "opt — Place du Foirail · 48000 Mende · WC PMR · 24/24"
       },
       {
         "n": "T2S",
@@ -710,12 +710,12 @@
       {
         "n": "T2S",
         "k": 356,
-        "r": "opt — Étape Albi · Atlante (La Mie de Pain) — 570 Rue des Portes d'Albi, 81000 Albi"
+        "r": "opt — Station Atlante (La Mie de Pain) · 570 Rue des Portes d'Albi, 81000 Albi"
       },
       {
         "n": "T2S",
         "k": 450,
-        "r": "opt — Étape Colomiers · Atlante (Norauto) — 32 Chemin de la Salvetat, 31770 Colomiers"
+        "r": "opt — Station Atlante (Norauto) · 32 Chemin de la Salvetat, 31770 Colomiers"
       },
       {
         "n": "-",
@@ -725,12 +725,12 @@
       {
         "n": "T2S",
         "k": 480,
-        "r": "opt — Étape Colomiers · Atlante (Norauto) — 32 Chemin de la Salvetat, 31770 Colomiers"
+        "r": "opt — Station Atlante (Norauto) · 32 Chemin de la Salvetat, 31770 Colomiers"
       },
       {
         "n": "T2S",
         "k": 394,
-        "r": "opt — Étape Albi · Atlante (La Mie de Pain) — 570 Rue des Portes d'Albi, 81000 Albi"
+        "r": "opt — Station Atlante (La Mie de Pain) · 570 Rue des Portes d'Albi, 81000 Albi"
       },
       {
         "n": "T2S",
@@ -745,12 +745,12 @@
       {
         "n": "-",
         "k": 210,
-        "r": "opt — Étape Mende · Place du Foirail, 48000 Mende · WC PMR · 24/24"
+        "r": "opt — Place du Foirail · 48000 Mende · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 142,
-        "r": "opt — Étape Cayres · Route du Lac du Bouchet, 43510 Cayres · WC PMR · 24/24"
+        "r": "opt — Mairie de Cayres · Route du Lac du Bouchet, 43510 Cayres · WC PMR · 24/24"
       },
       {
         "n": "T2S",
@@ -760,12 +760,12 @@
       {
         "n": "T2S",
         "k": 108,
-        "r": "opt — Étape Brives-Charensac · Avenue Charles Dupuy (CC Auchan), 43700 Brives-Charensac · WC PMR"
+        "r": "opt — Auchan · Avenue Charles Dupuy, 43700 Brives-Charensac · WC PMR"
       },
       {
         "n": "-",
         "k": 96,
-        "r": "opt — Étape Le Pertuis · Le Bourg, 43200 Le Pertuis · WC PMR · 24/24"
+        "r": "opt — Mairie du Pertuis · Le Bourg, 43200 Le Pertuis · WC PMR · 24/24"
       },
       {
         "n": "-",
@@ -775,12 +775,12 @@
       {
         "n": "-",
         "k": 45,
-        "r": "opt — Étape Saint-Romain-d'Ay · Le Village, 07290 Saint-Romain-d'Ay · WC PMR · 24/24"
+        "r": "opt — Mairie de Saint-Romain-d'Ay · Le Village, 07290 Saint-Romain-d'Ay · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 42,
-        "r": "opt — Étape Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay · WC PMR · 24/24"
+        "r": "opt — Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay · WC PMR · 24/24"
       },
       {
         "n": "-",
@@ -851,7 +851,7 @@
       {
         "n": "-",
         "k": 247,
-        "r": "comm — Étape Poligny (Secours) · Poligny — Champ de Foire / Av. Foch, 39800 Poligny (Secours) · WC PMR · 24/24"
+        "r": "comm — Champ de Foire (Secours) · Avenue Foch, 39800 Poligny · WC PMR · 24/24"
       },
       {
         "n": "T2S",
@@ -866,7 +866,7 @@
       {
         "n": "-",
         "k": 217,
-        "r": "comm — Étape Poligny (Secours) · Poligny — Champ de Foire / Av. Foch, 39800 Poligny (Secours) · WC PMR · 24/24"
+        "r": "comm — Champ de Foire (Secours) · Avenue Foch, 39800 Poligny · WC PMR · 24/24"
       },
       {
         "n": "T2S",
@@ -881,7 +881,7 @@
       {
         "n": "T2S",
         "k": 104,
-        "r": "comm — Étape Ambérieu-en-Bugey · (Intermarché) — Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey · WC PMR · 24/24"
+        "r": "comm — Intermarché · Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey · WC PMR · 24/24"
       },
       {
         "n": "T2S",
@@ -917,7 +917,7 @@
       {
         "n": "-",
         "k": 19,
-        "r": "Étape Saint-Vallier · Place Aristide Briand, 26240 Saint-Vallier · WC PMR · 24/24"
+        "r": "Place Aristide Briand · 26240 Saint-Vallier · WC PMR · 24/24"
       },
       {
         "n": "T2S",
@@ -958,7 +958,7 @@
       {
         "n": "-",
         "k": 19,
-        "r": "Étape Saint-Vallier · Place Aristide Briand, 26240 Saint-Vallier · WC PMR · 24/24"
+        "r": "Place Aristide Briand · 26240 Saint-Vallier · WC PMR · 24/24"
       },
       {
         "n": "T2S",
