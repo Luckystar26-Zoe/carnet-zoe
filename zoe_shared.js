@@ -98,7 +98,7 @@ window.ZOE_SAFE_SOC=function(v){const n=Number(v);if(n>0&&n<=100){try{localStora
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { bar(); tlm(); setInterval(tlm, 15000); }); else { bar(); tlm(); setInterval(tlm, 15000); }
 })();
 ;(function(){if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js?v=zoe-v1798078822').then(reg=>reg.update());let rf=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!rf){rf=true;location.reload();}});}})();
-window.AVAIL={"powerdot": "powerdot.png?v=1798131809", "chargepoint": "chargepoint.png?v=1798131809", "auchan": "auchan.svg?v=1798130737", "lidl": "lidl.svg?v=1798130737", "tesla": "tesla.png?v=1798131809", "leplein": "leplein.svg?v=1798131809", "leclerc": "leclerc.svg?v=1798130737", "carrefour": "carrefour.svg?v=1798130737", "fastned": "fastned.png?v=1798131809", "atlante": "atlante.png?v=1798131809", "intermarche": "intermarche.png", "pluginn": "pluginn.png?v=1798131809", "superu": "superu.svg?v=1798130737", "powerdot": "powerdot.png?v=1", "pd": "powerdot.png?v=1", "alpine": "alpine.svg?v=1798152860", "renault": "renault.svg?v=1798152860", "leclerc": "leclerc.svg?v=1", "bretonni": "leclerc.svg?v=1", "sowatt": "sowatt.png?v=1798131809"};
+window.AVAIL={"powerdot": "powerdot.png?v=1798153122", "chargepoint": "chargepoint.png?v=1798153122", "auchan": "auchan.svg?v=1798153122", "lidl": "lidl.svg?v=1798153122", "tesla": "tesla.png?v=1798153122", "leplein": "leplein.svg?v=1798153122", "leclerc": "leclerc.svg?v=1798153122", "carrefour": "carrefour.svg?v=1798153122", "fastned": "fastned.png?v=1798153122", "atlante": "atlante.png?v=1798153122", "intermarche": "intermarche.png", "pluginn": "pluginn.png?v=1798153122", "superu": "superu.svg?v=1798153122", "powerdot": "powerdot.png?v=1798153122", "pd": "powerdot.png?v=1798153122", "alpine": "alpine.svg?v=1798153122", "renault": "renault.svg?v=1798153122", "leclerc": "leclerc.svg?v=1798153122", "bretonni": "leclerc.svg?v=1798153122", "sowatt": "sowatt.png?v=1798153122"};
 function fmtOp(txt,isEnd,conn,pauseOnly){
   const svg=p=>'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
   const btn=(c,t,i,l)=>'<span class="bdg '+c+'" title="'+t+'">'+i+(l?'<span>'+l+'</span>':'')+'</span>';
@@ -208,13 +208,13 @@ window.ZOE_FMT=fmtOp;
     var res = origFmt(txt, isEnd, conn, pauseOnly);
     var parts = res.split('|||');
     var brand = /alpine/i.test(mConc[1]) ? 'Alpine Store' : 'Concession Renault';
-    var logo = /alpine/i.test(mConc[1]) ? 'alpine.svg?v=1798152860' : 'renault.svg?v=1798152860';
+    var logo = /alpine/i.test(mConc[1]) ? 'alpine.svg?v=1798153122' : 'renault.svg?v=1798153122';
     var ville = mConc[2].trim();
     var addr = mConc[3].replace(/\s*·\s*(?:WC\s*PMR|24\/24).*$/i, '').trim();
     var addrLine = (addr.toLowerCase().indexOf(ville.toLowerCase()) === -1) ? (ville + ' · ' + addr) : addr;
     parts[0] = '<span title="' + brand + '" style="' + btnStyle + '"><img src="./logos/' + logo + '" alt="' + brand + '" style="' + imgStyle + '"></span><br><span style="font-size:12px;color:var(--muted)">' + addrLine + '</span>';
     if (!parts[3] || parts[3].indexOf('pluginn') === -1) {
-      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=1798136324" alt="Plug Inn" style="' + imgStyle + '"></span>';
+      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=1798153122" alt="Plug Inn" style="' + imgStyle + '"></span>';
     }
     return parts.join('|||');
   };
@@ -237,7 +237,7 @@ window.ZOE_FMT=fmtOp;
 
     var parts = res.split('|||');
     var brand = isAlpine ? 'Alpine' : 'Renault';
-    var logo = isAlpine ? 'alpine.svg?v=1798152860' : 'renault.svg?v=1798152860';
+    var logo = isAlpine ? 'alpine.svg?v=1798153122' : 'renault.svg?v=1798153122';
 
     var cleanAddr = s
       .replace(/^(?:🏁|⚡|🔋|📍|⭐|★|\s)+/g, '')
@@ -259,7 +259,7 @@ window.ZOE_FMT=fmtOp;
 
     var cUp = String(conn || '').trim().toUpperCase();
     if ((cUp === 'T2S' || cUp === 'T2A') && !pauseOnly && (!parts[3] || parts[3].indexOf('pluginn') === -1)) {
-      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=1798152687" alt="Plug Inn" style="' + imgStyle + '"></span>';
+      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=1798153122" alt="Plug Inn" style="' + imgStyle + '"></span>';
     }
     return parts.join('|||');
   };

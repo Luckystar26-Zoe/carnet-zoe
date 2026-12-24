@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://w3.org" viewBox="0 0 216 56" width="216" height="56">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 56" width="216" height="56">
   <g fill="#0051ff">
     <path d="M10,42 L26,12 L34,12 L24,31 L42,31 L47,22 L53,22 L43,42 L36,42 L39,36 L21,36 L18,42 Z"/>
     <polygon points="6,27 56,27 53,31 4,31"/>
