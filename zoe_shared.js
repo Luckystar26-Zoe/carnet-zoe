@@ -60,3 +60,4 @@
   window.pullAbrpApi = tlm;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { bar(); tlm(); setInterval(tlm, 15000); }); else { bar(); tlm(); setInterval(tlm, 15000); }
 })();
+;(function(){if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js?v=zoe-v1798078822').then(reg=>reg.update());let rf=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!rf){rf=true;location.reload();}});}})();
