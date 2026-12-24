@@ -9,7 +9,7 @@
     const cp = m ? m[1] : '';
     const tip = (conn === 'T2A' ? 'Câble Type 2 attaché à la borne (22 kW AC)' : 'Socle Type 2 avec obturateurs (22 kW AC)') + ' — Cliquer pour ouvrir Chargemap';
     const defTot = OFFLINE_T2[cp] || '';
-    const label = defTot ? ('🟢 ' + defTot + '/' + defTot + ' PDC ' + conn) : ('🟢 PDC ' + conn);
+    const label = defTot ? ('🟢 ' + defTot + '/' + defTot + ' ' + conn) : ('🟢 PDC ' + conn);
     const click = cp ? ' onclick="window.open(\'https://chargemap.com/search?q=' + cp + '\',\'_blank\')"' : '';
     return '<span class="zoe-master-pdc" data-cp="'+cp+'" data-conn="'+conn+'" title="'+tip+'"'+click+' style="background:#064e3b;color:#6ee7b7;border:1px solid #059669;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer">'+label+'</span>';
   };
@@ -27,7 +27,7 @@
           }).catch(() => OFFLINE_T2[cp] || 0);
       }
       const tot = await IRVE_CACHE[cp];
-      if(tot > 0) el.textContent = '🟢 ' + tot + '/' + tot + ' PDC ' + conn;
+      if(tot > 0) el.textContent = '🟢 ' + tot + '/' + tot + ' ' + conn;
     });
   };
 })();
