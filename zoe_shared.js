@@ -100,3 +100,60 @@ const OFFICIAL=[[/42110\s*feurs/i,'Zone Commerciale — Feurs'],[/42300\s*roanne
 }
 
 window.ZOE_FMT=fmtOp;
+
+;(function(){
+  const ch = ('BroadcastChannel' in window) ? new BroadcastChannel('zoe_sync') : null;
+  let pending = false, timer = null;
+  function isBusy(){
+    try {
+      if (window.ZOE_BUSY) return true;
+      if (localStorage.getItem('zoe_busy') === '1' && (Date.now() - Number(localStorage.getItem('zoe_busy_ts')||0)) < 120000) return true;
+      const out = document.getElementById('out') || document.querySelector('pre');
+      if (out && /Exécution en cours|Deploiement GitHub Pages/i.test(out.textContent || '')) return true;
+    } catch(e) {}
+    return false;
+  }
+  async function ensure8888(){
+    try {
+      const c = new AbortController(); setTimeout(() => c.abort(), 1200);
+      const res = await fetch('http://127.0.0', { signal: c.signal, cache: 'no-store' });
+      if (!res.ok) throw new Error('down');
+    } catch(e) {
+      try { await fetch('http://127.0.0', { mode: 'no-cors' }); } catch(_) {}
+      await new Promise(ok => setTimeout(ok, 900));
+    }
+  }
+  async function execSafeReload(broadcast){
+    if (isBusy()) {
+      pending = true;
+      if (!timer) timer = setInterval(() => { if (!isBusy() && pending) { clearInterval(timer); timer = null; pending = false; execSafeReload(broadcast); } }, 800);
+      return;
+    }
+    const last = Number(sessionStorage.getItem('zoe_last_rl') || 0);
+    if (Date.now() - last < 2500) return;
+    sessionStorage.setItem('zoe_last_rl', String(Date.now()));
+    await new Promise(ok => setTimeout(ok, 450));
+    await ensure8888();
+    try {
+      if ('caches' in window) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); }
+      if ('serviceWorker' in navigator) { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(reg => reg.update())); }
+    } catch(e) {}
+    if (broadcast) {
+      if (ch) ch.postMessage('reload');
+      try { localStorage.setItem('zoe_force_reload', String(Date.now())); } catch(e) {}
+    }
+    const u = new URL(location.href); u.searchParams.set('_r', Date.now());
+    location.replace(u.toString());
+  }
+  window.ZOE_HARD_RELOAD = () => execSafeReload(true);
+  if (ch) ch.onmessage = e => { if (e.data === 'reload') execSafeReload(false); };
+  window.addEventListener('storage', e => { if (e.key === 'zoe_force_reload') execSafeReload(false); });
+  window.addEventListener('keydown', e => {
+    const k = (e.key || '').toLowerCase();
+    if (e.metaKey && (k === 'r' || e.code === 'KeyR' || (e.altKey && e.code === 'KeyE'))) { e.preventDefault(); execSafeReload(true); }
+  }, true);
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('#zbtn-r, [data-action="reload"]');
+    if (btn) { e.preventDefault(); execSafeReload(true); }
+  }, true);
+})();
