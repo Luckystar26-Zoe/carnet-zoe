@@ -182,9 +182,14 @@
         "r": "cible · Plug Inn Fast Charge — 21 Route de Lyon, 21210 Saulieu"
       },
       {
-        "n": "T2S",
         "k": 268,
-        "r": "opt · Powerdot (Intermarché) — 14 Route de Verdun, 21200 Beaune"
+        "r": "opt — E.Leclerc · Avenue Charles de Gaulle, 21200 Beaune",
+        "n": "T2S"
+      },
+      {
+        "k": 268,
+        "r": "opt — Plug Inn · Beaune, 21200 Beaune",
+        "n": "T2S"
       },
       {
         "n": "T2S",
