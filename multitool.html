@@ -100,4 +100,18 @@ async function runCmd(cmd){const out=document.getElementById('out'),btn=document
   }
 })();
 </script>
+<script>
+if(location.protocol === 'https:'){
+  document.addEventListener('DOMContentLoaded', function(){
+    const w = document.querySelector('.wrap') || document.body;
+    if(w && !document.getElementById('zoe-https-notice')){
+      const d = document.createElement('div');
+      d.id = 'zoe-https-notice';
+      d.style.cssText = 'max-width:720px;margin:24px auto;padding:18px;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:12px;font-family:-apple-system,sans-serif';
+      d.innerHTML = '<h3 style="margin:0 0 8px;color:#38bdf8">⚡ Console Système Locale (Port 8888 requis)</h3><p style="margin:0 0 12px;color:#cbd5e1;font-size:13.5px">Pour des raisons de sécurité Safari, les commandes système Mac ne peuvent pas être exécutées depuis GitHub Pages (HTTPS). Ouvrez la console locale active sur votre Mac :</p><a href="http://127.0.0.1:8888/multitool.html" style="display:inline-block;padding:10px 16px;background:#10b981;color:#022c22;font-weight:700;border-radius:8px;text-decoration:none">🚀 Ouvrir http://127.0.0.1:8888/multitool.html</a>';
+      w.prepend(d);
+    }
+  });
+}
+</script>
 </body></html>
