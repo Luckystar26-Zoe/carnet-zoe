@@ -119,7 +119,7 @@ function fmtOp(txt,isEnd,conn,pauseOnly){
   if(isLng)srv+=btn('lng','Lounge Plug Inn : WC PMR 24/24 + Distributeurs',iL,'LOUNGE');
   else{if(/WC\s+PMR\s+24\/24/i.test(s))srv+=btn('wc','WC PMR 24/24',iW,'WC PMR · 24/24');else if(/WC\s+PMR/i.test(s))srv+=btn('wc','WC PMR',iW,'WC PMR');if(/\b(?:comm|MAG)\b/i.test(s)&&!hasStore&&!isTossiat&&!/place\s*de\s*la\s*mairie.*38230/i.test(s))srv+=btn('mag','Magasin / Commerce',iM,'MAG');}
   if(isAdm)srv+=btn('adm','Administration',iA,'ADMIN');
-  if(/\bopt\b/i.test(s))opt+=btn('','Borne optionnelle',iO,'OPT');
+  if(/\bopt\b/i.test(s))opt+=btn('','Borne Option',iO,'OPT');
   if(/\babrp\b/i.test(s))opt+=btn('','Itinéraire ABRP',iN,'ABRP');
   let addr=s.replace(/\((?:Intermarch[eé]|E\.?Leclerc|Carrefour|Auchan|Super\s*U|Syst[eè]me\s*U|Lidl|Aldi|Sowatt|Powerdot|Atlante|Plug\s*Inn)[^)]*\)/gi,'').replace(/\b(?:term|cible|comm|MAG|opt|abrp|ADMIN)\b/gi,'').replace(/WC\s+PMR(?:\s+24\/24)?/gi,'').replace(/\b(?:Lidl|Aldi|Supercharger\s+Tesla|Tesla|Sowatt(?:\s+Solutions)?|Plug\s*Inn(?:\s+Fast\s+Charge)?|Intermarch[eé]|E\.?Leclerc|Carrefour|Auchan|Super\s*U|Syst[eè]me\s*U|Powerdot|Atlante|Ionity|Fastned|Netto|Casino|Monoprix|Le\s*Plein)\b/gi,'').replace(/[()—-]+/g,' ').replace(/^[·,\s]+/,'').replace(/^Mairie\s+(?=Place de la Mairie)/i,'').replace(/\s{2,}/g,' ').trim();
   const OFFICIAL=[[/place\s*de\s*la\s*mairie.*38230/i,'Mairie de Tignieu-Jameyzieu'],[/42110\s*feurs/i,'Zone Commerciale — Feurs'],[/42300\s*roanne/i,'Port de Roanne'],[/42590\s*neulise/i,'Aire de Neulise N82'],[/42130\s*montverdun/i,'Le Bourg — Montverdun'],[/42220\s*bourg/i,"Place de l'Hôtel de Ville"],[/26390\s*hauterives/i,'Mairie de Hauterives'],[/38780\s*oytier/i,"Mairie d'Oytier-Saint-Oblas"],[/1655\s*route\s*du\s*village/i,'Mairie de Montagnat'],[/60\s*route\s*du\s*village/i,'Restaurant Le Pétrin'],[/01250\s*tossiat/i,'Supercharger Tesla'],[/39800\s*poligny/i,'Champ de Foire — Poligny'],[/25400\s*taillecourt/i,'Mairie de Taillecourt'],[/1\s*avenue\s*du\s*colonel/i,'Station de recharge Sowatt Solutions'],[/21200\s*beaune/i,'Station Plug Inn Beaune'],[/39100\s*dole/i,'Station Plug Inn Dole'],[/21210\s*saulieu/i,'Station Plug Inn Saulieu'],[/69400\s*villefranche/i,'Station Plug Inn Villefranche'],[/route\s*du\s*rolland|38390\s*bouvesse/i,'Mairie de Bouvesse-Quirieu']];
@@ -352,4 +352,29 @@ window.ZOE_FMT=fmtOp;
       obs.observe(document.body, { childList: true, subtree: true });
     });
   }
+})();
+
+;/* ZOE_DEDUP_OPTION */(function(){
+  var origFmt = window.ZOE_FMT;
+  if (typeof origFmt !== 'function') return;
+  window.ZOE_FMT = function(txt, isEnd, conn, pauseOnly) {
+    var out = origFmt(txt, isEnd, conn, pauseOnly);
+    var parts = out.split('|||');
+    if (parts[0]) {
+      // Unifier toute variante Option / optionnelle / opt en un seul badge '🔄 Option'
+      var seenOption = false;
+      parts[0] = parts[0].replace(/<span class="taggrp">[\s\S]*?<\/span>/g, function(m) {
+        if (/(?:option|optionnelle|opt)/i.test(m)) {
+          if (seenOption) return '';
+          seenOption = true;
+          return '<span class="taggrp"><span class="tag">🔄 Option</span></span>';
+        }
+        return m;
+      });
+      // Supprimer tout mot residuel 'optionnelle' ou 'opt' isole dans la 2eme ligne (adresse)
+      parts[0] = parts[0].replace(/(<span style="color:var\(--muted\)[^>]*>)\s*(?:optionnelle|opt)\s*[·—-]?\s*/gi, '$1');
+      parts[0] = parts[0].replace(/\s{2,}/g, ' ').trim();
+    }
+    return parts.join('|||');
+  };
 })();
