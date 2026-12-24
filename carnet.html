@@ -12,7 +12,7 @@
   .tab.act{background:#1d9bf0;color:#fff;border-color:#38bdf8}.tbox{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:16px}
   table{width:100%;border-collapse:collapse;table-layout:fixed}
   td,th{vertical-align:middle !important;padding:9px 8px}
-  .rowline{display:grid;grid-template-columns:215px auto 1fr;align-items:center;gap:8px}
+  .rowline{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:8px}
   @media(max-width:860px){.rowline{display:flex;flex-wrap:wrap}}
   .opgrp,.taggrp{display:inline-flex;align-items:center;gap:5px;flex-wrap:nowrap}
   .op,.bdg{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:26px;padding:0 9px;border-radius:6px;font-size:11px;font-weight:800;white-space:nowrap;box-sizing:border-box}
@@ -59,7 +59,7 @@ function fmtOp(txt,isEnd){
   const iM=svg('<path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/>'),iA=svg('<polygon points="12 2 2 7 22 7 12 2"/><line x1="6" y1="10" x2="6" y2="18"/><line x1="12" y1="10" x2="12" y2="18"/><line x1="18" y1="10" x2="18" y2="18"/><line x1="2" y1="21" x2="22" y2="21"/>');
   const iO=svg('<path d="M12 2v6"/><path d="M8 8h8v4a4 4 0 0 1-8 0V8z"/><path d="M12 16v6"/>'),iN=svg('<polygon points="3 11 22 2 13 21 11 13 3 11"/>');
   let s=(txt||'').replace(/\s*·\s*/g,' ').replace(/^\s*—\s*/,'').trim();
-  if(isEnd&&/term|domicile/i.test(s))return btn('dom','Domicile (Départ / Retour)',iH,'Domicile');
+  if(isEnd&&/term|domicile/i.test(s))return '<span class="taggrp">'+btn('dom','Domicile (Départ / Retour)',iH,'Domicile')+'</span>';
   const cOps=[['leplein','Le Plein',/le\s*plein/i],['pluginn','Plug Inn',/plug\s*inn|60\s*route\s*du\s*village|39100\s*dole|21210\s*saulieu|69400\s*villefranche/i],['powerdot','Powerdot',/powerdot/i],['atlante','Atlante',/atlante/i],['sowatt','Sowatt',/sowatt/i],['izivia','Izivia',/izivia/i],['freshmile','Freshmile',/freshmile/i],['driveco','Driveco',/driveco/i],['total','TotalEnergies',/total/i],['engie','Engie',/engie/i],['chargepoint','ChargePoint',/charge\s*point/i],['allego','Allego',/allego/i],['ionity','Ionity',/ionity/i],['fastned','Fastned',/fastned/i],['tesla','Tesla',/tesla/i]];
   const sOps=[['lidl','Lidl',/lidl/i],['aldi','Aldi',/aldi/i],['intermarche','Intermarché',/intermarch[eé]/i],['leclerc','E.Leclerc',/leclerc/i],['carrefour','Carrefour',/carrefour/i],['auchan','Auchan',/auchan/i],['superu','Super U',/super\s*u|syst[eè]me\s*u/i],['netto','Netto',/netto/i],['casino','Casino',/casino/i],['monoprix','Monoprix',/monoprix/i]];
   let cOp='',sOp='',hasStore=false;
