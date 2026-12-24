@@ -102,4 +102,48 @@ function renderIt(){
   const lrc=document.getElementById('listRc');
   if(lrc)lrc.innerHTML=rows.length?'<table><thead><tr><th>Date</th><th>Borne / Station</th><th>Énergie</th><th>Coût</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+(x.date||x.d||'-')+'</td><td><b>'+(x.lieu||x.borne||x.station||x.nom||'-')+'</b></td><td>'+(x.kwh||x.energie||'-')+' kWh</td><td><b>'+(x.cout||x.prix||x.montant||'-')+' €</b></td></tr>').join('')+'</tbody></table>':'<p style="color:var(--muted)">Aucune recharge archivée.</p>';
 })();
+
+
+(function(){
+  function enforceTabIsolation(){
+    var vrg = document.getElementById('v-rg');
+    var brg = document.getElementById('t-rg') || Array.from(document.querySelectorAll('button')).find(function(x){ return /Règles/i.test(x.textContent||''); });
+    if (!vrg) return;
+    var isRgActive = brg && (brg.classList.contains('act') || brg.classList.contains('active'));
+    if (!isRgActive) {
+      vrg.classList.add('hide');
+      vrg.style.display = 'none';
+    } else {
+      vrg.classList.remove('hide');
+      vrg.style.display = 'block';
+    }
+    var vit = document.getElementById('v-it');
+    if (vit && !document.getElementById('btn-toggle-rg-bottom')) {
+      var bar = document.createElement('div');
+      bar.style.cssText = 'display:flex;justify-content:flex-end;margin-top:10px';
+      bar.innerHTML = '<button type="button" id="btn-toggle-rg-bottom" style="background:rgba(148,163,184,0.14);color:#94a3b8;border:1px solid rgba(148,163,184,0.25);border-radius:8px;padding:5px 11px;font-size:12px;font-weight:700;cursor:pointer">📋 Règles &amp; Tarifs : Masqués</button>';
+      vit.appendChild(bar);
+      document.getElementById('btn-toggle-rg-bottom').onclick = function(){
+        var hidden = vrg.style.display === 'none' || vrg.classList.contains('hide');
+        if (hidden) {
+          vrg.classList.remove('hide');
+          vrg.style.display = 'block';
+          this.textContent = '🙈 Masquer Règles & Tarifs';
+        } else {
+          vrg.classList.add('hide');
+          vrg.style.display = 'none';
+          this.textContent = '📋 Règles & Tarifs : Masqués';
+        }
+      };
+    }
+  }
+  document.addEventListener('DOMContentLoaded', enforceTabIsolation);
+  document.addEventListener('click', function(e){
+    if (e.target && e.target.closest && e.target.closest('.tabs button, [id^="t-"]')) {
+      setTimeout(enforceTabIsolation, 20);
+    }
+  });
+  enforceTabIsolation();
+})();
+
 </script></body></html>
