@@ -35,26 +35,53 @@
 let lastErr='';
 function showErr(){if(!lastErr)return;document.getElementById('errBody').textContent=lastErr;document.getElementById('errTip').style.display='block';document.getElementById('box').value='';document.getElementById('out').textContent='Pret.';document.getElementById('btnErr').style.display='none';}
 async function runCmd(cmd){const out=document.getElementById('out'),btn=document.getElementById('btnErr');btn.style.display='none';out.textContent='🚀 Démarrage ('+new Date().toLocaleTimeString('fr-FR')+')...\n';try{const h=['local','host'].join(''),r=await fetch('http://'+h+':8888/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cmd:cmd||''})}),rd=r.body.getReader(),dec=new TextDecoder();let raw='',rc=0;while(true){const{value,done}=await rd.read();if(done)break;raw+=dec.decode(value,{stream:true});const m=raw.match(/\n__EXIT__:(-?\d+)\s*$/);if(m){rc=Number(m[1]);raw=raw.replace(/\n__EXIT__:-?\d+\s*$/,'');}out.textContent='⚡ Exécution en direct...\n\n'+raw;out.scrollTop=out.scrollHeight;}const txt=(rc===0?'✅ SUCCES (code 0)':'⚠️ TERMINE (code '+rc+')')+'\n\n'+raw.trim();out.textContent=txt;if(rc!==0){lastErr=txt;btn.style.display='inline-block';}else if(txt.includes('OK_SAUVEGARDE_CERTIFIEE')){let s=20;const iv=setInterval(()=>{out.textContent=txt+'\n⏳ Actualisation auto des PWA dans '+s+'s...';if(--s<0){clearInterval(iv);localStorage.setItem('zoe_rel',Date.now());location.reload();}},1000);}}catch(e){lastErr='❌ Serveur 8888 inaccessible : '+e.message;out.textContent=lastErr;btn.style.display='inline-block';}}
-</script><script>
+</script>
+<script>
 (function(){
+  function getTerm(){ return document.querySelector('pre, .terminal, #out, [id*="out"], [id*="log"], [class*="output"], [class*="console"]'); }
+  function mountClearBtn(){
+    if(document.getElementById('zoe-clear-term')) return;
+    const ref = [...document.querySelectorAll('button')].find(b => /Sauvegarde|Executer/i.test(b.textContent));
+    if(!ref || !ref.parentNode) return;
+    const btn = document.createElement('button');
+    btn.id = 'zoe-clear-term';
+    btn.type = 'button';
+    btn.textContent = '🧹 Effacer le terminal';
+    btn.style.cssText = 'background:#334155;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;margin-left:8px';
+    btn.onclick = () => {
+      const t = getTerm(); if(t) t.textContent = '';
+      const box = document.getElementById('zoe-gh-box'); if(box) box.remove();
+    };
+    ref.parentNode.appendChild(btn);
+  }
+  setInterval(mountClearBtn, 600);
+  let iv = null;
   const _f = window.fetch;
   window.fetch = async function(...a){
     const r = await _f.apply(this, a);
     if(String(a[0]).includes('/run')){
-      const cl = r.clone();
-      cl.text().then(t => {
-        const pre = document.querySelector('pre, .terminal, #out, [id*="out"], [id*="log"]');
-        if(pre){
+      r.clone().text().then(txt => {
+        setTimeout(() => {
+          const term = getTerm();
+          const full = (term && term.innerText.trim()) ? term.innerText.trim() : txt;
+          if(navigator.clipboard) navigator.clipboard.writeText(full).catch(()=>{});
+          const anchor = term || document.body;
+          let box = document.getElementById('zoe-gh-box');
+          if(!box){ box = document.createElement('div'); box.id = 'zoe-gh-box'; anchor.parentNode.insertBefore(box, anchor); }
+          box.style.cssText = 'margin:10px 0;padding:10px 14px;border-radius:10px;background:#0f172a;border:1px solid #10b981;color:#ecfdf5;font-weight:700;font-size:13px';
+          box.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span id="zoe-gh-lbl">⏳ Déploiement GitHub Pages : 25 s restantes...</span><span style="font-size:11px;color:#6ee7b7">📋 Résultat copié</span></div><div style="height:8px;background:#1e293b;border-radius:99px;overflow:hidden"><div id="zoe-gh-bar" style="height:100%;width:0%;background:#10b981;transition:width 1s linear"></div></div>';
+          if(iv) clearInterval(iv);
           let s = 25;
-          const iv = setInterval(() => {
+          iv = setInterval(() => {
             s--;
-            const b = document.getElementById('zoe-gh-timer') || Object.assign(document.createElement('div'), {id:'zoe-gh-timer'});
-            b.style.cssText = 'margin-top:8px;padding:6px 10px;border-radius:6px;font-weight:700;font-size:12px;background:rgba(16,185,129,0.15);color:#6ee7b7';
-            b.textContent = s > 0 ? '⏳ Temporisation déploiement GitHub Pages : ' + s + ' s restantes...' : '🟢 GitHub Pages synchronisé — Cliquez sur Actualiser';
-            if(!b.parentNode) pre.parentNode.insertBefore(b, pre.nextSibling);
+            const pct = Math.min(100, Math.round(((25 - s) / 25) * 100));
+            const bar = document.getElementById('zoe-gh-bar');
+            const lbl = document.getElementById('zoe-gh-lbl');
+            if(bar) bar.style.width = pct + '%';
+            if(lbl) lbl.textContent = s > 0 ? '⏳ Déploiement GitHub Pages : ' + s + ' s restantes (' + pct + ' %)' : '🟢 GitHub Pages prêt — Cliquez sur Actualiser';
             if(s <= 0) clearInterval(iv);
           }, 1000);
-        }
+        }, 150);
       }).catch(()=>{});
     }
     return r;
