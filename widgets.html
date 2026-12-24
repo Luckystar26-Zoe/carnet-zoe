@@ -22,11 +22,11 @@ updW();setInterval(updW,3000);
 </script>
 <script>
 (function(){
-  const FALLBACK_SOC = 28.0;
+  const FALLBACK_SOC = 100;
   function cleanSoc(v){
     const n = parseFloat(String(v||'').replace(',','.').replace(/[^0-9.]/g,''));
-    if (n > 0 && n <= 100) { try { localStorage.setItem('zoe_last_valid_soc', String(n)); } catch(e){} return n; }
-    const saved = parseFloat(localStorage.getItem('zoe_last_valid_soc') || '0');
+    if (n > 0 && n <= 100) { try { localStorage.setItem('zoe_last_valid_soc_100', String(n)); } catch(e){} return n; }
+    const saved = parseFloat(localStorage.getItem('zoe_last_valid_soc_100') || '0');
     return (saved > 0 && saved <= 100) ? saved : FALLBACK_SOC;
   }
   window.ZOE_GET_VALID_SOC = cleanSoc;

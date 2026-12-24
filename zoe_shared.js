@@ -179,11 +179,11 @@ window.ZOE_FMT=fmtOp;
 })();
 
 ;(function(){
-  const DEF_SOC = 28.0;
+  const DEF_SOC = 100;
   function getBestSoc(raw){
     const n = parseFloat(String(raw||'').replace(',','.'));
-    if (n > 0 && n <= 100) { try { localStorage.setItem('zoe_last_valid_soc', String(n)); } catch(e){} return n; }
-    const sv = parseFloat(localStorage.getItem('zoe_last_valid_soc') || '0');
+    if (n > 0 && n <= 100) { try { localStorage.setItem('zoe_last_valid_soc_100', String(n)); } catch(e){} return n; }
+    const sv = parseFloat(localStorage.getItem('zoe_last_valid_soc_100') || '0');
     return (sv > 0 && sv <= 100) ? sv : DEF_SOC;
   }
   function patchTopSoc(){
