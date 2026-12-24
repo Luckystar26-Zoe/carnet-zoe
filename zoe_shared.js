@@ -378,3 +378,26 @@ window.ZOE_FMT=fmtOp;
     return parts.join('|||');
   };
 })();
+
+;/* ZOE_MAIRIE_NO_MAG */(function(){
+  var origFmt = window.ZOE_FMT;
+  if (typeof origFmt !== 'function') return;
+  window.ZOE_FMT = function(txt, isEnd, conn, pauseOnly) {
+    var s = String(txt || '');
+    var out = origFmt(txt, isEnd, conn, pauseOnly);
+    if (!/(?:Mairie|H[ôo]tel\s+de\s+ville)/i.test(s)) return out;
+
+    var parts = out.split('|||');
+    if (parts[0]) {
+      // Exclure strictement le badge Commerces / mag sur les etapes Mairie
+      parts[0] = parts[0].replace(/<span class="taggrp">[\s\S]*?<\/span>/g, function(m) {
+        if (/(?:commerces|comm|mag)/i.test(m)) return '';
+        return m;
+      });
+      // Nettoyer tout residu 'comm' ou 'mag' sur la 2eme ligne (adresse)
+      parts[0] = parts[0].replace(/(<span style="color:var\(--muted\)[^>]*>)\s*(?:commerces|comm|mag)\s*[·—-]?\s*/gi, '$1');
+      parts[0] = parts[0].replace(/\s{2,}/g, ' ').trim();
+    }
+    return parts.join('|||');
+  };
+})();

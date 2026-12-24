@@ -91,3 +91,5 @@
 * **Logo officiel horizontal Mairie (2026-12-25 00:12)** : Création de `logos/mairie.svg` (pictogramme fronton civique + drapeau + `MAIRIE`) sur bouton blanc rectangulaire sans bordure (`height: 28px`) sur la 1ère ligne en remplacement de `Mairie de XXXX` / `Hôtel de ville de XXXX` (commune et adresse conservées sur la 2ème ligne) sur les 11 trajets (`T1` à `T11`).
 
 * **Libellé unique `🔄 Option` certifié (2026-12-25 00:15)** : Purge complète des variantes redondantes `opt` et `optionnelle` au profit du badge unique **`🔄 Option`** sur la 1ère ligne (0 doublon/triplon sur En ligne, Hors ligne, Mac et iPhone).
+
+* **Exclusion badge `mag` / `Commerces` sur Mairie (2026-12-25 00:16)** : Les étapes `Mairie` / `Hôtel de ville` n'affichent jamais le badge `🛒 Commerces` / `mag` sur la 1ère ligne ni aucun préfixe résiduel sur la 2ème ligne.
