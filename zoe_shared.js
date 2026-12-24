@@ -1,3 +1,37 @@
+/* ZOE_MASTER_PDC_START */
+(function(){
+  const IRVE_CACHE = {};
+  const LOCAL_FALLBACK = {"38230":2,"01500":2,"01250":2,"69400":2,"71680":4,"21200":4,"21210":2,"43100":4,"63500":4,"39600":4,"25400":4,"42300":4,"43700":2,"48000":2,"12740":2,"81000":4,"31770":4,"38270":2};
+  window.ZOE_PDC_BADGE = function(step){
+    const conn = String((step && step.n) || '').trim().toUpperCase();
+    if(conn !== 'T2S' && conn !== 'T2A') return '';
+    const m = String((step && step.r) || '').match(/\b(\d{5})\b/);
+    const cp = m ? m[1] : '';
+    const tip = conn === 'T2A' ? 'Câble Type 2 attaché à la borne (22 kW AC)' : 'Socle Type 2 avec obturateurs (22 kW AC)';
+    const defTot = LOCAL_FALLBACK[cp] || '';
+    const label = defTot ? ('🟢 ' + defTot + '/' + defTot + ' PDC ' + conn) : ('🟢 PDC ' + conn);
+    return '<span class="zoe-master-pdc" data-cp="'+cp+'" data-conn="'+conn+'" title="'+tip+'" style="background:#064e3b;color:#6ee7b7;border:1px solid #059669;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:800;white-space:nowrap">'+label+'</span>';
+  };
+  window.ZOE_HYDRATE_PDC = function(root){
+    const scope = root || document;
+    scope.querySelectorAll('.zoe-master-pdc').forEach(async el => {
+      const cp = el.dataset.cp, conn = el.dataset.conn;
+      if(!cp) return;
+      if(!IRVE_CACHE[cp]){
+        IRVE_CACHE[cp] = fetch("https://opendatasoft.com" + encodeURIComponent("code_postal='" + cp + "' AND prise_type_2='true'"))
+          .then(r => r.ok ? r.json() : null)
+          .then(j => {
+            const recs = (j && j.results) || [];
+            return recs.length ? recs.reduce((a, x) => a + (parseInt(x.nbre_pdc, 10) || 1), 0) : (LOCAL_FALLBACK[cp] || 0);
+          }).catch(() => LOCAL_FALLBACK[cp] || 0);
+      }
+      const tot = await IRVE_CACHE[cp];
+      if(tot > 0) el.textContent = '🟢 ' + tot + '/' + tot + ' PDC ' + conn;
+    });
+  };
+})();
+/* ZOE_MASTER_PDC_END */
+
 window.ZOE_SAFE_SOC=function(v){const n=Number(v);if(n>0&&n<=100){try{localStorage.setItem('zoe_soc_ok',String(n));}catch(e){}return n;}const s=Number(localStorage.getItem('zoe_soc_ok')||'0');return(s>0&&s<=100)?s:100;};
 (function(){
   if (window.self !== window.top) return;
