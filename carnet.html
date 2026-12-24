@@ -59,27 +59,28 @@ function fmtOp(txt,isEnd){
   const iM=svg('<path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/>'),iA=svg('<polygon points="12 2 2 7 22 7 12 2"/><line x1="6" y1="10" x2="6" y2="18"/><line x1="12" y1="10" x2="12" y2="18"/><line x1="18" y1="10" x2="18" y2="18"/><line x1="2" y1="21" x2="22" y2="21"/>');
   const iO=svg('<path d="M12 2v6"/><path d="M8 8h8v4a4 4 0 0 1-8 0V8z"/><path d="M12 16v6"/>'),iN=svg('<polygon points="3 11 22 2 13 21 11 13 3 11"/>');
   let s=(txt||'').replace(/\s*·\s*/g,' ').replace(/^\s*—\s*/,'').trim();
-  if(isEnd&&/term|domicile/i.test(s))return '<span class="taggrp">'+btn('dom','Domicile (Départ / Retour)',iH,'Domicile')+'</span>';
+  if(isEnd&&/term|domicile/i.test(s))return btn('dom','Domicile (Départ / Retour)',iH,'Domicile')+'|||||||||';
   const cOps=[['leplein','Le Plein',/le\s*plein/i],['pluginn','Plug Inn',/plug\s*inn|60\s*route\s*du\s*village|39100\s*dole|21210\s*saulieu|69400\s*villefranche/i],['powerdot','Powerdot',/powerdot/i],['atlante','Atlante',/atlante/i],['sowatt','Sowatt',/sowatt/i],['izivia','Izivia',/izivia/i],['freshmile','Freshmile',/freshmile/i],['driveco','Driveco',/driveco/i],['total','TotalEnergies',/total/i],['engie','Engie',/engie/i],['chargepoint','ChargePoint',/charge\s*point/i],['allego','Allego',/allego/i],['ionity','Ionity',/ionity/i],['fastned','Fastned',/fastned/i],['tesla','Tesla',/tesla/i]];
   const sOps=[['lidl','Lidl',/lidl/i],['aldi','Aldi',/aldi/i],['intermarche','Intermarché',/intermarch[eé]/i],['leclerc','E.Leclerc',/leclerc/i],['carrefour','Carrefour',/carrefour/i],['auchan','Auchan',/auchan/i],['superu','Super U',/super\s*u|syst[eè]me\s*u/i],['netto','Netto',/netto/i],['casino','Casino',/casino/i],['monoprix','Monoprix',/monoprix/i]];
   let cOp='',sOp='',hasStore=false;
   for(const [k,l,rx] of cOps){if(rx.test(s)){cOp+=AVAIL[k]?'<span class="op" title="'+l+'"><img src="./logos/'+AVAIL[k]+'" alt="'+l+'"></span>':'<span class="op">'+l+'</span>';break;}}
-  for(const [k,l,rx] of sOps){if(rx.test(s)){hasStore=true;cOp+=AVAIL[k]?'<span class="op sq" title="'+l+'"><img src="./logos/'+AVAIL[k]+'" alt="'+l+'"></span>':'<span class="op">'+l+'</span>';break;}}
+  for(const [k,l,rx] of sOps){if(rx.test(s)){hasStore=true;sOp+=AVAIL[k]?'<span class="op sq" title="'+l+'"><img src="./logos/'+AVAIL[k]+'" alt="'+l+'"></span>':'<span class="op">'+l+'</span>';break;}}
   const isLng=/plug\s*inn/i.test(s)&&/saulieu|villefranche|dole/i.test(s),isAdm=/\bADMIN\b/i.test(s);
-  let tags='';
-  if(/\bcible\b/i.test(s))tags+=btn('dst','Destination',iD,'Destination');
-  if(isLng)tags+=btn('lng','Lounge Plug Inn : WC PMR 24/24 + Distributeurs',iL,'LOUNGE');
-  else{if(/WC\s+PMR\s+24\/24/i.test(s))tags+=btn('wc','WC PMR 24/24',iW,'WC PMR · 24/24');else if(/WC\s+PMR/i.test(s))tags+=btn('wc','WC PMR',iW,'WC PMR');if(/\b(?:comm|MAG)\b/i.test(s)&&!hasStore)tags+=btn('mag','Magasin / Commerce',iM,'MAG');}
-  if(isAdm)tags+=btn('adm','Administration',iA,'ADMIN');
-  if(/\babrp\b/i.test(s))tags+=btn('','Itinéraire ABRP',iN,'ABRP');
-  if(/\bopt\b/i.test(s))tags+=btn('','Borne optionnelle',iO,'OPT');
-  let addr=s.replace(/\((?:Intermarch[eé]|E\.?Leclerc|Carrefour|Auchan|Super\s*U|Syst[eè]me\s*U|Lidl|Aldi|Sowatt|Powerdot|Atlante|Plug\s*Inn)[^)]*\)/gi,'').replace(/\b(?:term|cible|comm|MAG|opt|abrp|ADMIN)\b/gi,'').replace(/WC\s+PMR(?:\s+24\/24)?/gi,'').replace(/\b(?:Lidl|Aldi|Supercharger\s+Tesla|Tesla|Sowatt(?:\s+Solutions)?|Plug\s*Inn(?:\s+Fast\s+Charge)?|Intermarch[eé]|E\.?Leclerc|Carrefour|Auchan|Super\s*U|Syst[eè]me\s*U|Powerdot|Atlante|Ionity|Fastned|Le\s*Plein|Netto|Casino|Monoprix)\b/gi,'').replace(/[()—-]+/g,' ').replace(/^[,\s]+/,'').replace(/^Mairie\s+(?=Place de la Mairie)/i,'').replace(/\s(2,)/g,' ').trim();
-  return '<span class="opgrp">'+sOp+'</span><span class="taggrp">'+tags+'</span>'+(addr?'<span>'+addr+'</span>':'')+'|||'+cOp;
+  let prio='',srv='',opt='';
+  if(/\bcible\b/i.test(s))prio+=btn('dst','Destination',iD,'Destination');
+  if(isLng)srv+=btn('lng','Lounge Plug Inn : WC PMR 24/24 + Distributeurs',iL,'LOUNGE');
+  else{if(/WC\s+PMR\s+24\/24/i.test(s))srv+=btn('wc','WC PMR 24/24',iW,'WC PMR · 24/24');else if(/WC\s+PMR/i.test(s))srv+=btn('wc','WC PMR',iW,'WC PMR');if(/\b(?:comm|MAG)\b/i.test(s)&&!hasStore)srv+=btn('mag','Magasin / Commerce',iM,'MAG');}
+  if(isAdm)srv+=btn('adm','Administration',iA,'ADMIN');
+  if(/\bopt\b/i.test(s))opt+=btn('','Borne optionnelle',iO,'OPT');
+  if(/\babrp\b/i.test(s))opt+=btn('','Itinéraire ABRP',iN,'ABRP');
+  let addr=s.replace(/\((?:Intermarch[eé]|E\.?Leclerc|Carrefour|Auchan|Super\s*U|Syst[eè]me\s*U|Lidl|Aldi|Sowatt|Powerdot|Atlante|Plug\s*Inn)[^)]*\)/gi,'').replace(/\b(?:term|cible|comm|MAG|opt|abrp|ADMIN)\b/gi,'').replace(/WC\s+PMR(?:\s+24\/24)?/gi,'').replace(/\b(?:Lidl|Aldi|Supercharger\s+Tesla|Tesla|Sowatt(?:\s+Solutions)?|Plug\s*Inn(?:\s+Fast\s+Charge)?|Intermarch[eé]|E\.?Leclerc|Carrefour|Auchan|Super\s*U|Syst[eè]me\s*U|Powerdot|Atlante|Ionity|Fastned|Netto|Casino|Monoprix|Le\s*Plein)\b/gi,'').replace(/[()—-]+/g,' ').replace(/^[,\s]+/,'').replace(/^Mairie\s+(?=Place de la Mairie)/i,'').replace(/\s{2,}/g,' ').trim();
+  const main=(sOp?'<span class="opgrp">'+sOp+'</span>':'')+(prio?'<span class="taggrp">'+prio+'</span>':'')+(addr?'<span>'+addr+'</span>':'');
+  return main+'|||'+srv+'|||'+opt+'|||'+cOp;
 }
 function renderIt(){
   const k=document.getElementById('selTr').value,v=TRIPS[k];if(!v)return;
-  const rows=v.steps.map((s,i,a)=>{const [left,cOp]=fmtOp(s.r,i===0||i===a.length-1).split('|||');const conn=(s.n||'-').split(/\s+/).map(x=>'<span class="bdg">'+x+'</span>').join('');return '<tr><td><b>'+s.k+' km</b></td><td><div class="rowline">'+left+'</div></td><td style="text-align:right;white-space:nowrap"><span style="display:inline-flex;align-items:center;justify-content:flex-end;gap:6px">'+(cOp||'')+conn+'</span></td></tr>';}).join('');
-  document.getElementById('listIt').innerHTML='<div class="tbox"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font-size:15px;font-weight:800;color:var(--text)">'+v.t+'</span><button type="button" onclick="simTrip(\''+k+'\')" style="background:#0284c7;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-weight:700;font-size:12.5px;cursor:pointer">⚡ Simuler dans Planner</button></div><table><thead><tr><th style="width:72px">Km</th><th>Étape &amp; Adresse</th><th style="width:165px;text-align:right">Bornes</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  const rows=v.steps.map((s,i,a)=>{const [main,srv,opt,cOp]=fmtOp(s.r,i===0||i===a.length-1).split('|||');const conn=(s.n||'-').split(/\s+/).map(x=>'<span class="bdg">'+x+'</span>').join('');return '<tr><td><b>'+s.k+' km</b></td><td><div class="rowline">'+(main||'')+'</div></td><td><div class="taggrp" style="flex-wrap:wrap">'+(srv||'-')+'</div></td><td><div class="taggrp" style="flex-wrap:wrap">'+(opt||'-')+'</div></td><td style="text-align:right;white-space:nowrap"><span style="display:inline-flex;align-items:center;justify-content:flex-end;gap:6px">'+(cOp||'')+conn+'</span></td></tr>';}).join('');
+  document.getElementById('listIt').innerHTML='<div class="tbox"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font-size:15px;font-weight:800;color:var(--text)">'+v.t+'</span><button type="button" onclick="simTrip(\''+k+'\')" style="background:#0284c7;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-weight:700;font-size:12.5px;cursor:pointer">⚡ Simuler dans Planner</button></div><table><thead><tr><th style="width:68px">Km</th><th>Étape &amp; Adresse</th><th style="width:195px">Services</th><th style="width:130px">Optionnel</th><th style="width:155px;text-align:right">Bornes</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
 }
 (function(){
   const s=document.getElementById('selTr'),ks=Object.entries(TRIPS).filter(([k,v])=>v.km>0&&k!=='libre'),rows=Array.isArray(RECH)?RECH:(RECH.items||[]);
