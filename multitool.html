@@ -38,7 +38,7 @@ async function runCmd(cmd){const out=document.getElementById('out'),btn=document
 </script>
 <script>
 (function(){
-  function getTerm(){ return document.querySelector('pre, .terminal, #out, [id*="out"], [id*="log"], [class*="output"], [class*="console"]'); }
+  function getTerm(){ return [...document.querySelectorAll('pre, div, code, textarea')].filter(el => el.tagName !== 'TEXTAREA' && /SUCCES|TERMINE|Déverrouillage|code \d+/i.test(el.textContent)).sort((a,b) => a.textContent.length - b.textContent.length)[0] || document.querySelector('pre, #out, #output, #log'); }
   function mountClearBtn(){
     if(document.getElementById('zoe-clear-term')) return;
     const ref = [...document.querySelectorAll('button')].find(b => /Sauvegarde|Executer/i.test(b.textContent));
