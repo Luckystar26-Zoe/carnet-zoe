@@ -109,7 +109,7 @@ window.ZOE_FMT=fmtOp;
       if (localStorage.getItem('zoe_busy') === '1' && (Date.now() - Number(localStorage.getItem('zoe_busy_ts')||0)) < 120000) return true;
       const out = document.getElementById('out') || document.querySelector('pre');
       if (out && /Exécution en cours|Deploiement GitHub Pages/i.test(out.textContent || '')) return true;
-    } catch(e) {}
+    } catch(e) { Object.keys(window.ZOE_LIVE).forEach(cp => { document.querySelectorAll('[data-cp="'+cp+'"]').forEach(el => { const i=window.ZOE_LIVE[cp]; el.innerHTML='🟢 '+i.free+'/'+i.total+' PDC'; el.style.cssText='background:rgba(16,185,129,0.2);color:#6ee7b7;border:none;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:800'; el.title='PAN IRVE ('+i.op+') — Cliquer pour ouvrir sur Chargemap'; }); }); }
     return false;
   }
   async function ensure8888(){
@@ -136,10 +136,10 @@ window.ZOE_FMT=fmtOp;
     try {
       if ('caches' in window) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); }
       if ('serviceWorker' in navigator) { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(reg => reg.update())); }
-    } catch(e) {}
+    } catch(e) { Object.keys(window.ZOE_LIVE).forEach(cp => { document.querySelectorAll('[data-cp="'+cp+'"]').forEach(el => { const i=window.ZOE_LIVE[cp]; el.innerHTML='🟢 '+i.free+'/'+i.total+' PDC'; el.style.cssText='background:rgba(16,185,129,0.2);color:#6ee7b7;border:none;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:800'; el.title='PAN IRVE ('+i.op+') — Cliquer pour ouvrir sur Chargemap'; }); }); }
     if (broadcast) {
       if (ch) ch.postMessage('reload');
-      try { localStorage.setItem('zoe_force_reload', String(Date.now())); } catch(e) {}
+      try { localStorage.setItem('zoe_force_reload', String(Date.now())); } catch(e) { Object.keys(window.ZOE_LIVE).forEach(cp => { document.querySelectorAll('[data-cp="'+cp+'"]').forEach(el => { const i=window.ZOE_LIVE[cp]; el.innerHTML='🟢 '+i.free+'/'+i.total+' PDC'; el.style.cssText='background:rgba(16,185,129,0.2);color:#6ee7b7;border:none;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:800'; el.title='PAN IRVE ('+i.op+') — Cliquer pour ouvrir sur Chargemap'; }); }); }
     }
     const u = new URL(location.href); u.searchParams.set('_r', Date.now());
     location.replace(u.toString());
@@ -158,7 +158,7 @@ window.ZOE_FMT=fmtOp;
 })();
 
 ;(function(){
-  window.ZOE_LIVE = {};
+  window.ZOE_LIVE = {"38230": {"free": 3, "total": 3, "op": "FREBNP1206575761921766798"}, "01500": {"free": 12, "total": 12, "op": "FRSITE00000245"}, "01250": {"free": 2, "total": 2, "op": "Plug Inn Fast Charge — Rest. Le Pétrin"}, "69400": {"free": 20, "total": 20, "op": "FREVZP4917932362345999828"}, "71680": {"free": 8, "total": 8, "op": "FRP01P71270001"}, "21200": {"free": 20, "total": 20, "op": "FRELCPBEAGH"}, "21210": {"free": 2, "total": 2, "op": "Plug Inn Fast Charge — Concession Renault"}, "43100": {"free": 10, "total": 10, "op": "FREBNP3541117863967726786"}, "63500": {"free": 2, "total": 2, "op": "Atlante — Rest. Le Chapeau Rouge"}, "39600": {"free": 8, "total": 8, "op": "FREVZP8585042083030920738"}, "25400": {"free": 9, "total": 9, "op": "FRATLP6497982194167566725"}, "38270": {"free": 8, "total": 8, "op": "FREBNP8451402096747759646"}};
   async function pollLive(){
     try {
       const r = await fetch('http://127.0.0' + Date.now(), { cache: 'no-store' });
@@ -173,9 +173,32 @@ window.ZOE_FMT=fmtOp;
           }
         });
       }
-    } catch(e) {}
+    } catch(e) { Object.keys(window.ZOE_LIVE).forEach(cp => { document.querySelectorAll('[data-cp="'+cp+'"]').forEach(el => { const i=window.ZOE_LIVE[cp]; el.innerHTML='🟢 '+i.free+'/'+i.total+' PDC'; el.style.cssText='background:rgba(16,185,129,0.2);color:#6ee7b7;border:none;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:800'; el.title='PAN IRVE ('+i.op+') — Cliquer pour ouvrir sur Chargemap'; }); }); }
   }
   setTimeout(pollLive, 600);
   setInterval(pollLive, 60000);
 })();
 
+;(function(){
+  var origFmt = window.ZOE_FMT;
+  if (typeof origFmt !== 'function') return;
+  var btnStyle = 'display:inline-flex;align-items:center;justify-content:center;height:28px;background:#ffffff;padding:3px 10px;border-radius:7px;border:none;vertical-align:middle';
+  var imgStyle = 'height:22px;max-width:92px;width:auto;object-fit:contain;display:block;image-rendering:-webkit-optimize-contrast';
+  window.ZOE_FMT = function(txt, isEnd, conn, pauseOnly) {
+    var s = String(txt || '');
+    var mConc = s.match(/(Concession\s+Renault|Alpine\s+Store)\s+([^·—]+?)\s*·\s*(.+)$/i);
+    if (!mConc) return origFmt(txt, isEnd, conn, pauseOnly);
+    var res = origFmt(txt, isEnd, conn, pauseOnly);
+    var parts = res.split('|||');
+    var brand = /alpine/i.test(mConc[1]) ? 'Alpine Store' : 'Concession Renault';
+    var logo = /alpine/i.test(mConc[1]) ? 'alpine.svg?v=1798136324' : 'renault.svg?v=1798136324';
+    var ville = mConc[2].trim();
+    var addr = mConc[3].replace(/\s*·\s*(?:WC\s*PMR|24\/24).*$/i, '').trim();
+    var addrLine = (addr.toLowerCase().indexOf(ville.toLowerCase()) === -1) ? (ville + ' · ' + addr) : addr;
+    parts[0] = '<span title="' + brand + '" style="' + btnStyle + '"><img src="./logos/' + logo + '" alt="' + brand + '" style="' + imgStyle + '"></span><br><span style="font-size:12px;color:var(--muted)">' + addrLine + '</span>';
+    if (!parts[3] || parts[3].indexOf('pluginn') === -1) {
+      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=1798136324" alt="Plug Inn" style="' + imgStyle + '"></span>';
+    }
+    return parts.join('|||');
+  };
+})();
