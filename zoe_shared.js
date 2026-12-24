@@ -62,7 +62,7 @@ window.ZOE_SAFE_SOC=function(v){const n=Number(v);if(n>0&&n<=100){try{localStora
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { bar(); tlm(); setInterval(tlm, 15000); }); else { bar(); tlm(); setInterval(tlm, 15000); }
 })();
 ;(function(){if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js?v=zoe-v1798078822').then(reg=>reg.update());let rf=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!rf){rf=true;location.reload();}});}})();
-window.AVAIL={"powerdot": "powerdot.png?v=1798084062", "chargepoint": "chargepoint.png", "auchan": "auchan.svg?v=1798087351", "lidl": "lidl.svg?v=1798130323", "tesla": "tesla.png", "leplein": "leplein.svg", "leclerc": "leclerc.svg?v=1798086512", "carrefour": "carrefour.svg?v=1798087240", "fastned": "fastned.png", "atlante": "atlante.png", "intermarche": "intermarche.png", "pluginn": "pluginn.png", "superu": "superu.svg?v=1798087937", "sowatt": "sowatt.png"};
+window.AVAIL={"powerdot": "powerdot.png?v=1798084062", "chargepoint": "chargepoint.png", "auchan": "auchan.svg?v=1798130737", "lidl": "lidl.svg?v=1798130737", "tesla": "tesla.png", "leplein": "leplein.svg", "leclerc": "leclerc.svg?v=1798130737", "carrefour": "carrefour.svg?v=1798130737", "fastned": "fastned.png", "atlante": "atlante.png", "intermarche": "intermarche.png", "pluginn": "pluginn.png", "superu": "superu.svg?v=1798130737", "sowatt": "sowatt.png"};
 function fmtOp(txt,isEnd,conn,pauseOnly){
   const svg=p=>'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
   const btn=(c,t,i,l)=>'<span class="bdg '+c+'" title="'+t+'">'+i+(l?'<span>'+l+'</span>':'')+'</span>';
@@ -76,7 +76,7 @@ function fmtOp(txt,isEnd,conn,pauseOnly){
   const sOps=[['lidl','Lidl',/lidl/i],['aldi','Aldi',/aldi/i],['intermarche','Intermarché',/intermarch[eé]/i],['leclerc','E.Leclerc',/leclerc/i],['carrefour','Carrefour',/carrefour/i],['auchan','Auchan',/auchan/i],['superu','Super U',/super\s*u|syst[eè]me\s*u/i],['netto','Netto',/netto/i],['casino','Casino',/casino/i],['monoprix','Monoprix',/monoprix/i]];
   let cOp='',sOp='',hasStore=false;
   for(const [k,l,rx] of cOps){if(rx.test(s)){cOp+=AVAIL[k]?'<span class="op" title="'+l+'"><img src="./logos/'+AVAIL[k]+'" alt="'+l+'"></span>':'<span class="op">'+l+'</span>';break;}}
-  for(const [k,l,rx] of sOps){if(rx.test(s)){hasStore=true;sOp+=AVAIL[k]?'<span class="op" title="'+l+'"><img src="./logos/'+AVAIL[k]+'" alt="'+l+'" style="height:20px;max-width:76px;width:auto;object-fit:contain"></span>':'<span class="op">'+l+'</span>';break;}}
+  for(const [k,l,rx] of sOps){if(rx.test(s)){hasStore=true;sOp+=AVAIL[k]?'<span class="op" title="'+l+'"><img src="./logos/'+AVAIL[k]+'" alt="'+l+'" style="height:22px;max-width:92px;width:auto;object-fit:contain;display:block"></span>':'<span class="op">'+l+'</span>';break;}}
   const isLng=/plug\s*inn/i.test(s)&&/saulieu|villefranche|dole/i.test(s),isAdm=/\bADMIN\b/i.test(s),isTossiat=/01250\s*tossiat/i.test(s);
   let prio='',srv='',opt='';
   if(/\bcible\b/i.test(s))prio+=btn('dst','Destination',iD,'Destination');
