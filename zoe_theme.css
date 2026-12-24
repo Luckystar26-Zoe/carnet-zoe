@@ -47,3 +47,15 @@ td { padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: 
   tbody td:first-child { font-size: 14px; color: #38bdf8; margin-bottom: 4px; }
   tbody td:last-child { text-align: left !important; margin-top: 6px; padding-top: 6px !important; border-top: 1px solid rgba(148, 163, 184, 0.12) !important; }
 }
+
+.op{display:inline-flex;align-items:center;gap:5px;background:#fff;color:#0f172a;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:800;line-height:1}
+.op img{height:20px !important;max-width:68px !important;width:auto !important;object-fit:contain !important;display:block}
+.op.sq img{width:18px !important;height:18px !important;max-width:18px !important}
+.opgrp,.taggrp{display:inline-flex;align-items:center;gap:5px}
+.bdg{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:800;background:rgba(148,163,184,0.16);color:#e2e8f0;border:1px solid rgba(148,163,184,0.28)}
+.bdg.dom{background:rgba(29,78,216,0.25);color:#93c5fd;border-color:#3b82f6}
+.bdg.dst{background:rgba(220,38,38,0.22);color:#fca5a5;border-color:#ef4444}
+.bdg.wc{background:rgba(2,132,199,0.22);color:#7dd3fc;border-color:#0ea5e9}
+.bdg.lng{background:rgba(234,88,12,0.22);color:#fdba74;border-color:#f97316}
+.bdg.mag{background:rgba(16,185,129,0.2);color:#6ee7b7;border-color:#10b981}
+.bdg.adm{background:rgba(139,92,246,0.22);color:#c4b5fd;border-color:#8b5cf6}
