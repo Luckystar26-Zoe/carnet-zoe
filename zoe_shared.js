@@ -194,10 +194,37 @@ window.ZOE_FMT=fmtOp;
 })();
 
 ;(function(){
+  
 
 ;(function(){
   var origFmt = window.ZOE_FMT;
   if (typeof origFmt !== 'function') return;
+  var btnStyle = 'display:inline-flex;align-items:center;justify-content:center;height:28px;background:#ffffff;padding:3px 10px;border-radius:7px;border:none;vertical-align:middle';
+  var imgStyle = 'height:22px;max-width:92px;width:auto;object-fit:contain;display:block;image-rendering:-webkit-optimize-contrast';
+  window.ZOE_FMT = function(txt, isEnd, conn, pauseOnly) {
+    var s = String(txt || '');
+    var mConc = s.match(/(Concession\s+Renault|Alpine\s+Store)\s+([^·—]+?)\s*·\s*(.+)$/i);
+    if (!mConc) return origFmt(txt, isEnd, conn, pauseOnly);
+    var res = origFmt(txt, isEnd, conn, pauseOnly);
+    var parts = res.split('|||');
+    var brand = /alpine/i.test(mConc[1]) ? 'Alpine Store' : 'Concession Renault';
+    var logo = /alpine/i.test(mConc[1]) ? 'alpine.svg?v=1798136324' : 'renault.svg?v=1798136324';
+    var ville = mConc[2].trim();
+    var addr = mConc[3].replace(/\s*·\s*(?:WC\s*PMR|24\/24).*$/i, '').trim();
+    var addrLine = (addr.toLowerCase().indexOf(ville.toLowerCase()) === -1) ? (ville + ' · ' + addr) : addr;
+    parts[0] = '<span title="' + brand + '" style="' + btnStyle + '"><img src="./logos/' + logo + '" alt="' + brand + '" style="' + imgStyle + '"></span><br><span style="font-size:12px;color:var(--muted)">' + addrLine + '</span>';
+    if (!parts[3] || parts[3].indexOf('pluginn') === -1) {
+      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=1798136324" alt="Plug Inn" style="' + imgStyle + '"></span>';
+    }
+    return parts.join('|||');
+  };
+})();
+
+})();
+
+;(function(){
+  var prevFmt = window.ZOE_FMT;
+  if (typeof prevFmt !== 'function') return;
   var btnStyle = 'display:inline-flex;align-items:center;justify-content:center;height:28px;background:#ffffff;padding:3px 10px;border-radius:7px;border:none;vertical-align:middle';
   var imgStyle = 'height:20px;max-width:110px;width:auto;object-fit:contain;display:block;image-rendering:-webkit-optimize-contrast';
 
@@ -205,14 +232,13 @@ window.ZOE_FMT=fmtOp;
     var s = String(txt || '');
     var isAlpine = /\b(?:Alpine\s+Store|Alpine)\b/i.test(s);
     var isRenault = !isAlpine && /\b(?:Concession\s+Renault|Renault)\b/i.test(s);
-    var res = origFmt(txt, isEnd, conn, pauseOnly);
+    var res = prevFmt(txt, isEnd, conn, pauseOnly);
     if (!isAlpine && !isRenault) return res;
 
     var parts = res.split('|||');
     var brand = isAlpine ? 'Alpine' : 'Renault';
-    var logo = isAlpine ? 'alpine.svg?v=1798152614' : 'renault.svg?v=1798152614';
+    var logo = isAlpine ? 'alpine.svg?v=1798152687' : 'renault.svg?v=1798152687';
 
-    // Extraire l'adresse postale propre sans le nom de marque en doublon
     var cleanAddr = s
       .replace(/^(?:🏁|⚡|🔋|📍|⭐|★|\s)+/g, '')
       .replace(/\b(?:Concession\s+Renault|Renault|Alpine\s+Store|Alpine)\b\s*/i, '')
@@ -220,7 +246,6 @@ window.ZOE_FMT=fmtOp;
       .replace(/^\s*[·—,-]\s*/, '')
       .trim();
 
-    // Preserver d'eventuels badges prioritaires (ex: Recommandé / Prioritaire) sur la ligne 1
     var prioMatch = parts[0].match(/<span class="taggrp">.*?<\/span>/);
     var prioHtml = prioMatch ? prioMatch[0] : '';
 
@@ -232,10 +257,9 @@ window.ZOE_FMT=fmtOp;
 
     parts[0] = '<div style="display:flex;flex-direction:column;gap:3px;line-height:1.25">' + line1 + line2 + '</div>';
 
-    // S'assurer que le logo operateur Plug Inn est present a droite si borne compatible T2S/T2A
     var cUp = String(conn || '').trim().toUpperCase();
     if ((cUp === 'T2S' || cUp === 'T2A') && !pauseOnly && (!parts[3] || parts[3].indexOf('pluginn') === -1)) {
-      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=1798152614" alt="Plug Inn" style="' + imgStyle + '"></span>';
+      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=1798152687" alt="Plug Inn" style="' + imgStyle + '"></span>';
     }
     return parts.join('|||');
   };
