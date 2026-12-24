@@ -177,3 +177,27 @@ window.ZOE_FMT=fmtOp;
   setTimeout(pollLive, 600);
   setInterval(pollLive, 60000);
 })();
+
+;(function(){
+  const DEF_SOC = 28.0;
+  function getBestSoc(raw){
+    const n = parseFloat(String(raw||'').replace(',','.'));
+    if (n > 0 && n <= 100) { try { localStorage.setItem('zoe_last_valid_soc', String(n)); } catch(e){} return n; }
+    const sv = parseFloat(localStorage.getItem('zoe_last_valid_soc') || '0');
+    return (sv > 0 && sv <= 100) ? sv : DEF_SOC;
+  }
+  function patchTopSoc(){
+    const bar = document.getElementById('zoe-topbar') || document.body;
+    const walker = document.createTreeWalker(bar, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (/\b0(?:[.,]0+)?\s*%\s*·\s*SOH/i.test(node.nodeValue || '')) {
+        const ok = getBestSoc(0);
+        const fmt = Number.isInteger(ok) ? String(ok) : String(ok).replace('.', ',');
+        node.nodeValue = node.nodeValue.replace(/\b0(?:[.,]0+)?\s*%/, fmt + '%');
+      }
+    }
+  }
+  document.addEventListener('DOMContentLoaded', () => { patchTopSoc(); setTimeout(patchTopSoc, 300); setTimeout(patchTopSoc, 1200); });
+  setInterval(patchTopSoc, 5000);
+})();

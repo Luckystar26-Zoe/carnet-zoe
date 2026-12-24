@@ -64,3 +64,4 @@
 - **Logo officiel `Super U` (`Super_U_logo_2009.svg` via Wikimedia)** : installé sur `Systeme_Carnet_Zoe`, `repo_gh` et `ZoePlanner_PWA`.
 - **Connexion API officielle `transport.data.gouv.fr` + `Chargemap` (`/live_bornes` & `zoe_shared.js`)** : vérification temps réel du catalogue PAN `charging-stations` et des points de charge IRVE par code postal/station avec pastille cliquable ouvrant directement la fiche `Chargemap`.
 - **Protection anti-zéro SOC sur `Widgets` (`widgets.html`)** : affichage systématique du dernier SOC enregistré strictement supérieur à `0 %` (`etat_vehicule.json` / `recharges_certifiees.json` / `localStorage.zoe_last_valid_soc`), ignorant toute lecture nulle (`0 %`).
+- **Protection anti-zéro SOC dans le bandeau supérieur (`zoe_shared.js`)** : en l'absence de remontée ABRP (`0%`), affichage automatique de la dernière mesure SOC valide (`28%` / `localStorage.zoe_last_valid_soc`) devant `· SOH 81% · 162 259 km`.
