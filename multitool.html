@@ -82,6 +82,7 @@ document.addEventListener('DOMContentLoaded', function(){
     btn.style.cssText = 'background:#334155;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;margin-left:8px';
     btn.onclick = () => {
       const t = getTerm(); if(t) t.textContent = '';
+      document.querySelectorAll('textarea').forEach(ta => { if(ta.value.trim()) ta.value = ''; });
       if(iv) clearInterval(iv);
       const box = document.getElementById('zoe-gh-box'); if(box) box.remove();
     };
