@@ -371,3 +371,28 @@ window.ZOE_FMT=fmtOp;
     });
   }
 })();
+
+;/* ZOE_SOWATT_INTERMARCHE */(function(){
+  var origFmt = window.ZOE_FMT;
+  if (typeof origFmt !== 'function') return;
+  var btnStyle = 'display:inline-flex;align-items:center;justify-content:center;height:28px;background:#ffffff;padding:3px 10px;border-radius:7px;border:none;vertical-align:middle';
+  var imgStyle = 'height:20px;max-width:110px;width:auto;object-fit:contain;display:block;image-rendering:-webkit-optimize-contrast';
+
+  window.ZOE_FMT = function(txt, isEnd, conn, pauseOnly) {
+    var s = String(txt || '');
+    var out = origFmt(txt, isEnd, conn, pauseOnly);
+    if (!/\bsowatt\b/i.test(s)) return out;
+
+    var parts = out.split('|||');
+    if (parts[0] && parts[0].indexOf('intermarche.png') === -1) {
+      var interBadge = '<span title="Intermarché" style="' + btnStyle + '"><img src="./logos/intermarche.png?v=1798155344" alt="Intermarché" style="' + imgStyle + '"></span>';
+      // Inserer le logo Intermarche juste avant "Sowatt Solutions"
+      if (/Sowatt\s+Solutions/i.test(parts[0])) {
+        parts[0] = parts[0].replace(/(Sowatt\s+Solutions)/i, interBadge + ' $1');
+      } else {
+        parts[0] = interBadge + ' ' + parts[0];
+      }
+    }
+    return parts.join('|||');
+  };
+})();

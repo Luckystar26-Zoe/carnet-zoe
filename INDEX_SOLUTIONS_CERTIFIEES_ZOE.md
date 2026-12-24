@@ -101,3 +101,5 @@
 * **♿ WC PMR 24/24 hors gel (Règles et tarifs)** : Les sanitaires PMR 24/24 retenus comme étape prioritaire doivent être ouverts toute l'année **hors gel, sans fermeture saisonnière ni hivernale** (tout WC PMR soumis à coupure hivernale ou horaires restreints est rétrogradé en `🔄 Option`).
 
 * **Ajustement Sowatt Solutions & adresses Mairie** : Suppression de la mention redondante `Station de recharge` devant `Sowatt Solutions`, retrait du logo `Plug Inn` sur `Sowatt Solutions`, et préservation complète de `Place de la Mairie` dans les adresses postales.
+
+* **Logo Intermarché sur Sowatt Solutions** : Affichage du logo officiel `Intermarché` (bouton blanc rectangulaire sans bordure) juste avant `Sowatt Solutions` sur la 1ère ligne, tout en conservant le logo `Sowatt` à côté de la pastille `🟢 2/2 T2S · 22 kW` (sans Plug Inn).
