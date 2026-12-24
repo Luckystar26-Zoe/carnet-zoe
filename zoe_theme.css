@@ -59,3 +59,23 @@ td { padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: 
 .bdg.lng{background:rgba(234,88,12,0.22);color:#fdba74;border-color:#f97316}
 .bdg.mag{background:rgba(16,185,129,0.2);color:#6ee7b7;border-color:#10b981}
 .bdg.adm{background:rgba(139,92,246,0.22);color:#c4b5fd;border-color:#8b5cf6}
+
+/* === CALIBRAGE UNIFIÉ MAC + IPHONE 17 PRO MAX (440x956pt, DYNAMIC ISLAND) === */
+:root { --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); --sal: env(safe-area-inset-left, 0px); --sar: env(safe-area-inset-right, 0px); }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { padding-top: max(10px, var(--sat)); padding-bottom: max(18px, var(--sab)); padding-left: max(10px, var(--sal)); padding-right: max(10px, var(--sar)); overflow-x: hidden; }
+.zoe-topbar, nav, header { display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px; }
+.zoe-topbar::-webkit-scrollbar, nav::-webkit-scrollbar { display: none; }
+.zoe-topbar > *, nav > * { flex: 0 0 auto; white-space: nowrap; }
+@media (max-width: 768px), (pointer: coarse) and (max-width: 960px) {
+  input, select, textarea { font-size: 16px !important; min-height: 40px; border-radius: 8px; }
+  select { max-width: 100% !important; }
+  button, .btn { min-height: 40px; padding: 7px 11px !important; font-size: 13.5px !important; touch-action: manipulation; }
+  .kpi-grid, .stats-grid, [class*="grid"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+  table { width: 100% !important; table-layout: auto; }
+  td, th { padding: 8px 6px !important; font-size: 13px !important; word-break: break-word; }
+  .desktop-only { display: none !important; }
+}
+@media (pointer: fine) and (min-width: 769px) {
+  body > main, .container, .app-wrap { max-width: 1320px; margin-left: auto; margin-right: auto; }
+}
