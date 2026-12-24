@@ -95,7 +95,7 @@ function fmtOp(txt,isEnd){
   if(hasStore)lieu='';
   const topLine=(sOp?'<span class="opgrp">'+sOp+'</span>':'')+(prio?'<span class="taggrp">'+prio+'</span>':'')+(lieu?'<b>'+lieu+'</b>':'');
   const main=(sOp||lieu)?'<div style="display:flex;flex-direction:column;gap:2px;line-height:1.25"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'+topLine+'</div><span style="color:var(--muted);font-size:12px">'+voie+'</span></div>':((prio?'<span class="taggrp">'+prio+'</span>':'')+(voie?'<span>'+voie+'</span>':''));
-  return main+'|||'+srv+'|||'+opt+'|||'+cOp;
+  const mCp=s.match(/\b(\d{5})\b/);const liveTag=(mCp&&!/tesla/i.test(s))?'<span class="bdg" data-cp="'+mCp[1]+'" title="Statut borne en cours de vérification...">⚪ Live</span>':'';return main+'|||'+srv+'|||'+opt+'|||'+cOp+liveTag;
 }
 window.ZOE_FMT=fmtOp;
 
@@ -154,4 +154,26 @@ window.ZOE_FMT=fmtOp;
     const btn = e.target.closest('#zbtn-r, [data-action="reload"]');
     if (btn) { e.preventDefault(); execSafeReload(true); }
   }, true);
+})();
+
+;(function(){
+  window.ZOE_LIVE = {};
+  async function pollLive(){
+    try {
+      const r = await fetch('http://127.0.0' + Date.now(), { cache: 'no-store' });
+      if (r.ok) {
+        window.ZOE_LIVE = await r.json();
+        document.querySelectorAll('[data-cp]').forEach(el => {
+          const info = window.ZOE_LIVE[el.getAttribute('data-cp')];
+          if (info) {
+            el.innerHTML = '🟢 ' + info.free + '/' + info.total;
+            el.style.cssText = 'background:rgba(16,185,129,0.2);color:#6ee7b7;border:1px solid #10b981;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:800';
+            el.title = 'Disponibilité IRVE temps réel (' + info.free + '/' + info.total + ' PDC)';
+          }
+        });
+      }
+    } catch(e) {}
+  }
+  setTimeout(pollLive, 600);
+  setInterval(pollLive, 60000);
 })();
