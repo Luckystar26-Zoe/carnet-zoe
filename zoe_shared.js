@@ -62,7 +62,7 @@
 })();
 ;(function(){if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js?v=zoe-v1798078822').then(reg=>reg.update());let rf=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!rf){rf=true;location.reload();}});}})();
 window.AVAIL={"powerdot": "powerdot.png?v=1798084062", "chargepoint": "chargepoint.png", "auchan": "auchan.svg?v=1798087351", "lidl": "lidl.svg?v=1798085793", "tesla": "tesla.png", "leplein": "leplein.svg", "leclerc": "leclerc.svg?v=1798086512", "carrefour": "carrefour.svg?v=1798087240", "fastned": "fastned.png", "atlante": "atlante.png", "intermarche": "intermarche.png", "pluginn": "pluginn.png", "superu": "superu.svg?v=1798087937", "sowatt": "sowatt.png"};
-function fmtOp(txt,isEnd){
+function fmtOp(txt,isEnd,conn,pauseOnly){
   const svg=p=>'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
   const btn=(c,t,i,l)=>'<span class="bdg '+c+'" title="'+t+'">'+i+(l?'<span>'+l+'</span>':'')+'</span>';
   const iH=svg('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>'),iD=svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>');
@@ -95,7 +95,7 @@ function fmtOp(txt,isEnd){
   if(hasStore)lieu='';
   const topLine=(sOp?'<span class="opgrp">'+sOp+'</span>':'')+(prio?'<span class="taggrp">'+prio+'</span>':'')+(lieu?'<b>'+lieu+'</b>':'');
   const main=(sOp||lieu)?'<div style="display:flex;flex-direction:column;gap:2px;line-height:1.25"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'+topLine+'</div><span style="color:var(--muted);font-size:12px">'+voie+'</span></div>':((prio?'<span class="taggrp">'+prio+'</span>':'')+(voie?'<span>'+voie+'</span>':''));
-  const mCp=s.match(/\b(\d{5})\b/);const liveTag=(mCp&&!/tesla/i.test(s)&&!/avenue\s*du\s*colonel\s*chambonnet/i.test(s))?'<span class="bdg" data-cp="'+mCp[1]+'" title="Statut borne en cours de vérification...">⚪ Live</span>':'';return main+'|||'+srv+'|||'+opt+'|||'+cOp+liveTag;
+  const hasChg=conn&&conn!=='-'&&!pauseOnly&&!/tesla/i.test(s);const mCp=s.match(/\b(\d{5})\b/);const liveTag=(hasChg&&mCp)?'<span class="bdg" data-cp="'+mCp[1]+'" title="Statut borne en cours de vérification...">⚪ Live</span>':'';return main+'|||'+srv+'|||'+opt+'|||'+cOp+liveTag;
 }
 window.ZOE_FMT=fmtOp;
 
