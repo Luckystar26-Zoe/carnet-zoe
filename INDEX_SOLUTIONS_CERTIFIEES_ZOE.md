@@ -59,3 +59,4 @@
 - **Règle absolue Logos Officiels (`lidl.svg` & toutes enseignes)** : interdiction stricte de dessiner ou générer un logo artificiel ; téléchargement exclusif des vrais fichiers officiels depuis Wikimedia Commons / sites officiels.
 - **Logo rectangle composite `Lidl` (`logos/lidl.svg`) — Dérogation sur demande** : intégration du vrai logo officiel carré `Lidl` à gauche + typographie `Lidl` à droite dans `lidl.svg` pour une lisibilité optimale ; dérogation autorisée uniquement sur demande explicite de l'utilisateur pour les logos miniatures illisibles.
 - **Logo rectangulaire officiel complet `E.Leclerc` (`logos/leclerc.svg`)** : remplacement du pictogramme rond seul par le véritable logo rectangulaire officiel complet `E.Leclerc` issu de Wikimedia Commons.
+- **Logo rectangulaire officiel `Super U` (`logos/superu`)** : téléchargé directement depuis Wikipédia FR (`Coopérative_U` / `Super_U`) sans aucune génération artificielle.
