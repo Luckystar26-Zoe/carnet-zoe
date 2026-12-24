@@ -52,7 +52,8 @@
         "n": "T2A",
         "k": 144,
         "r": "opt — Supercharger Tesla · Route de Pont d'Ain, 01250 Tossiat · WC PMR · 24/24",
-        "pause_only": true
+        "pause_only": true,
+        "option": true
       },
       {
         "n": "-",
@@ -79,7 +80,8 @@
         "k": 0,
         "r": "term · ◉ DOMICILE"
       }
-    ]
+    ],
+    "option": true
   },
   "t2": {
     "t": "Trajet 2 — Plug Inn Fast Charge Villefranche-sur-Saône • 136 km",
@@ -392,7 +394,8 @@
         "n": "T2A",
         "k": 138,
         "r": "opt — Supercharger Tesla · Route de Pont d'Ain, 01250 Tossiat · WC PMR · 24/24",
-        "pause_only": true
+        "pause_only": true,
+        "option": true
       },
       {
         "n": "T2S",
@@ -464,7 +467,8 @@
         "k": 0,
         "r": "term · ◉ DOMICILE"
       }
-    ]
+    ],
+    "option": true
   },
   "t6": {
     "t": "Trajet 6 — Vivien Champvert • 273 km",
@@ -1011,5 +1015,6 @@
         "r": "Arrivée 597 km + · Borne Plug Inn Saint-Porchaire — Place de la Mairie, 17250 Saint-Porchaire · WC PMR · 24/24"
       }
     ]
-  }
+  },
+  "option": true
 }
