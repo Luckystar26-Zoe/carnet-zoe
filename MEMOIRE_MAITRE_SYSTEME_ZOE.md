@@ -54,3 +54,4 @@
 ## Règle de vérification systématique & Index prioritaire (23/12/2026)
 - **Consultation prioritaire de `INDEX_SOLUTIONS_CERTIFIEES_ZOE.md`** avant toute proposition de code.
 - **Exécution systématique de `zoe_verify_all.py`** après chaque déploiement (contrôle réel HTTP des 3 PWA, syntaxe JavaScriptCore, présence des 6 boutons, capture pleine page `html2canvas` et serveur `8888`) avant toute confirmation de conformité.
+- **Onglet `Règles & Tarifs` restauré (`carnet.html`)** : schéma des tarifs Chargemap Boost / Super Partners (incluant `Le Plein`, `Powerdot`, `Atlante`, `Sowatt Solutions`, `Allego`, `Ionity`, `Fastned`) + exclusions routières + exigences sanitaires strictes (pas de toilettes turques ni sèches, sanitaires éclairés et accessibles WC PMR proches d'une place PMR ou d'une borne de recharge sélectionnée).
