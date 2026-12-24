@@ -10,10 +10,10 @@
   .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
   .tab{padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-weight:700;font-size:13px;cursor:pointer;text-align:center}
   .tab.act{background:#1d9bf0;color:#fff;border-color:#38bdf8}.tbox{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:16px}
-  table{width:100%;border-collapse:collapse;table-layout:fixed}
+  table{width:100%;border-collapse:collapse;table-layout:auto}
   td,th{vertical-align:middle !important;padding:9px 8px}
-  .rowline{display:flex;flex-wrap:wrap;align-items:center;gap:6px;line-height:1.35}
-  @media(max-width:860px){.rowline{display:flex;flex-wrap:wrap;align-items:center;gap:6px;line-height:1.35}}
+  .rowline{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;white-space:nowrap}
+  @media(max-width:860px){.rowline{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;white-space:nowrap}}
   .opgrp,.taggrp{display:inline-flex;align-items:center;gap:5px;flex-wrap:nowrap}
   .op,.bdg{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:26px;padding:0 9px;border-radius:6px;font-size:11px;font-weight:800;white-space:nowrap;box-sizing:border-box}
   .op{background:#ffffff;color:#0f172a;border:1px solid #cbd5e1}.op img{height:17px;width:auto;max-width:82px;object-fit:contain;display:block}
@@ -80,7 +80,7 @@ function fmtOp(txt,isEnd){
 function renderIt(){
   const k=document.getElementById('selTr').value,v=TRIPS[k];if(!v)return;
   const rows=v.steps.map((s,i,a)=>{const [main,srv,opt,cOp]=fmtOp(s.r,i===0||i===a.length-1).split('|||');const conn=(s.n||'-').split(/\s+/).map(x=>'<span class="bdg">'+x+'</span>').join('');return '<tr><td><b>'+s.k+' km</b></td><td><div class="rowline">'+(main||'')+'</div></td><td><div class="taggrp" style="flex-wrap:wrap">'+(srv||'-')+'</div></td><td><div class="taggrp" style="flex-wrap:wrap">'+(opt||'-')+'</div></td><td style="text-align:right;white-space:nowrap"><span style="display:inline-flex;align-items:center;justify-content:flex-end;gap:6px">'+(cOp||'')+conn+'</span></td></tr>';}).join('');
-  document.getElementById('listIt').innerHTML='<div class="tbox"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font-size:15px;font-weight:800;color:var(--text)">'+v.t+'</span><button type="button" onclick="simTrip(\''+k+'\')" style="background:#0284c7;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-weight:700;font-size:12.5px;cursor:pointer">⚡ Simuler dans Planner</button></div><table><thead><tr><th style="width:68px">Km</th><th>Étape &amp; Adresse</th><th style="width:195px">Services</th><th style="width:130px">Optionnel</th><th style="width:155px;text-align:right">Bornes</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  document.getElementById('listIt').innerHTML='<div class="tbox"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font-size:15px;font-weight:800;color:var(--text)">'+v.t+'</span><button type="button" onclick="simTrip(\''+k+'\')" style="background:#0284c7;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-weight:700;font-size:12.5px;cursor:pointer">⚡ Simuler dans Planner</button></div><table><thead><tr><th style="width:64px;white-space:nowrap">Km</th><th style="width:100%">Étape &amp; Adresse</th><th style="width:165px;white-space:nowrap">Services</th><th style="width:115px;white-space:nowrap">Optionnel</th><th style="width:130px;text-align:right;white-space:nowrap">Bornes</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
 }
 (function(){
   const s=document.getElementById('selTr'),ks=Object.entries(TRIPS).filter(([k,v])=>v.km>0&&k!=='libre'),rows=Array.isArray(RECH)?RECH:(RECH.items||[]);
