@@ -14,19 +14,9 @@
         "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives · WC PMR · 24/24"
       },
       {
-        "n": "-",
-        "k": 48,
-        "r": "opt — Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas · WC PMR"
-      },
-      {
         "n": "T2S",
         "k": 77,
         "r": "comm — Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
-      },
-      {
-        "n": "-",
-        "k": 94,
-        "r": "opt — Mairie de Bouvesse-Quirieu · Route du Rolland, 38390 Bouvesse-Quirieu · WC PMR"
       },
       {
         "n": "-",
@@ -51,7 +41,7 @@
       {
         "n": "T2A",
         "k": 144,
-        "r": "opt — Supercharger Tesla · Route de Pont d'Ain, 01250 Tossiat · WC PMR · 24/24",
+        "r": "Supercharger Tesla · Route de Pont d'Ain, 01250 Tossiat · WC PMR · 24/24",
         "pause_only": true
       },
       {
@@ -60,24 +50,38 @@
         "r": "abrp — Mairie de Montagnat · 1655 Route du Village, 01250 Montagnat · WC PMR · 24/24"
       },
       {
-        "n": "-",
-        "k": 92,
-        "r": "opt — Mairie de Bouvesse-Quirieu · Route du Rolland, 38390 Bouvesse-Quirieu · WC PMR"
-      },
-      {
         "n": "T2S",
         "k": 83,
         "r": "comm — Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
       },
       {
         "n": "-",
-        "k": 36,
-        "r": "opt — Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas · WC PMR"
+        "k": 0,
+        "r": "term · ◉ DOMICILE"
       },
       {
         "n": "-",
-        "k": 0,
-        "r": "term · ◉ DOMICILE"
+        "k": 48,
+        "r": "opt — Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas · WC PMR",
+        "option": true
+      },
+      {
+        "n": "-",
+        "k": 94,
+        "r": "opt — Mairie de Bouvesse-Quirieu · Route du Rolland, 38390 Bouvesse-Quirieu · WC PMR",
+        "option": true
+      },
+      {
+        "n": "-",
+        "k": 92,
+        "r": "opt — Mairie de Bouvesse-Quirieu · Route du Rolland, 38390 Bouvesse-Quirieu · WC PMR",
+        "option": true
+      },
+      {
+        "n": "-",
+        "k": 36,
+        "r": "opt — Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas · WC PMR",
+        "option": true
       }
     ]
   },
@@ -96,11 +100,6 @@
         "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives · WC PMR · 24/24"
       },
       {
-        "n": "-",
-        "k": 48,
-        "r": "opt — Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas · WC PMR"
-      },
-      {
         "n": "T2S",
         "k": 77,
         "r": "comm — Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
@@ -117,13 +116,20 @@
       },
       {
         "n": "-",
-        "k": 36,
-        "r": "opt — Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas · WC PMR"
+        "k": 0,
+        "r": "term · ◉ DOMICILE"
       },
       {
         "n": "-",
-        "k": 0,
-        "r": "term · ◉ DOMICILE"
+        "k": 48,
+        "r": "opt — Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas · WC PMR",
+        "option": true
+      },
+      {
+        "n": "-",
+        "k": 36,
+        "r": "opt — Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas · WC PMR",
+        "option": true
       }
     ]
   },
@@ -140,11 +146,6 @@
         "n": "-",
         "k": 7,
         "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives · WC PMR · 24/24"
-      },
-      {
-        "n": "-",
-        "k": 48,
-        "r": "opt — Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas · WC PMR"
       },
       {
         "n": "T2S",
@@ -213,13 +214,20 @@
       },
       {
         "n": "-",
-        "k": 36,
-        "r": "opt — Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas · WC PMR"
+        "k": 0,
+        "r": "term · ◉ DOMICILE"
       },
       {
         "n": "-",
-        "k": 0,
-        "r": "term · ◉ DOMICILE"
+        "k": 48,
+        "r": "opt — Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas · WC PMR",
+        "option": true
+      },
+      {
+        "n": "-",
+        "k": 36,
+        "r": "opt — Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas · WC PMR",
+        "option": true
       }
     ]
   },
@@ -240,22 +248,17 @@
       {
         "n": "-",
         "k": 43,
-        "r": "opt — Mairie de Bourg-Argental · Place de l'Hôtel de Ville, 42220 Bourg-Argental · WC PMR · 24/24"
+        "r": "Mairie de Bourg-Argental · Place de l'Hôtel de Ville, 42220 Bourg-Argental · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 31,
-        "r": "opt — Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay · WC PMR · 24/24"
+        "r": "Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 32,
-        "r": "opt — Mairie de Saint-Romain-d'Ay · Le Village, 07290 Saint-Romain-d'Ay · WC PMR · 24/24"
-      },
-      {
-        "n": "-",
-        "k": 58,
-        "r": "opt — Mairie de Riotord · Place de la Mairie, 43220 Riotord · WC PMR"
+        "r": "Mairie de Saint-Romain-d'Ay · Le Village, 07290 Saint-Romain-d'Ay · WC PMR · 24/24"
       },
       {
         "n": "-",
@@ -309,23 +312,18 @@
       },
       {
         "n": "-",
-        "k": 58,
-        "r": "opt — Mairie de Riotord · Place de la Mairie, 43220 Riotord · WC PMR"
-      },
-      {
-        "n": "-",
         "k": 45,
-        "r": "opt — Mairie de Saint-Romain-d'Ay · Le Village, 07290 Saint-Romain-d'Ay · WC PMR · 24/24"
+        "r": "Mairie de Saint-Romain-d'Ay · Le Village, 07290 Saint-Romain-d'Ay · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 42,
-        "r": "opt — Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay · WC PMR · 24/24"
+        "r": "Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 38,
-        "r": "opt — Mairie de Bourg-Argental · Place de l'Hôtel de Ville, 42220 Bourg-Argental · WC PMR · 24/24"
+        "r": "Mairie de Bourg-Argental · Place de l'Hôtel de Ville, 42220 Bourg-Argental · WC PMR · 24/24"
       },
       {
         "n": "-",
@@ -336,6 +334,18 @@
         "n": "-",
         "k": 0,
         "r": "term · ◉ DOMICILE"
+      },
+      {
+        "n": "-",
+        "k": 58,
+        "r": "opt — Mairie de Riotord · Place de la Mairie, 43220 Riotord · WC PMR",
+        "option": true
+      },
+      {
+        "n": "-",
+        "k": 58,
+        "r": "opt — Mairie de Riotord · Place de la Mairie, 43220 Riotord · WC PMR",
+        "option": true
       }
     ]
   },
@@ -354,19 +364,9 @@
         "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives · WC PMR · 24/24"
       },
       {
-        "n": "-",
-        "k": 48,
-        "r": "opt — Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas · WC PMR"
-      },
-      {
         "n": "T2S",
         "k": 77,
         "r": "comm — Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
-      },
-      {
-        "n": "-",
-        "k": 94,
-        "r": "opt — Mairie de Bouvesse-Quirieu · Route du Rolland, 38390 Bouvesse-Quirieu · WC PMR"
       },
       {
         "n": "-",
@@ -391,7 +391,7 @@
       {
         "n": "T2A",
         "k": 138,
-        "r": "opt — Supercharger Tesla · Route de Pont d'Ain, 01250 Tossiat · WC PMR · 24/24",
+        "r": "Supercharger Tesla · Route de Pont d'Ain, 01250 Tossiat · WC PMR · 24/24",
         "pause_only": true
       },
       {
@@ -445,24 +445,38 @@
         "r": "comm — Restaurant Le Pétrin · 60 Route du Village, 01250 Montagnat"
       },
       {
-        "n": "-",
-        "k": 92,
-        "r": "opt — Mairie de Bouvesse-Quirieu · Route du Rolland, 38390 Bouvesse-Quirieu · WC PMR"
-      },
-      {
         "n": "T2S",
         "k": 83,
         "r": "comm — Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
       },
       {
         "n": "-",
-        "k": 36,
-        "r": "opt — Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas · WC PMR"
+        "k": 0,
+        "r": "term · ◉ DOMICILE"
       },
       {
         "n": "-",
-        "k": 0,
-        "r": "term · ◉ DOMICILE"
+        "k": 48,
+        "r": "opt — Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas · WC PMR",
+        "option": true
+      },
+      {
+        "n": "-",
+        "k": 94,
+        "r": "opt — Mairie de Bouvesse-Quirieu · Route du Rolland, 38390 Bouvesse-Quirieu · WC PMR",
+        "option": true
+      },
+      {
+        "n": "-",
+        "k": 92,
+        "r": "opt — Mairie de Bouvesse-Quirieu · Route du Rolland, 38390 Bouvesse-Quirieu · WC PMR",
+        "option": true
+      },
+      {
+        "n": "-",
+        "k": 36,
+        "r": "opt — Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas · WC PMR",
+        "option": true
       }
     ]
   },
@@ -482,23 +496,13 @@
       },
       {
         "n": "-",
-        "k": 48,
-        "r": "opt — Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas · WC PMR"
-      },
-      {
-        "n": "-",
         "k": 106,
         "r": "comm — Mairie de Feurs · 6 Rue des Minimes, 42110 Feurs · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 127,
-        "r": "opt — Aire de Neulise (N82) · 42590 Neulise · WC PMR · 24/24"
-      },
-      {
-        "n": "-",
-        "k": 149,
-        "r": "opt — Port de Roanne · Quai du Commandant de Fourcauld, 42300 Roanne · WC PMR"
+        "r": "Aire de Neulise (N82) · 42590 Neulise · WC PMR · 24/24"
       },
       {
         "n": "-",
@@ -517,23 +521,13 @@
       },
       {
         "n": "-",
-        "k": 155,
-        "r": "opt — Port de Roanne · Quai du Commandant de Fourcauld, 42300 Roanne · WC PMR"
-      },
-      {
-        "n": "-",
         "k": 112,
-        "r": "opt — Aire de Neulise (N82) · 42590 Neulise · WC PMR · 24/24"
+        "r": "Aire de Neulise (N82) · 42590 Neulise · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 78,
         "r": "comm — Mairie de Feurs · 6 Rue des Minimes, 42110 Feurs · WC PMR · 24/24"
-      },
-      {
-        "n": "-",
-        "k": 36,
-        "r": "opt — Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas · WC PMR"
       },
       {
         "n": "-",
@@ -544,6 +538,30 @@
         "n": "-",
         "k": 0,
         "r": "term · ◉ DOMICILE"
+      },
+      {
+        "n": "-",
+        "k": 48,
+        "r": "opt — Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas · WC PMR",
+        "option": true
+      },
+      {
+        "n": "-",
+        "k": 149,
+        "r": "opt — Port de Roanne · Quai du Commandant de Fourcauld, 42300 Roanne · WC PMR",
+        "option": true
+      },
+      {
+        "n": "-",
+        "k": 155,
+        "r": "opt — Port de Roanne · Quai du Commandant de Fourcauld, 42300 Roanne · WC PMR",
+        "option": true
+      },
+      {
+        "n": "-",
+        "k": 36,
+        "r": "opt — Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas · WC PMR",
+        "option": true
       }
     ]
   },
@@ -564,12 +582,12 @@
       {
         "n": "-",
         "k": 43,
-        "r": "opt — Mairie de Bourg-Argental · Place de l'Hôtel de Ville, 42220 Bourg-Argental · WC PMR · 24/24"
+        "r": "Mairie de Bourg-Argental · Place de l'Hôtel de Ville, 42220 Bourg-Argental · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 31,
-        "r": "opt — Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay · WC PMR · 24/24"
+        "r": "Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay · WC PMR · 24/24"
       },
       {
         "n": "-",
@@ -579,17 +597,12 @@
       {
         "n": "-",
         "k": 127,
-        "r": "opt — Aire de Neulise (N82) · 42590 Neulise · WC PMR · 24/24"
+        "r": "Aire de Neulise (N82) · 42590 Neulise · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 117,
-        "r": "opt — Mairie de Montverdun · Le Bourg, 42130 Montverdun · WC PMR · 24/24"
-      },
-      {
-        "n": "-",
-        "k": 149,
-        "r": "opt — Port de Roanne · Quai du Commandant de Fourcauld, 42300 Roanne · WC PMR"
+        "r": "Mairie de Montverdun · Le Bourg, 42130 Montverdun · WC PMR · 24/24"
       },
       {
         "n": "-",
@@ -608,18 +621,13 @@
       },
       {
         "n": "-",
-        "k": 155,
-        "r": "opt — Port de Roanne · Quai du Commandant de Fourcauld, 42300 Roanne · WC PMR"
-      },
-      {
-        "n": "-",
         "k": 134,
-        "r": "opt — Mairie de Montverdun · Le Bourg, 42130 Montverdun · WC PMR · 24/24"
+        "r": "Mairie de Montverdun · Le Bourg, 42130 Montverdun · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 112,
-        "r": "opt — Aire de Neulise (N82) · 42590 Neulise · WC PMR · 24/24"
+        "r": "Aire de Neulise (N82) · 42590 Neulise · WC PMR · 24/24"
       },
       {
         "n": "-",
@@ -629,12 +637,12 @@
       {
         "n": "-",
         "k": 42,
-        "r": "opt — Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay · WC PMR · 24/24"
+        "r": "Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 38,
-        "r": "opt — Mairie de Bourg-Argental · Place de l'Hôtel de Ville, 42220 Bourg-Argental · WC PMR · 24/24"
+        "r": "Mairie de Bourg-Argental · Place de l'Hôtel de Ville, 42220 Bourg-Argental · WC PMR · 24/24"
       },
       {
         "n": "-",
@@ -645,6 +653,18 @@
         "n": "-",
         "k": 0,
         "r": "term · ◉ DOMICILE"
+      },
+      {
+        "n": "-",
+        "k": 149,
+        "r": "opt — Port de Roanne · Quai du Commandant de Fourcauld, 42300 Roanne · WC PMR",
+        "option": true
+      },
+      {
+        "n": "-",
+        "k": 155,
+        "r": "opt — Port de Roanne · Quai du Commandant de Fourcauld, 42300 Roanne · WC PMR",
+        "option": true
       }
     ]
   },
@@ -665,17 +685,12 @@
       {
         "n": "-",
         "k": 31,
-        "r": "opt — Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay · WC PMR · 24/24"
+        "r": "Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 32,
-        "r": "opt — Mairie de Saint-Romain-d'Ay · Le Village, 07290 Saint-Romain-d'Ay · WC PMR · 24/24"
-      },
-      {
-        "n": "-",
-        "k": 58,
-        "r": "opt — Mairie de Riotord · Place de la Mairie, 43220 Riotord · WC PMR"
+        "r": "Mairie de Saint-Romain-d'Ay · Le Village, 07290 Saint-Romain-d'Ay · WC PMR · 24/24"
       },
       {
         "n": "-",
@@ -685,12 +700,7 @@
       {
         "n": "-",
         "k": 96,
-        "r": "opt — Mairie du Pertuis · Le Bourg, 43200 Le Pertuis · WC PMR · 24/24"
-      },
-      {
-        "n": "T2S",
-        "k": 111,
-        "r": "opt — Auchan · Avenue Charles Dupuy, 43700 Brives-Charensac · WC PMR"
+        "r": "Mairie du Pertuis · Le Bourg, 43200 Le Pertuis · WC PMR · 24/24"
       },
       {
         "n": "T2S",
@@ -700,7 +710,7 @@
       {
         "n": "-",
         "k": 131,
-        "r": "opt — Mairie de Cayres · Route du Lac du Bouchet, 43510 Cayres · WC PMR · 24/24"
+        "r": "Mairie de Cayres · Route du Lac du Bouchet, 43510 Cayres · WC PMR · 24/24"
       },
       {
         "n": "T2S",
@@ -710,7 +720,7 @@
       {
         "n": "-",
         "k": 185,
-        "r": "opt — Place du Foirail · 48000 Mende · WC PMR · 24/24"
+        "r": "Place du Foirail · 48000 Mende · WC PMR · 24/24"
       },
       {
         "n": "T2S",
@@ -755,12 +765,12 @@
       {
         "n": "-",
         "k": 210,
-        "r": "opt — Place du Foirail · 48000 Mende · WC PMR · 24/24"
+        "r": "Place du Foirail · 48000 Mende · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 142,
-        "r": "opt — Mairie de Cayres · Route du Lac du Bouchet, 43510 Cayres · WC PMR · 24/24"
+        "r": "Mairie de Cayres · Route du Lac du Bouchet, 43510 Cayres · WC PMR · 24/24"
       },
       {
         "n": "T2S",
@@ -768,29 +778,19 @@
         "r": "opt — Powerdot (Grand Frais) — 127B Avenue Charles Dupuy, 43700 Brives-Charensac"
       },
       {
-        "n": "T2S",
-        "k": 108,
-        "r": "opt — Auchan · Avenue Charles Dupuy, 43700 Brives-Charensac · WC PMR"
-      },
-      {
         "n": "-",
         "k": 96,
-        "r": "opt — Mairie du Pertuis · Le Bourg, 43200 Le Pertuis · WC PMR · 24/24"
-      },
-      {
-        "n": "-",
-        "k": 58,
-        "r": "opt — Mairie de Riotord · Place de la Mairie, 43220 Riotord · WC PMR"
+        "r": "Mairie du Pertuis · Le Bourg, 43200 Le Pertuis · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 45,
-        "r": "opt — Mairie de Saint-Romain-d'Ay · Le Village, 07290 Saint-Romain-d'Ay · WC PMR · 24/24"
+        "r": "Mairie de Saint-Romain-d'Ay · Le Village, 07290 Saint-Romain-d'Ay · WC PMR · 24/24"
       },
       {
         "n": "-",
         "k": 42,
-        "r": "opt — Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay · WC PMR · 24/24"
+        "r": "Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay · WC PMR · 24/24"
       },
       {
         "n": "-",
@@ -801,6 +801,30 @@
         "n": "-",
         "k": 0,
         "r": "term · ◉ DOMICILE"
+      },
+      {
+        "n": "-",
+        "k": 58,
+        "r": "opt — Mairie de Riotord · Place de la Mairie, 43220 Riotord · WC PMR",
+        "option": true
+      },
+      {
+        "n": "T2S",
+        "k": 111,
+        "r": "opt — Auchan · Avenue Charles Dupuy, 43700 Brives-Charensac · WC PMR",
+        "option": true
+      },
+      {
+        "n": "T2S",
+        "k": 108,
+        "r": "opt — Auchan · Avenue Charles Dupuy, 43700 Brives-Charensac · WC PMR",
+        "option": true
+      },
+      {
+        "n": "-",
+        "k": 58,
+        "r": "opt — Mairie de Riotord · Place de la Mairie, 43220 Riotord · WC PMR",
+        "option": true
       }
     ]
   },
@@ -817,11 +841,6 @@
         "n": "-",
         "k": 7,
         "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives · WC PMR · 24/24"
-      },
-      {
-        "n": "-",
-        "k": 48,
-        "r": "opt — Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas · WC PMR"
       },
       {
         "n": "T2S",
@@ -900,11 +919,6 @@
       },
       {
         "n": "-",
-        "k": 36,
-        "r": "opt — Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas · WC PMR"
-      },
-      {
-        "n": "-",
         "k": 7,
         "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives · WC PMR · 24/24"
       },
@@ -912,6 +926,18 @@
         "n": "-",
         "k": 0,
         "r": "term · ◉ DOMICILE"
+      },
+      {
+        "n": "-",
+        "k": 48,
+        "r": "opt — Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas · WC PMR",
+        "option": true
+      },
+      {
+        "n": "-",
+        "k": 36,
+        "r": "opt — Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas · WC PMR",
+        "option": true
       }
     ]
   },
@@ -936,11 +962,6 @@
       },
       {
         "n": "T2S",
-        "k": 142,
-        "r": "Recharge AC 22kW · Powerdot 0,336 €/kWh + · Super U — Avenue du Mont Ventoux, 84200 Carpentras · WC PMR"
-      },
-      {
-        "n": "T2S",
         "k": 206,
         "r": "Recharge AC 22kW · Sowatt 0,300 €/kWh + · Intermarché — Rue de la Burlière, 84120 Pertuis · WC PMR · 24/24"
       },
@@ -953,6 +974,12 @@
         "n": "-",
         "k": 268,
         "r": "Arrivée Oraison + · Borne Plug Inn Oraison — Avenue Abdon Martin, 04700 Oraison · WC PMR · 24/24"
+      },
+      {
+        "n": "T2S",
+        "k": 142,
+        "r": "opt — Recharge AC 22kW · Powerdot 0,336 €/kWh + · Super U — Avenue du Mont Ventoux, 84200 Carpentras · WC PMR",
+        "option": true
       }
     ]
   },
@@ -977,11 +1004,6 @@
       },
       {
         "n": "T2S",
-        "k": 148,
-        "r": "Recharge AC 22kW · Powerdot 0,336 €/kWh + · Super U — Avenue de la Gare, 42600 Savigneux · WC PMR"
-      },
-      {
-        "n": "T2S",
         "k": 218,
         "r": "Recharge AC 22kW · Sowatt 0,300 €/kWh + · Intermarché — Rue de la Gare, 63300 Thiers · WC PMR · 24/24"
       },
@@ -989,11 +1011,6 @@
         "n": "T2S",
         "k": 294,
         "r": "Recharge AC 22kW · Lidl Plus 0,180 €/kWh · Lidl — Avenue de l'Europe, 63200 Riom"
-      },
-      {
-        "n": "T2S",
-        "k": 369,
-        "r": "Recharge AC 22kW · Powerdot 0,336 €/kWh + · Super U — Route de Guéret, 23200 Aubusson · WC PMR"
       },
       {
         "n": "T2S",
@@ -1009,6 +1026,18 @@
         "n": "-",
         "k": 597,
         "r": "Arrivée 597 km + · Borne Plug Inn Saint-Porchaire — Place de la Mairie, 17250 Saint-Porchaire · WC PMR · 24/24"
+      },
+      {
+        "n": "T2S",
+        "k": 148,
+        "r": "opt — Recharge AC 22kW · Powerdot 0,336 €/kWh + · Super U — Avenue de la Gare, 42600 Savigneux · WC PMR",
+        "option": true
+      },
+      {
+        "n": "T2S",
+        "k": 369,
+        "r": "opt — Recharge AC 22kW · Powerdot 0,336 €/kWh + · Super U — Route de Guéret, 23200 Aubusson · WC PMR",
+        "option": true
       }
     ]
   }

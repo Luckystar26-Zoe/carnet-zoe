@@ -426,3 +426,39 @@ window.ZOE_FMT=fmtOp;
     return parts.join('|||');
   };
 })();
+
+;/* ZOE_WC_PMR_PRIO */(function(){
+  var origFmt = window.ZOE_FMT;
+  if (typeof origFmt !== 'function') return;
+  window.ZOE_FMT = function(txt, isEnd, conn, pauseOnly) {
+    var s = String(txt || '');
+    var hasWcPmr = /(?:wc|toilettes?|sanitaires?).*pmr|pmr.*(?:wc|toilettes?|sanitaires?)/i.test(s);
+    var is2424 = /24\s*h?\s*\/\s*24|24\s*\/\s*7|7\s*j\s*\/\s*7|non[\s-]?stop/i.test(s);
+
+    // Si WC PMR normal sans prefixe opt, forcer l'option au rendu
+    var effectiveTxt = (hasWcPmr && !is2424 && !/^\s*(?:opt|option)/i.test(s)) ? ('opt — ' + s) : s;
+    var out = origFmt(effectiveTxt, isEnd, conn, pauseOnly);
+    if (!hasWcPmr) return out;
+
+    var parts = out.split('|||');
+    if (parts[0]) {
+      var wcBadge = is2424
+        ? '<span class="taggrp"><span class="tag" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(16,185,129,0.4)">♿ WC PMR 24/24</span></span>'
+        : '<span class="taggrp"><span class="tag">♿ WC PMR</span></span>';
+
+      // Inserer le badge WC PMR sur la 1ere ligne sans toucher a Lounge, Destination ou Option
+      if (parts[0].indexOf('WC PMR') === -1) {
+        if (parts[0].indexOf('flex-wrap:wrap">') !== -1) {
+          parts[0] = parts[0].replace('flex-wrap:wrap">', 'flex-wrap:wrap">' + wcBadge + ' ');
+        } else {
+          parts[0] = wcBadge + ' ' + parts[0];
+        }
+      }
+      // Si 24/24, s'assurer qu'il n'a pas le badge Option
+      if (is2424) {
+        parts[0] = parts[0].replace(/<span class="taggrp">[^<]*<span class="tag">🔄 Option<\/span><\/span>/g, '');
+      }
+    }
+    return parts.join('|||');
+  };
+})();
