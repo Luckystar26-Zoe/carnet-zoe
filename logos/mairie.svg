@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 56" width="212" height="56">
+  <!-- Drapeau tricolore sur le faîtage -->
+  <rect x="27" y="4" width="4" height="7" fill="#002395"/>
+  <rect x="31" y="4" width="4" height="7" fill="#e2e8f0"/>
+  <rect x="35" y="4" width="4" height="7" fill="#ed2939"/>
+  <line x1="27" y1="4" x2="27" y2="14" stroke="#0f172a" stroke-width="1.8"/>
+  <!-- Fronton et colonnes de la mairie -->
+  <polygon points="8,24 28,12 48,24" fill="#1e3a8a"/>
+  <rect x="10" y="24" width="36" height="3" fill="#0f172a"/>
+  <rect x="13" y="27" width="4" height="17" fill="#334155"/>
+  <rect x="22" y="27" width="4" height="17" fill="#334155"/>
+  <rect x="30" y="27" width="4" height="17" fill="#334155"/>
+  <rect x="39" y="27" width="4" height="17" fill="#334155"/>
+  <rect x="8" y="44" width="40" height="4" rx="1" fill="#0f172a"/>
+  <!-- Typographie MAIRIE -->
+  <text x="62" y="36.5" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="25" letter-spacing="3.2" fill="#0f172a">MAIRIE</text>
+</svg>

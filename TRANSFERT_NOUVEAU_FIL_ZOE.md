@@ -87,3 +87,5 @@
 - **Luminance d'icône < 50 % (`#1d9bf0`, RGB `4, 120, 87`)** : empêche macOS d'assombrir
 
 * **Puissance théorique AC intégrée (2026-12-25 00:07)** : Les pastilles affichent désormais la puissance AC théorique issue du champ IRVE `puissance_nominale` plafonnée au chargeur Caméléon Zoé (`22 kW` max) sous la forme **`🟢 X/Y T2S · 22 kW`** / **`🟢 X/Y T2A · 22 kW`** (en ligne et hors ligne).
+
+* **Logo officiel horizontal Mairie (2026-12-25 00:12)** : Création de `logos/mairie.svg` (pictogramme fronton civique + drapeau + `MAIRIE`) sur bouton blanc rectangulaire sans bordure (`height: 28px`) sur la 1ère ligne en remplacement de `Mairie de XXXX` / `Hôtel de ville de XXXX` (commune et adresse conservées sur la 2ème ligne) sur les 11 trajets (`T1` à `T11`).

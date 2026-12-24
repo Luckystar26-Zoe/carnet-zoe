@@ -232,21 +232,20 @@ window.ZOE_FMT=fmtOp;
     var s = String(txt || '');
     var isAlpine = /\b(?:Alpine\s+Store|Alpine)\b/i.test(s);
     var isRenault = !isAlpine && /\b(?:Concession\s+Renault|Renault)\b/i.test(s);
+    var isMairie = !isAlpine && !isRenault && /\b(?:Mairie|H[ôo]tel\s+de\s+ville)\b/i.test(s);
     var res = prevFmt(txt, isEnd, conn, pauseOnly);
     var parts = res.split('|||');
 
-    // Garantir le badge Destination sur toute étape finale (isEnd) quel que soit l'opérateur
     if (isEnd && !/destination/i.test(parts[0])) {
       var destBadge = '<span class="taggrp"><span class="tag" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(16,185,129,0.4)">🏁 Destination</span></span>';
       parts[0] = destBadge + ' ' + parts[0];
     }
 
-    if (!isAlpine && !isRenault) return parts.join('|||');
+    if (!isAlpine && !isRenault && !isMairie) return parts.join('|||');
 
-    var brand = isAlpine ? 'Alpine' : 'Renault';
-    var logo = isAlpine ? 'alpine.svg?v=1798153345' : 'renault.svg?v=1798153345';
+    var brand = isAlpine ? 'Alpine' : (isRenault ? 'Renault' : 'Mairie');
+    var logo = isAlpine ? 'alpine.svg?v=1798153933' : (isRenault ? 'renault.svg?v=1798153933' : 'mairie.svg?v=1798153933');
 
-    // Conserver TOUS les badges existants de parts[0] (Destination, Cible, Commerces, Option...)
     var allTags = parts[0].match(/<span class="taggrp">.*?<\/span>/g) || [];
     var prioHtml = allTags.join(' ');
     if (!/cible|commerces|option/i.test(prioHtml)) {
@@ -260,6 +259,7 @@ window.ZOE_FMT=fmtOp;
     var cleanAddr = s
       .replace(/^\s*(?:cible|comm|opt)\s*[·—-]\s*/i, '')
       .replace(/\b(?:Concession\s+Renault|Renault|Alpine\s+Store|Alpine)\b\s*/i, '')
+      .replace(/\b(?:Mairie|H[ôo]tel\s+de\s+ville)(?:\s+(?:de|d'|du|des))?\s*/i, '')
       .replace(/^([^·—-]+?)\s*[·—-]\s*(.+)$/, function(_, ville, reste) {
         return reste.toLowerCase().indexOf(ville.trim().toLowerCase()) === -1 ? (ville.trim() + ' · ' + reste.trim()) : reste.trim();
       })
@@ -275,7 +275,7 @@ window.ZOE_FMT=fmtOp;
 
     var cUp = String(conn || '').trim().toUpperCase();
     if ((cUp === 'T2S' || cUp === 'T2A') && !pauseOnly && (!parts[3] || parts[3].indexOf('pluginn') === -1)) {
-      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=1798153345" alt="Plug Inn" style="' + imgStyle + '"></span>';
+      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=1798153933" alt="Plug Inn" style="' + imgStyle + '"></span>';
     }
     return parts.join('|||');
   };
