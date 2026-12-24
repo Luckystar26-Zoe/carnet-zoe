@@ -84,3 +84,5 @@
 5. **Double déploiement GitHub Pages** : `git add -A && git commit && git push` séquentiel sur `Luckystar26-Zoe/carnet-zoe` puis `Luckystar26-Zoe/zoe-planner-pro`.
 6. **Redémarrage serveur & Verrouillage final** : Relance de `zoe_toolkit_srv.py` (port `8888`), application de `chflags -R uchg` sur l'ensemble de l'arborescence (synchronisée Google Drive) et nettoyage via `clean_win.py`.
 7. **Purge navigateur** : Clic sur le bouton **Actualiser** (`Cmd+Option+E` + `Cmd+Option+R`) après 25 secondes de déploiement GitHub Pages.
+
+* **Puissance théorique AC intégrée (2026-12-25 00:07)** : Les pastilles affichent désormais la puissance AC théorique issue du champ IRVE `puissance_nominale` plafonnée au chargeur Caméléon Zoé (`22 kW` max) sous la forme **`🟢 X/Y T2S · 22 kW`** / **`🟢 X/Y T2A · 22 kW`** (en ligne et hors ligne).

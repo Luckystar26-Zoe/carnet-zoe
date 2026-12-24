@@ -85,3 +85,5 @@
 - **Secours Terminal Mac si Serveur 8888 inaccessible** : en cas d'inaccessibilité du serveur local `8888` depuis `⚡ Tout-en-Un` (ex. redémarrage Mac ou blocage réseau local Safari), exécuter directement le bloc dans **Terminal Mac** avec `nohup python3 ~/Systeme_Carnet_Zoe/zoe_toolkit_srv.py >/dev/null 2>&1 &` en tête pour relancer le serveur `8888` en arrière-plan.
 - **Nom de fichier d'icône dédié (`carnet-icon.png`)** : éviter le nom générique `icon.png` que macOS Sequoia teinte automatiquement en monochrome sombre ; utiliser un nom dédié (`carnet-icon.png`, `mt-icon.png`) avec le même dessin `in_box` PNG 512x512.
 - **Luminance d'icône < 50 % (`#1d9bf0`, RGB `4, 120, 87`)** : empêche macOS d'assombrir
+
+* **Puissance théorique AC intégrée (2026-12-25 00:07)** : Les pastilles affichent désormais la puissance AC théorique issue du champ IRVE `puissance_nominale` plafonnée au chargeur Caméléon Zoé (`22 kW` max) sous la forme **`🟢 X/Y T2S · 22 kW`** / **`🟢 X/Y T2A · 22 kW`** (en ligne et hors ligne).

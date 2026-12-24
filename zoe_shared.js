@@ -280,3 +280,76 @@ window.ZOE_FMT=fmtOp;
     return parts.join('|||');
   };
 })();
+
+;/* ZOE_KW_AC */(function(){
+  // Enrichit les pastilles T2S / T2A avec la puissance theorique AC (kW) issue de puissance_nominale IRVE
+  function fmtKw(val) {
+    var n = parseFloat(String(val || '').replace(',', '.'));
+    if (!n || isNaN(n) || n <= 0) return '';
+    if (n > 50) return '22 kW'; // Plafond chargeur Cameleon Zoe ZE40 R90 (22 kW AC)
+    return (Number.isInteger(n) ? n : n.toFixed(1).replace('.0', '')) + ' kW';
+  }
+
+  // Hook sur fetch Open Data IRVE pour memoriser la puissance_nominale max des prises T2S / T2A par station
+  window.ZOE_IRVE_KW = window.ZOE_IRVE_KW || {};
+  var origFetch = window.fetch;
+  if (typeof origFetch === 'function' && !origFetch._zoeKwWrapped) {
+    window.fetch = function(url, opts) {
+      var u = String(url || '');
+      var p = origFetch.apply(this, arguments);
+      if (/irve|odre|transport\.data\.gouv|opendatasoft/i.test(u)) {
+        p.then(function(resp) {
+          try {
+            resp.clone().json().then(function(data) {
+              var rows = data.results || data.records || (Array.isArray(data) ? data : []);
+              rows.forEach(function(row) {
+                var f = row.fields || row;
+                var kw = f.puissance_nominale || f.p_nom || f.puissance || 0;
+                var id = f.id_station_itinerance || f.id_station || f.nom_station || '';
+                var prise = JSON.stringify(f).toLowerCase();
+                if (kw && (/type_2|t2|ef/.test(prise))) {
+                  var cleanKw = fmtKw(kw);
+                  if (cleanKw && id) window.ZOE_IRVE_KW[String(id).toUpperCase()] = cleanKw;
+                }
+              });
+            }).catch(function(){});
+          } catch(e) {}
+        }).catch(function(){});
+      }
+      return p;
+    };
+    window.fetch._zoeKwWrapped = true;
+  }
+
+  // Observateur DOM leger pour completer les pastilles "X/Y T2S" ou "X/Y T2A" avec "· 22 kW" (ou puissance IRVE detectee)
+  function enrichPdcBadges(root) {
+    var nodes = (root || document).querySelectorAll('.pdc-badge, .badge, span');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.children.length > 0) continue;
+      var txt = el.textContent || '';
+      if (/\b\d+\s*\/\s*\d+\s+T2[SA]\b/.test(txt) && !/kW/i.test(txt)) {
+        var row = el.closest('tr, .step-card, .card, li, div[data-station]');
+        var stId = row ? (row.getAttribute('data-station') || '') : '';
+        var kw = (stId && window.ZOE_IRVE_KW[stId.toUpperCase()]) || '22 kW';
+        el.textContent = txt.replace(/(\b\d+\s*\/\s*\d+\s+T2[SA])\b/, '$1 · ' + kw);
+      }
+    }
+  }
+
+  if (typeof MutationObserver !== 'undefined') {
+    var obs = new MutationObserver(function(muts) {
+      for (var i = 0; i < muts.length; i++) {
+        if (muts[i].addedNodes && muts[i].addedNodes.length) {
+          enrichPdcBadges(document.body);
+          break;
+        }
+      }
+    });
+    if (document.body) obs.observe(document.body, { childList: true, subtree: true });
+    else window.addEventListener('DOMContentLoaded', function() {
+      enrichPdcBadges(document.body);
+      obs.observe(document.body, { childList: true, subtree: true });
+    });
+  }
+})();
