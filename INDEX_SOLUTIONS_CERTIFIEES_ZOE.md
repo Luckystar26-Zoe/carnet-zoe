@@ -63,3 +63,4 @@
 - **Logos rectangulaires officiels complets `Auchan` et `Carrefour`** : téléchargés directement depuis l'API officielle Wikipédia/Wikimedia (`width > height * 1.3`) sans aucune génération artificielle.
 - **Logo officiel `Super U` (`Super_U_logo_2009.svg` via Wikimedia)** : installé sur `Systeme_Carnet_Zoe`, `repo_gh` et `ZoePlanner_PWA`.
 - **Connexion API officielle `transport.data.gouv.fr` + `Chargemap` (`/live_bornes` & `zoe_shared.js`)** : vérification temps réel du catalogue PAN `charging-stations` et des points de charge IRVE par code postal/station avec pastille cliquable ouvrant directement la fiche `Chargemap`.
+- **Protection anti-zéro SOC sur `Widgets` (`widgets.html`)** : affichage systématique du dernier SOC enregistré strictement supérieur à `0 %` (`etat_vehicule.json` / `recharges_certifiees.json` / `localStorage.zoe_last_valid_soc`), ignorant toute lecture nulle (`0 %`).

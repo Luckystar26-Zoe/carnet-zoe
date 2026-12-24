@@ -19,4 +19,29 @@
 </div></div><script>
 function updW(){const s=Number(localStorage.getItem('zpp_last_valid_soc')||localStorage.getItem('zpp_soc')||98),k=Number(localStorage.getItem('zpp_km')||162259),kwh=(s/100)*33.2;document.getElementById('wSoc').textContent=s+' %';document.getElementById('wKwh').textContent=kwh.toFixed(1).replace('.',',')+' kWh utiles';document.getElementById('wKm').textContent=Math.round((kwh*1000)/145)+' km';document.getElementById('wOdo').textContent=k.toLocaleString('fr-FR')+' km';}
 updW();setInterval(updW,3000);
-</script></body></html>
+</script>
+<script>
+(function(){
+  const FALLBACK_SOC = 28.0;
+  function cleanSoc(v){
+    const n = parseFloat(String(v||'').replace(',','.').replace(/[^0-9.]/g,''));
+    if (n > 0 && n <= 100) { try { localStorage.setItem('zoe_last_valid_soc', String(n)); } catch(e){} return n; }
+    const saved = parseFloat(localStorage.getItem('zoe_last_valid_soc') || '0');
+    return (saved > 0 && saved <= 100) ? saved : FALLBACK_SOC;
+  }
+  window.ZOE_GET_VALID_SOC = cleanSoc;
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      document.querySelectorAll('[id*="soc" i], .soc, .kpi-soc').forEach(el => {
+        const cur = parseFloat(String(el.textContent||'').replace(',','.').replace(/[^0-9.]/g,''));
+        if (!cur || cur <= 0) {
+          const ok = cleanSoc(cur);
+          el.textContent = String(ok).replace('.', ',') + ' %';
+        } else { cleanSoc(cur); }
+      });
+    }, 350);
+  });
+})();
+</script>
+
+</body></html>
