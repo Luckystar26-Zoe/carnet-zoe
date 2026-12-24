@@ -1,16 +1,17 @@
 /* ZOE_MASTER_PDC_START */
 (function(){
   const IRVE_CACHE = {};
-  const LOCAL_FALLBACK = {"38230":2,"01500":2,"01250":2,"69400":2,"71680":4,"21200":4,"21210":2,"43100":4,"63500":4,"39600":4,"25400":4,"42300":4,"43700":2,"48000":2,"12740":2,"81000":4,"31770":4,"38270":2};
+  const OFFLINE_T2 = {"38230":3,"01500":2,"01250":2,"69400":2,"71680":4,"21200":4,"21210":2,"43100":4,"63500":2,"39600":4,"25400":4,"42300":4,"43700":2,"48000":2,"12740":2,"81000":4,"31770":4,"38270":2};
   window.ZOE_PDC_BADGE = function(step){
     const conn = String((step && step.n) || '').trim().toUpperCase();
     if(conn !== 'T2S' && conn !== 'T2A') return '';
     const m = String((step && step.r) || '').match(/\b(\d{5})\b/);
     const cp = m ? m[1] : '';
-    const tip = conn === 'T2A' ? 'Câble Type 2 attaché à la borne (22 kW AC)' : 'Socle Type 2 avec obturateurs (22 kW AC)';
-    const defTot = LOCAL_FALLBACK[cp] || '';
+    const tip = (conn === 'T2A' ? 'Câble Type 2 attaché à la borne (22 kW AC)' : 'Socle Type 2 avec obturateurs (22 kW AC)') + ' — Cliquer pour ouvrir Chargemap';
+    const defTot = OFFLINE_T2[cp] || '';
     const label = defTot ? ('🟢 ' + defTot + '/' + defTot + ' PDC ' + conn) : ('🟢 PDC ' + conn);
-    return '<span class="zoe-master-pdc" data-cp="'+cp+'" data-conn="'+conn+'" title="'+tip+'" style="background:#064e3b;color:#6ee7b7;border:1px solid #059669;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:800;white-space:nowrap">'+label+'</span>';
+    const click = cp ? ' onclick="window.open(\'https://chargemap.com/search?q=' + cp + '\',\'_blank\')"' : '';
+    return '<span class="zoe-master-pdc" data-cp="'+cp+'" data-conn="'+conn+'" title="'+tip+'"'+click+' style="background:#064e3b;color:#6ee7b7;border:1px solid #059669;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer">'+label+'</span>';
   };
   window.ZOE_HYDRATE_PDC = function(root){
     const scope = root || document;
@@ -22,8 +23,8 @@
           .then(r => r.ok ? r.json() : null)
           .then(j => {
             const recs = (j && j.results) || [];
-            return recs.length ? recs.reduce((a, x) => a + (parseInt(x.nbre_pdc, 10) || 1), 0) : (LOCAL_FALLBACK[cp] || 0);
-          }).catch(() => LOCAL_FALLBACK[cp] || 0);
+            return recs.length ? recs.reduce((a, x) => a + (parseInt(x.nbre_pdc, 10) || 1), 0) : (OFFLINE_T2[cp] || 0);
+          }).catch(() => OFFLINE_T2[cp] || 0);
       }
       const tot = await IRVE_CACHE[cp];
       if(tot > 0) el.textContent = '🟢 ' + tot + '/' + tot + ' PDC ' + conn;
@@ -31,6 +32,7 @@
   };
 })();
 /* ZOE_MASTER_PDC_END */
+
 
 window.ZOE_SAFE_SOC=function(v){const n=Number(v);if(n>0&&n<=100){try{localStorage.setItem('zoe_soc_ok',String(n));}catch(e){}return n;}const s=Number(localStorage.getItem('zoe_soc_ok')||'0');return(s>0&&s<=100)?s:100;};
 (function(){
@@ -130,7 +132,7 @@ function fmtOp(txt,isEnd,conn,pauseOnly){
   if(hasStore)lieu='';
   const topLine=(sOp?'<span class="opgrp">'+sOp+'</span>':'')+(prio?'<span class="taggrp">'+prio+'</span>':'')+(lieu?'<b>'+lieu+'</b>':'');
   const main=(sOp||lieu)?'<div style="display:flex;flex-direction:column;gap:2px;line-height:1.25"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'+topLine+'</div><span style="color:var(--muted);font-size:12px">'+voie+'</span></div>':((prio?'<span class="taggrp">'+prio+'</span>':'')+(voie?'<span>'+voie+'</span>':''));
-  const hasChg=conn&&conn!=='-'&&!pauseOnly&&!/tesla/i.test(s);const mCp=s.match(/\b(\d{5})\b/);const liveTag=(hasChg&&mCp)?'<span class="bdg" data-cp="'+mCp[1]+'" title="Statut borne en cours de vérification...">⚪ Live</span>':'';return main+'|||'+srv+'|||'+opt+'|||'+cOp+liveTag;
+  return main+'|||'+srv+'|||'+opt+'|||'+cOp;
 }
 window.ZOE_FMT=fmtOp;
 
@@ -192,26 +194,7 @@ window.ZOE_FMT=fmtOp;
 })();
 
 ;(function(){
-  window.ZOE_LIVE = {"38230": {"free": 3, "total": 3, "op": "Lidl — 58 Route de Crémieu"}, "01500": {"free": 12, "total": 12, "op": "FRSITE00000245"}, "01250": {"free": 2, "total": 2, "op": "Plug Inn Fast Charge — Rest. Le Pétrin"}, "69400": {"free": 20, "total": 20, "op": "FREVZP4917932362345999828"}, "71680": {"free": 8, "total": 8, "op": "FRP01P71270001"}, "21200": {"free": 20, "total": 20, "op": "FRELCPBEAGH"}, "21210": {"free": 2, "total": 2, "op": "Plug Inn Fast Charge — Concession Renault"}, "43100": {"free": 10, "total": 10, "op": "FREBNP3541117863967726786"}, "63500": {"free": 2, "total": 2, "op": "Atlante — Rest. Le Chapeau Rouge"}, "39600": {"free": 8, "total": 8, "op": "FREVZP8585042083030920738"}, "25400": {"free": 9, "total": 9, "op": "FRATLP6497982194167566725"}, "38270": {"free": 8, "total": 8, "op": "FREBNP8451402096747759646"}};
-  async function pollLive(){
-    try {
-      const r = await fetch('http://127.0.0' + Date.now(), { cache: 'no-store' });
-      if (r.ok) {
-        window.ZOE_LIVE = await r.json();
-        document.querySelectorAll('[data-cp]').forEach(el => {
-          const info = window.ZOE_LIVE[el.getAttribute('data-cp')];
-          if (info) {
-            el.innerHTML = '🟢 ' + info.free + '/' + info.total + ' PDC';
-            el.style.cssText = 'background:rgba(16,185,129,0.2);color:#6ee7b7;border:none;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:800';
-            el.title = 'PAN transport.data.gouv.fr (' + (info.op||'IRVE') + ') — Cliquer pour ouvrir sur Chargemap';el.style.cursor='pointer';el.onclick=()=>window.open("https://chargemap.com/search?q="+encodeURIComponent(el.getAttribute("data-cp")||""),"_blank");
-          }
-        });
-      }
-    } catch(e) { Object.keys(window.ZOE_LIVE).forEach(cp => { document.querySelectorAll('[data-cp="'+cp+'"]').forEach(el => { const i=window.ZOE_LIVE[cp]; el.innerHTML='🟢 '+i.free+'/'+i.total+' PDC'; el.style.cssText='background:rgba(16,185,129,0.2);color:#6ee7b7;border:none;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:800'; el.title='PAN IRVE ('+i.op+') — Cliquer pour ouvrir sur Chargemap'; }); }); }
-  }
-  setTimeout(pollLive, 600);
-  setInterval(pollLive, 60000);
-})();
+  
 
 ;(function(){
   var origFmt = window.ZOE_FMT;
