@@ -97,3 +97,6 @@
 * **Purge des badges inutiles (2026-12-25 00:19)** : Suppression définitive du badge redondant `🎯 Cible` et des abréviations techniques (`cible`, `comm`, `mag`, `opt`). Seuls les 3 badges utiles sont conservés : **`🏁 Destination`**, **`🔄 Option`**, et **`🛒 Commerces`** (strictement exclu des étapes `Mairie`, `Renault` et `Alpine`).
 
 * **Priorisation WC PMR 24/24 vs WC PMR normal (2026-12-25 00:23)** : Les étapes **`♿ WC PMR 24/24`** sont classées en priorité sur tous les trajets (`T1` à `T11`), tandis que les **`♿ WC PMR`** à horaires restreints (non 24/24) basculent automatiquement en **`🔄 Option`** (synchronisé En ligne, Hors ligne, Mac et iPhone).
+
+### Règles et tarifs — Sanitaires PMR
+* **♿ WC PMR 24/24 hors gel (Règles et tarifs)** : Les sanitaires PMR 24/24 retenus comme étape prioritaire doivent être ouverts toute l'année **hors gel, sans fermeture saisonnière ni hivernale** (tout WC PMR soumis à coupure hivernale ou horaires restreints est rétrogradé en `🔄 Option`).
