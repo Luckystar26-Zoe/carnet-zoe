@@ -233,24 +233,30 @@ window.ZOE_FMT=fmtOp;
     var isAlpine = /\b(?:Alpine\s+Store|Alpine)\b/i.test(s);
     var isRenault = !isAlpine && /\b(?:Concession\s+Renault|Renault)\b/i.test(s);
     var res = prevFmt(txt, isEnd, conn, pauseOnly);
-    if (!isAlpine && !isRenault) return res;
-
     var parts = res.split('|||');
-    var brand = isAlpine ? 'Alpine' : 'Renault';
-    var logo = isAlpine ? 'alpine.svg?v=1798153197' : 'renault.svg?v=1798153197';
 
-    // Extraire le tag de priorité (cible, comm, opt) s'il n'est pas déjà dans parts[0]
-    var prioMatch = parts[0].match(/<span class="taggrp">.*?<\/span>/);
-    var prioHtml = prioMatch ? prioMatch[0] : '';
-    if (!prioHtml) {
+    // Garantir le badge Destination sur toute étape finale (isEnd) quel que soit l'opérateur
+    if (isEnd && !/destination/i.test(parts[0])) {
+      var destBadge = '<span class="taggrp"><span class="tag" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(16,185,129,0.4)">🏁 Destination</span></span>';
+      parts[0] = destBadge + ' ' + parts[0];
+    }
+
+    if (!isAlpine && !isRenault) return parts.join('|||');
+
+    var brand = isAlpine ? 'Alpine' : 'Renault';
+    var logo = isAlpine ? 'alpine.svg?v=1798153345' : 'renault.svg?v=1798153345';
+
+    // Conserver TOUS les badges existants de parts[0] (Destination, Cible, Commerces, Option...)
+    var allTags = parts[0].match(/<span class="taggrp">.*?<\/span>/g) || [];
+    var prioHtml = allTags.join(' ');
+    if (!/cible|commerces|option/i.test(prioHtml)) {
       var mTag = s.match(/^\s*(cible|comm|opt)\b/i);
       if (mTag) {
         var lbl = mTag[1].toLowerCase() === 'cible' ? '🎯 Cible' : (mTag[1].toLowerCase() === 'comm' ? '🛒 Commerces' : '🔄 Option');
-        prioHtml = '<span class="taggrp">' + lbl + '</span>';
+        prioHtml = (prioHtml ? prioHtml + ' ' : '') + '<span class="taggrp">' + lbl + '</span>';
       }
     }
 
-    // Nettoyer l'adresse postale pure pour la 2ème ligne
     var cleanAddr = s
       .replace(/^\s*(?:cible|comm|opt)\s*[·—-]\s*/i, '')
       .replace(/\b(?:Concession\s+Renault|Renault|Alpine\s+Store|Alpine)\b\s*/i, '')
@@ -269,7 +275,7 @@ window.ZOE_FMT=fmtOp;
 
     var cUp = String(conn || '').trim().toUpperCase();
     if ((cUp === 'T2S' || cUp === 'T2A') && !pauseOnly && (!parts[3] || parts[3].indexOf('pluginn') === -1)) {
-      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=1798153197" alt="Plug Inn" style="' + imgStyle + '"></span>';
+      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=1798153345" alt="Plug Inn" style="' + imgStyle + '"></span>';
     }
     return parts.join('|||');
   };
