@@ -92,7 +92,7 @@ document.addEventListener('DOMContentLoaded', function(){
   const _f = window.fetch;
   window.fetch = async function(...a){
     const isRun = String(a[0]).includes('/run');
-    if(isRun) startTimer();
+    const isDeploy = isRun && /sync_systeme_zoe|git push/i.test(JSON.stringify(a[1]||{})); if(isDeploy) startTimer();
     const r = await _f.apply(this, a);
     if(isRun){
       r.clone().text().then(txt => {
@@ -101,7 +101,7 @@ document.addEventListener('DOMContentLoaded', function(){
           const full = (term && term.innerText.trim()) ? term.innerText.trim() : txt;
           if(navigator.clipboard) navigator.clipboard.writeText(full).catch(()=>{});
           const hasErr = !r.ok || /(❌|ERREUR|Traceback|fatal:|Exception|SyntaxError|NameError|code [1-9]\d*)/i.test(full);
-          if(hasErr){
+          if(hasErr){ if(iv) clearInterval(iv); const b=document.getElementById('zoe-gh-box'); if(b) b.remove();
             let em = document.getElementById('zoe-err-modal');
             if(!em){ em = document.createElement('div'); em.id = 'zoe-err-modal'; document.body.appendChild(em); }
             em.style.cssText = 'position:fixed;inset:16px;z-index:99999;background:rgba(15,23,42,0.96);border:2px solid #ef4444;border-radius:14px;padding:18px;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,0.85);color:#fef2f2;font-family:-apple-system,sans-serif';
