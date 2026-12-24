@@ -12,8 +12,8 @@
   .tab.act{background:#1d9bf0;color:#fff;border-color:#38bdf8}.tbox{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:16px}
   table{width:100%;border-collapse:collapse;table-layout:auto}
   td,th{vertical-align:middle !important;padding:9px 8px}
-  .rowline{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;white-space:nowrap}
-  @media(max-width:860px){.rowline{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;white-space:nowrap}}
+  .rowline{display:flex;flex-wrap:wrap;align-items:center;gap:6px;line-height:1.3}
+  @media(max-width:860px){.rowline{display:flex;flex-wrap:wrap;align-items:center;gap:6px;line-height:1.3}}
   .opgrp,.taggrp{display:inline-flex;align-items:center;gap:5px;flex-wrap:nowrap}
   .op,.bdg{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:26px;padding:0 9px;border-radius:6px;font-size:11px;font-weight:800;white-space:nowrap;box-sizing:border-box}
   .op{background:#ffffff;color:#0f172a;border:1px solid #cbd5e1}.op img{height:17px;width:auto;max-width:82px;object-fit:contain;display:block}
@@ -74,7 +74,11 @@ function fmtOp(txt,isEnd){
   if(/\bopt\b/i.test(s))opt+=btn('','Borne optionnelle',iO,'OPT');
   if(/\babrp\b/i.test(s))opt+=btn('','Itinéraire ABRP',iN,'ABRP');
   let addr=s.replace(/\((?:Intermarch[eé]|E\.?Leclerc|Carrefour|Auchan|Super\s*U|Syst[eè]me\s*U|Lidl|Aldi|Sowatt|Powerdot|Atlante|Plug\s*Inn)[^)]*\)/gi,'').replace(/\b(?:term|cible|comm|MAG|opt|abrp|ADMIN)\b/gi,'').replace(/WC\s+PMR(?:\s+24\/24)?/gi,'').replace(/\b(?:Lidl|Aldi|Supercharger\s+Tesla|Tesla|Sowatt(?:\s+Solutions)?|Plug\s*Inn(?:\s+Fast\s+Charge)?|Intermarch[eé]|E\.?Leclerc|Carrefour|Auchan|Super\s*U|Syst[eè]me\s*U|Powerdot|Atlante|Ionity|Fastned|Netto|Casino|Monoprix|Le\s*Plein)\b/gi,'').replace(/[()—-]+/g,' ').replace(/^[,\s]+/,'').replace(/^Mairie\s+(?=Place de la Mairie)/i,'').replace(/\s{2,}/g,' ').trim();
-  const main=(sOp?'<span class="opgrp">'+sOp+'</span>':'')+(prio?'<span class="taggrp">'+prio+'</span>':'')+(addr?'<span>'+addr+'</span>':'');
+    let lieu='',voie=addr;
+  const mSplit=addr.match(/^([^,·]+?)(?:\s*·\s*|,\s*)(?=\d+\s+|Route\b|Avenue\b|Rue\b|Boulevard\b|Place\b|Chemin\b|All[eé]e\b|Impasse\b|Zone\b|ZA\b|ZI\b|ZAC\b|RD\d+|RN\d+|D\d+)/i);
+  if(mSplit){lieu=mSplit[1].trim();voie=addr.slice(mSplit[0].length).trim();}
+  const topLine=(sOp?'<span class="opgrp">'+sOp+'</span>':'')+(prio?'<span class="taggrp">'+prio+'</span>':'')+(lieu?'<b>'+lieu+'</b>':'');
+  const main=lieu?'<div style="display:flex;flex-direction:column;gap:2px;line-height:1.25"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'+topLine+'</div><span style="color:var(--muted);font-size:12px">'+voie+'</span></div>':((sOp?'<span class="opgrp">'+sOp+'</span>':'')+(prio?'<span class="taggrp">'+prio+'</span>':'')+(voie?'<span>'+voie+'</span>':''));
   return main+'|||'+srv+'|||'+opt+'|||'+cOp;
 }
 function renderIt(){
