@@ -166,9 +166,9 @@ window.ZOE_FMT=fmtOp;
         document.querySelectorAll('[data-cp]').forEach(el => {
           const info = window.ZOE_LIVE[el.getAttribute('data-cp')];
           if (info) {
-            el.innerHTML = '🟢 ' + info.free + '/' + info.total;
+            el.innerHTML = '🟢 ' + info.free + '/' + info.total + ' PDC';
             el.style.cssText = 'background:rgba(16,185,129,0.2);color:#6ee7b7;border:1px solid #10b981;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:800';
-            el.title = 'Disponibilité IRVE temps réel (' + info.free + '/' + info.total + ' PDC)';
+            el.title = 'PAN transport.data.gouv.fr (' + (info.op||'IRVE') + ') — Cliquer pour ouvrir sur Chargemap';el.style.cursor='pointer';el.onclick=()=>window.open('https://chargemap.com(el.getAttribute('data-cp')),'_blank');
           }
         });
       }
