@@ -177,6 +177,11 @@
         "n": "T2S"
       },
       {
+        "k": 262,
+        "r": "opt — Concession Renault Beaune · Rue du Faubourg Bretonnière, 21200 Beaune",
+        "n": "T2S"
+      },
+      {
         "n": "T2S",
         "k": 308,
         "r": "cible · Concession Renault Saulieu — 21 Route de Lyon, 21210 Saulieu"
@@ -184,6 +189,11 @@
       {
         "k": 268,
         "r": "opt — E.Leclerc · Avenue Charles de Gaulle, 21200 Beaune",
+        "n": "T2S"
+      },
+      {
+        "k": 268,
+        "r": "opt — Concession Renault Beaune · Rue du Faubourg Bretonnière, 21200 Beaune",
         "n": "T2S"
       },
       {
