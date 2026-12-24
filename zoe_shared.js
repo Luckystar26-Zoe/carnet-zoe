@@ -251,7 +251,7 @@ window.ZOE_FMT=fmtOp;
     if (!/cible|commerces|option/i.test(prioHtml)) {
       var mTag = s.match(/^\s*(cible|comm|opt)\b/i);
       if (mTag) {
-        var lbl = mTag[1].toLowerCase() === 'cible' ? '🎯 Cible' : (mTag[1].toLowerCase() === 'comm' ? '🛒 Commerces' : '🔄 Option');
+        var lbl = mTag[1].toLowerCase() === 'cible' ? '' : (mTag[1].toLowerCase() === 'comm' ? '🛒 Commerces' : '🔄 Option');
         prioHtml = (prioHtml ? prioHtml + ' ' : '') + '<span class="taggrp">' + lbl + '</span>';
       }
     }
@@ -396,6 +396,31 @@ window.ZOE_FMT=fmtOp;
       });
       // Nettoyer tout residu 'comm' ou 'mag' sur la 2eme ligne (adresse)
       parts[0] = parts[0].replace(/(<span style="color:var\(--muted\)[^>]*>)\s*(?:commerces|comm|mag)\s*[·—-]?\s*/gi, '$1');
+      parts[0] = parts[0].replace(/\s{2,}/g, ' ').trim();
+    }
+    return parts.join('|||');
+  };
+})();
+
+;/* ZOE_PURGE_BADGES */(function(){
+  var origFmt = window.ZOE_FMT;
+  if (typeof origFmt !== 'function') return;
+  window.ZOE_FMT = function(txt, isEnd, conn, pauseOnly) {
+    var s = String(txt || '');
+    var out = origFmt(txt, isEnd, conn, pauseOnly);
+    var parts = out.split('|||');
+    if (parts[0]) {
+      var isBrandOrMairie = /(?:Alpine|Renault|Mairie|H[ôo]tel\s+de\s+ville)/i.test(s);
+      // Ne garder QUE Destination, Option et Commerces (hors Mairie/Renault/Alpine)
+      parts[0] = parts[0].replace(/<span class="taggrp">[\s\S]*?<\/span>/g, function(m) {
+        if (/cible/i.test(m)) return '';
+        if (/(?:commerces|comm|mag)/i.test(m)) {
+          return isBrandOrMairie ? '' : '<span class="taggrp"><span class="tag">🛒 Commerces</span></span>';
+        }
+        return m;
+      });
+      // Nettoyer tout prefixe technique residuel sur la 2eme ligne (adresse)
+      parts[0] = parts[0].replace(/(<span style="color:var\(--muted\)[^>]*>)\s*(?:cible|commerces|comm|mag|optionnelle|opt)\s*[·—-]?\s*/gi, '$1');
       parts[0] = parts[0].replace(/\s{2,}/g, ' ').trim();
     }
     return parts.join('|||');

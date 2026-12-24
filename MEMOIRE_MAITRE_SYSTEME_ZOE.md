@@ -78,3 +78,5 @@
 * **Libellé unique `🔄 Option` certifié (2026-12-25 00:15)** : Purge complète des variantes redondantes `opt` et `optionnelle` au profit du badge unique **`🔄 Option`** sur la 1ère ligne (0 doublon/triplon sur En ligne, Hors ligne, Mac et iPhone).
 
 * **Exclusion badge `mag` / `Commerces` sur Mairie (2026-12-25 00:16)** : Les étapes `Mairie` / `Hôtel de ville` n'affichent jamais le badge `🛒 Commerces` / `mag` sur la 1ère ligne ni aucun préfixe résiduel sur la 2ème ligne.
+
+* **Purge des badges inutiles (2026-12-25 00:19)** : Suppression définitive du badge redondant `🎯 Cible` et des abréviations techniques (`cible`, `comm`, `mag`, `opt`). Seuls les 3 badges utiles sont conservés : **`🏁 Destination`**, **`🔄 Option`**, et **`🛒 Commerces`** (strictement exclu des étapes `Mairie`, `Renault` et `Alpine`).
