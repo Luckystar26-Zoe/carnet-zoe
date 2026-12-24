@@ -100,3 +100,5 @@
 
 ### Règles et tarifs — Sanitaires PMR
 * **♿ WC PMR 24/24 hors gel (Règles et tarifs)** : Les sanitaires PMR 24/24 retenus comme étape prioritaire doivent être ouverts toute l'année **hors gel, sans fermeture saisonnière ni hivernale** (tout WC PMR soumis à coupure hivernale ou horaires restreints est rétrogradé en `🔄 Option`).
+
+* **Ajustement Sowatt Solutions & adresses Mairie** : Suppression de la mention redondante `Station de recharge` devant `Sowatt Solutions`, retrait du logo `Plug Inn` sur `Sowatt Solutions`, et préservation complète de `Place de la Mairie` dans les adresses postales.

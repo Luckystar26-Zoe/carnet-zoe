@@ -263,7 +263,7 @@ window.ZOE_FMT=fmtOp;
       var cleanAddr = s
         .replace(/^\s*(?:cible|comm|opt|abrp|mag)\s*[·—-]\s*/gi, '')
         .replace(/\b(?:Concession\s+Renault|Renault|Alpine\s+Store|Alpine)\b\s*/gi, '')
-        .replace(/\b(?:Mairie|H[ôo]tel\s+de\s+ville)(?:\s+(?:de|d'|du|des))?\s*/gi, '')
+        .replace(/(?:^|[·—-]\s*)(?:Mairie|H[ôo]tel\s+de\s+ville)(?:\s+(?:de|d'|du|des))?\s*/gi, '')
         .replace(/\s*[·—-]\s*(?:WC\s*PMR|24\s*h?\s*\/\s*24|abrp|opt|cible|comm)\b.*$/gi, '')
         .replace(/^([^·—-]+?)\s*[·—-]\s*(.+)$/, function(_, ville, reste) {
           return reste.toLowerCase().indexOf(ville.trim().toLowerCase()) === -1 ? (ville.trim() + ' · ' + reste.trim()) : reste.trim();
@@ -279,7 +279,7 @@ window.ZOE_FMT=fmtOp;
     } else if (parts[0]) {
       // Nettoyer les residus techniques (abrp ·, WC PMR, 24/24) dans l'adresse des autres etapes
       parts[0] = parts[0]
-        .replace(/\b(?:abrp|opt|cible|comm)\s*[·—-]\s*/gi, '')
+        .replace(/\b(?:abrp|opt|cible|comm)\s*[·—-]\s*/gi, '').replace(/\bStation\s+de\s+recharge\s+(?=Sowatt\b)/gi, '')
         .replace(/\s*[·—-]\s*(?:WC\s*PMR|24\s*h?\s*\/\s*24)\b/gi, '');
     }
 
@@ -288,9 +288,10 @@ window.ZOE_FMT=fmtOp;
       parts[1] = parts[1].replace(/WC\s*PMR/gi, 'WC PMR 24/24');
     }
 
+    if (/\bsowatt\b/i.test(s) && parts[3]) { parts[3] = parts[3].replace(/<span[^>]*title="Plug Inn"[\s\S]*?<\/span>/gi, ''); }
     // Colonne 4 (BORNES) : logo Plug Inn si T2S / T2A
     var cUp = String(conn || '').trim().toUpperCase();
-    if ((cUp === 'T2S' || cUp === 'T2A') && !pauseOnly && (!parts[3] || parts[3].indexOf('pluginn') === -1)) {
+    if ((cUp === 'T2S' || cUp === 'T2A') && !pauseOnly && !/\bsowatt\b/i.test(s) && (!parts[3] || parts[3].indexOf('pluginn') === -1)) {
       parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=1798154972" alt="Plug Inn" style="' + imgStyle + '"></span>';
     }
 
