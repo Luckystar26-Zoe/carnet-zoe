@@ -88,10 +88,32 @@ function renderIt(){
   const rows=v.steps.map((s,i,a)=>{
     const res=(window.ZOE_FMT?window.ZOE_FMT(s.r,i===0||i===a.length-1,s.n,s.pause_only):s.r+'||||||').split('|||');
     const [main,srv,opt,cOp]=res;
-    const conn=(s.n||'-').split(/\s+/).map(x=>'<span class="bdg">'+x+'</span>').join('');
+    const cRaw=String(s.n||'').trim().toUpperCase();
+    const hasT2=(cRaw==='T2S'||cRaw==='T2A');
+    const cpM=String(s.r||'').match(/\b(\d{5})\b/);
+    const cp=cpM?cpM[1]:'';
+    const tip=cRaw==='T2A'?'Câble Type 2 attaché à la borne (22 kW AC)':'Socle Type 2 avec obturateurs (22 kW AC)';
+    const conn=hasT2?'<span class="zoe-pdc-t2" data-cp="'+cp+'" data-conn="'+cRaw+'" title="'+tip+'" style="background:#064e3b;color:#6ee7b7;border:1px solid #059669;padding:2px 8px;border-radius:99px;font-size:11.5px;font-weight:800">🟢 PDC '+cRaw+'</span>':'';
     return '<tr><td style="white-space:nowrap"><b>'+s.k+' km</b></td><td><div class="rowline">'+(main||s.r)+'</div></td><td><div class="taggrp" style="flex-wrap:wrap">'+(srv||'-')+'</div></td><td><div class="taggrp" style="flex-wrap:wrap">'+(opt||'-')+'</div></td><td style="text-align:right;white-space:nowrap"><span style="display:inline-flex;align-items:center;justify-content:flex-end;gap:6px">'+(cOp||'')+conn+'</span></td></tr>';
   }).join('');
   box.innerHTML='<div class="tbox"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font-size:15px;font-weight:800;color:var(--text)">'+v.t+'</span><button type="button" onclick="simTrip(\''+sel.value+'\')" style="background:#0284c7;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-weight:700;font-size:12.5px;cursor:pointer">⚡ Simuler dans Planner</button></div><table><thead><tr><th style="width:78px;white-space:nowrap">Km</th><th style="width:100%">Étape &amp; Adresse</th><th style="width:165px;white-space:nowrap">Services</th><th style="width:115px;white-space:nowrap">Optionnel</th><th style="width:130px;text-align:right;white-space:nowrap">Bornes</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  window._IRVE_T2 = window._IRVE_T2 || {};
+  box.querySelectorAll('.zoe-pdc-t2').forEach(async el => {
+    const cp = el.dataset.cp, cn = el.dataset.conn;
+    if(!cp) return;
+    if(!window._IRVE_T2[cp]){
+      try {
+        const r = await fetch("https://opendatasoft.com" + encodeURIComponent("code_postal='" + cp + "' AND prise_type_2='true'"));
+        if(r.ok){
+          const j = await r.json();
+          const recs = j.results || [];
+          if(recs.length) window._IRVE_T2[cp] = recs.reduce((a, x) => a + (parseInt(x.nbre_pdc, 10) || 1), 0);
+        }
+      } catch(e){}
+    }
+    const tot = window._IRVE_T2[cp];
+    if(tot > 0) el.textContent = '🟢 ' + tot + '/' + tot + ' PDC ' + cn;
+  });
 }
 (async function(){
   try{const r=await fetch('./trips_zoe.json?ts='+Date.now());if(r.ok)TRIPS=await r.json();}catch(e){}
