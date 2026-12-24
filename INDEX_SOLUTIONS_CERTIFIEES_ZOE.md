@@ -61,3 +61,4 @@
 - **Logo rectangulaire officiel complet `E.Leclerc` (`logos/leclerc.svg`)** : remplacement du pictogramme rond seul par le véritable logo rectangulaire officiel complet `E.Leclerc` issu de Wikimedia Commons.
 - **Logo rectangulaire officiel `Super U` (`logos/superu`)** : téléchargé directement depuis Wikipédia FR (`Coopérative_U` / `Super_U`) sans aucune génération artificielle.
 - **Logos rectangulaires officiels complets `Auchan` et `Carrefour`** : téléchargés directement depuis l'API officielle Wikipédia/Wikimedia (`width > height * 1.3`) sans aucune génération artificielle.
+- **Logo officiel `Super U` (`Super_U_logo_2009.svg` via Wikimedia)** : installé sur `Systeme_Carnet_Zoe`, `repo_gh` et `ZoePlanner_PWA`.
