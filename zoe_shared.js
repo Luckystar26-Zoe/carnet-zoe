@@ -61,7 +61,7 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { bar(); tlm(); setInterval(tlm, 15000); }); else { bar(); tlm(); setInterval(tlm, 15000); }
 })();
 ;(function(){if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js?v=zoe-v1798078822').then(reg=>reg.update());let rf=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!rf){rf=true;location.reload();}});}})();
-window.AVAIL={"powerdot": "powerdot.png", "chargepoint": "chargepoint.png", "auchan": "auchan.png", "lidl": "lidl.png", "tesla": "tesla.png", "leplein": "leplein.svg", "leclerc": "leclerc.png", "carrefour": "carrefour.png", "fastned": "fastned.png", "atlante": "atlante.png", "intermarche": "intermarche.png", "pluginn": "pluginn.png", "superu": "superu.png", "sowatt": "sowatt.png"};
+window.AVAIL={"powerdot": "powerdot.svg?v=1798083808", "chargepoint": "chargepoint.png", "auchan": "auchan.png", "lidl": "lidl.png", "tesla": "tesla.png", "leplein": "leplein.svg", "leclerc": "leclerc.png", "carrefour": "carrefour.png", "fastned": "fastned.png", "atlante": "atlante.png", "intermarche": "intermarche.png", "pluginn": "pluginn.png", "superu": "superu.png", "sowatt": "sowatt.png"};
 function fmtOp(txt,isEnd){
   const svg=p=>'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
   const btn=(c,t,i,l)=>'<span class="bdg '+c+'" title="'+t+'">'+i+(l?'<span>'+l+'</span>':'')+'</span>';
