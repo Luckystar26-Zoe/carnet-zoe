@@ -75,7 +75,7 @@ function fmtOp(txt,isEnd){
   const sOps=[['lidl','Lidl',/lidl/i],['aldi','Aldi',/aldi/i],['intermarche','Intermarché',/intermarch[eé]/i],['leclerc','E.Leclerc',/leclerc/i],['carrefour','Carrefour',/carrefour/i],['auchan','Auchan',/auchan/i],['superu','Super U',/super\s*u|syst[eè]me\s*u/i],['netto','Netto',/netto/i],['casino','Casino',/casino/i],['monoprix','Monoprix',/monoprix/i]];
   let cOp='',sOp='',hasStore=false;
   for(const [k,l,rx] of cOps){if(rx.test(s)){cOp+=AVAIL[k]?'<span class="op" title="'+l+'"><img src="./logos/'+AVAIL[k]+'" alt="'+l+'"></span>':'<span class="op">'+l+'</span>';break;}}
-  for(const [k,l,rx] of sOps){if(rx.test(s)){hasStore=true;sOp+=AVAIL[k]?'<span class="op" title="'+l+'"><img src="./logos/'+AVAIL[k]+'" alt="'+l+'" style="width:18px;height:18px;object-fit:contain"><span>'+l+'</span></span>':'<span class="op">'+l+'</span>';break;}}
+  for(const [k,l,rx] of sOps){if(rx.test(s)){hasStore=true;sOp+=AVAIL[k]?'<span class="op" title="'+l+'"><img src="./logos/'+AVAIL[k]+'" alt="'+l+'" style="width:18px;height:18px;object-fit:contain">+(k==='intermarche'?'':'<span>'+l+'</span>')+'</span>':'<span class="op">'+l+'</span>';break;}}
   const isLng=/plug\s*inn/i.test(s)&&/saulieu|villefranche|dole/i.test(s),isAdm=/\bADMIN\b/i.test(s),isTossiat=/01250\s*tossiat/i.test(s);
   let prio='',srv='',opt='';
   if(/\bcible\b/i.test(s))prio+=btn('dst','Destination',iD,'Destination');
