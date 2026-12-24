@@ -61,7 +61,7 @@ async function runCmd(cmd){const out=document.getElementById('out'),btn=document
     const r = await _f.apply(this, a);
     if(String(a[0]).includes('/run')){
       r.clone().text().then(txt => {
-        setTimeout(() => {
+        if(!document.getElementById('zoe-gh-box')){const a=getTerm()||document.body;const b=document.createElement('div');b.id='zoe-gh-box';a.parentNode.insertBefore(b,a);} setTimeout(() => {
           const term = getTerm();
           const full = (term && term.innerText.trim()) ? term.innerText.trim() : txt;
           if(navigator.clipboard) navigator.clipboard.writeText(full).catch(()=>{});
