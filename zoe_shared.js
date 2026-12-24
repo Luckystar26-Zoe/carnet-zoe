@@ -396,3 +396,30 @@ window.ZOE_FMT=fmtOp;
     return parts.join('|||');
   };
 })();
+
+;/* ZOE_DEST_BADGE */(function(){
+  var origFmt = window.ZOE_FMT;
+  if (typeof origFmt !== 'function') return;
+  window.ZOE_FMT = function(txt, isEnd, conn, pauseOnly) {
+    var s = String(txt || '');
+    var isOptStep = /^\s*(?:opt|option|abrp)\b|\b(?:opt|abrp)\s*[·—-]/i.test(s);
+    var isStartHome = !isEnd && /^\s*(?:0\s*km\b.*)?domicile\b/i.test(s);
+    var effectiveEnd = Boolean(isEnd) && !isOptStep && !isStartHome;
+
+    var out = origFmt(txt, effectiveEnd, conn, pauseOnly);
+    var parts = out.split('|||');
+    if (parts[0]) {
+      if (!effectiveEnd) {
+        parts[0] = parts[0].replace(/<span class="taggrp">[^<]*<span class="tag"[^>]*>[^<]*Destination<\/span><\/span>/gi, '');
+      } else if (parts[0].indexOf('Destination') === -1) {
+        var destBadge = '<span class="taggrp"><span class="tag" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(16,185,129,0.4)">🏁 Destination</span></span>';
+        if (parts[0].indexOf('flex-wrap:wrap">') !== -1) {
+          parts[0] = parts[0].replace('flex-wrap:wrap">', 'flex-wrap:wrap">' + destBadge + ' ');
+        } else {
+          parts[0] = destBadge + ' ' + parts[0];
+        }
+      }
+    }
+    return parts.join('|||');
+  };
+})();
