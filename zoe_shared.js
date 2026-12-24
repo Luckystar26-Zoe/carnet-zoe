@@ -223,8 +223,8 @@ window.ZOE_FMT=fmtOp;
 })();
 
 ;(function(){
-  var prevFmt = window.ZOE_FMT;
-  if (typeof prevFmt !== 'function') return;
+  var baseFmt = window.ZOE_FMT;
+  if (typeof baseFmt !== 'function') return;
   var btnStyle = 'display:inline-flex;align-items:center;justify-content:center;height:28px;background:#ffffff;padding:3px 10px;border-radius:7px;border:none;vertical-align:middle';
   var imgStyle = 'height:20px;max-width:110px;width:auto;object-fit:contain;display:block;image-rendering:-webkit-optimize-contrast';
 
@@ -233,50 +233,67 @@ window.ZOE_FMT=fmtOp;
     var isAlpine = /\b(?:Alpine\s+Store|Alpine)\b/i.test(s);
     var isRenault = !isAlpine && /\b(?:Concession\s+Renault|Renault)\b/i.test(s);
     var isMairie = !isAlpine && !isRenault && /\b(?:Mairie|H[ôo]tel\s+de\s+ville)\b/i.test(s);
-    var res = prevFmt(txt, isEnd, conn, pauseOnly);
-    var parts = res.split('|||');
+    var isWc24 = /24\s*h?\s*\/\s*24|24\s*\/\s*7|7\s*j\s*\/\s*7/i.test(s);
+    var isWcNormal = !isWc24 && /\b(?:wc|toilettes?|sanitaires?)\b.*\bpmr\b|\bpmr\b.*\b(?:wc|toilettes?|sanitaires?)\b/i.test(s);
 
-    if (isEnd && !/destination/i.test(parts[0])) {
-      var destBadge = '<span class="taggrp"><span class="tag" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(16,185,129,0.4)">🏁 Destination</span></span>';
-      parts[0] = destBadge + ' ' + parts[0];
-    }
+    // Si WC PMR normal (non 24/24), le passer en optionnel pour la colonne OPTIONNEL
+    var sForBase = (isWcNormal && !/^\s*opt\b/i.test(s)) ? ('opt — ' + s) : s;
+    var out = baseFmt(sForBase, isEnd, conn, pauseOnly);
+    var parts = out.split('|||');
 
-    if (!isAlpine && !isRenault && !isMairie) return parts.join('|||');
-
-    var brand = isAlpine ? 'Alpine' : (isRenault ? 'Renault' : 'Mairie');
-    var logo = isAlpine ? 'alpine.svg?v=1798153933' : (isRenault ? 'renault.svg?v=1798153933' : 'mairie.svg?v=1798153933');
-
-    var allTags = parts[0].match(/<span class="taggrp">.*?<\/span>/g) || [];
-    var prioHtml = allTags.join(' ');
-    if (!/cible|commerces|option/i.test(prioHtml)) {
-      var mTag = s.match(/^\s*(cible|comm|opt)\b/i);
-      if (mTag) {
-        var lbl = mTag[1].toLowerCase() === 'cible' ? '' : (mTag[1].toLowerCase() === 'comm' ? '🛒 Commerces' : '🔄 Option');
-        prioHtml = (prioHtml ? prioHtml + ' ' : '') + '<span class="taggrp">' + lbl + '</span>';
+    // Colonne 1 : nettoyer les badges inutiles (cible, option en doublon sur ligne 1, mag sur mairie)
+    if (parts[0]) {
+      parts[0] = parts[0].replace(/<span class="taggrp">[\s\S]*?<\/span>/g, function(m) {
+        if (/\b(?:cible|option|optionnelle|opt)\b/i.test(m)) return '';
+        if ((isAlpine || isRenault || isMairie) && /\b(?:commerces|comm|mag)\b/i.test(m)) return '';
+        return m;
+      });
+      // Ne jamais mettre Destination sur un depart 0 km
+      if (/^\s*(?:0\s*km\b.*)?domicile\b/i.test(s)) {
+        parts[0] = parts[0].replace(/<span class="taggrp">[^<]*<span class="tag">[^<]*Destination<\/span><\/span>/gi, '');
       }
     }
 
-    var cleanAddr = s
-      .replace(/^\s*(?:cible|comm|opt)\s*[·—-]\s*/i, '')
-      .replace(/\b(?:Concession\s+Renault|Renault|Alpine\s+Store|Alpine)\b\s*/i, '')
-      .replace(/\b(?:Mairie|H[ôo]tel\s+de\s+ville)(?:\s+(?:de|d'|du|des))?\s*/i, '')
-      .replace(/^([^·—-]+?)\s*[·—-]\s*(.+)$/, function(_, ville, reste) {
-        return reste.toLowerCase().indexOf(ville.trim().toLowerCase()) === -1 ? (ville.trim() + ' · ' + reste.trim()) : reste.trim();
-      })
-      .trim();
+    // Logos officiels Renault, Alpine, Mairie sur 2 lignes propres
+    if (isAlpine || isRenault || isMairie) {
+      var brand = isAlpine ? 'Alpine' : (isRenault ? 'Renault' : 'Mairie');
+      var logo = isAlpine ? 'alpine.svg?v=1798154972' : (isRenault ? 'renault.svg?v=1798154972' : 'mairie.svg?v=1798154972');
+      var keptTags = (parts[0].match(/<span class="taggrp">[\s\S]*?<\/span>/g) || []).join(' ');
 
-    var line1 = '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'
-              + '<span title="' + brand + '" style="' + btnStyle + '"><img src="./logos/' + logo + '" alt="' + brand + '" style="' + imgStyle + '"></span>'
-              + prioHtml
-              + '</div>';
-    var line2 = '<span style="color:var(--muted);font-size:12px">' + cleanAddr + '</span>';
+      var cleanAddr = s
+        .replace(/^\s*(?:cible|comm|opt|abrp|mag)\s*[·—-]\s*/gi, '')
+        .replace(/\b(?:Concession\s+Renault|Renault|Alpine\s+Store|Alpine)\b\s*/gi, '')
+        .replace(/\b(?:Mairie|H[ôo]tel\s+de\s+ville)(?:\s+(?:de|d'|du|des))?\s*/gi, '')
+        .replace(/\s*[·—-]\s*(?:WC\s*PMR|24\s*h?\s*\/\s*24|abrp|opt|cible|comm)\b.*$/gi, '')
+        .replace(/^([^·—-]+?)\s*[·—-]\s*(.+)$/, function(_, ville, reste) {
+          return reste.toLowerCase().indexOf(ville.trim().toLowerCase()) === -1 ? (ville.trim() + ' · ' + reste.trim()) : reste.trim();
+        })
+        .trim();
 
-    parts[0] = '<div style="display:flex;flex-direction:column;gap:3px;line-height:1.25">' + line1 + line2 + '</div>';
+      var line1 = '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'
+                + '<span title="' + brand + '" style="' + btnStyle + '"><img src="./logos/' + logo + '" alt="' + brand + '" style="' + imgStyle + '"></span>'
+                + keptTags
+                + '</div>';
+      var line2 = '<span style="color:var(--muted);font-size:12px">' + cleanAddr + '</span>';
+      parts[0] = '<div style="display:flex;flex-direction:column;gap:3px;line-height:1.25">' + line1 + line2 + '</div>';
+    } else if (parts[0]) {
+      // Nettoyer les residus techniques (abrp ·, WC PMR, 24/24) dans l'adresse des autres etapes
+      parts[0] = parts[0]
+        .replace(/\b(?:abrp|opt|cible|comm)\s*[·—-]\s*/gi, '')
+        .replace(/\s*[·—-]\s*(?:WC\s*PMR|24\s*h?\s*\/\s*24)\b/gi, '');
+    }
 
+    // Colonne 2 (SERVICES) : afficher WC PMR 24/24 en vert quand applicable
+    if (parts[1] && isWc24) {
+      parts[1] = parts[1].replace(/WC\s*PMR/gi, 'WC PMR 24/24');
+    }
+
+    // Colonne 4 (BORNES) : logo Plug Inn si T2S / T2A
     var cUp = String(conn || '').trim().toUpperCase();
     if ((cUp === 'T2S' || cUp === 'T2A') && !pauseOnly && (!parts[3] || parts[3].indexOf('pluginn') === -1)) {
-      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=1798153933" alt="Plug Inn" style="' + imgStyle + '"></span>';
+      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=1798154972" alt="Plug Inn" style="' + imgStyle + '"></span>';
     }
+
     return parts.join('|||');
   };
 })();
@@ -352,113 +369,4 @@ window.ZOE_FMT=fmtOp;
       obs.observe(document.body, { childList: true, subtree: true });
     });
   }
-})();
-
-;/* ZOE_DEDUP_OPTION */(function(){
-  var origFmt = window.ZOE_FMT;
-  if (typeof origFmt !== 'function') return;
-  window.ZOE_FMT = function(txt, isEnd, conn, pauseOnly) {
-    var out = origFmt(txt, isEnd, conn, pauseOnly);
-    var parts = out.split('|||');
-    if (parts[0]) {
-      // Unifier toute variante Option / optionnelle / opt en un seul badge '🔄 Option'
-      var seenOption = false;
-      parts[0] = parts[0].replace(/<span class="taggrp">[\s\S]*?<\/span>/g, function(m) {
-        if (/(?:option|optionnelle|opt)/i.test(m)) {
-          if (seenOption) return '';
-          seenOption = true;
-          return '<span class="taggrp"><span class="tag">🔄 Option</span></span>';
-        }
-        return m;
-      });
-      // Supprimer tout mot residuel 'optionnelle' ou 'opt' isole dans la 2eme ligne (adresse)
-      parts[0] = parts[0].replace(/(<span style="color:var\(--muted\)[^>]*>)\s*(?:optionnelle|opt)\s*[·—-]?\s*/gi, '$1');
-      parts[0] = parts[0].replace(/\s{2,}/g, ' ').trim();
-    }
-    return parts.join('|||');
-  };
-})();
-
-;/* ZOE_MAIRIE_NO_MAG */(function(){
-  var origFmt = window.ZOE_FMT;
-  if (typeof origFmt !== 'function') return;
-  window.ZOE_FMT = function(txt, isEnd, conn, pauseOnly) {
-    var s = String(txt || '');
-    var out = origFmt(txt, isEnd, conn, pauseOnly);
-    if (!/(?:Mairie|H[ôo]tel\s+de\s+ville)/i.test(s)) return out;
-
-    var parts = out.split('|||');
-    if (parts[0]) {
-      // Exclure strictement le badge Commerces / mag sur les etapes Mairie
-      parts[0] = parts[0].replace(/<span class="taggrp">[\s\S]*?<\/span>/g, function(m) {
-        if (/(?:commerces|comm|mag)/i.test(m)) return '';
-        return m;
-      });
-      // Nettoyer tout residu 'comm' ou 'mag' sur la 2eme ligne (adresse)
-      parts[0] = parts[0].replace(/(<span style="color:var\(--muted\)[^>]*>)\s*(?:commerces|comm|mag)\s*[·—-]?\s*/gi, '$1');
-      parts[0] = parts[0].replace(/\s{2,}/g, ' ').trim();
-    }
-    return parts.join('|||');
-  };
-})();
-
-;/* ZOE_PURGE_BADGES */(function(){
-  var origFmt = window.ZOE_FMT;
-  if (typeof origFmt !== 'function') return;
-  window.ZOE_FMT = function(txt, isEnd, conn, pauseOnly) {
-    var s = String(txt || '');
-    var out = origFmt(txt, isEnd, conn, pauseOnly);
-    var parts = out.split('|||');
-    if (parts[0]) {
-      var isBrandOrMairie = /(?:Alpine|Renault|Mairie|H[ôo]tel\s+de\s+ville)/i.test(s);
-      // Ne garder QUE Destination, Option et Commerces (hors Mairie/Renault/Alpine)
-      parts[0] = parts[0].replace(/<span class="taggrp">[\s\S]*?<\/span>/g, function(m) {
-        if (/cible/i.test(m)) return '';
-        if (/(?:commerces|comm|mag)/i.test(m)) {
-          return isBrandOrMairie ? '' : '<span class="taggrp"><span class="tag">🛒 Commerces</span></span>';
-        }
-        return m;
-      });
-      // Nettoyer tout prefixe technique residuel sur la 2eme ligne (adresse)
-      parts[0] = parts[0].replace(/(<span style="color:var\(--muted\)[^>]*>)\s*(?:cible|commerces|comm|mag|optionnelle|opt)\s*[·—-]?\s*/gi, '$1');
-      parts[0] = parts[0].replace(/\s{2,}/g, ' ').trim();
-    }
-    return parts.join('|||');
-  };
-})();
-
-;/* ZOE_WC_PMR_PRIO */(function(){
-  var origFmt = window.ZOE_FMT;
-  if (typeof origFmt !== 'function') return;
-  window.ZOE_FMT = function(txt, isEnd, conn, pauseOnly) {
-    var s = String(txt || '');
-    var hasWcPmr = /(?:wc|toilettes?|sanitaires?).*pmr|pmr.*(?:wc|toilettes?|sanitaires?)/i.test(s);
-    var is2424 = /24\s*h?\s*\/\s*24|24\s*\/\s*7|7\s*j\s*\/\s*7|non[\s-]?stop/i.test(s);
-
-    // Si WC PMR normal sans prefixe opt, forcer l'option au rendu
-    var effectiveTxt = (hasWcPmr && !is2424 && !/^\s*(?:opt|option)/i.test(s)) ? ('opt — ' + s) : s;
-    var out = origFmt(effectiveTxt, isEnd, conn, pauseOnly);
-    if (!hasWcPmr) return out;
-
-    var parts = out.split('|||');
-    if (parts[0]) {
-      var wcBadge = is2424
-        ? '<span class="taggrp"><span class="tag" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(16,185,129,0.4)">♿ WC PMR 24/24</span></span>'
-        : '<span class="taggrp"><span class="tag">♿ WC PMR</span></span>';
-
-      // Inserer le badge WC PMR sur la 1ere ligne sans toucher a Lounge, Destination ou Option
-      if (parts[0].indexOf('WC PMR') === -1) {
-        if (parts[0].indexOf('flex-wrap:wrap">') !== -1) {
-          parts[0] = parts[0].replace('flex-wrap:wrap">', 'flex-wrap:wrap">' + wcBadge + ' ');
-        } else {
-          parts[0] = wcBadge + ' ' + parts[0];
-        }
-      }
-      // Si 24/24, s'assurer qu'il n'a pas le badge Option
-      if (is2424) {
-        parts[0] = parts[0].replace(/<span class="taggrp">[^<]*<span class="tag">🔄 Option<\/span><\/span>/g, '');
-      }
-    }
-    return parts.join('|||');
-  };
 })();
