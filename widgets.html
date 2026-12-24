@@ -17,6 +17,8 @@
     <div class="wbox"><div class="lbl">Odomètre</div><div class="val" id="wOdo" style="color:var(--text)">162 259 km</div><div style="font-size:12px;color:var(--muted);margin-top:4px">Renault Zoé ZE40</div></div>
   </div>
 </div></div><script>
+window.ZOE_SAFE_SOC=function(v){const n=Number(v);if(n>0&&n<=100){try{localStorage.setItem('zoe_soc_ok',String(n));}catch(e){}return n;}const s=Number(localStorage.getItem('zoe_soc_ok')||'0');return(s>0&&s<=100)?s:100;};
+
 function updW(){const s=Number(localStorage.getItem('zpp_last_valid_soc')||localStorage.getItem('zpp_soc')||98),k=Number(localStorage.getItem('zpp_km')||162259),kwh=(s/100)*33.2;document.getElementById('wSoc').textContent=s+' %';document.getElementById('wKwh').textContent=kwh.toFixed(1).replace('.',',')+' kWh utiles';document.getElementById('wKm').textContent=Math.round((kwh*1000)/145)+' km';document.getElementById('wOdo').textContent=k.toLocaleString('fr-FR')+' km';}
 updW();setInterval(updW,3000);
 </script>
