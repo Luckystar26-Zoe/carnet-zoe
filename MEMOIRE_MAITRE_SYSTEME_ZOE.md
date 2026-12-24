@@ -91,3 +91,5 @@
 * **Logo Intermarché sur Sowatt Solutions** : Affichage du logo officiel `Intermarché` (bouton blanc rectangulaire sans bordure) juste avant `Sowatt Solutions` sur la 1ère ligne, tout en conservant le logo `Sowatt` à côté de la pastille `🟢 2/2 T2S · 22 kW` (sans Plug Inn).
 
 * **Destination explicite par trajet (jamais déduite du km max)** : Le badge **`🏁 Destination`** est déterminé uniquement par la destination explicitement indiquée dans le trajet (`st.destination` / titre du trajet, ex. **Restaurant Le Pétrin · 139 km** à Montagnat sur le Trajet 1) et n'est jamais attribué à une étape optionnelle (`⚡ OPT` / `📍 ABRP`) même si elle est située plus loin en kilomètres (ex. Supercharger Tesla Tossiat · 144 km).
+
+* **Affichage sobre de `🏠 Domicile`** : Que ce soit au départ (`0 km`) ou à l'arrivée du retour, l'étape **`🏠 Domicile`** reste strictement affichée telle quelle, sans badge `🏁 Destination` ni texte supplémentaire.

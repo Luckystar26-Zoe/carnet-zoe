@@ -403,8 +403,8 @@ window.ZOE_FMT=fmtOp;
   window.ZOE_FMT = function(txt, isEnd, conn, pauseOnly) {
     var s = String(txt || '');
     var isOptStep = /^\s*(?:opt|option|abrp)\b|\b(?:opt|abrp)\s*[·—-]/i.test(s);
-    var isStartHome = !isEnd && /^\s*(?:0\s*km\b.*)?domicile\b/i.test(s);
-    var effectiveEnd = Boolean(isEnd) && !isOptStep && !isStartHome;
+    var isHome = /^\s*(?:0\s*km\b.*)?domicile\b/i.test(s);
+    var effectiveEnd = Boolean(isEnd) && !isOptStep && !isHome;
 
     var out = origFmt(txt, effectiveEnd, conn, pauseOnly);
     var parts = out.split('|||');
