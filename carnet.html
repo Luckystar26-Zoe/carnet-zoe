@@ -82,8 +82,9 @@ function togEdRg(){rgEd=!rgEd;document.getElementById('rgMdView').style.display=
 async function svEdRg(){
   const t=document.getElementById('rgMdTa').value,lg=document.getElementById('rgSvLog');lg.textContent='⏳ Sauvegarde...';
   const ep=location.protocol+'//127.0.0.1:8888/run';
-  const py="import pathlib,subprocess\nh=pathlib.Path.home()\nt="+JSON.stringify(t)+"\nfor p in [h/'Systeme_Carnet_Zoe/MEMOIRE_MAITRE_SYSTEME_ZOE.md',h/'Systeme_Carnet_Zoe/repo_gh/MEMOIRE_MAITRE_SYSTEME_ZOE.md',h/'ZoePlanner_PWA/MEMOIRE_MAITRE_SYSTEME_ZOE.md']:\n if p.parent.exists():p.write_text(t,encoding='utf-8')\nsubprocess.run(['bash',str(h/'Systeme_Carnet_Zoe/zoe_backup_now.sh')],check=True)";
-  try{const r=await fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cmd:'python3 - << \'EOF\'\n'+py+'\nEOF'})});if(r.ok){MEM_RAW=t;document.getElementById('rgMdView').innerHTML=rndMd(MEM_RAW);lg.textContent='✅ Sauvegardé & publié !';setTimeout(()=>{if(rgEd)togEdRg();},1000);}}catch(e){lg.textContent='❌ Serveur 8888 requis.';}
+  const b64=btoa(unescape(encodeURIComponent(t)));
+  const cmd='python3 -c "import pathlib,base64,subprocess;h=pathlib.Path.home();t=base64.b64decode(\''+b64+'\').decode();[p.write_text(t) for p in [h/\'Systeme_Carnet_Zoe/MEMOIRE_MAITRE_SYSTEME_ZOE.md\',h/\'Systeme_Carnet_Zoe/repo_gh/MEMOIRE_MAITRE_SYSTEME_ZOE.md\',h/\'ZoePlanner_PWA/MEMOIRE_MAITRE_SYSTEME_ZOE.md\'] if p.parent.exists()];subprocess.run([\'bash\',str(h/\'Systeme_Carnet_Zoe/zoe_backup_now.sh\')],check=True)"';
+  try{const res=await fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cmd})});if(res.ok){MEM_RAW=t;document.getElementById('rgMdView').innerHTML=rndMd(MEM_RAW);lg.textContent='✅ Sauvegardé & publié !';setTimeout(()=>{if(rgEd)togEdRg();},1000);}}catch(e){lg.textContent='❌ Serveur 8888 requis.';}
 }
 (function(){
   const vrg=document.getElementById('v-rg');
