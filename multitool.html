@@ -49,10 +49,19 @@ document.addEventListener('DOMContentLoaded', function(){
   }
 });
 </script>
+
 <script>
 (function(){
   let iv = null;
-  function getTerm(){ return [...document.querySelectorAll('pre, div, code')].filter(el => el.tagName !== 'TEXTAREA' && /SUCCES|TERMINE|Déverrouillage|code \d+/i.test(el.textContent)).sort((a,b) => a.textContent.length - b.textContent.length)[0] || document.querySelector('pre, #out, #output, #log'); }
+  function getTerm(){ return [...document.querySelectorAll('pre, div, code')].filter(el => el.tagName !== 'TEXTAREA' && !el.closest('#zoe-err-modal') && /SUCCES|TERMINE|Déverrouillage|code \d+/i.test(el.textContent)).sort((a,b) => a.textContent.length - b.textContent.length)[0] || document.querySelector('pre, #out, #output, #log'); }
+  function forceCopy(str){
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = str; ta.style.cssText = 'position:fixed;opacity:0;left:-9999px';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    } catch(e){}
+    if(navigator.clipboard) navigator.clipboard.writeText(str).catch(()=>{});
+  }
   function startTimer(){
     const anchor = getTerm() || document.body;
     let box = document.getElementById('zoe-gh-box');
@@ -76,9 +85,7 @@ document.addEventListener('DOMContentLoaded', function(){
     const ref = [...document.querySelectorAll('button')].find(b => /Sauvegarde|Executer/i.test(b.textContent));
     if(!ref || !ref.parentNode) return;
     const btn = document.createElement('button');
-    btn.id = 'zoe-clear-term';
-    btn.type = 'button';
-    btn.textContent = '🧹 Effacer le terminal';
+    btn.id = 'zoe-clear-term'; btn.type = 'button'; btn.textContent = '🧹 Effacer le terminal';
     btn.style.cssText = 'background:#334155;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;margin-left:8px';
     btn.onclick = () => {
       const t = getTerm(); if(t) t.textContent = '';
@@ -92,32 +99,33 @@ document.addEventListener('DOMContentLoaded', function(){
   const _f = window.fetch;
   window.fetch = async function(...a){
     const isRun = String(a[0]).includes('/run');
-    const isDeploy = isRun && /sync_systeme_zoe|git push/i.test(JSON.stringify(a[1]||{})); if(isDeploy) startTimer();
+    const bodyStr = JSON.stringify(a[1] || {});
+    if(isRun && /sync_systeme_zoe|git push/i.test(bodyStr)) startTimer();
     const r = await _f.apply(this, a);
     if(isRun){
-      r.clone().text().then(txt => {
-        setTimeout(() => {
-          const term = getTerm();
-          const full = (term && term.innerText.trim()) ? term.innerText.trim() : txt;
-          if(navigator.clipboard) navigator.clipboard.writeText(full).catch(()=>{});
-          const hasErr = !r.ok || /(❌|ERREUR|Traceback|fatal:|Exception|SyntaxError|NameError|code [1-9]\d*)/i.test(full);
-          if(hasErr){ if(iv) clearInterval(iv); const b=document.getElementById('zoe-gh-box'); if(b) b.remove();
-            let em = document.getElementById('zoe-err-modal');
-            if(!em){ em = document.createElement('div'); em.id = 'zoe-err-modal'; document.body.appendChild(em); }
-            em.style.cssText = 'position:fixed;inset:16px;z-index:99999;background:rgba(15,23,42,0.96);border:2px solid #ef4444;border-radius:14px;padding:18px;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,0.85);color:#fef2f2;font-family:-apple-system,sans-serif';
-            em.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #7f1d1d;padding-bottom:10px;margin-bottom:12px">'
-              + '<strong style="color:#fca5a5;font-size:16px">🚨 ANOMALIE DÉTECTÉE (Protégée contre l’effacement)</strong>'
-              + '<button type="button" onclick="document.getElementById(\'zoe-err-modal\').remove()" style="background:#991b1b;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer;font-size:15px">✖</button></div>'
-              + '<pre id="zoe-err-pre" style="flex:1;overflow:auto;background:#1e1b1b;border:1px solid #991b1b;border-radius:10px;padding:12px;color:#fecaca;font-size:12.5px;white-space:pre-wrap;margin:0"></pre>'
-              + '<div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px">'
-              + '<button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById(\'zoe-err-pre\').textContent)" style="background:#334155;color:#fff;border:1px solid #475569;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer">📋 Copier l’erreur</button>'
-              + '<button type="button" onclick="document.getElementById(\'zoe-err-modal\').remove()" style="background:#dc2626;color:#fff;border:none;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer">✖ Fermer cette alerte</button></div>';
-            document.getElementById('zoe-err-pre').textContent = full;
-          }
-
-          const cp = document.getElementById('zoe-gh-copy');
-          if(cp){ cp.textContent = '📋 Résultat copié'; cp.style.color = '#6ee7b7'; }
-        }, 150);
+      r.clone().text().then(raw => {
+        let out = raw, code = 0;
+        try { const j = JSON.parse(raw); out = (j.output || j.stdout || '') + (j.stderr ? '\n' + j.stderr : ''); code = j.returncode ?? j.code ?? 0; } catch(e){}
+        const hasErr = !r.ok || code !== 0 || /(❌|ERREUR|Traceback|fatal:|Exception|SyntaxError|NameError|ZeroDivisionError|code [1-9]\d*)/i.test(out);
+        forceCopy(out.trim() || raw);
+        const cp = document.getElementById('zoe-gh-copy');
+        if(cp){ cp.textContent = '📋 Résultat copié'; cp.style.color = '#6ee7b7'; }
+        if(hasErr){
+          if(iv) clearInterval(iv);
+          const b = document.getElementById('zoe-gh-box'); if(b) b.remove();
+          let em = document.getElementById('zoe-err-modal');
+          if(!em){ em = document.createElement('div'); em.id = 'zoe-err-modal'; document.body.appendChild(em); }
+          em.style.cssText = 'position:fixed;inset:20px;z-index:99999;background:rgba(15,23,42,0.97);border:2px solid #ef4444;border-radius:14px;padding:18px;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,0.85);color:#fef2f2;font-family:-apple-system,sans-serif';
+          em.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #7f1d1d;padding-bottom:10px;margin-bottom:12px">'
+            + '<strong style="color:#fca5a5;font-size:16px">🚨 ANOMALIE DÉTECTÉE (Protégée contre l’effacement)</strong>'
+            + '<button type="button" onclick="document.getElementById(\'zoe-err-modal\').remove()" style="background:#991b1b;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer;font-size:15px">✖</button></div>'
+            + '<pre id="zoe-err-pre" style="flex:1;overflow:auto;background:#1e1b1b;border:1px solid #991b1b;border-radius:10px;padding:12px;color:#fecaca;font-size:12.5px;white-space:pre-wrap;margin:0"></pre>'
+            + '<div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px">'
+            + '<button type="button" id="zoe-err-cp-btn" style="background:#334155;color:#fff;border:1px solid #475569;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer">📋 Copier l’erreur</button>'
+            + '<button type="button" onclick="document.getElementById(\'zoe-err-modal\').remove()" style="background:#dc2626;color:#fff;border:none;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer">✖ Fermer cette alerte</button></div>';
+          document.getElementById('zoe-err-pre').textContent = out.trim() || raw;
+          document.getElementById('zoe-err-cp-btn').onclick = () => forceCopy(out.trim() || raw);
+        }
       }).catch(()=>{});
     }
     return r;
