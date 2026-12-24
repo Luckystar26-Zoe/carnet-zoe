@@ -61,7 +61,7 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { bar(); tlm(); setInterval(tlm, 15000); }); else { bar(); tlm(); setInterval(tlm, 15000); }
 })();
 ;(function(){if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js?v=zoe-v1798078822').then(reg=>reg.update());let rf=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!rf){rf=true;location.reload();}});}})();
-window.AVAIL={"powerdot": "powerdot.png", "chargepoint": "chargepoint.png", "auchan": "auchan.png?v=1798082240", "lidl": "lidl.png", "tesla": "tesla.png", "leplein": "leplein.svg?v=1798081481", "leclerc": "leclerc.png?v=1798082240", "carrefour": "carrefour.png?v=1798082240", "fastned": "fastned.png", "atlante": "atlante.png", "intermarche": "intermarche.png", "pluginn": "pluginn.png", "superu": "superu.png?v=1798082240", "sowatt": "sowatt.png"};
+window.AVAIL={"powerdot": "powerdot.png", "chargepoint": "chargepoint.png", "auchan": "auchan.png", "lidl": "lidl.png", "tesla": "tesla.png", "leplein": "leplein.svg", "leclerc": "leclerc.png", "carrefour": "carrefour.png", "fastned": "fastned.png", "atlante": "atlante.png", "intermarche": "intermarche.png", "pluginn": "pluginn.png", "superu": "superu.png", "sowatt": "sowatt.png"};
 function fmtOp(txt,isEnd){
   const svg=p=>'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
   const btn=(c,t,i,l)=>'<span class="bdg '+c+'" title="'+t+'">'+i+(l?'<span>'+l+'</span>':'')+'</span>';
@@ -75,7 +75,7 @@ function fmtOp(txt,isEnd){
   const sOps=[['lidl','Lidl',/lidl/i],['aldi','Aldi',/aldi/i],['intermarche','Intermarché',/intermarch[eé]/i],['leclerc','E.Leclerc',/leclerc/i],['carrefour','Carrefour',/carrefour/i],['auchan','Auchan',/auchan/i],['superu','Super U',/super\s*u|syst[eè]me\s*u/i],['netto','Netto',/netto/i],['casino','Casino',/casino/i],['monoprix','Monoprix',/monoprix/i]];
   let cOp='',sOp='',hasStore=false;
   for(const [k,l,rx] of cOps){if(rx.test(s)){cOp+=AVAIL[k]?'<span class="op" title="'+l+'"><img src="./logos/'+AVAIL[k]+'" alt="'+l+'"></span>':'<span class="op">'+l+'</span>';break;}}
-  for(const [k,l,rx] of sOps){if(rx.test(s)){hasStore=true;sOp+=AVAIL[k]?'<span class="op" title="'+l+'"><img src="./logos/'+AVAIL[k]+'" alt="'+l+'" style="height:20px;max-width:76px;width:auto;object-fit:contain">'</span>':'<span class="op">'+l+'</span>';break;}}
+  for(const [k,l,rx] of sOps){if(rx.test(s)){hasStore=true;sOp+=AVAIL[k]?'<span class="op" title="'+l+'"><img src="./logos/'+AVAIL[k]+'" alt="'+l+'" style="height:20px;max-width:76px;width:auto;object-fit:contain"></span>':'<span class="op">'+l+'</span>';break;}}
   const isLng=/plug\s*inn/i.test(s)&&/saulieu|villefranche|dole/i.test(s),isAdm=/\bADMIN\b/i.test(s),isTossiat=/01250\s*tossiat/i.test(s);
   let prio='',srv='',opt='';
   if(/\bcible\b/i.test(s))prio+=btn('dst','Destination',iD,'Destination');
@@ -85,20 +85,18 @@ function fmtOp(txt,isEnd){
   if(/\bopt\b/i.test(s))opt+=btn('','Borne optionnelle',iO,'OPT');
   if(/\babrp\b/i.test(s))opt+=btn('','Itinéraire ABRP',iN,'ABRP');
   let addr=s.replace(/\((?:Intermarch[eé]|E\.?Leclerc|Carrefour|Auchan|Super\s*U|Syst[eè]me\s*U|Lidl|Aldi|Sowatt|Powerdot|Atlante|Plug\s*Inn)[^)]*\)/gi,'').replace(/\b(?:term|cible|comm|MAG|opt|abrp|ADMIN)\b/gi,'').replace(/WC\s+PMR(?:\s+24\/24)?/gi,'').replace(/\b(?:Lidl|Aldi|Supercharger\s+Tesla|Tesla|Sowatt(?:\s+Solutions)?|Plug\s*Inn(?:\s+Fast\s+Charge)?|Intermarch[eé]|E\.?Leclerc|Carrefour|Auchan|Super\s*U|Syst[eè]me\s*U|Powerdot|Atlante|Ionity|Fastned|Netto|Casino|Monoprix|Le\s*Plein)\b/gi,'').replace(/[()—-]+/g,' ').replace(/^[·,\s]+/,'').replace(/^Mairie\s+(?=Place de la Mairie)/i,'').replace(/\s{2,}/g,' ').trim();
+  const OFFICIAL=[[/42110\s*feurs/i,'Zone Commerciale — Feurs'],[/42300\s*roanne/i,'Port de Roanne'],[/42590\s*neulise/i,'Aire de Neulise N82'],[/42130\s*montverdun/i,'Le Bourg — Montverdun'],[/42220\s*bourg/i,"Place de l'Hôtel de Ville"],[/26390\s*hauterives/i,'Mairie de Hauterives'],[/38780\s*oytier/i,"Mairie d'Oytier-Saint-Oblas"],[/1655\s*route\s*du\s*village/i,'Mairie de Montagnat'],[/60\s*route\s*du\s*village/i,'Restaurant Le Pétrin'],[/01250\s*tossiat/i,'Supercharger Tesla — Face Boulangerie Gaudélices'],[/39800\s*poligny/i,'Champ de Foire — Poligny'],[/25400\s*taillecourt/i,'Mairie de Taillecourt'],[/1\s*avenue\s*du\s*colonel/i,'Station de recharge Sowatt Solutions'],[/39100\s*dole/i,'Station Plug Inn Dole'],[/21210\s*saulieu/i,'Station Plug Inn Saulieu'],[/69400\s*villefranche/i,'Station Plug Inn Villefranche'],[/route\s*du\s*rolland|38390\s*bouvesse/i,'Mairie de Bouvesse-Quirieu']];
   let lieu='',voie=addr;
   if(!/^(?:\d+\s+|Route\b|Avenue\b|Rue\b|Boulevard\b|Place\b|Chemin\b|All[eé]e\b|Impasse\b|Zone\b|ZA\b|ZI\b|ZAC\b|RD\d+|RN\d+|D\d+)/i.test(addr)){
     const mSplit=addr.match(/^([^,·]+?)(?:\s*·\s*|,\s*|\s+)(?=\d+\s+|Route\b|Avenue\b|Rue\b|Boulevard\b|Place\b|Chemin\b|All[eé]e\b|Impasse\b|Zone\b|ZA\b|ZI\b|ZAC\b|RD\d+|RN\d+|D\d+)/i);
     if(mSplit){lieu=mSplit[1].trim();voie=addr.slice(mSplit[0].length).trim();}
   }
-const OFFICIAL=[[/42110\s*feurs/i,'Zone Commerciale — Feurs'],[/42300\s*roanne/i,'Port de Roanne'],[/42590\s*neulise/i,'Aire de Neulise N82'],[/42130\s*montverdun/i,'Le Bourg — Montverdun'],[/42220\s*bourg/i,'Place de l\'Hôtel de Ville'],[/26390\s*hauterives/i,'Mairie de Hauterives'],[/38780\s*oytier/i,"Mairie d'Oytier-Saint-Oblas"],[/1655\s*route\s*du\s*village/i,"Mairie de Montagnat"],[/60\s*route\s*du\s*village/i,'Restaurant Le Pétrin'],[/01250\s*tossiat/i,'Supercharger Tesla — Face Boulangerie Gaudélices'],[/39800\s*poligny/i,'Champ de Foire — Poligny'],[/25400\s*taillecourt/i,'Mairie de Taillecourt'],[/38230\s*tignieu/i,'Lidl Tignieu-Jameyzieu'],[/1\s*avenue\s*du\s*colonel/i,'Station de recharge Sowatt Solutions'],[/01500\s*amb[eé]rieu/i,'Ambérieu-en-Bugey'],[/39100\s*dole/i,'Station Plug Inn Dole'],[/21210\s*saulieu/i,'Station Plug Inn Saulieu'],[/69400\s*villefranche/i,'Station Plug Inn Villefranche'],[/route\s*du\s*rolland|38390\s*bouvesse/i,'Mairie de Bouvesse-Quirieu']];
   if(!lieu){for(const [rx,nom] of OFFICIAL){if(rx.test(s)){lieu=nom;break;}}}
-  if(hasStore&&lieu)lieu=lieu.replace(/\b(?:Lidl|Aldi|Intermarch[eé]|E\.?Leclerc|Carrefour|Auchan|Super\s*U|Syst[eè]me\s*U|Netto|Casino|Monoprix)\b/gi,'').replace(/^[-—·,\s]+|[-—·,\s]+$/g,'').replace(/\s{2,}/g,' ').trim();
-  if(hasStore)lieu='';//(/(?:Lidl|Aldi|Intermarch[eé]|E\.?Leclerc|Carrefour|Auchan|Super\s*U|Syst[eè]me\s*U|Netto|Casino|Monoprix)/gi,'').replace(/^[-—·,\s]+|[-—·,\s]+$/g,'').replace(/\s{2,}/g,' ').trim();
+  if(hasStore)lieu='';
   const topLine=(sOp?'<span class="opgrp">'+sOp+'</span>':'')+(prio?'<span class="taggrp">'+prio+'</span>':'')+(lieu?'<b>'+lieu+'</b>':'');
   const main=(sOp||lieu)?'<div style="display:flex;flex-direction:column;gap:2px;line-height:1.25"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'+topLine+'</div><span style="color:var(--muted);font-size:12px">'+voie+'</span></div>':((prio?'<span class="taggrp">'+prio+'</span>':'')+(voie?'<span>'+voie+'</span>':''));
   return main+'|||'+srv+'|||'+opt+'|||'+cOp;
 }
-
 window.ZOE_FMT=fmtOp;
 
 ;(function(){
