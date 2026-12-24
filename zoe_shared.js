@@ -95,7 +95,7 @@ function fmtOp(txt,isEnd){
   if(hasStore)lieu='';
   const topLine=(sOp?'<span class="opgrp">'+sOp+'</span>':'')+(prio?'<span class="taggrp">'+prio+'</span>':'')+(lieu?'<b>'+lieu+'</b>':'');
   const main=(sOp||lieu)?'<div style="display:flex;flex-direction:column;gap:2px;line-height:1.25"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'+topLine+'</div><span style="color:var(--muted);font-size:12px">'+voie+'</span></div>':((prio?'<span class="taggrp">'+prio+'</span>':'')+(voie?'<span>'+voie+'</span>':''));
-  const mCp=s.match(/\b(\d{5})\b/);const liveTag=(mCp&&!/tesla/i.test(s))?'<span class="bdg" data-cp="'+mCp[1]+'" title="Statut borne en cours de vérification...">⚪ Live</span>':'';return main+'|||'+srv+'|||'+opt+'|||'+cOp+liveTag;
+  const mCp=s.match(/\b(\d{5})\b/);const liveTag=(mCp&&!/tesla/i.test(s)&&!/avenue\s*du\s*colonel\s*chambonnet/i.test(s))?'<span class="bdg" data-cp="'+mCp[1]+'" title="Statut borne en cours de vérification...">⚪ Live</span>':'';return main+'|||'+srv+'|||'+opt+'|||'+cOp+liveTag;
 }
 window.ZOE_FMT=fmtOp;
 
