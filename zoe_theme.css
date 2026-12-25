@@ -149,3 +149,5 @@ td img[src*="logos/"], .etape-logo, .badge-logo-zoe {
   align-items: center !important;
   box-sizing: border-box !important;
 }
+
+img[src*="intermarche"] { height: 24px !important; max-height: 24px !important; max-width: none !important; width: auto !important; padding: 1px 5px !important; }
