@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cache-zoe-20261225-045633';
+const CACHE_NAME = 'cache-zoe-20261225-050025';
 const ASSETS = [
   "./",
   "./carnet.html",
@@ -24,24 +24,24 @@ const ASSETS = [
   "./planner-icon.png",
   "./icon.svg",
   "./mt-icon.svg",
-  "./logos/alpine.svg",
-  "./logos/atlante.png",
-  "./logos/auchan.svg",
-  "./logos/carrefour.svg",
-  "./logos/chargepoint.png",
-  "./logos/fastned.png",
-  "./logos/freshmile.svg",
-  "./logos/intermarche.png",
-  "./logos/leclerc.svg",
-  "./logos/leplein.svg",
-  "./logos/lidl.svg",
-  "./logos/mairie.svg",
-  "./logos/pluginn.png",
-  "./logos/powerdot.png",
-  "./logos/renault.svg",
-  "./logos/sowatt.png",
-  "./logos/superu.svg",
-  "./logos/tesla.png"
+  "./logos/alpine.svg?v=202612250500",
+  "./logos/atlante.svg?v=202612250500",
+  "./logos/auchan.svg?v=202612250500",
+  "./logos/carrefour.svg?v=202612250500",
+  "./logos/chargepoint.png?v=202612250500",
+  "./logos/fastned.png?v=202612250500",
+  "./logos/freshmile.svg?v=202612250500",
+  "./logos/intermarche.png?v=202612250500",
+  "./logos/leclerc.svg?v=202612250500",
+  "./logos/leplein.svg?v=202612250500",
+  "./logos/lidl.svg?v=202612250500",
+  "./logos/mairie.svg?v=202612250500",
+  "./logos/pluginn.png?v=202612250500",
+  "./logos/powerdot.png?v=202612250500",
+  "./logos/renault.svg?v=202612250500",
+  "./logos/sowatt.png?v=202612250500",
+  "./logos/superu.svg?v=202612250500",
+  "./logos/tesla.png?v=202612250500"
 ];
 
 self.addEventListener('install', event => {
