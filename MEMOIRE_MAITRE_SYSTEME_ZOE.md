@@ -107,3 +107,5 @@
 * **Logo carré officiel opérateurs & suppression Plug Inn parasite (`T1` à `T11`)** : Aucun opérateur de recharge n'est écrit en toutes lettres dans un badge ; **Freshmile** utilise exclusivement son logo carré officiel (`logos/freshmile.png` / `freshmile.svg`), sans icône Plug Inn parasite sur les étapes Lidl (notamment Tignieu-Jameyzieu), et `🏠 Domicile` n'affiche jamais le badge `🏁 Destination`.
 
 * **Normalisation stricte des logos enseignes & opérateurs (`zoe_shared.js`)** : Tous les logos enseignes (`Intermarché`, `Lidl`, `E.Leclerc`, `Auchan`, `Super U`, `Carrefour`) sont normalisés à `18px` de haut (`74px` max de large) dans un badge `26px` de haut, et tous les logos opérateurs (`Freshmile`, `Sowatt`, `Powerdot`, `Izivia`, `Plug Inn`, `Tesla`, `Atlante`) sont strictement carrés (`26×26 px`, sans texte en toutes lettres). Suppression de la détection erronée `Plug Inn` sur `60 Route du Village` (Restaurant Le Pétrin).
+
+* **Montagnat (`60 Route du Village` · Restaurant Le Pétrin)** : Station certifiée **Plug Inn** sur le parking du Pétrin (`T1` destination Aller), affichée avec son logo carré officiel Plug Inn (`26×26 px`).
