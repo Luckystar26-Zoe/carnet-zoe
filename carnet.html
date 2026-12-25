@@ -148,4 +148,15 @@ function renderIt(){
   enforceTabIsolation();
 })();
 
-</script></body></html>
+</script>  <div style="position:fixed;bottom:14px;right:14px;z-index:9999"><button type="button" onclick="zoeForceRefresh(this)" style="background:rgba(16,185,129,0.16);color:#34d399;border:1px solid rgba(16,185,129,0.4);border-radius:8px;padding:6px 12px;font-weight:600;font-size:13px;cursor:pointer">🔄 Actualiser</button></div>
+  <script>
+async function zoeForceRefresh(btn){
+  if(btn){ btn.textContent='⏳ Mise à jour...'; btn.disabled=true; }
+  try{
+    if('caches' in window){ const ks=await caches.keys(); await Promise.all(ks.map(k=>caches.delete(k))); }
+    if('serviceWorker' in navigator){ const regs=await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r=>r.unregister())); }
+  }catch(e){}
+  location.reload(true);
+}
+</script>
+</body></html>

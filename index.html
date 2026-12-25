@@ -1,1 +1,15 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="theme-color" content="#1d9bf0"><link rel="manifest" href="./manifest.json?v=1798052587"><link rel="apple-touch-icon" sizes="512x512" href="./carnet-icon.png?v=1798065031&old=1798064803&old=1798053955"><link rel="icon" type="image/png" href="./carnet-icon.png?v=1798065031&old=1798064803&old=1798053955"><title>Carnet Zoé</title><meta http-equiv="refresh" content="0; url=./carnet.html"></head><body><script>location.replace("./carnet.html");</script></body></html>
+<!DOCTYPE html><html lang="fr"><head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta charset="utf-8"><meta name="theme-color" content="#1d9bf0"><link rel="manifest" href="./manifest.json?v=1798052587"><link rel="apple-touch-icon" sizes="512x512" href="./carnet-icon.png?v=1798065031&old=1798064803&old=1798053955"><link rel="icon" type="image/png" href="./carnet-icon.png?v=1798065031&old=1798064803&old=1798053955"><title>Carnet Zoé</title><meta http-equiv="refresh" content="0; url=./carnet.html">  <link rel="stylesheet" href="./zoe_theme.css">
+</head><body><script>location.replace("./carnet.html");</script>  <script src="./zoe_shared.js"></script>
+  <div style="position:fixed;bottom:14px;right:14px;z-index:9999"><button type="button" onclick="zoeForceRefresh(this)" style="background:rgba(16,185,129,0.16);color:#34d399;border:1px solid rgba(16,185,129,0.4);border-radius:8px;padding:6px 12px;font-weight:600;font-size:13px;cursor:pointer">🔄 Actualiser</button></div>
+  <script>
+async function zoeForceRefresh(btn){
+  if(btn){ btn.textContent='⏳ Mise à jour...'; btn.disabled=true; }
+  try{
+    if('caches' in window){ const ks=await caches.keys(); await Promise.all(ks.map(k=>caches.delete(k))); }
+    if('serviceWorker' in navigator){ const regs=await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r=>r.unregister())); }
+  }catch(e){}
+  location.reload(true);
+}
+</script>
+</body></html>

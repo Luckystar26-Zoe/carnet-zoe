@@ -107,3 +107,5 @@
 * **Destination explicite par trajet (jamais déduite du km max)** : Le badge **`🏁 Destination`** est déterminé uniquement par la destination explicitement indiquée dans le trajet (`st.destination` / titre du trajet, ex. **Restaurant Le Pétrin · 139 km** à Montagnat sur le Trajet 1) et n'est jamais attribué à une étape optionnelle (`⚡ OPT` / `📍 ABRP`) même si elle est située plus loin en kilomètres (ex. Supercharger Tesla Tossiat · 144 km).
 
 * **Affichage sobre de `🏠 Domicile`** : Que ce soit au départ (`0 km`) ou à l'arrivée du retour, l'étape **`🏠 Domicile`** reste strictement affichée telle quelle, sans badge `🏁 Destination` ni texte supplémentaire.
+
+* **Audit cohérence Mac / iPhone / En ligne / Hors ligne (`sw.js`)** : Précaching complet des 22+ ressources (`zoe_shared.js`, `zoe_theme.css`, `trips_zoe.json`, `etat_vehicule.json`, `recharges_certifiees.json` et intégralité du dossier `logos/`) en mode Network-First sur `repo_gh/sw.js` et `ZoePlanner_PWA/sw.js`, et harmonisation de `viewport` iPhone + bouton `🔄 Actualiser` sur `index.html`, `carnet.html` et `editeur.html`.
