@@ -159,3 +159,5 @@
 2. **Fichier sur fond blanc intégré dans un bouton blanc ou un espace blanc → ZÉRO détourage** : Conserver le fond blanc natif intact sans altérer les contours anti-aliasés (rognage des marges blanches excédentaires et centrage uniquement).
 3. **Détourage réservé aux cas stricts** : Appliquer un détourage uniquement si une image opaque (`.jpg`) doit impérativement être posée sur un fond sombre ou coloré.
 4. **Logo Freshmile actif** : Symbole vectoriel bicolore plein carré (`logos/freshmile.svg`, `506 octets` + `logos/freshmile.png`, `1 882 octets` — goutte grise `#6E7174` en haut à droite et goutte bleu cyan `#009CE0` en bas à gauche).
+
+- **Anticipation cache & ratio des logos** : `sync_systeme_zoe.py` injecte automatiquement `?v=YYYYMMDDHHMMSS` sur tous les `logos/*` à chaque déploiement ; les logos panoramiques (ex. `intermarche.png`) conservent leur ratio rectangulaire rogné au plus près (jamais enfermés dans un carré vide qui les miniaturise).
