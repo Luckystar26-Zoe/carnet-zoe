@@ -163,4 +163,4 @@ img[src*="intermarche"] { max-width: 100% !important; max-height: 22px !importan
 
 /* ZOE_SUPERMARCHES_90_PCT */
 .zoe-badge-enseigne,.zoe-badge-enseigne.zoe-badge-intermarche{display:inline-flex;align-items:center;justify-content:center;width:68px;height:26px;padding:0;background:#fff;border-radius:6px;box-sizing:border-box;overflow:hidden;border:0;cursor:pointer;}
-.zoe-badge-enseigne img,.zoe-badge-enseigne.zoe-badge-intermarche img,img[src*="intermarche"]{width:90% !important;max-width:90% !important;max-height:22px !important;height:auto !important;object-fit:contain !important;transform:none !important;}
+.zoe-badge-enseigne img,.zoe-badge-enseigne.zoe-badge-intermarche img,img[src*="intermarche"]{width:90% !important;max-width:90% !important;min-width:90% !important;height:auto !important;max-height:26px !important;object-fit:contain !important;transform:none !important;}
