@@ -153,3 +153,7 @@ td img[src*="logos/"], .etape-logo, .badge-logo-zoe {
 
 
 img[src*="intermarche"] { height: 30px !important; max-height: 30px !important; max-width: none !important; width: auto !important; padding: 1px 6px !important; }
+
+/* CENTRAGE H & V PARFAIT BOUTONS LOGOS BLANCS (25/12/2026) */
+td:has(> img[src*="logos/"]) { text-align: center !important; vertical-align: middle !important; }
+td img[src*="logos/"], .etape-logo, .badge-logo-zoe { display: inline-flex !important; justify-content: center !important; align-items: center !important; margin: 0 auto !important; object-position: center center !important; vertical-align: middle !important; }
