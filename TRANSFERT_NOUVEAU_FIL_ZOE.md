@@ -160,3 +160,11 @@
   - Cartouches vignettes (`.logo-badge`, `.step-logo-box`, `.brand-badge`) : fond `#ffffff` pur, bordure haute visibilité et ombre portée `0 1px 4px rgba(0, 0, 0, 0.45)`.
 - **Bibliothèque matricielle (`10 PNG`)** : `alpine`, `atlante`, `chargepoint`, `fastned`, `freshmile`, `intermarche`, `pluginn`, `powerdot`, `sowatt`, `tesla` optimisés par masque flou (+45 % de piqué) et durcissement des contours anti-aliasés sans perte de transparence.
 - **Bibliothèque vectorielle (`9 SVG`)** : `alpine`, `auchan`, `carrefour`, `leclerc`, `leplein`, `lidl`, `mairie`, `renault`, `superu` forcés en `shape-rendering="geometricPrecision"` et `text-rendering="geometricPrecision"`.
+
+### CERTIFICATION LOGO OFFICIEL FRESHMILE BICOLORE & PROTOCOLE D'EXTRACTION (2026-12-25 04:21)
+- **Fichiers certifiés** : `logos/freshmile.png` (`256x256 px`, `13 887 octets`, fond 100 % transparent `RGBA (0, 0, 0, 0)`) et `logos/freshmile.svg` (`18 722 octets`), déployés sur `carnet-zoe` et `zoe-planner-pro`.
+- **Version retenue** : Logo officiel **Freshmile** bicolore haute lisibilité (goutte bleu cyan `#009CE0` + goutte gris anthracite `#6E7174` + lettrage bicolore `fresh` / `mile`), extrait depuis la source officielle `288x288 px` (bloc utile recadré `282x235 px` avec décontamination anti-halo blanc).
+- **Règles impératives confirmées** :
+  1. **Zéro logo fantaisiste** : Utilisation exclusive du logo officiel authentique de chaque opérateur ou enseigne.
+  2. **Format carré opérateur (`256x256 px`)** : Tous les opérateurs de recharge utilisent un cadrage carré avec marge nette et fond 100 % transparent.
+  3. **Extraction alpha native / détourage sans `sips bmp` sur PNG transparent** : Lecture directe du canal alpha PNG ou détourage distance-blanc avec décontamination anti-halo, en vérifiant systématiquement que le coin haut-gauche vaut `RGBA (0, 0, 0, 0)`.
