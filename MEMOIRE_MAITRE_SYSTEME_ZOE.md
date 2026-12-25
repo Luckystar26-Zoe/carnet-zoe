@@ -153,3 +153,9 @@
   1. **Zéro logo fantaisiste** : Utilisation exclusive du logo officiel authentique de chaque opérateur ou enseigne.
   2. **Format carré opérateur (`256x256 px`)** : Tous les opérateurs de recharge utilisent un cadrage carré avec marge nette et fond 100 % transparent.
   3. **Extraction alpha native / détourage sans `sips bmp` sur PNG transparent** : Lecture directe du canal alpha PNG ou détourage distance-blanc avec décontamination anti-halo, en vérifiant systématiquement que le coin haut-gauche vaut `RGBA (0, 0, 0, 0)`.
+
+### RÈGLE D'OR TRAITEMENT DES LOGOS : ZÉRO DÉTOURAGE INUTILE (2026-12-25 04:30)
+1. **Fichier déjà transparent (`.png` avec canal alpha ou `.svg`) → ZÉRO détourage** : Ne jamais toucher aux pixels ni convertir via `sips bmp` ; rogner uniquement les marges transparentes inutiles (auto-crop) et centrer tel quel dans le carré `256x256 px` pour préserver 100 % de la netteté native.
+2. **Fichier sur fond blanc intégré dans un bouton blanc ou un espace blanc → ZÉRO détourage** : Conserver le fond blanc natif intact sans altérer les contours anti-aliasés (rognage des marges blanches excédentaires et centrage uniquement).
+3. **Détourage réservé aux cas stricts** : Appliquer un détourage uniquement si une image opaque (`.jpg`) doit impérativement être posée sur un fond sombre ou coloré.
+4. **Logo Freshmile actif** : Symbole vectoriel bicolore plein carré (`logos/freshmile.svg`, `506 octets` + `logos/freshmile.png`, `1 882 octets` — goutte grise `#6E7174` en haut à droite et goutte bleu cyan `#009CE0` en bas à gauche).
