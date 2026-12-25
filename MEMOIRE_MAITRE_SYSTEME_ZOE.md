@@ -101,3 +101,5 @@
 * **Destinations Aller certifiées (`t1` à `t11`)** : Correction de `trips_zoe.json` afin que le marqueur `destination` soit positionné exclusivement sur la véritable destination de l'Aller (avant la phase Retour vers `Domicile`) et jamais sur une étape du Retour.
 
 * **Destinations villes simples (`T10` & `T11`)** : Aucune station hypothétique affichée ; `T10` cible uniquement la ville **`Oraison (04700)`** (`268 km`) et `T11` cible uniquement la ville **`Saint-Porchaire (17250)`** (`597 km`) en attendant l'ajout ultérieur d'une adresse précise.
+
+* **Supermarchés Lidl & opérateurs vérifiés IRVE / Chargemap (`T1` à `T11`)** : Tous les magasins Lidl des 11 trajets sont unifiés en **`Lidl (via Freshmile)`** avec affichage des logos **Lidl** + **Freshmile** (correction de `Powerdot (Lidl)` à Brioude). Confirmation IRVE / Chargemap : **`Auchan (Izivia)`** à Brives-Charensac (`T8`) et **`E.Leclerc (Izivia)`** à Beaune (`T3`), aux côtés des stations **`Powerdot`** (`Intermarché`, `Super U`, `Grand Frais`) et **`Sowatt`** (`Intermarché`).
