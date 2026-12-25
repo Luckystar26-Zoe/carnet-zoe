@@ -1,5 +1,11 @@
 # CONTEXTE MAÎTRE DE REPRISE — SYSTÈME CARNET ZOÉ ZE40 (Généré le 24/12/2026 21:53)
 
+## 🚨 RÈGLE PRIORITAIRE ABSOLUE — ZÉRO LOGO INVENTÉ (TOUJOURS ET TOUT LE TEMPS)
+- **INTERDICTION STRICTE ET PERMANENTE** : Ne **JAMAIS** générer, dessiner, approximer ou inventer une icône ou un logo représentant une marque, enseigne ou opérateur officiel (ex. Plug Inn, Tesla, Alpine, Renault, Izivia, Atlante, etc.).
+- **UNIQUEMENT DE L'OFFICIEL** : Utiliser exclusivement les fichiers officiels authentiques déjà présents dans `logos/`, fournis directement par l'utilisateur, ou issus de la source officielle de la marque.
+- **EN CAS D'ABSENCE D'UN LOGO OFFICIEL** : Ne jamais créer de visuel de remplacement approximatif ; signaler explicitement le fichier officiel manquant à l'utilisateur afin qu'il le fournisse ou indique sa source officielle.
+
+
 ## 1. RÈGLES D'INTERACTION & PROTOCOLE MACOS (STRICT)
 - **Zéro collage de gros fichiers** : Ne jamais demander de coller `zoe_toolkit_srv.py` ou `zoe_shared.js` entiers dans le chat (risque de plantage). Toujours procéder par **commandes courtes en une seule ligne (< 20 lignes)** avec `chflags -R nouchg` avant modification et `chflags -R uchg` après.
 - **Anti-écrasement presse-papiers** : Le serveur local `127.0.0.1:8888/run` copie `✅ SUCCES (code 0)` à la fin de chaque commande. Pour lire un diagnostic, toujours écrire dans `/tmp/diag.txt` et ouvrir avec `open -a TextEdit /tmp/diag.txt`.

@@ -1,5 +1,11 @@
 # MÉMOIRE MAÎTRE VERROUILLÉE — ÉCOSYSTÈME RENAULT ZOE ZE40 (BRUNO VABRE)
 
+## 🚨 RÈGLE PRIORITAIRE ABSOLUE — ZÉRO LOGO INVENTÉ (TOUJOURS ET TOUT LE TEMPS)
+- **INTERDICTION STRICTE ET PERMANENTE** : Ne **JAMAIS** générer, dessiner, approximer ou inventer une icône ou un logo représentant une marque, enseigne ou opérateur officiel (ex. Plug Inn, Tesla, Alpine, Renault, Izivia, Atlante, etc.).
+- **UNIQUEMENT DE L'OFFICIEL** : Utiliser exclusivement les fichiers officiels authentiques déjà présents dans `logos/`, fournis directement par l'utilisateur, ou issus de la source officielle de la marque.
+- **EN CAS D'ABSENCE D'UN LOGO OFFICIEL** : Ne jamais créer de visuel de remplacement approximatif ; signaler explicitement le fichier officiel manquant à l'utilisateur afin qu'il le fournisse ou indique sa source officielle.
+
+
 ## 1. IDENTITÉ & RÈGLES MÉTIERS INVIOLABLES
 - **Véhicule** : Renault Zoé ZE40 (batterie 41 kWh, SOH 81 % = 33,2 kWh utiles), charge AC 22 kW Type 2 uniquement.
 - **Navigation** : Sans péage, sans autoroute, segments ≤ 80 km (sauf exceptions validées), plancher batterie ≥ 20 %, `▶ DOMICILE` masqué.
