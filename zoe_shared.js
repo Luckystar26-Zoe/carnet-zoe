@@ -423,3 +423,48 @@ window.ZOE_FMT=fmtOp;
     return parts.join('|||');
   };
 })();
+
+
+/* === PATCH_CERTIFIE_FRESHMILE_LOGO_CARRE_ET_DOMICILE_SOBRE === */
+(function() {
+  function cleanZoeDomBadges() {
+    document.querySelectorAll('tr, .step-row, [data-step]').forEach(function(row) {
+      const txt = (row.textContent || '').toLowerCase();
+      // 1. Domicile : jamais de badge Destination sur Domicile (départ ou arrivée retour)
+      if (txt.includes('domicile')) {
+        row.querySelectorAll('*').forEach(function(el) {
+          if (el.children.length === 0 && /destination/i.test(el.textContent || '')) {
+            el.remove();
+          }
+        });
+      }
+      // 2. Lidl / Freshmile : supprimer toute icône Plug Inn parasite et remplacer tout texte "Freshmile" par le logo carré officiel
+      if (txt.includes('lidl') || txt.includes('freshmile')) {
+        row.querySelectorAll('img').forEach(function(img) {
+          const src = (img.getAttribute('src') || '').toLowerCase();
+          const alt = (img.getAttribute('alt') || '').toLowerCase();
+          if (src.includes('pluginn') || src.includes('plug-inn') || src.includes('plug_inn') || alt.includes('plug inn')) {
+            img.remove();
+          }
+        });
+        row.querySelectorAll('span, div, b, strong').forEach(function(el) {
+          if (el.children.length === 0 && /^\s*freshmile\s*$/i.test(el.textContent || '')) {
+            const img = document.createElement('img');
+            img.src = 'logos/freshmile.png';
+            img.alt = 'Freshmile';
+            img.title = 'Freshmile';
+            img.style.cssText = 'width:24px;height:24px;border-radius:6px;object-fit:contain;background:#fff;padding:2px;box-shadow:0 1px 3px rgba(0,0,0,0.25);vertical-align:middle;';
+            el.replaceWith(img);
+          }
+        });
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', cleanZoeDomBadges);
+  } else {
+    cleanZoeDomBadges();
+  }
+  const obs = new MutationObserver(function() { cleanZoeDomBadges(); });
+  obs.observe(document.documentElement, { childList: true, subtree: true });
+})();
