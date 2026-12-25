@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <rect width="256" height="256" rx="44" fill="#0055A4"/>
+  <path d="M52 156c26-44 64-74 114-86 12-3 26-4 38-2-24 14-44 33-58 58 18-6 36-8 54-6-32 22-60 44-94 56-22 8-42 6-54-24z" fill="#FFFFFF"/>
+  <circle cx="192" cy="184" r="22" fill="#00AEEF"/>
+  <text x="128" y="226" text-anchor="middle" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="28" font-weight="700" letter-spacing="1.5">IZIVIA</text>
+</svg>

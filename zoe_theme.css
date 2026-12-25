@@ -241,3 +241,7 @@ img[src*="atlante.svg"],img[src*="atlante.png"],.zoe-badge-enseigne img[src*="at
 .zoe-badge-fusion{gap:8px !important;padding:3px 8px !important;}
 .zoe-badge-fusion > *,.zoe-badge-fusion img{position:relative !important;flex:0 0 auto !important;margin:0 !important;}
 /* END_ZOE_FUSION_GAP_FIX */
+
+/* ZOE_IZIVIA_COLOR_LOCK */
+img[src*="izivia"],.zoe-badge-op img[src*="izivia"],.zoe-badge-enseigne img[src*="izivia"],.zoe-badge-fusion img[src*="izivia"]{filter:none !important;-webkit-filter:none !important;opacity:1 !important;mix-blend-mode:normal !important;}
+/* END_ZOE_IZIVIA_COLOR_LOCK */
