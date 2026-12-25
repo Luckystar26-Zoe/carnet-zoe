@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 150" width="540" height="150" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+  <!-- Emblème Freshmile : feuille/goutte dynamique Bleu Cyan (#009FE3) + Éclair Vert Lime (#8CC63F) -->
+  <g transform="translate(14, 15)">
+    <path d="M62 4 C28 4 6 28 6 60 C6 92 30 116 62 116 C78 116 92 110 102 100 L86 84 C79 90 71 94 62 94 C42 94 28 79 28 60 C28 41 42 26 62 26 C73 26 83 31 89 39 L105 24 C95 11 79 4 62 4 Z" fill="#009FE3"/>
+    <path d="M72 28 L46 64 L66 64 L54 96 L92 56 L70 56 Z" fill="#8CC63F"/>
+  </g>
+  <!-- Lettrage officiel freshmile en gras géométrique haute lisibilité -->
+  <text x="134" y="96" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="74" letter-spacing="-1.5">
+    <tspan fill="#009FE3">fresh</tspan><tspan fill="#566573">mile</tspan>
+  </text>
+</svg>

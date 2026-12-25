@@ -98,7 +98,7 @@ window.ZOE_SAFE_SOC=function(v){const n=Number(v);if(n>0&&n<=100){try{localStora
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { bar(); tlm(); setInterval(tlm, 15000); }); else { bar(); tlm(); setInterval(tlm, 15000); }
 })();
 ;(function(){if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js?v=zoe-v1798078822').then(reg=>reg.update());let rf=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!rf){rf=true;location.reload();}});}})();
-window.AVAIL={"powerdot": "powerdot.png?v=1798153122", "chargepoint": "chargepoint.png?v=1798153122", "auchan": "auchan.svg?v=1798153122", "lidl": "lidl.svg?v=1798153122", "tesla": "tesla.png?v=1798153122", "leplein": "leplein.svg?v=1798153122", "leclerc": "leclerc.svg?v=1798153122", "carrefour": "carrefour.svg?v=1798153122", "fastned": "fastned.png?v=1798153122", "atlante": "atlante.png?v=1798153122", "intermarche": "intermarche.png", "pluginn": "pluginn.png?v=1798153122", "superu": "superu.svg?v=1798153122", "powerdot": "powerdot.png?v=1798153122", "pd": "powerdot.png?v=1798153122", "alpine": "alpine.svg?v=1798153122", "renault": "renault.svg?v=1798153122", "leclerc": "leclerc.svg?v=1798153122", "bretonni": "leclerc.svg?v=1798153122", "sowatt": "sowatt.png?v=1798153122", "freshmile": "freshmile.png", "izivia": "izivia.png"};
+window.AVAIL={"powerdot": "powerdot.png?v=1798153122", "chargepoint": "chargepoint.png?v=1798153122", "auchan": "auchan.svg?v=1798153122", "lidl": "lidl.svg?v=1798153122", "tesla": "tesla.png?v=1798153122", "leplein": "leplein.svg?v=1798153122", "leclerc": "leclerc.svg?v=1798153122", "carrefour": "carrefour.svg?v=1798153122", "fastned": "fastned.png?v=1798153122", "atlante": "atlante.png?v=1798153122", "intermarche": "intermarche.png", "pluginn": "pluginn.png?v=1798153122", "superu": "superu.svg?v=1798153122", "powerdot": "powerdot.png?v=1798153122", "pd": "powerdot.png?v=1798153122", "alpine": "alpine.svg?v=1798153122", "renault": "renault.svg?v=1798153122", "leclerc": "leclerc.svg?v=1798153122", "bretonni": "leclerc.svg?v=1798153122", "sowatt": "sowatt.png?v=1798153122", "freshmile": "freshmile.svg", "izivia": "izivia.png"};
 function fmtOp(txt,isEnd,conn,pauseOnly){
   const svg=p=>'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
   const btn=(c,t,i,l)=>'<span class="bdg '+c+'" title="'+t+'">'+i+(l?'<span>'+l+'</span>':'')+'</span>';
@@ -537,7 +537,7 @@ window.ZOE_FMT=fmtOp;
         if (el.children.length === 0 && /^\s*freshmile\s*$/i.test(el.textContent || '')) {
           el.className = 'op zoe-badge-op';
           el.title = 'Freshmile';
-          el.innerHTML = '<img src="./logos/freshmile.png" alt="Freshmile">';
+          el.innerHTML = '<img src="./logos/freshmile.svg" alt="Freshmile">';
         }
       });
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cache-zoe-20261225-035115';
+const CACHE_NAME = 'cache-zoe-20261225-035309';
 const ASSETS = [
   "./",
   "./carnet.html",
@@ -30,7 +30,7 @@ const ASSETS = [
   "./logos/carrefour.svg",
   "./logos/chargepoint.png",
   "./logos/fastned.png",
-  "./logos/freshmile.png",
+  "./logos/freshmile.svg",
   "./logos/intermarche.png",
   "./logos/leclerc.svg",
   "./logos/leplein.svg",
