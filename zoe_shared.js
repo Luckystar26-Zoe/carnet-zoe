@@ -589,3 +589,28 @@ window.ZOE_FMT=fmtOp;
   const obs = new MutationObserver(function() { normalizeAllRows(); });
   obs.observe(document.documentElement, { childList: true, subtree: true });
 })();
+
+;(function(){
+  function normalizeChargePills() {
+    document.querySelectorAll('td, span, div, button, b, strong').forEach(function(el) {
+      if (el.children.length > 0) return;
+      const t = el.textContent || '';
+      if (/recharger\s*\+|charge\s+de\s+.*\(\s*t2[sa]\s*\)/i.test(t)) {
+        const cleaned = t
+          .replace(/recharger\s*\+\s*/gi, 'Charge de ')
+          .replace(/(kWh)\s*\(\s*T2[SA]\s*\)/gi, '$1')
+          .replace(/\s{2,}/g, ' ')
+          .trim();
+        if (cleaned !== t.trim()) el.textContent = cleaned;
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', normalizeChargePills);
+  } else {
+    normalizeChargePills();
+  }
+  new MutationObserver(normalizeChargePills).observe(document.documentElement, {
+    childList: true, subtree: true, characterData: true
+  });
+})();
