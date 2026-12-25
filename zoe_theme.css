@@ -212,5 +212,17 @@ img[src*="intermarche"] { max-width: 100% !important; max-height: 22px !importan
 .zoe-badge-fusion img+img,.zoe-badge-fusion .zoe-badge-enseigne+.zoe-badge-enseigne{margin-left:-1px !important;}
 
 /* ZOE_FUSION_WHITE_BUTTON */
-.zoe-badge-fusion{display:inline-flex;align-items:center;gap:6px;background:#ffffff;color:#0f172a;border-radius:8px;padding:3px 8px;width:fit-content;max-width:100%;box-shadow:0 1px 2px rgba(0,0,0,.18);}
+.zoe-badge-fusion{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:#ffffff;
+  color:#0f172a;
+  border-radius:8px;
+  padding:3px 9px;
+  width:fit-content;
+  max-width:100%;
+  box-shadow:0 1px 2px rgba(0,0,0,.18);
+}
 .zoe-badge-fusion > *{margin:0 !important;flex:0 0 auto;}
+/* END_ZOE_FUSION_WHITE_BUTTON */
