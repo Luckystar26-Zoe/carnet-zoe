@@ -648,5 +648,3 @@ window.ZOE_FMT=fmtOp;
     childList: true, subtree: true
   });
 })();
-
-.zoe-badge-store img[alt*="Mairie" i], .zoe-badge-store img[src*="mairie" i] { transform: scale(1.16) !important; }
