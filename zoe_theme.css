@@ -108,3 +108,18 @@ body { padding-top: max(10px, var(--sat)); padding-bottom: max(18px, var(--sab))
 }
 
 .zoe-badge-store img[alt*="Mairie" i], .zoe-badge-store img[src*="mairie" i] { transform: scale(1.16) !important; }
+
+/* === NETTETÉ & LISIBILITÉ MAXIMALE DES LOGOS === */
+.brand-logo, .step-logo, .badge-logo, .logo-badge img, .etape-logo, img[src*="logos/"] {
+  image-rendering: -webkit-optimize-contrast !important;
+  image-rendering: crisp-edges !important;
+  filter: contrast(1.08) saturate(1.12) !important;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+.logo-badge, .step-logo-box, .brand-badge {
+  background: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45) !important;
+  padding: 2px 5px !important;
+}
