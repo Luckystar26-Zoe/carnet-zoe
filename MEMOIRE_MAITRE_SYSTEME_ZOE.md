@@ -123,3 +123,9 @@
 * **Normalisation des étapes Mairie (`T1` à `T11`)** : Suppression systématique de la répétition du nom de la ville avant `·` sur la 2e ligne d'adresse des mairies (affichage direct de l'adresse postale complète) et mise à l'échelle (`scale(1.16)`) du logo Mairie dans le cartouche `68×26 px` pour une hauteur visuelle strictement identique aux enseignes.
 
 * **Logo Alpine Store Villefranche-sur-Saône (`logos/alpine.svg`)** : Recomposition vectorielle horizontale officielle depuis `Fichier:Alpine.svg` (symbole « A » fléché à gauche + lettrage « ALPINE » à droite, intégralement en bleu Alpine `#0051A5` sans noir) dans un cartouche uniforme `68×26 px` (`.zoe-badge-store`) côte à côte avec le carré `Plug Inn` (`26×26 px`) à Villefranche-sur-Saône (`69400`).
+
+## Règle Universelle Permanente : Vérification par Affichage Obligatoire (Tous Fichiers Présents & À Venir)
+* **Champ d'application universel** : S'applique impérativement à **100 % des fichiers** créés, téléchargés ou modifiés à l'avenir (`SVG`, `PNG`, `JSON`, `JS`, `CSS`, `HTML`, `MD`, scripts Python/Shell), sans aucune exception.
+* **Protocole en 2 temps avant toute synchronisation** :
+  1. **Affichage explicite en console** de l'en-tête/extrait du fichier généré ou téléchargé, de sa taille réelle en octets et de sa structure interne.
+  2. **Audit automatique bloquant dans `sync_systeme_zoe.py`** : blocage immédiat du déploiement GitHub Pages si un `.svg` contient du `<html` ou ne commence pas par `<svg`, si un `.json` est invalide, si un `.js` présente une erreur `JavaScriptCore` (`jsc`), ou si un fichier est vide.
