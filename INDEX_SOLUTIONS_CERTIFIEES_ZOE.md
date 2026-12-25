@@ -133,3 +133,5 @@
 * **Parité En Ligne / Hors Ligne (`sw.js`) & Multi-Supports (Mac + iPhone)** : `sync_systeme_zoe.py` recense automatiquement 100 % des fichiers et du dossier `logos/` dans `sw.js`, régénère un ID de cache unique (`cache-zoe-YYYYMMDD-HHMMSS`), pousse simultanément sur `Luckystar26-Zoe/carnet-zoe` et `Luckystar26-Zoe/zoe-planner-pro`, redémarre le serveur local (`127.0.0.1:8888`) et reverrouille le système (`chflags -R uchg`).
 
 * **Normalisation des pilules de recharge (`T1` à `T11`, Option incluse)** : Tout libellé `Recharger +XX,X kWh (T2S)` / `(T2A)` est uniformisé en **`⚡ Charge de XX,X kWh`**, sans répétition du connecteur `(T2S)` ou `(T2A)` déjà affiché dans le badge de disponibilité de borne.
+
+* **Normalisation des étapes Mairie (`T1` à `T11`)** : Suppression systématique de la répétition du nom de la ville avant `·` sur la 2e ligne d'adresse des mairies (affichage direct de l'adresse postale complète) et mise à l'échelle (`scale(1.16)`) du logo Mairie dans le cartouche `68×26 px` pour une hauteur visuelle strictement identique aux enseignes.

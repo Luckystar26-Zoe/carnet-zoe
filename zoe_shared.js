@@ -443,7 +443,7 @@ window.ZOE_FMT=fmtOp;
         height: 26px !important;
         min-height: 26px !important;
         max-height: 26px !important;
-        padding: 3px 6px !important;
+        padding: 1px 3px !important;
         background: #ffffff !important;
         border-radius: 6px !important;
         box-sizing: border-box !important;
@@ -452,8 +452,8 @@ window.ZOE_FMT=fmtOp;
         overflow: hidden !important;
       }
       .zoe-badge-store img {
-        max-width: 56px !important;
-        max-height: 20px !important;
+        max-width: 62px !important;
+        max-height: 23px !important;
         width: auto !important;
         height: auto !important;
         object-fit: contain !important;
@@ -614,3 +614,39 @@ window.ZOE_FMT=fmtOp;
     childList: true, subtree: true, characterData: true
   });
 })();
+
+;(function(){
+  function cleanMairieAddresses() {
+    document.querySelectorAll('tr').forEach(function(tr) {
+      const tds = tr.querySelectorAll('td');
+      if (tds.length < 2) return;
+      const stepCell = tds[1];
+      const hasMairie = !!stepCell.querySelector('img[alt*="Mairie" i], img[src*="mairie" i], [title*="Mairie" i]');
+      if (!hasMairie) return;
+      stepCell.querySelectorAll('span, div').forEach(function(el) {
+        if (el.children.length > 0) return;
+        const txt = (el.textContent || '').trim();
+        // Supprime tout préfixe "NomVille · " ou "Mairie de X · " devant la voie/code postal
+        if (/\b\d{5}\b/.test(txt) && txt.includes('·')) {
+          const parts = txt.split('·').map(p => p.trim()).filter(Boolean);
+          if (parts.length >= 2) {
+            const addrPart = parts[parts.length - 1];
+            if (/\b\d{5}\b/.test(addrPart)) {
+              el.textContent = addrPart;
+            }
+          }
+        }
+      });
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', cleanMairieAddresses);
+  } else {
+    cleanMairieAddresses();
+  }
+  new MutationObserver(cleanMairieAddresses).observe(document.documentElement, {
+    childList: true, subtree: true
+  });
+})();
+
+.zoe-badge-store img[alt*="Mairie" i], .zoe-badge-store img[src*="mairie" i] { transform: scale(1.16) !important; }
