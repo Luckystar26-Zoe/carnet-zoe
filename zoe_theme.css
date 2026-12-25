@@ -134,3 +134,18 @@ body { padding-top: max(10px, var(--sat)); padding-bottom: max(18px, var(--sab))
   vertical-align: middle;
 }
 .zoe-badge-store img[alt*="Intermarch" i], .zoe-badge-store img[src*="intermarche" i] { max-width: 48px !important; transform: scale(0.88) !important; }
+
+/* HARMONISATION HAUTEUR CARRES & RECTANGLES COTE A COTE (25/12/2026) */
+td img[src*="logos/"], .etape-logo, .badge-logo-zoe {
+  height: 22px !important;
+  max-height: 22px !important;
+  width: auto !important;
+  object-fit: contain !important;
+  background: #ffffff !important;
+  padding: 2px 5px !important;
+  border-radius: 5px !important;
+  vertical-align: middle !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+}
