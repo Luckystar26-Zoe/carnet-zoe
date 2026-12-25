@@ -112,3 +112,5 @@
 * **Audit cohérence Mac / iPhone / En ligne / Hors ligne (`sw.js`)** : Précaching complet des 22+ ressources (`zoe_shared.js`, `zoe_theme.css`, `trips_zoe.json`, `etat_vehicule.json`, `recharges_certifiees.json` et intégralité du dossier `logos/`) en mode Network-First sur `repo_gh/sw.js` et `ZoePlanner_PWA/sw.js`, et harmonisation de `viewport` iPhone + bouton `🔄 Actualiser` sur `index.html`, `carnet.html` et `editeur.html`.
 
 * **Audit clé par clé (`t1` à `t11` + `option`)** : Contrôle intégral de `trips_zoe.json` confirmant une destination unique explicite par trajet aller, zéro badge `Destination` sur `Domicile` ou les étapes optionnelles (`OPT` / `ABRP`).
+
+* **Destinations Aller certifiées (`t1` à `t11`)** : Correction de `trips_zoe.json` afin que le marqueur `destination` soit positionné exclusivement sur la véritable destination de l'Aller (avant la phase Retour vers `Domicile`) et jamais sur une étape du Retour.

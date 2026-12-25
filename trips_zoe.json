@@ -46,7 +46,9 @@
       {
         "n": "T2S",
         "k": 139,
-        "r": "Restaurant Le Pétrin · 60 Route du Village, 01250 Montagnat"
+        "r": "Restaurant Le Pétrin · 60 Route du Village, 01250 Montagnat",
+        "destination": true,
+        "dest": true
       },
       {
         "n": "T2A",
@@ -68,9 +70,7 @@
       {
         "n": "T2S",
         "k": 83,
-        "r": "comm — Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
-        "destination": true,
-        "dest": true
+        "r": "comm — Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
       },
       {
         "n": "-",
@@ -112,14 +112,14 @@
       {
         "n": "T2S",
         "k": 112,
-        "r": "cible · Alpine Store Villefranche — 117 Rue Léonard Cimetière, 69400 Villefranche-sur-Saône"
+        "r": "cible · Alpine Store Villefranche — 117 Rue Léonard Cimetière, 69400 Villefranche-sur-Saône",
+        "destination": true,
+        "dest": true
       },
       {
         "n": "T2S",
         "k": 83,
-        "r": "comm — Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
-        "destination": true,
-        "dest": true
+        "r": "comm — Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
       },
       {
         "n": "-",
@@ -190,7 +190,9 @@
       {
         "n": "T2S",
         "k": 308,
-        "r": "cible · Concession Renault Saulieu — 21 Route de Lyon, 21210 Saulieu"
+        "r": "cible · Concession Renault Saulieu — 21 Route de Lyon, 21210 Saulieu",
+        "destination": true,
+        "dest": true
       },
       {
         "k": 268,
@@ -215,9 +217,7 @@
       {
         "n": "T2S",
         "k": 83,
-        "r": "comm — Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
-        "destination": true,
-        "dest": true
+        "r": "comm — Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
       },
       {
         "n": "-",
@@ -293,7 +293,9 @@
       {
         "n": "T2A",
         "k": 204,
-        "r": "cible · Atlante (Le Chapeau Rouge) — 113 Route de Saint-Germain, 63500 Issoire"
+        "r": "cible · Atlante (Le Chapeau Rouge) — 113 Route de Saint-Germain, 63500 Issoire",
+        "destination": true,
+        "dest": true
       },
       {
         "n": "-",
@@ -338,9 +340,7 @@
       {
         "n": "-",
         "k": 7,
-        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives · WC PMR · 24/24",
-        "destination": true,
-        "dest": true
+        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives · WC PMR · 24/24"
       },
       {
         "n": "-",
@@ -433,7 +433,9 @@
       {
         "n": "-",
         "k": 390,
-        "r": "cible · Steven — 12 Avenue du 8 Mai 1945, 25200 Montbéliard"
+        "r": "cible · Steven — 12 Avenue du 8 Mai 1945, 25200 Montbéliard",
+        "destination": true,
+        "dest": true
       },
       {
         "n": "-",
@@ -463,9 +465,7 @@
       {
         "n": "T2S",
         "k": 83,
-        "r": "comm — Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
-        "destination": true,
-        "dest": true
+        "r": "comm — Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
       },
       {
         "n": "-",
@@ -522,7 +522,9 @@
       {
         "n": "-",
         "k": 278,
-        "r": "Vivien · 2B Beauregard, 58300 Champvert"
+        "r": "Vivien · 2B Beauregard, 58300 Champvert",
+        "destination": true,
+        "dest": true
       },
       {
         "n": "-",
@@ -552,9 +554,7 @@
       {
         "n": "-",
         "k": 7,
-        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives · WC PMR · 24/24",
-        "destination": true,
-        "dest": true
+        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives · WC PMR · 24/24"
       },
       {
         "n": "-",
@@ -615,7 +615,9 @@
       {
         "n": "-",
         "k": 203,
-        "r": "cible · Chrichri — 11 Avenue de Vichy, 03300 Cusset"
+        "r": "cible · Chrichri — 11 Avenue de Vichy, 03300 Cusset",
+        "destination": true,
+        "dest": true
       },
       {
         "n": "-",
@@ -655,9 +657,7 @@
       {
         "n": "-",
         "k": 7,
-        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives · WC PMR · 24/24",
-        "destination": true,
-        "dest": true
+        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives · WC PMR · 24/24"
       },
       {
         "n": "-",
@@ -748,7 +748,9 @@
       {
         "n": "-",
         "k": 598,
-        "r": "cible · Gilou — 1 Impasse du Coustou, 65200 Pouzac"
+        "r": "cible · Gilou — 1 Impasse du Coustou, 65200 Pouzac",
+        "destination": true,
+        "dest": true
       },
       {
         "n": "T2S",
@@ -813,9 +815,7 @@
       {
         "n": "-",
         "k": 7,
-        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives · WC PMR · 24/24",
-        "destination": true,
-        "dest": true
+        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives · WC PMR · 24/24"
       },
       {
         "n": "-",
@@ -886,7 +886,9 @@
       {
         "n": "T2S",
         "k": 275,
-        "r": "cible · Concession Renault Dole — 15 Avenue du Maréchal Juin, 39100 Dole"
+        "r": "cible · Concession Renault Dole — 15 Avenue du Maréchal Juin, 39100 Dole",
+        "destination": true,
+        "dest": true
       },
       {
         "n": "T2S",
@@ -926,9 +928,7 @@
       {
         "n": "-",
         "k": 7,
-        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives · WC PMR · 24/24",
-        "destination": true,
-        "dest": true
+        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives · WC PMR · 24/24"
       },
       {
         "n": "-",
