@@ -153,3 +153,10 @@
   3. Appliquer une **dilatation légère (1 px)** sur les tracés fins pour préserver la lisibilité après réduction dans les cartouches PWA (~20 px de haut).
   4. Séparer les blocs graphiques (ex. symbole à gauche + lettrage à droite), les assembler à l'horizontale sur canevas RGBA, encoder en `.png` via `zlib` et encapsuler dans un `.svg` conforme W3C (`xmlns` complet `/2000/svg`).
 - **Vérification obligatoire avant déploiement** : afficher en console les dimensions détectées, la taille en octets et l'en-tête SVG avant d'exécuter `sync_systeme_zoe.py`.
+
+### Configuration Globale — Netteté, Contraste & Lisibilité Maximale des Logos (2026-12-25 03:51)
+- **Feuille de style `zoe_theme.css`** :
+  - Rendu matériel haute précision appliqué sur tous les logos (`img[src*="logos/"]`, `.brand-logo`, `.step-logo`, `.badge-logo`) : `image-rendering: -webkit-optimize-contrast`, `image-rendering: crisp-edges`, `filter: contrast(1.08) saturate(1.12)`, `transform: translateZ(0)`.
+  - Cartouches vignettes (`.logo-badge`, `.step-logo-box`, `.brand-badge`) : fond `#ffffff` pur, bordure haute visibilité et ombre portée `0 1px 4px rgba(0, 0, 0, 0.45)`.
+- **Bibliothèque matricielle (`10 PNG`)** : `alpine`, `atlante`, `chargepoint`, `fastned`, `freshmile`, `intermarche`, `pluginn`, `powerdot`, `sowatt`, `tesla` optimisés par masque flou (+45 % de piqué) et durcissement des contours anti-aliasés sans perte de transparence.
+- **Bibliothèque vectorielle (`9 SVG`)** : `alpine`, `auchan`, `carrefour`, `leclerc`, `leplein`, `lidl`, `mairie`, `renault`, `superu` forcés en `shape-rendering="geometricPrecision"` et `text-rendering="geometricPrecision"`.
