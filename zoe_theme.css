@@ -133,3 +133,4 @@ body { padding-top: max(10px, var(--sat)); padding-bottom: max(18px, var(--sab))
   image-rendering: -webkit-optimize-contrast;
   vertical-align: middle;
 }
+.zoe-badge-store img[alt*="Intermarch" i], .zoe-badge-store img[src*="intermarche" i] { max-width: 48px !important; transform: scale(0.88) !important; }
