@@ -228,7 +228,7 @@ img[src*="intermarche"] { max-width: 100% !important; max-height: 22px !importan
 /* END_ZOE_FUSION_WHITE_BUTTON */
 
 /* ZOE_ATLANTE_COLOR_LOCK */
-img[src*="atlante.svg"],img[src*="atlante.png"],.zoe-badge-enseigne img[src*="atlante."],.zoe-badge-fusion img[src*="atlante."]{filter:none !important;-webkit-filter:none !important;opacity:1 !important;mix-blend-mode:normal !important;}
+img[src*="atlante"],.zoe-badge-op img,.zoe-badge-enseigne img[src*="atlante"],.zoe-badge-fusion img[src*="atlante"]{filter:none !important;-webkit-filter:none !important;opacity:1 !important;mix-blend-mode:normal !important;}
 /* END_ZOE_ATLANTE_COLOR_LOCK */
 
 /* ZOE_CLEAN_UNIFIED_LAYOUT */
