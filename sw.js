@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cache-zoe-20261225-014328';
+const CACHE_NAME = 'cache-zoe-20261225-014651';
 const PRECACHE_ASSETS = [
   "./",
   "index.html",

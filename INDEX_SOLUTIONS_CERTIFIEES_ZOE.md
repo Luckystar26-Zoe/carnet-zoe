@@ -113,3 +113,5 @@
 * **Audit clé par clé (`t1` à `t11` + `option`)** : Contrôle intégral de `trips_zoe.json` confirmant une destination unique explicite par trajet aller, zéro badge `Destination` sur `Domicile` ou les étapes optionnelles (`OPT` / `ABRP`).
 
 * **Destinations Aller certifiées (`t1` à `t11`)** : Correction de `trips_zoe.json` afin que le marqueur `destination` soit positionné exclusivement sur la véritable destination de l'Aller (avant la phase Retour vers `Domicile`) et jamais sur une étape du Retour.
+
+* **Destinations villes simples (`T10` & `T11`)** : Aucune station hypothétique affichée ; `T10` cible uniquement la ville **`Oraison (04700)`** (`268 km`) et `T11` cible uniquement la ville **`Saint-Porchaire (17250)`** (`597 km`) en attendant l'ajout ultérieur d'une adresse précise.
