@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cache-zoe-20261225-202253';
+const CACHE_NAME = 'cache-zoe-20261225-203055';
 const ASSETS = [
   "./",
   "./carnet.html",
@@ -75,3 +75,6 @@ self.addEventListener('fetch', event => {
       .catch(() => caches.match(event.request, { ignoreSearch: true }))
   );
 });
+
+// ZOE_INTERMARCHE_BADGE_HOOK
+(function(){const sync=()=>{document.querySelectorAll('img[src*="intermarche"]').forEach(img=>{const box=img.closest('button,span,a,div')||img;box.classList.add('zoe-badge-enseigne','zoe-badge-intermarche');});};if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',sync);}else{sync();}new MutationObserver(sync).observe(document.documentElement,{childList:true,subtree:true});})();
