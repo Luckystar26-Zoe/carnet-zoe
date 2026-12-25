@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" shape-rendering="geometricPrecision">
+  <!-- Arc supérieur détaché officiel Tesla -->
+  <path fill="#E82127" d="M 22,44 C 86,26 170,26 234,44 L 224,62 C 166,46 90,46 32,62 Z"/>
+  <!-- Corps du T officiel Tesla -->
+  <path fill="#E82127" d="M 38,74 C 92,60 164,60 218,74 L 204,96 C 180,90 156,88 144,92 L 128,234 L 112,92 C 100,88 76,90 52,96 Z"/>
+</svg>

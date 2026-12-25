@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cache-zoe-20261225-051530';
+const CACHE_NAME = 'cache-zoe-20261225-051613';
 const ASSETS = [
   "./",
   "./carnet.html",
@@ -36,12 +36,12 @@ const ASSETS = [
   "./logos/leplein.svg?v=202612250500",
   "./logos/lidl.svg?v=202612250500",
   "./logos/mairie.svg?v=202612250500",
-  "./logos/pluginn.png?v=202612250500",
+  "./logos/pluginn.svg",
   "./logos/powerdot.png?v=202612250500",
   "./logos/renault.svg?v=202612250500",
   "./logos/sowatt.png?v=202612250500",
   "./logos/superu.svg?v=202612250500",
-  "./logos/tesla.png?v=202612250500"
+  "./logos/tesla.svg"
 ];
 
 self.addEventListener('install', event => {
