@@ -409,7 +409,7 @@ window.ZOE_FMT=fmtOp;
     var out = origFmt(txt, effectiveEnd, conn, pauseOnly);
     var parts = out.split('|||');
     if (parts[0]) {
-      if (!effectiveEnd) {
+      if (!effectiveEnd || /\bdomicile\b/i.test(s)) {
         parts[0] = parts[0].replace(/<span class="taggrp">[^<]*<span class="tag"[^>]*>[^<]*Destination<\/span><\/span>/gi, '');
       } else if (parts[0].indexOf('Destination') === -1) {
         var destBadge = '<span class="taggrp"><span class="tag" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(16,185,129,0.4)">🏁 Destination</span></span>';
@@ -425,46 +425,167 @@ window.ZOE_FMT=fmtOp;
 })();
 
 ;(function(){
-  var st = document.createElement('style');
-  st.id = 'zoe-norm-logos-css';
-  st.textContent = `
-    .op {
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      height: 26px !important;
-      min-width: 26px !important;
-      padding: 3px 6px !important;
-      background: #ffffff !important;
-      border-radius: 6px !important;
-      box-sizing: border-box !important;
-      vertical-align: middle !important;
-      margin-right: 4px !important;
-    }
-    .op img {
-      height: 18px !important;
-      max-width: 74px !important;
-      width: auto !important;
-      object-fit: contain !important;
-      display: block !important;
-    }
-    .op[title="Freshmile"], .op[title="Sowatt"], .op[title="Powerdot"], .op[title="Izivia"],
-    .op[title="Plug Inn"], .op[title="Tesla"], .op[title="Atlante"], .op[title="Fastned"],
-    .op[title="ChargePoint"], .op[title="Allego"], .op[title="Ionity"], .op[title="Le Plein"] {
-      width: 26px !important;
-      min-width: 26px !important;
-      max-width: 26px !important;
-      height: 26px !important;
-      padding: 2px !important;
-    }
-    .op[title="Freshmile"] img, .op[title="Sowatt"] img, .op[title="Powerdot"] img, .op[title="Izivia"] img,
-    .op[title="Plug Inn"] img, .op[title="Tesla"] img, .op[title="Atlante"] img, .op[title="Fastned"] img,
-    .op[title="ChargePoint"] img, .op[title="Allego"] img, .op[title="Ionity"] img, .op[title="Le Plein"] img {
-      width: 22px !important;
-      height: 22px !important;
-      max-width: 22px !important;
-      object-fit: contain !important;
-    }
-  `;
-  if (!document.getElementById('zoe-norm-logos-css')) document.head.appendChild(st);
+  const STORE_KEYS = ['mairie','lidl','intermarche','intermarché','leclerc','carrefour','auchan','superu','super u','aldi','netto','casino','monoprix','grand frais'];
+  const OP_KEYS = ['freshmile','sowatt','pluginn','plug inn','tesla','powerdot','izivia','atlante','fastned','chargepoint','allego','ionity','leplein','le plein','driveco','engie','total'];
+
+  function injectNormCSS() {
+    if (document.getElementById('zoe-norm-logos-css')) return;
+    const st = document.createElement('style');
+    st.id = 'zoe-norm-logos-css';
+    st.textContent = `
+      .zoe-badge-store {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 68px !important;
+        min-width: 68px !important;
+        max-width: 68px !important;
+        height: 26px !important;
+        min-height: 26px !important;
+        max-height: 26px !important;
+        padding: 3px 6px !important;
+        background: #ffffff !important;
+        border-radius: 6px !important;
+        box-sizing: border-box !important;
+        vertical-align: middle !important;
+        margin-right: 5px !important;
+        overflow: hidden !important;
+      }
+      .zoe-badge-store img {
+        max-width: 56px !important;
+        max-height: 20px !important;
+        width: auto !important;
+        height: auto !important;
+        object-fit: contain !important;
+        display: block !important;
+      }
+      .zoe-badge-op {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 26px !important;
+        min-width: 26px !important;
+        max-width: 26px !important;
+        height: 26px !important;
+        min-height: 26px !important;
+        max-height: 26px !important;
+        padding: 2px !important;
+        background: #ffffff !important;
+        border-radius: 6px !important;
+        box-sizing: border-box !important;
+        vertical-align: middle !important;
+        margin-right: 5px !important;
+        overflow: hidden !important;
+      }
+      .zoe-badge-op img {
+        width: 22px !important;
+        height: 22px !important;
+        max-width: 22px !important;
+        max-height: 22px !important;
+        object-fit: contain !important;
+        display: block !important;
+      }
+    `;
+    document.head.appendChild(st);
+  }
+
+  function normalizeAllRows() {
+    injectNormCSS();
+    document.querySelectorAll('tr').forEach(function(tr) {
+      const tds = tr.querySelectorAll('td');
+      if (tds.length < 4) return;
+      const stepCell = tds[1];
+      const bornesCell = tds[tds.length - 1];
+      const fullTxt = (tr.textContent || '').toLowerCase();
+
+      // 1. Supprimer "Destination" sur Domicile
+      if (fullTxt.includes('domicile')) {
+        stepCell.querySelectorAll('.taggrp, .tag, .bdg, span').forEach(function(el) {
+          if (/destination/i.test(el.textContent || '') && el.querySelectorAll('span').length <= 1) {
+            el.remove();
+          }
+        });
+      }
+
+      // 2. Sur 1 Avenue du Colonel Chambonnet (Sowatt), garantir le logo Intermarché + carré Sowatt sans texte ni boîte vide
+      if (fullTxt.includes('colonel chambonnet') && fullTxt.includes('sowatt')) {
+        stepCell.querySelectorAll('span').forEach(function(sp) {
+          if (sp.children.length === 0 && /^\s*(?:Station\s+de\s+recharge\s+)?Sowatt(?:\s+Solutions)?\s*$/i.test(sp.textContent || '')) {
+            sp.remove();
+          }
+        });
+        if (!stepCell.querySelector('img[alt*="Intermarch"]')) {
+          const inter = document.createElement('span');
+          inter.className = 'op zoe-badge-store';
+          inter.title = 'Intermarché';
+          inter.innerHTML = '<img src="./logos/intermarche.png" alt="Intermarché">';
+          stepCell.insertBefore(inter, stepCell.firstChild);
+        }
+        if (!stepCell.querySelector('img[alt*="Sowatt"]') && !bornesCell.querySelector('img[alt*="Sowatt"]')) {
+          const sow = document.createElement('span');
+          sow.className = 'op zoe-badge-op';
+          sow.title = 'Sowatt';
+          sow.innerHTML = '<img src="./logos/sowatt.png?v=1798153122" alt="Sowatt">';
+          const firstStore = stepCell.querySelector('.zoe-badge-store');
+          if (firstStore && firstStore.nextSibling) stepCell.insertBefore(sow, firstStore.nextSibling);
+          else stepCell.insertBefore(sow, stepCell.firstChild);
+        }
+      }
+
+      // 3. Remplacer tout texte "Freshmile" dans bornesCell par le logo carré officiel Freshmile
+      bornesCell.querySelectorAll('.op, span').forEach(function(el) {
+        if (el.children.length === 0 && /^\s*freshmile\s*$/i.test(el.textContent || '')) {
+          el.className = 'op zoe-badge-op';
+          el.title = 'Freshmile';
+          el.innerHTML = '<img src="./logos/freshmile.png" alt="Freshmile">';
+        }
+      });
+
+      // 4. Déplacer tout badge opérateur (Freshmile, Plug Inn, Tesla, Sowatt, Powerdot...) de bornesCell vers stepCell (juste à côté du logo enseigne)
+      bornesCell.querySelectorAll('.op, span[title]').forEach(function(badge) {
+        const img = badge.querySelector('img');
+        if (!img) return;
+        const key = ((badge.getAttribute('title') || '') + ' ' + (img.getAttribute('alt') || '') + ' ' + (img.getAttribute('src') || '')).toLowerCase();
+        if (OP_KEYS.some(k => key.includes(k))) {
+          badge.classList.remove('zoe-badge-store');
+          badge.classList.add('zoe-badge-op');
+          const storeBadge = stepCell.querySelector('.zoe-badge-store');
+          const line1 = stepCell.querySelector('div[style*="flex-wrap"]') || stepCell;
+          if (storeBadge && storeBadge.parentNode) {
+            storeBadge.parentNode.insertBefore(badge, storeBadge.nextSibling);
+          } else if (line1 !== stepCell) {
+            line1.insertBefore(badge, line1.firstChild);
+          } else {
+            stepCell.insertBefore(badge, stepCell.firstChild);
+          }
+        }
+      });
+
+      // 5. Classer et normaliser toutes les boîtes logos dans stepCell (68x26px pour enseignes, 26x26px pour opérateurs)
+      stepCell.querySelectorAll('.op, span[title]').forEach(function(badge) {
+        const img = badge.querySelector('img');
+        if (!img) {
+          // Supprimer toute boîte blanche vide résiduelle
+          if (!badge.textContent.trim() && badge.classList.contains('op')) badge.remove();
+          return;
+        }
+        const key = ((badge.getAttribute('title') || '') + ' ' + (img.getAttribute('alt') || '') + ' ' + (img.getAttribute('src') || '')).toLowerCase();
+        if (OP_KEYS.some(k => key.includes(k))) {
+          badge.classList.remove('zoe-badge-store');
+          badge.classList.add('zoe-badge-op');
+        } else if (STORE_KEYS.some(k => key.includes(k))) {
+          badge.classList.remove('zoe-badge-op');
+          badge.classList.add('zoe-badge-store');
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', normalizeAllRows);
+  } else {
+    normalizeAllRows();
+  }
+  const obs = new MutationObserver(function() { normalizeAllRows(); });
+  obs.observe(document.documentElement, { childList: true, subtree: true });
 })();
