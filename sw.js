@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cache-zoe-20261225-203307';
+const CACHE_NAME = 'cache-zoe-20261225-203722';
 const ASSETS = [
   "./",
   "./carnet.html",
@@ -78,3 +78,6 @@ self.addEventListener('fetch', event => {
 
 // ZOE_INTERMARCHE_BADGE_HOOK
 (function(){const sync=()=>{document.querySelectorAll('img[src*="intermarche"]').forEach(img=>{const box=img.closest('button,span,a,div')||img;box.classList.add('zoe-badge-enseigne','zoe-badge-intermarche');});};if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',sync);}else{sync();}new MutationObserver(sync).observe(document.documentElement,{childList:true,subtree:true});})();
+
+// ZOE_SUPERMARCHES_HOOK
+(function(){const names=['intermarche','lidl','carrefour','auchan','leclerc','intermarché','superu','u-express'];const apply=()=>{document.querySelectorAll('img').forEach(img=>{const s=(img.getAttribute('src')||'').toLowerCase();if(names.some(n=>s.includes(n))){const box=img.closest('button,span,a,div')||img;box.classList.add('zoe-badge-enseigne');if(s.includes('intermarch'))box.classList.add('zoe-badge-intermarche');}});};if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',apply);}else{apply();}new MutationObserver(apply).observe(document.documentElement,{childList:true,subtree:true});})();
