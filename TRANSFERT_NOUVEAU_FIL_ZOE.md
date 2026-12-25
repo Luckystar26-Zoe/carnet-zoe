@@ -144,3 +144,12 @@
 * **Protocole en 2 temps avant toute synchronisation** :
   1. **Affichage explicite en console** de l'en-tête/extrait du fichier généré ou téléchargé, de sa taille réelle en octets et de sa structure interne.
   2. **Audit automatique bloquant dans `sync_systeme_zoe.py`** : blocage immédiat du déploiement GitHub Pages si un `.svg` contient du `<html` ou ne commence pas par `<svg`, si un `.json` est invalide, si un `.js` présente une erreur `JavaScriptCore` (`jsc`), ou si un fichier est vide.
+
+### Règle Certifiée — Détourage, Réorganisation Horizontale & Encapsulation SVG de Logos Officiels (2026-12-25 03:47)
+- **Zéro dépendance externe & zéro téléchargement direct d'URL raccourcie** : ne jamais utiliser `Quartz`/`PIL` non installés ni télécharger directement une URL potentiellement tronquée sans contrôle d'intégrité (`<svg`, `/2000/svg`, absence de `<html`).
+- **Pipeline natif macOS (`sips` + Python `struct`/`zlib`)** :
+  1. Aplatir l'image source fournie par l'utilisateur via `sips -s format png` puis convertir en BMP brut via `sips -s format bmp` pour lire les pixels sans artefact alpha noir.
+  2. Isoler la couleur officielle de l'enseigne (ex. Bleu Alpine `b - r > 20`) et rendre l'arrière-plan 100 % transparent (`alpha` proportionnel).
+  3. Appliquer une **dilatation légère (1 px)** sur les tracés fins pour préserver la lisibilité après réduction dans les cartouches PWA (~20 px de haut).
+  4. Séparer les blocs graphiques (ex. symbole à gauche + lettrage à droite), les assembler à l'horizontale sur canevas RGBA, encoder en `.png` via `zlib` et encapsuler dans un `.svg` conforme W3C (`xmlns` complet `/2000/svg`).
+- **Vérification obligatoire avant déploiement** : afficher en console les dimensions détectées, la taille en octets et l'en-tête SVG avant d'exécuter `sync_systeme_zoe.py`.
