@@ -1,8 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" shape-rendering="geometricPrecision">
-  <!-- Ruban gauche/haut entrelacé -->
-  <path fill="#111111" d="M 114,14 L 132,14 L 74,114 L 122,198 L 113,214 L 55,114 Z"/>
-  <path fill="#111111" d="M 142,14 L 160,14 L 102,114 L 136,173 L 127,189 L 83,114 Z"/>
-  <!-- Ruban droit/bas entrelacé -->
-  <path fill="#111111" d="M 142,242 L 124,242 L 182,142 L 134,58 L 143,42 L 201,142 Z"/>
-  <path fill="#111111" d="M 114,242 L 96,242 L 154,142 L 120,83 L 129,67 L 173,142 Z"/>
+  <polygon fill="#111111" points="118,8 135,8 71,118 128,217 119,232 54,118"/>
+  <polygon fill="#111111" points="146,8 163,8 99,118 136,182 128,197 82,118"/>
+  <polygon fill="#111111" points="138,248 121,248 185,138 128,39 137,24 202,138"/>
+  <polygon fill="#111111" points="110,248 93,248 157,138 120,74 128,59 174,138"/>
 </svg>

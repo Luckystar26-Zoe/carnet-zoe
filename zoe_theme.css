@@ -123,3 +123,13 @@ body { padding-top: max(10px, var(--sat)); padding-bottom: max(18px, var(--sab))
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45) !important;
   padding: 2px 5px !important;
 }
+
+/* ZOE-LOGO-BADGE-CRISP */
+.op-badge img, .station-badge img, .brand-badge img, button img[src*="logos/"], span img[src*="logos/"] {
+  width: auto !important;
+  height: 16px !important;
+  max-width: 74px !important;
+  object-fit: contain !important;
+  image-rendering: -webkit-optimize-contrast;
+  vertical-align: middle;
+}

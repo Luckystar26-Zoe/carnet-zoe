@@ -1,5 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" shape-rendering="geometricPrecision">
-  <!-- Emblème officiel Alpine Cars : barre horizontale traversante + jambe diagonale droite + pointe avant gauche -->
-  <path fill="#0051A5" d="M 10,152 L 42,132 L 122,132 L 154,74 L 112,74 L 134,56 L 194,56 L 152,132 L 246,132 L 222,152 L 141,152 L 106,214 L 74,214 L 109,152 Z"/>
-  <polygon fill="#0051A5" points="48,152 82,152 44,186 24,186"/>
+  <path fill="#0051A5" d="M 14,154 L 46,134 L 122,134 L 154,74 L 110,74 L 132,56 L 196,56 L 154,134 L 242,134 L 218,154 L 143,154 L 108,216 L 76,216 L 111,154 Z"/>
+  <polygon fill="#0051A5" points="46,154 80,154 42,188 22,188"/>
 </svg>
