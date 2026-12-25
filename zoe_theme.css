@@ -205,3 +205,8 @@ img[src*="intermarche"] { max-width: 100% !important; max-height: 22px !importan
 /* ZOE_RENAULT_TEXTE_2021 */
 .zoe-badge-enseigne[data-logo="renault"],.zoe-badge-enseigne.zoe-badge-renault{width:104px !important;height:26px !important;padding:0 4px !important;background:#fff !important;border-radius:6px !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;box-sizing:border-box !important;}
 .zoe-badge-enseigne img[src*="renault.png"]{width:96px !important;height:22px !important;max-width:none !important;max-height:none !important;object-fit:contain !important;}
+
+/* ZOE_FUSION_LIEU_OPERATEUR */
+.zoe-badge-fusion{display:inline-flex;align-items:center;gap:0;background:#fff;border-radius:6px;padding:2px 5px;height:26px;box-sizing:border-box;overflow:hidden;}
+.zoe-badge-fusion .zoe-badge-enseigne{background:transparent !important;padding:0 !important;margin:0 !important;border-radius:0 !important;height:22px !important;width:auto !important;}
+.zoe-badge-fusion img+img,.zoe-badge-fusion .zoe-badge-enseigne+.zoe-badge-enseigne{margin-left:-1px !important;}
