@@ -236,3 +236,8 @@ img[src*="atlante"],.zoe-badge-op img,.zoe-badge-enseigne img[src*="atlante"],.z
 .zoe-badge-fusion > *{margin:0 !important;flex:0 0 auto;}
 img[src*="atlante.svg"],img[src*="atlante.png"],.zoe-badge-enseigne img[src*="atlante."],.zoe-badge-fusion img[src*="atlante."]{filter:none !important;-webkit-filter:none !important;opacity:1 !important;mix-blend-mode:normal !important;}
 /* END_ZOE_CLEAN_UNIFIED_LAYOUT */
+
+/* ZOE_FUSION_GAP_FIX */
+.zoe-badge-fusion{gap:8px !important;padding:3px 8px !important;}
+.zoe-badge-fusion > *,.zoe-badge-fusion img{position:relative !important;flex:0 0 auto !important;margin:0 !important;}
+/* END_ZOE_FUSION_GAP_FIX */
