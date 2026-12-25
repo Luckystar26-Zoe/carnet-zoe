@@ -95,3 +95,5 @@
 * **Affichage sobre de `🏠 Domicile`** : Que ce soit au départ (`0 km`) ou à l'arrivée du retour, l'étape **`🏠 Domicile`** reste strictement affichée telle quelle, sans badge `🏁 Destination` ni texte supplémentaire.
 
 * **Audit cohérence Mac / iPhone / En ligne / Hors ligne (`sw.js`)** : Précaching complet des 22+ ressources (`zoe_shared.js`, `zoe_theme.css`, `trips_zoe.json`, `etat_vehicule.json`, `recharges_certifiees.json` et intégralité du dossier `logos/`) en mode Network-First sur `repo_gh/sw.js` et `ZoePlanner_PWA/sw.js`, et harmonisation de `viewport` iPhone + bouton `🔄 Actualiser` sur `index.html`, `carnet.html` et `editeur.html`.
+
+* **Audit clé par clé (`t1` à `t11` + `option`)** : Contrôle intégral de `trips_zoe.json` confirmant une destination unique explicite par trajet aller, zéro badge `Destination` sur `Domicile` ou les étapes optionnelles (`OPT` / `ABRP`).

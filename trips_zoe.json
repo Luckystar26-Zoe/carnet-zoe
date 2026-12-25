@@ -68,7 +68,9 @@
       {
         "n": "T2S",
         "k": 83,
-        "r": "comm — Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
+        "r": "comm — Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
+        "destination": true,
+        "dest": true
       },
       {
         "n": "-",
@@ -115,7 +117,9 @@
       {
         "n": "T2S",
         "k": 83,
-        "r": "comm — Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
+        "r": "comm — Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
+        "destination": true,
+        "dest": true
       },
       {
         "n": "-",
@@ -211,7 +215,9 @@
       {
         "n": "T2S",
         "k": 83,
-        "r": "comm — Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
+        "r": "comm — Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
+        "destination": true,
+        "dest": true
       },
       {
         "n": "-",
@@ -332,7 +338,9 @@
       {
         "n": "-",
         "k": 7,
-        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives · WC PMR · 24/24"
+        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives · WC PMR · 24/24",
+        "destination": true,
+        "dest": true
       },
       {
         "n": "-",
@@ -455,7 +463,9 @@
       {
         "n": "T2S",
         "k": 83,
-        "r": "comm — Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
+        "r": "comm — Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
+        "destination": true,
+        "dest": true
       },
       {
         "n": "-",
@@ -542,7 +552,9 @@
       {
         "n": "-",
         "k": 7,
-        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives · WC PMR · 24/24"
+        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives · WC PMR · 24/24",
+        "destination": true,
+        "dest": true
       },
       {
         "n": "-",
@@ -643,7 +655,9 @@
       {
         "n": "-",
         "k": 7,
-        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives · WC PMR · 24/24"
+        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives · WC PMR · 24/24",
+        "destination": true,
+        "dest": true
       },
       {
         "n": "-",
@@ -799,7 +813,9 @@
       {
         "n": "-",
         "k": 7,
-        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives · WC PMR · 24/24"
+        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives · WC PMR · 24/24",
+        "destination": true,
+        "dest": true
       },
       {
         "n": "-",
@@ -910,7 +926,9 @@
       {
         "n": "-",
         "k": 7,
-        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives · WC PMR · 24/24"
+        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives · WC PMR · 24/24",
+        "destination": true,
+        "dest": true
       },
       {
         "n": "-",
@@ -956,7 +974,9 @@
       {
         "n": "-",
         "k": 268,
-        "r": "Arrivée Oraison + · Borne Plug Inn Oraison — Avenue Abdon Martin, 04700 Oraison · WC PMR · 24/24"
+        "r": "Arrivée Oraison + · Borne Plug Inn Oraison — Avenue Abdon Martin, 04700 Oraison · WC PMR · 24/24",
+        "destination": true,
+        "dest": true
       }
     ]
   },
@@ -1012,7 +1032,9 @@
       {
         "n": "-",
         "k": 597,
-        "r": "Arrivée 597 km + · Borne Plug Inn Saint-Porchaire — Place de la Mairie, 17250 Saint-Porchaire · WC PMR · 24/24"
+        "r": "Arrivée 597 km + · Borne Plug Inn Saint-Porchaire — Place de la Mairie, 17250 Saint-Porchaire · WC PMR · 24/24",
+        "destination": true,
+        "dest": true
       }
     ]
   },
