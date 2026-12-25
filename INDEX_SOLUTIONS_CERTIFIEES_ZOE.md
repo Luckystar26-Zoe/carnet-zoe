@@ -136,4 +136,4 @@
 
 * **Normalisation des étapes Mairie (`T1` à `T11`)** : Suppression systématique de la répétition du nom de la ville avant `·` sur la 2e ligne d'adresse des mairies (affichage direct de l'adresse postale complète) et mise à l'échelle (`scale(1.16)`) du logo Mairie dans le cartouche `68×26 px` pour une hauteur visuelle strictement identique aux enseignes.
 
-* **Logo Alpine Store Villefranche-sur-Saône (`logos/alpine.svg`)** : Recomposition vectorielle horizontale officielle depuis `Fichier:Alpine.svg` (symbole « A » fléché à gauche + lettrage « ALPINE » à droite, intégralement en bleu Alpine `#099979` sans noir) dans un cartouche uniforme `68×26 px` (`.zoe-badge-store`) côte à côte avec le carré `Plug Inn` (`26×26 px`) à Villefranche-sur-Saône (`69400`).
+* **Logo Alpine Store Villefranche-sur-Saône (`logos/alpine.svg`)** : Recomposition vectorielle horizontale officielle depuis `Fichier:Alpine.svg` (symbole « A » fléché à gauche + lettrage « ALPINE » à droite, intégralement en bleu Alpine `#0051A5` sans noir) dans un cartouche uniforme `68×26 px` (`.zoe-badge-store`) côte à côte avec le carré `Plug Inn` (`26×26 px`) à Villefranche-sur-Saône (`69400`).
