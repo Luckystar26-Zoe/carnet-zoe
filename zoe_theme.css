@@ -82,3 +82,27 @@ body { padding-top: max(10px, var(--sat)); padding-bottom: max(18px, var(--sab))
 
 .zoe-badge-store{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:68px!important;height:26px!important;padding:3px 6px!important;background:#fff!important;border-radius:6px!important;box-sizing:border-box!important;margin-right:5px!important}.zoe-badge-store img{max-width:56px!important;max-height:20px!important;width:auto!important;height:auto!important;object-fit:contain!important}
 .zoe-badge-op{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:26px!important;height:26px!important;padding:2px!important;background:#fff!important;border-radius:6px!important;box-sizing:border-box!important;margin-right:5px!important}.zoe-badge-op img{width:22px!important;height:22px!important;object-fit:contain!important}
+
+/* === ZOE UNIFIED DESIGN SYSTEM (SOURCE UNIQUE DE VERITE) === */
+.zoe-badge-store, .op.zoe-badge-store {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  width: 68px !important; min-width: 68px !important; max-width: 68px !important;
+  height: 26px !important; min-height: 26px !important; max-height: 26px !important;
+  padding: 3px 6px !important; background: #ffffff !important; border-radius: 6px !important;
+  box-sizing: border-box !important; vertical-align: middle !important; margin-right: 5px !important; overflow: hidden !important;
+}
+.zoe-badge-store img {
+  max-width: 56px !important; max-height: 20px !important; width: auto !important; height: auto !important;
+  object-fit: contain !important; display: block !important;
+}
+.zoe-badge-op, .op.zoe-badge-op {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  width: 26px !important; min-width: 26px !important; max-width: 26px !important;
+  height: 26px !important; min-height: 26px !important; max-height: 26px !important;
+  padding: 2px !important; background: #ffffff !important; border-radius: 6px !important;
+  box-sizing: border-box !important; vertical-align: middle !important; margin-right: 5px !important; overflow: hidden !important;
+}
+.zoe-badge-op img {
+  width: 22px !important; height: 22px !important; max-width: 22px !important; max-height: 22px !important;
+  object-fit: contain !important; display: block !important;
+}
