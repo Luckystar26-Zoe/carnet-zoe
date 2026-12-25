@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" shape-rendering="geometricPrecision">
+  <defs>
+    <linearGradient id="atlGrad" x1="25%" y1="15%" x2="78%" y2="85%">
+      <stop offset="0%" stop-color="#48B86A"/>
+      <stop offset="50%" stop-color="#27929B"/>
+      <stop offset="100%" stop-color="#1966C2"/>
+    </linearGradient>
+    <mask id="atlBoltCut">
+      <rect x="0" y="0" width="256" height="256" fill="#FFFFFF"/>
+      <!-- Éclair blanc découpant la sphère exactement comme sur l'image -->
+      <polygon points="154,32 54,104 128,104 92,174 202,94 128,94" fill="#000000"/>
+    </mask>
+  </defs>
+  <!-- Sphère centrale vert-bleu traversée par l'éclair -->
+  <circle cx="128" cy="100" r="68" fill="url(#atlGrad)" mask="url(#atlBoltCut)"/>
+  <!-- Berceau inférieur en demi-cercle gris anthracite -->
+  <path fill="none" stroke="#595959" stroke-width="15" stroke-linecap="butt" d="M 24,116 A 104,104 0 0,0 232,116"/>
+  <!-- Point circulaire gris anthracite centré en bas de l'arc -->
+  <circle cx="128" cy="220" r="21" fill="#595959"/>
+</svg>
