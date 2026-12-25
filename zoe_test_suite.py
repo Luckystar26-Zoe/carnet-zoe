@@ -17,7 +17,7 @@ for fp in [b/"zoe_shared.js", b/"carnet.html", z/"index.html", b/"widgets.html",
             sys.exit(1)
 
 # 2. Simulation DOM réelle via globalThis sur zoe_shared.js
-js_code = (b / "zoe_shared.js").read_text(encoding="utf-8")
+js_code = (Path(__file__).resolve().parent / "zoe_shared.js").read_text(encoding="utf-8")
 sim_script = f"""
 var dummy = new Proxy(function(){{ return dummy; }}, {{
   get: function(t, k){{
