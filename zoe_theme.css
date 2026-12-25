@@ -230,3 +230,9 @@ img[src*="intermarche"] { max-width: 100% !important; max-height: 22px !importan
 /* ZOE_ATLANTE_COLOR_LOCK */
 img[src*="atlante.svg"],img[src*="atlante.png"],.zoe-badge-enseigne img[src*="atlante."],.zoe-badge-fusion img[src*="atlante."]{filter:none !important;-webkit-filter:none !important;opacity:1 !important;mix-blend-mode:normal !important;}
 /* END_ZOE_ATLANTE_COLOR_LOCK */
+
+/* ZOE_CLEAN_UNIFIED_LAYOUT */
+.zoe-badge-fusion{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#0f172a;border-radius:8px;padding:3px 9px;width:fit-content;max-width:100%;box-shadow:0 1px 2px rgba(0,0,0,.18);}
+.zoe-badge-fusion > *{margin:0 !important;flex:0 0 auto;}
+img[src*="atlante.svg"],img[src*="atlante.png"],.zoe-badge-enseigne img[src*="atlante."],.zoe-badge-fusion img[src*="atlante."]{filter:none !important;-webkit-filter:none !important;opacity:1 !important;mix-blend-mode:normal !important;}
+/* END_ZOE_CLEAN_UNIFIED_LAYOUT */
