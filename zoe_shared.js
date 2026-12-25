@@ -425,7 +425,7 @@ window.ZOE_FMT=fmtOp;
 })();
 
 ;(function(){
-  const STORE_KEYS = ['mairie','lidl','intermarche','intermarché','leclerc','carrefour','auchan','superu','super u','aldi','netto','casino','monoprix','grand frais'];
+  const STORE_KEYS = ['alpine','mairie','lidl','intermarche','intermarché','leclerc','carrefour','auchan','superu','super u','aldi','netto','casino','monoprix','grand frais'];
   const OP_KEYS = ['freshmile','sowatt','pluginn','plug inn','tesla','powerdot','izivia','atlante','fastned','chargepoint','allego','ionity','leplein','le plein','driveco','engie','total'];
 
   function injectNormCSS() {
@@ -647,4 +647,42 @@ window.ZOE_FMT=fmtOp;
   new MutationObserver(cleanMairieAddresses).observe(document.documentElement, {
     childList: true, subtree: true
   });
+})();
+
+;(function(){
+  function applyAlpineVillefrancheLogo() {
+    document.querySelectorAll('tr').forEach(function(tr) {
+      const tds = tr.querySelectorAll('td');
+      if (tds.length < 2) return;
+      const stepCell = tds[1];
+      const txt = (tr.textContent || '').toLowerCase();
+      if ((txt.includes('villefranche') || txt.includes('alpine')) && (txt.includes('69400') || txt.includes('alpine'))) {
+        stepCell.querySelectorAll('.op, span[title]').forEach(function(b) {
+          const img = b.querySelector('img');
+          if (!img) return;
+          const k = ((b.title || '') + ' ' + (img.alt || '') + ' ' + (img.src || '')).toLowerCase();
+          if (k.includes('renault') || k.includes('alpine')) {
+            b.className = 'op zoe-badge-store';
+            b.title = 'Alpine Store';
+            img.src = './logos/alpine.svg';
+            img.alt = 'Alpine Store';
+          }
+        });
+        if (!stepCell.querySelector('img[alt*="Alpine"]')) {
+          const al = document.createElement('span');
+          al.className = 'op zoe-badge-store';
+          al.title = 'Alpine Store';
+          al.innerHTML = '<img src="./logos/alpine.svg" alt="Alpine Store">';
+          const line1 = stepCell.querySelector('div[style*="flex-wrap"]') || stepCell;
+          line1.insertBefore(al, line1.firstChild);
+        }
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyAlpineVillefrancheLogo);
+  } else {
+    applyAlpineVillefrancheLogo();
+  }
+  new MutationObserver(applyAlpineVillefrancheLogo).observe(document.documentElement, { childList: true, subtree: true });
 })();
