@@ -157,3 +157,6 @@ img[src*="intermarche"] { height: 30px !important; max-height: 30px !important; 
 /* CENTRAGE H & V PARFAIT BOUTONS LOGOS BLANCS (25/12/2026) */
 td:has(> img[src*="logos/"]) { text-align: center !important; vertical-align: middle !important; }
 td img[src*="logos/"], .etape-logo, .badge-logo-zoe { display: inline-flex !important; justify-content: center !important; align-items: center !important; margin: 0 auto !important; object-position: center center !important; vertical-align: middle !important; }
+
+/* ZOE_INTERMARCHE_RATIO */
+img[src*="intermarche"] { max-width: 100% !important; max-height: 22px !important; width: auto !important; height: auto !important; object-fit: contain !important; transform: none !important; }
