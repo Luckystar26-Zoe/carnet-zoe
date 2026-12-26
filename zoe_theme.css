@@ -610,3 +610,35 @@ body[data-page="editeur"] #zoe-fbar,
   max-height: 20px !important;
   object-fit: contain !important;
 }
+
+/* ZOE_TAG_CHIPS_V1 */
+.zoe-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  vertical-align: middle;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.zoe-tag-lounge {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.38);
+  color: #7dd3fc;
+}
+.zoe-tag-wc {
+  background: rgba(34, 197, 94, 0.14);
+  border-color: rgba(34, 197, 94, 0.38);
+  color: #86efac;
+}
+#v-rg .zoe-tag-chip,
+body[data-page="widgets"] .zoe-tag-chip {
+  display: none !important;
+}
+/* END_ZOE_TAG_CHIPS_V1 */

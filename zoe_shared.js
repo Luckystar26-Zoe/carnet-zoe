@@ -112,3 +112,79 @@
   if (box) new MutationObserver(renderTwoLines).observe(box, { childList:true, subtree:true });
 })();
 /* END_ZOE_PDC_COMPACT_2L_JS */
+
+/* ZOE_TAG_CHIPS_JS */
+(function(){
+  if (window.__ZOE_TAG_CHIPS_READY__) return;
+  window.__ZOE_TAG_CHIPS_READY__ = true;
+  var path = (location.pathname || '').toLowerCase();
+  if (/widgets\.html|multitool\.html|editeur\.html/.test(path)) return;
+  var busy = false;
+  function hasLounge(txt){
+    return /\blounge\b|alpine\s*store|renault\s*store|concession/i.test(txt);
+  }
+  function hasWc(txt){
+    return /wc\s*pmr|24\s*\/\s*24|sanitaires?\s*pmr/i.test(txt);
+  }
+  function makeChip(cls, text){
+    var el = document.createElement('span');
+    el.className = 'zoe-tag-chip ' + cls;
+    el.textContent = text;
+    return el;
+  }
+  function syncTags(){
+    if (busy) return;
+    busy = true;
+    try {
+      document.querySelectorAll('#listIt table tbody tr, table tbody tr').forEach(function(row){
+        if (row.closest('#v-rg, .rules-box, [id*="tarif"]')) return;
+        var cell = row.querySelector('td:nth-child(2)') || row.querySelector('td');
+        if (!cell) return;
+        var host = cell.querySelector('.zoe-step-l1') || cell;
+        var fullTxt = (row.textContent || '').replace(/\s+/g, ' ');
+        var needLounge = hasLounge(fullTxt);
+        var needWc = hasWc(fullTxt);
+        if (!needLounge && !needWc) return;
+
+        // Déduplique si déjà présents dans la ligne
+        var existingLounge = Array.from(row.querySelectorAll('.zoe-tag-lounge'));
+        existingLounge.slice(1).forEach(function(n){ n.remove(); });
+        var existingWc = Array.from(row.querySelectorAll('.zoe-tag-wc'));
+        existingWc.slice(1).forEach(function(n){ n.remove(); });
+
+        if (needLounge && !existingLounge.length) {
+          host.appendChild(makeChip('zoe-tag-lounge', 'LOUNGE'));
+        } else if (needLounge && existingLounge[0].parentElement !== host) {
+          host.appendChild(existingLounge[0]);
+        }
+        if (needWc && !existingWc.length) {
+          host.appendChild(makeChip('zoe-tag-wc', 'WC PMR 24/24'));
+        } else if (needWc && existingWc[0].parentElement !== host) {
+          host.appendChild(existingWc[0]);
+        }
+      });
+    } finally {
+      busy = false;
+    }
+  }
+  var timer = null;
+  function sched(){
+    if (busy) return;
+    clearTimeout(timer);
+    timer = setTimeout(syncTags, 140);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sched, { once:true });
+  else sched();
+  var box = document.getElementById('listIt') || document.body;
+  if (box) {
+    new MutationObserver(function(muts){
+      if (busy) return;
+      var hit = muts.some(function(m){
+        var t = m.target;
+        return t && t.closest && !t.closest('.zoe-tag-chip, .zoe-badge-fusion, #v-rg');
+      });
+      if (hit) sched();
+    }).observe(box, { childList:true, subtree:true });
+  }
+})();
+/* END_ZOE_TAG_CHIPS_JS */
