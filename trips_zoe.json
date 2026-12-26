@@ -74,7 +74,7 @@
         "r": "opt · Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas"
       },
       {
-        "n": "-",
+        "n": "destination",
         "k": 0,
         "r": "term · ◉ DOMICILE"
       }
@@ -121,7 +121,7 @@
         "r": "opt · Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas"
       },
       {
-        "n": "-",
+        "n": "destination",
         "k": 0,
         "r": "term · ◉ DOMICILE"
       }
@@ -217,7 +217,7 @@
         "r": "opt · Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas"
       },
       {
-        "n": "-",
+        "n": "destination",
         "k": 0,
         "r": "term · ◉ DOMICILE"
       }
@@ -333,7 +333,7 @@
         "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives"
       },
       {
-        "n": "-",
+        "n": "destination",
         "k": 0,
         "r": "term · ◉ DOMICILE"
       }
@@ -459,7 +459,7 @@
         "r": "opt · Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas"
       },
       {
-        "n": "-",
+        "n": "destination",
         "k": 0,
         "r": "term · ◉ DOMICILE"
       }
@@ -543,7 +543,7 @@
         "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives"
       },
       {
-        "n": "-",
+        "n": "destination",
         "k": 0,
         "r": "term · ◉ DOMICILE"
       }
@@ -646,7 +646,7 @@
         "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives"
       },
       {
-        "n": "-",
+        "n": "destination",
         "k": 0,
         "r": "term · ◉ DOMICILE"
       }
@@ -804,7 +804,7 @@
         "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives"
       },
       {
-        "n": "-",
+        "n": "destination",
         "k": 0,
         "r": "term · ◉ DOMICILE"
       }
@@ -915,7 +915,7 @@
         "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives"
       },
       {
-        "n": "-",
+        "n": "destination",
         "k": 0,
         "r": "term · ◉ DOMICILE"
       }
@@ -981,7 +981,7 @@
         "r": "Lidl · 112 Avenue Jean Jaurès, 26200 Montélimar"
       },
       {
-        "n": "-",
+        "n": "destination",
         "k": 249,
         "r": "Place Aristide Briand · 26240 Saint-Vallier"
       },
@@ -1082,7 +1082,7 @@
         "r": "Lidl · 100 Rue de la République, 42152 L'Horme"
       },
       {
-        "n": "-",
+        "n": "destination",
         "k": 578,
         "r": "Place Aristide Briand · 26240 Saint-Vallier"
       },
