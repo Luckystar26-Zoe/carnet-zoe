@@ -97,7 +97,7 @@ function renderIt(){
     const conn = typeof window.ZOE_PDC_BADGE === 'function' ? window.ZOE_PDC_BADGE(s) : '';
     return '<tr><td style="white-space:nowrap"><b>'+s.k+' km</b></td><td><div class="rowline">'+(main||s.r)+'</div></td><td><div class="taggrp" style="flex-wrap:wrap">'+(srv||'-')+'</div></td><td><div class="taggrp" style="flex-wrap:wrap">'+(opt||'-')+'</div></td><td style="text-align:right;white-space:nowrap"><span style="display:inline-flex;align-items:center;justify-content:flex-end;gap:6px">'+(cOp||'')+conn+'</span></td></tr>';
   }).join('');
-  box.innerHTML='<div class="tbox"><div style="display:flex;if(window.zoeRenderPdcCells)window.zoeRenderPdcCells(box);justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font-size:15px;font-weight:800;color:var(--text)">'+v.t+'</span><button type="button" onclick="simTrip(\''+sel.value+'\')" style="background:#0284c7;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-weight:700;font-size:12.5px;cursor:pointer">⚡ Simuler dans Planner</button></div><table><thead><tr><th style="width:78px;white-space:nowrap">Km</th><th style="width:100%">Étape &amp; Adresse</th><th style="width:165px;white-space:nowrap">Services</th><th style="width:115px;white-space:nowrap">Optionnel</th><th style="width:130px;text-align:right;white-space:nowrap">Bornes</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  box.innerHTML='<div class="tbox"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font-size:15px;font-weight:800;color:var(--text)">'+v.t+'</span><button type="button" onclick="simTrip(\''+sel.value+'\')" style="background:#0284c7;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-weight:700;font-size:12.5px;cursor:pointer">⚡ Simuler dans Planner</button></div><table><thead><tr><th style="width:78px;white-space:nowrap">Km</th><th style="width:100%">Étape &amp; Adresse</th><th style="width:165px;white-space:nowrap">Services</th><th style="width:115px;white-space:nowrap">Optionnel</th><th style="width:130px;text-align:right;white-space:nowrap">Bornes</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
   if(typeof window.ZOE_HYDRATE_PDC === 'function') window.ZOE_HYDRATE_PDC(box);
 }
 (async function(){
@@ -179,7 +179,5 @@ const applyDest=()=>{
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',applyDest);
 else applyDest();
 })();
-/* ZOE_PDC_2LINES_RENDER */
-window.zoeRenderPdcCells=function(root){if(!window.zoeFmtPdc2L)return;var rx=/([🟢🟠🔴⚪])\s*(\d+)\s*\/\s*(\d+)\s*(T2[AS])(?:\s*[·•-]?\s*(\d+(?:[.,]\d+)?)\s*kW)?/i;(root||document).querySelectorAll('.pdc,td,span,button').forEach(function(el){if(el.dataset.pdc2l||el.querySelector('.zoe-pdc-2l'))return;var t=(el.textContent||'').trim(),m=t.match(rx);if(m&&t.length<=40){el.dataset.pdc2l='1';el.innerHTML=window.zoeFmtPdc2L(m[2],m[3],m[4].toUpperCase(),(m[5]||'22').replace(',','.'));}});};
 </script>
 </body></html>
