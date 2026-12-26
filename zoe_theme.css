@@ -317,3 +317,52 @@ img[src*="izivia"],.zoe-badge-op img[src*="izivia"],.zoe-badge-enseigne img[src*
   padding-bottom: 0 !important;
 }
 /* END_ZOE_PDC_2L_UNWRAP_CSS */
+
+/* ZOE_UNIFORM_HEADER_TRIPS */
+.zoe-topbar, .topbar, header.zoe-header, .nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.zoe-topbar a, .zoe-topbar button, .topbar a, .topbar button, .nav-bar a, .nav-bar button {
+  border-radius: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.trip-table, #listIt table, .planner-trips table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.trip-table th, #listIt th, .planner-trips th {
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  opacity: .82;
+  padding: 8px 10px;
+}
+.trip-table td, #listIt td, .planner-trips td {
+  padding: 9px 10px;
+  vertical-align: middle;
+}
+.zoe-pdc-2l {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  line-height: 1.18;
+  white-space: nowrap;
+}
+.zoe-pdc-2l .zoe-pdc-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.zoe-pdc-2l .zoe-pdc-kw {
+  padding-left: 14px;
+  font-size: 0.92em;
+  opacity: 0.85;
+}
+/* END_ZOE_UNIFORM_HEADER_TRIPS */
