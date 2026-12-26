@@ -209,3 +209,27 @@ img[src*="intermarche"] { max-width: 100% !important; max-height: 22px !importan
 /* ZOE_PDC_2LINES */
 .zoe-pdc-2l{display:inline-flex;flex-direction:column;line-height:1.15;font-variant-numeric:tabular-nums}
 .zoe-pdc-2l .kw{padding-left:1.55em;opacity:.88}
+
+/* ZOE_FINAL_LOGO_ALIGN_V1 */
+.zoe-step-logos-line1 {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin-bottom: 4px !important;
+}
+.zoe-step-logos-line1 img {
+  display: inline-block !important;
+  height: 20px !important;
+  max-height: 22px !important;
+  max-width: 84px !important;
+  width: auto !important;
+  object-fit: contain !important;
+  transform: none !important;
+  margin: 0 !important;
+  vertical-align: middle !important;
+}
+.zoe-step-logos-line1 img[src*="intermarche"] {
+  max-width: 96px !important;
+  height: 19px !important;
+}
