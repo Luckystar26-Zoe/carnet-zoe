@@ -121,7 +121,7 @@ function fmtOp(txt,isEnd,conn,pauseOnly){
   if(isAdm)srv+=btn('adm','Administration',iA,'ADMIN');
   if(/\bopt\b/i.test(s))opt+=btn('','Borne Option',iO,'OPT');
   if(/\babrp\b/i.test(s))opt+=btn('','Itinéraire ABRP',iN,'ABRP');
-  let addr=s.replace(/\((?:Intermarch[eé]|E\.?Leclerc|Carrefour|Auchan|Super\s*U|Syst[eè]me\s*U|Lidl|Aldi|Sowatt|Powerdot|Atlante|Plug\s*Inn)[^)]*\)/gi,'').replace(/\b(?:term|cible|comm|LOUNGE|opt|abrp|ADMIN)\b/gi,'').replace(/WC\s+PMR(?:\s+24\/24)?/gi,'').replace(/\b(?:Lidl|Aldi|Supercharger\s+Tesla|Tesla|Sowatt(?:\s+Solutions)?|Plug\s*Inn(?:\s+Fast\s+Charge)?|Intermarch[eé]|E\.?Leclerc|Carrefour|Auchan|Super\s*U|Syst[eè]me\s*U|Powerdot|Atlante|Ionity|Fastned|Netto|Casino|Monoprix|Le\s*Plein)\b/gi,'').replace(/[()—-]+/g,' ').replace(/^[·,\s]+/,'').replace(/^Mairie\s+(?=Place de la Mairie)/i,'').replace(/\s{2,}/g,' ').trim();
+let addr=s.replace(/\((?:Intermarch[eé]|E\.?Leclerc|Carrefour|Auchan|Super\s*U|Syst[eè]me\s*U|Lidl|Aldi|Sowatt|Powerdot|Atlante|Plug\s*Inn)[^)]*\)/gi,'').replace(/\b(?:term|cible|comm · opt|abrp|ADMIN)\b/gi,'').replace(/WC\s+PMR(?:\s+24\/24)?/gi,'').replace(/\b(?:Lidl|Aldi|Supercharger\s+Tesla|Tesla|Sowatt(?:\s+Solutions)?|Plug\s*Inn(?:\s+Fast\s+Charge)?|Intermarch[eé]|E\.?Leclerc|Carrefour|Auchan|Super\s*U|Syst[eè]me\s*U|Powerdot|Atlante|Ionity|Fastned|Netto|Casino|Monoprix|Le\s*Plein)\b/gi,'').replace(/[()—-]+/g,' ').replace(/^[·,\s]+/,'').replace(/^Mairie\s+(?=Place de la Mairie)/i,'').replace(/\s{2,}/g,' ').trim();
   const OFFICIAL=[[/place\s*de\s*la\s*mairie.*38230/i,'Mairie de Tignieu-Jameyzieu'],[/42110\s*feurs/i,'Zone Commerciale — Feurs'],[/42300\s*roanne/i,'Port de Roanne'],[/42590\s*neulise/i,'Aire de Neulise N82'],[/42130\s*montverdun/i,'Le Bourg — Montverdun'],[/42220\s*bourg/i,"Place de l'Hôtel de Ville"],[/26390\s*hauterives/i,'Mairie de Hauterives'],[/38780\s*oytier/i,"Mairie d'Oytier-Saint-Oblas"],[/1655\s*route\s*du\s*village/i,'Mairie de Montagnat'],[/60\s*route\s*du\s*village/i,'Restaurant Le Pétrin'],[/01250\s*tossiat/i,'Supercharger Tesla'],[/39800\s*poligny/i,'Champ de Foire — Poligny'],[/25400\s*taillecourt/i,'Mairie de Taillecourt'],[/1\s*avenue\s*du\s*colonel/i,'Station de recharge Sowatt Solutions'],[/21200\s*beaune/i,'Station Plug Inn Beaune'],[/39100\s*dole/i,'Station Plug Inn Dole'],[/21210\s*saulieu/i,'Station Plug Inn Saulieu'],[/69400\s*villefranche/i,'Station Plug Inn Villefranche'],[/route\s*du\s*rolland|38390\s*bouvesse/i,'Mairie de Bouvesse-Quirieu']];
   let lieu='',voie=addr;
   if(!/^(?:\d+\s+|Route\b|Avenue\b|Rue\b|Boulevard\b|Place\b|Chemin\b|All[eé]e\b|Impasse\b|Zone\b|ZA\b|ZI\b|ZAC\b|RD\d+|RN\d+|D\d+)/i.test(addr)){
@@ -214,7 +214,7 @@ window.ZOE_FMT=fmtOp;
     var addrLine = (addr.toLowerCase().indexOf(ville.toLowerCase()) === -1) ? (ville + ' · ' + addr) : addr;
     parts[0] = '<span title="' + brand + '" style="' + btnStyle + '"><img src="./logos/' + logo + '" alt="' + brand + '" style="' + imgStyle + '"></span><br><span style="font-size:12px;color:var(--muted)">' + addrLine + '</span>';
     if (!parts[3] || parts[3].indexOf('pluginn') === -1) {
-      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=20261226020336" alt="Plug Inn" style="' + imgStyle + '"></span>';
+      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=20261226020623" alt="Plug Inn" style="' + imgStyle + '"></span>';
     }
     return parts.join('|||');
   };
@@ -292,7 +292,7 @@ window.ZOE_FMT=fmtOp;
     // Colonne 4 (BORNES) : logo Plug Inn si T2S / T2A
     var cUp = String(conn || '').trim().toUpperCase();
     if (/plug\s*inn|60\s*route\s*du\s*village/i.test(s) && !/lidl|freshmile/i.test(s) && !pauseOnly && (!parts[3] || parts[3].indexOf('pluginn') === -1)) {
-      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=20261226020336" alt="Plug Inn" style="' + imgStyle + '"></span>';
+      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=20261226020623" alt="Plug Inn" style="' + imgStyle + '"></span>';
     }
 
     return parts.join('|||');
@@ -385,7 +385,7 @@ window.ZOE_FMT=fmtOp;
 
     var parts = out.split('|||');
     if (parts[0] && parts[0].indexOf('intermarche.png') === -1) {
-      var interBadge = '<span title="Intermarché" style="' + btnStyle + '"><img src="./logos/intermarche.png?v=20261226020336" alt="Intermarché" style="' + imgStyle + '"></span>';
+      var interBadge = '<span title="Intermarché" style="' + btnStyle + '"><img src="./logos/intermarche.png?v=20261226020623" alt="Intermarché" style="' + imgStyle + '"></span>';
       // Inserer le logo Intermarche juste avant "Sowatt Solutions"
       if (/Sowatt\s+Solutions/i.test(parts[0])) {
         parts[0] = parts[0].replace(/(?:Station\s+de\s+recharge\s+)?Sowatt\s+Solutions/i, interBadge);
@@ -518,14 +518,14 @@ window.ZOE_FMT=fmtOp;
           const inter = document.createElement('span');
           inter.className = 'op zoe-badge-store';
           inter.title = 'Intermarché';
-          inter.innerHTML = '<img src="./logos/intermarche.png?v=20261226020336" alt="Intermarché">';
+          inter.innerHTML = '<img src="./logos/intermarche.png?v=20261226020623" alt="Intermarché">';
           stepCell.insertBefore(inter, stepCell.firstChild);
         }
         if (!stepCell.querySelector('img[alt*="Sowatt"]') && !bornesCell.querySelector('img[alt*="Sowatt"]')) {
           const sow = document.createElement('span');
           sow.className = 'op zoe-badge-op';
           sow.title = 'Sowatt';
-          sow.innerHTML = '<img src="./logos/sowatt.png?v=20261226020336" alt="Sowatt">';
+          sow.innerHTML = '<img src="./logos/sowatt.png?v=20261226020623" alt="Sowatt">';
           const firstStore = stepCell.querySelector('.zoe-badge-store');
           if (firstStore && firstStore.nextSibling) stepCell.insertBefore(sow, firstStore.nextSibling);
           else stepCell.insertBefore(sow, stepCell.firstChild);
@@ -537,7 +537,7 @@ window.ZOE_FMT=fmtOp;
         if (el.children.length === 0 && /^\s*freshmile\s*$/i.test(el.textContent || '')) {
           el.className = 'op zoe-badge-op';
           el.title = 'Freshmile';
-          el.innerHTML = '<img src="./logos/freshmile.svg?v=20261226020336" alt="Freshmile">';
+          el.innerHTML = '<img src="./logos/freshmile.svg?v=20261226020623" alt="Freshmile">';
         }
       });
 
@@ -664,7 +664,7 @@ window.ZOE_FMT=fmtOp;
           if (k.includes('renault') || k.includes('alpine')) {
             b.className = 'op zoe-badge-store';
             b.title = 'Alpine Store';
-            img.src = './logos/alpine.png?v=20261226020336';
+            img.src = './logos/alpine.png?v=20261226020623';
             img.alt = 'Alpine Store';
           }
         });
@@ -672,7 +672,7 @@ window.ZOE_FMT=fmtOp;
           const al = document.createElement('span');
           al.className = 'op zoe-badge-store';
           al.title = 'Alpine Store';
-          al.innerHTML = '<img src="./logos/alpine.png?v=20261226020336" alt="Alpine Store">';
+          al.innerHTML = '<img src="./logos/alpine.png?v=20261226020623" alt="Alpine Store">';
           const line1 = stepCell.querySelector('div[style*="flex-wrap"]') || stepCell;
           line1.insertBefore(al, line1.firstChild);
         }
@@ -695,13 +695,13 @@ window.ZOE_FMT=fmtOp;
 // ZOE_PLANNER_ROW_BADGES (Option A)
 (function () {
   const MAP = [
-    ["intermarche", "logos/intermarche.png?v=20261226020336", "Intermarché"],
-    ["sowatt", "logos/sowatt.png?v=20261226020336", "Sowatt"],
-    ["plug inn", "logos/pluginn.png?v=20261226020336", "Plug Inn"],
-    ["lidl", "logos/lidl.svg?v=20261226020336", "Lidl"],
-    ["tesla", "logos/tesla.png?v=20261226020336", "Supercharger Tesla"],
-    ["alpine", "logos/alpine.png?v=20261226020336", "Alpine"],
-    ["renault", "logos/renault.png?v=20261226020336", "Renault"]
+    ["intermarche", "logos/intermarche.png?v=20261226020623", "Intermarché"],
+    ["sowatt", "logos/sowatt.png?v=20261226020623", "Sowatt"],
+    ["plug inn", "logos/pluginn.png?v=20261226020623", "Plug Inn"],
+    ["lidl", "logos/lidl.svg?v=20261226020623", "Lidl"],
+    ["tesla", "logos/tesla.png?v=20261226020623", "Supercharger Tesla"],
+    ["alpine", "logos/alpine.png?v=20261226020623", "Alpine"],
+    ["renault", "logos/renault.png?v=20261226020623", "Renault"]
   ];
   const hydrate = () => {
     document.querySelectorAll("table tbody tr").forEach((tr) => {
@@ -804,7 +804,7 @@ window.ZOE_FMT=fmtOp;
 (function(){
   function fix(){
     document.querySelectorAll('.zoe-badge-op img[src*="atlante"], img[alt="Atlante"]').forEach(function(img){
-      if (img.src.indexOf('atlante.svg') === -1) img.src = './logos/atlante.svg?v=20261226020336';
+      if (img.src.indexOf('atlante.svg') === -1) img.src = './logos/atlante.svg?v=20261226020623';
       img.style.filter = 'none';
       img.style.webkitFilter = 'none';
       img.style.opacity = '1';
@@ -918,3 +918,37 @@ window.ZOE_FMT=fmtOp;
   new MutationObserver(fix).observe(document.documentElement, {childList:true, subtree:true});
 })();
 /* END_ZOE_TOSSIAT_4KW_LOCK */
+
+/* ZOE_LOUNGE_SYNC_LOCK */
+(function(){
+  let busy = false;
+  const syncLounge = () => {
+    if (busy) return; busy = true;
+    try {
+      document.querySelectorAll('table tbody tr, .zoe-card, .borne-card, .lieu-card').forEach(el => {
+        const low = (el.textContent || '').toLowerCase();
+        if (low.includes('montagnat') || low.includes('beaune')) {
+          el.querySelectorAll('*').forEach(n => {
+            if (n.children.length === 0 && /\blounge\b/i.test(n.textContent || '')) {
+              n.textContent = (n.textContent || '').replace(/\s*[·|]?\s*\blounge\b\s*[·|]?\s*/gi, ' ').trim();
+            }
+          });
+        }
+        if ((low.includes('saulieu') || low.includes('dole')) && !low.includes('lounge')) {
+          const host = el.querySelector('td:nth-child(2), .badges, .zoe-badges') || el;
+          if (!host.querySelector('.zoe-lounge-pill')) {
+            const pill = document.createElement('span');
+            pill.className = 'zoe-lounge-pill';
+            pill.textContent = 'LOUNGE';
+            pill.style.cssText = 'margin-left:6px;padding:1px 6px;border-radius:6px;font-size:10px;font-weight:700;background:#eef2ff;color:#09357A;';
+            host.appendChild(pill);
+          }
+        }
+      });
+    } finally { busy = false; }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncLounge);
+  else syncLounge();
+  new MutationObserver(syncLounge).observe(document.documentElement, {childList:true, subtree:true});
+})();
+/* END_ZOE_LOUNGE_SYNC_LOCK */
