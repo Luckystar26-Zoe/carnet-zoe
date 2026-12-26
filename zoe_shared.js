@@ -223,7 +223,7 @@ window.ZOE_FMT=fmtOp;
     var addrLine = (addr.toLowerCase().indexOf(ville.toLowerCase()) === -1) ? (ville + ' · ' + addr) : addr;
     parts[0] = '<span title="' + brand + '" style="' + btnStyle + '"><img src="./logos/' + logo + '" alt="' + brand + '" style="' + imgStyle + '"></span><br><span style="font-size:12px;color:var(--muted)">' + addrLine + '</span>';
     if (!parts[3] || parts[3].indexOf('pluginn') === -1) {
-      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=20261226191830" alt="Plug Inn" style="' + imgStyle + '"></span>';
+      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=20261226192533" alt="Plug Inn" style="' + imgStyle + '"></span>';
     }
     return parts.join('|||');
   };
@@ -301,7 +301,7 @@ window.ZOE_FMT=fmtOp;
     // Colonne 4 (BORNES) : logo Plug Inn si T2S / T2A
     var cUp = String(conn || '').trim().toUpperCase();
     if (/plug\s*inn|60\s*route\s*du\s*village/i.test(s) && !/lidl|freshmile/i.test(s) && !pauseOnly && (!parts[3] || parts[3].indexOf('pluginn') === -1)) {
-      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=20261226191830" alt="Plug Inn" style="' + imgStyle + '"></span>';
+      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=20261226192533" alt="Plug Inn" style="' + imgStyle + '"></span>';
     }
 
     return parts.join('|||');
@@ -394,7 +394,7 @@ window.ZOE_FMT=fmtOp;
 
     var parts = out.split('|||');
     if (parts[0] && parts[0].indexOf('intermarche.png') === -1) {
-      var interBadge = '<span title="Intermarché" style="' + btnStyle + '"><img src="./logos/intermarche.png?v=20261226191830" alt="Intermarché" style="' + imgStyle + '"></span>';
+      var interBadge = '<span title="Intermarché" style="' + btnStyle + '"><img src="./logos/intermarche.png?v=20261226192533" alt="Intermarché" style="' + imgStyle + '"></span>';
       // Inserer le logo Intermarche juste avant "Sowatt Solutions"
       if (/Sowatt\s+Solutions/i.test(parts[0])) {
         parts[0] = parts[0].replace(/(?:Station\s+de\s+recharge\s+)?Sowatt\s+Solutions/i, interBadge);
@@ -527,14 +527,14 @@ window.ZOE_FMT=fmtOp;
           const inter = document.createElement('span');
           inter.className = 'op zoe-badge-store';
           inter.title = 'Intermarché';
-          inter.innerHTML = '<img src="./logos/intermarche.png?v=20261226191830" alt="Intermarché">';
+          inter.innerHTML = '<img src="./logos/intermarche.png?v=20261226192533" alt="Intermarché">';
           stepCell.insertBefore(inter, stepCell.firstChild);
         }
         if (!stepCell.querySelector('img[alt*="Sowatt"]') && !bornesCell.querySelector('img[alt*="Sowatt"]')) {
           const sow = document.createElement('span');
           sow.className = 'op zoe-badge-op';
           sow.title = 'Sowatt';
-          sow.innerHTML = '<img src="./logos/sowatt.png?v=20261226191830" alt="Sowatt">';
+          sow.innerHTML = '<img src="./logos/sowatt.png?v=20261226192533" alt="Sowatt">';
           const firstStore = stepCell.querySelector('.zoe-badge-store');
           if (firstStore && firstStore.nextSibling) stepCell.insertBefore(sow, firstStore.nextSibling);
           else stepCell.insertBefore(sow, stepCell.firstChild);
@@ -546,7 +546,7 @@ window.ZOE_FMT=fmtOp;
         if (el.children.length === 0 && /^\s*freshmile\s*$/i.test(el.textContent || '')) {
           el.className = 'op zoe-badge-op';
           el.title = 'Freshmile';
-          el.innerHTML = '<img src="./logos/freshmile.svg?v=20261226191830" alt="Freshmile">';
+          el.innerHTML = '<img src="./logos/freshmile.svg?v=20261226192533" alt="Freshmile">';
         }
       });
 
@@ -673,7 +673,7 @@ window.ZOE_FMT=fmtOp;
           if (k.includes('renault') || k.includes('alpine')) {
             b.className = 'op zoe-badge-store';
             b.title = 'Alpine Store';
-            img.src = './logos/alpine.png?v=20261226191830';
+            img.src = './logos/alpine.png?v=20261226192533';
             img.alt = 'Alpine Store';
           }
         });
@@ -681,7 +681,7 @@ window.ZOE_FMT=fmtOp;
           const al = document.createElement('span');
           al.className = 'op zoe-badge-store';
           al.title = 'Alpine Store';
-          al.innerHTML = '<img src="./logos/alpine.png?v=20261226191830" alt="Alpine Store">';
+          al.innerHTML = '<img src="./logos/alpine.png?v=20261226192533" alt="Alpine Store">';
           const line1 = stepCell.querySelector('div[style*="flex-wrap"]') || stepCell;
           line1.insertBefore(al, line1.firstChild);
         }
@@ -735,103 +735,108 @@ window.zoeFmtPdc2L=(a,t,c,kw)=>{const n=Number(a),d=Number(t),dot=!Number.isFini
   else run();
 })();
 
-
 /* ZOE_KEEP_ACTIVE_STATE */
 (function(){
-  if (window.__zoeKeepActiveState) return;
-  window.__zoeKeepActiveState = true;
-  const KEY = 'zoe_active_state_v1:' + location.pathname;
+  if (window.__zoeKeepActiveStateV2) return;
+  window.__zoeKeepActiveStateV2 = true;
+  const KEY = 'zoe_active_state_v2:' + location.pathname;
 
-  const getActiveTab = () => {
-    const el = document.querySelector('[role="tab"][aria-selected="true"], .tab.active, .tabs button.active, button[data-tab].active, nav button.active');
-    if (!el) return null;
-    return {
-      id: el.id || '',
-      tab: el.dataset.tab || '',
-      text: (el.textContent || '').trim().slice(0, 60)
-    };
+  const findTripSelect = () =>
+    document.querySelector('select#tripSel, select[id*="trip" i], select[name*="trip" i], select');
+
+  const readTripFromUrl = () => {
+    const h = (location.hash || '').match(/(?:^|[?&#])trip=([^&]+)/i);
+    if (h) return decodeURIComponent(h[1]);
+    const q = new URLSearchParams(location.search).get('trip');
+    return q || '';
   };
 
-  const getActiveTrip = () => {
-    const sel = document.querySelector('select#tripSel, select[name*="trip" i], select[id*="trip" i], select');
-    if (!sel) return null;
-    return { id: sel.id || '', value: sel.value, index: sel.selectedIndex };
+  const writeTripToUrl = (val) => {
+    if (!val) return;
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set('trip', val);
+      history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+    } catch (_) {}
   };
 
   const saveState = () => {
+    const sel = findTripSelect();
+    const tripVal = (sel && sel.value) || readTripFromUrl() || '';
+    const tripIdx = sel ? sel.selectedIndex : -1;
+    const activeTab = document.querySelector('[role="tab"][aria-selected="true"], .tab.active, .tabs button.active, button[data-tab].active, nav button.active');
+    const state = {
+      tripVal,
+      tripIdx,
+      tabId: activeTab ? activeTab.id || '' : '',
+      tabText: activeTab ? (activeTab.textContent || '').trim().slice(0, 60) : '',
+      scrollY: Math.round(window.scrollY || document.documentElement.scrollTop || 0),
+      ts: Date.now()
+    };
     try {
-      const state = {
-        url: location.pathname + location.search + location.hash,
-        tab: getActiveTab(),
-        trip: getActiveTrip(),
-        scrollY: Math.round(window.scrollY || document.documentElement.scrollTop || 0),
-        ts: Date.now()
-      };
-      sessionStorage.setItem(KEY, JSON.stringify(state));
       localStorage.setItem(KEY, JSON.stringify(state));
+      sessionStorage.setItem(KEY, JSON.stringify(state));
     } catch (_) {}
+    if (tripVal) writeTripToUrl(tripVal);
+  };
+
+  const applyTrip = (targetVal, targetIdx) => {
+    const sel = findTripSelect();
+    if (!sel || !sel.options || !sel.options.length) return false;
+    let matched = false;
+    if (targetVal) {
+      const opt = Array.from(sel.options).find(o => o.value === targetVal || o.textContent.includes(targetVal));
+      if (opt) {
+        if (sel.value !== opt.value) {
+          sel.value = opt.value;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        matched = true;
+      }
+    }
+    if (!matched && Number.isInteger(targetIdx) && targetIdx >= 0 && targetIdx < sel.options.length) {
+      if (sel.selectedIndex !== targetIdx) {
+        sel.selectedIndex = targetIdx;
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      matched = true;
+    }
+    return matched;
   };
 
   const restoreState = () => {
     let raw = null;
     try { raw = sessionStorage.getItem(KEY) || localStorage.getItem(KEY); } catch (_) {}
-    if (!raw) return;
-    let state;
-    try { state = JSON.parse(raw); } catch (_) { return; }
-    if (!state) return;
+    let state = {};
+    if (raw) { try { state = JSON.parse(raw) || {}; } catch (_) {} }
+    const urlTrip = readTripFromUrl();
+    const tripVal = urlTrip || state.tripVal || '';
+    const tripIdx = Number.isInteger(state.tripIdx) ? state.tripIdx : -1;
 
-    // 1. Restaurer l'onglet actif
-    if (state.tab) {
-      let btn = null;
-      if (state.tab.id) btn = document.getElementById(state.tab.id);
-      if (!btn && state.tab.tab) btn = document.querySelector('[data-tab="' + state.tab.tab + '"]');
-      if (!btn && state.tab.text) {
-        btn = Array.from(document.querySelectorAll('button, [role="tab"]'))
-          .find(b => (b.textContent || '').trim().slice(0, 60) === state.tab.text);
-      }
-      if (btn && typeof btn.click === 'function') btn.click();
+    if (tripVal || tripIdx >= 0) {
+      applyTrip(tripVal, tripIdx);
     }
-
-    // 2. Restaurer le trajet sélectionné (1 à 11)
-    if (state.trip) {
-      const sel = (state.trip.id && document.getElementById(state.trip.id))
-        || document.querySelector('select#tripSel, select[name*="trip" i], select[id*="trip" i], select');
-      if (sel) {
-        if (state.trip.value && Array.from(sel.options).some(o => o.value === state.trip.value)) {
-          sel.value = state.trip.value;
-          sel.dispatchEvent(new Event('change', { bubbles: true }));
-        } else if (Number.isInteger(state.trip.index) && state.trip.index >= 0 && state.trip.index < sel.options.length) {
-          sel.selectedIndex = state.trip.index;
-          sel.dispatchEvent(new Event('change', { bubbles: true }));
-        }
-      }
-    }
-
-    // 3. Restaurer la position de défilement après rendu
     if (Number.isFinite(state.scrollY) && state.scrollY > 0) {
-      requestAnimationFrame(() => setTimeout(() => window.scrollTo(0, state.scrollY), 120));
+      window.scrollTo(0, state.scrollY);
     }
   };
 
-  // Sauvegarde continue à chaque interaction et avant actualisation
+  document.addEventListener('change', (e) => {
+    if (e.target && e.target.tagName === 'SELECT') saveState();
+  }, true);
   window.addEventListener('beforeunload', saveState);
   window.addEventListener('pagehide', saveState);
-  document.addEventListener('change', (e) => { if (e.target && e.target.tagName === 'SELECT') setTimeout(saveState, 0); }, true);
-  document.addEventListener('click', (e) => {
-    const t = e.target && e.target.closest('button, [role="tab"], a');
-    if (t) setTimeout(saveState, 50);
-  }, true);
-  let stTimer = null;
-  window.addEventListener('scroll', () => {
-    clearTimeout(stTimer);
-    stTimer = setTimeout(saveState, 150);
-  }, { passive: true });
 
-  // Restauration au chargement (deux passes pour couvrir l'hydratation async)
-  const boot = () => {
+  let attempts = 0;
+  const timer = setInterval(() => {
     restoreState();
-    setTimeout(restoreState, 250);
-  };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
-  else boot();
+    attempts += 1;
+    if (attempts >= 12) clearInterval(timer);
+  }, 150);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', restoreState, { once: true });
+  } else {
+    restoreState();
+  }
 })();
