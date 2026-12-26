@@ -163,18 +163,22 @@ async function zoeForceRefresh(btn){
 <script id="ZOE_SELECT_FALLBACK">
 (function(){
   function fill(){
-    var sel = document.querySelector('select');
-    if (!sel || sel.options.length > 1) return;
-    var labels = [
-      'Trajet 1','Trajet 2','Trajet 3','Trajet 4','Trajet 5','Trajet 6',
-      'Trajet 7','Trajet 8','Trajet 9','Trajet 10','Trajet 11'
-    ];
-    labels.forEach(function(lbl, idx){
-      var opt = document.createElement('option');
-      opt.value = String(idx + 1);
-      opt.textContent = lbl;
-      sel.appendChild(opt);
-    });
+    var sel = document.getElementById('selTr') || document.querySelector('select');
+    if (!sel) return;
+    var keys = (typeof TRIPS === 'object' && TRIPS) ? Object.keys(TRIPS) : [];
+    if (!keys.length) keys = ['t1','t2','t3','t4','t5','t6','t7','t8','t9','t10','t11'];
+    var hasValid = Array.from(sel.options).some(function(o){ return keys.indexOf(o.value) !== -1; });
+    if (!hasValid) {
+      sel.innerHTML = '';
+      keys.forEach(function(k, i){
+        var opt = document.createElement('option');
+        opt.value = k;
+        opt.textContent = (TRIPS && TRIPS[k] && TRIPS[k].t) ? TRIPS[k].t : ('Trajet ' + (i + 1));
+        sel.appendChild(opt);
+      });
+    }
+    if (!sel.value && sel.options.length) sel.value = sel.options[0].value;
+    if (typeof renderIt === 'function') renderIt();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill);
   else fill();
