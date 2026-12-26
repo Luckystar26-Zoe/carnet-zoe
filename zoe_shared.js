@@ -214,7 +214,7 @@ window.ZOE_FMT=fmtOp;
     var addrLine = (addr.toLowerCase().indexOf(ville.toLowerCase()) === -1) ? (ville + ' · ' + addr) : addr;
     parts[0] = '<span title="' + brand + '" style="' + btnStyle + '"><img src="./logos/' + logo + '" alt="' + brand + '" style="' + imgStyle + '"></span><br><span style="font-size:12px;color:var(--muted)">' + addrLine + '</span>';
     if (!parts[3] || parts[3].indexOf('pluginn') === -1) {
-      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=20261226014735" alt="Plug Inn" style="' + imgStyle + '"></span>';
+      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=20261226015453" alt="Plug Inn" style="' + imgStyle + '"></span>';
     }
     return parts.join('|||');
   };
@@ -292,7 +292,7 @@ window.ZOE_FMT=fmtOp;
     // Colonne 4 (BORNES) : logo Plug Inn si T2S / T2A
     var cUp = String(conn || '').trim().toUpperCase();
     if (/plug\s*inn|60\s*route\s*du\s*village/i.test(s) && !/lidl|freshmile/i.test(s) && !pauseOnly && (!parts[3] || parts[3].indexOf('pluginn') === -1)) {
-      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=20261226014735" alt="Plug Inn" style="' + imgStyle + '"></span>';
+      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=20261226015453" alt="Plug Inn" style="' + imgStyle + '"></span>';
     }
 
     return parts.join('|||');
@@ -385,7 +385,7 @@ window.ZOE_FMT=fmtOp;
 
     var parts = out.split('|||');
     if (parts[0] && parts[0].indexOf('intermarche.png') === -1) {
-      var interBadge = '<span title="Intermarché" style="' + btnStyle + '"><img src="./logos/intermarche.png?v=20261226014735" alt="Intermarché" style="' + imgStyle + '"></span>';
+      var interBadge = '<span title="Intermarché" style="' + btnStyle + '"><img src="./logos/intermarche.png?v=20261226015453" alt="Intermarché" style="' + imgStyle + '"></span>';
       // Inserer le logo Intermarche juste avant "Sowatt Solutions"
       if (/Sowatt\s+Solutions/i.test(parts[0])) {
         parts[0] = parts[0].replace(/(?:Station\s+de\s+recharge\s+)?Sowatt\s+Solutions/i, interBadge);
@@ -518,14 +518,14 @@ window.ZOE_FMT=fmtOp;
           const inter = document.createElement('span');
           inter.className = 'op zoe-badge-store';
           inter.title = 'Intermarché';
-          inter.innerHTML = '<img src="./logos/intermarche.png?v=20261226014735" alt="Intermarché">';
+          inter.innerHTML = '<img src="./logos/intermarche.png?v=20261226015453" alt="Intermarché">';
           stepCell.insertBefore(inter, stepCell.firstChild);
         }
         if (!stepCell.querySelector('img[alt*="Sowatt"]') && !bornesCell.querySelector('img[alt*="Sowatt"]')) {
           const sow = document.createElement('span');
           sow.className = 'op zoe-badge-op';
           sow.title = 'Sowatt';
-          sow.innerHTML = '<img src="./logos/sowatt.png?v=20261226014735" alt="Sowatt">';
+          sow.innerHTML = '<img src="./logos/sowatt.png?v=20261226015453" alt="Sowatt">';
           const firstStore = stepCell.querySelector('.zoe-badge-store');
           if (firstStore && firstStore.nextSibling) stepCell.insertBefore(sow, firstStore.nextSibling);
           else stepCell.insertBefore(sow, stepCell.firstChild);
@@ -537,7 +537,7 @@ window.ZOE_FMT=fmtOp;
         if (el.children.length === 0 && /^\s*freshmile\s*$/i.test(el.textContent || '')) {
           el.className = 'op zoe-badge-op';
           el.title = 'Freshmile';
-          el.innerHTML = '<img src="./logos/freshmile.svg?v=20261226014735" alt="Freshmile">';
+          el.innerHTML = '<img src="./logos/freshmile.svg?v=20261226015453" alt="Freshmile">';
         }
       });
 
@@ -664,7 +664,7 @@ window.ZOE_FMT=fmtOp;
           if (k.includes('renault') || k.includes('alpine')) {
             b.className = 'op zoe-badge-store';
             b.title = 'Alpine Store';
-            img.src = './logos/alpine.png?v=20261226014735';
+            img.src = './logos/alpine.png?v=20261226015453';
             img.alt = 'Alpine Store';
           }
         });
@@ -672,7 +672,7 @@ window.ZOE_FMT=fmtOp;
           const al = document.createElement('span');
           al.className = 'op zoe-badge-store';
           al.title = 'Alpine Store';
-          al.innerHTML = '<img src="./logos/alpine.png?v=20261226014735" alt="Alpine Store">';
+          al.innerHTML = '<img src="./logos/alpine.png?v=20261226015453" alt="Alpine Store">';
           const line1 = stepCell.querySelector('div[style*="flex-wrap"]') || stepCell;
           line1.insertBefore(al, line1.firstChild);
         }
@@ -695,13 +695,13 @@ window.ZOE_FMT=fmtOp;
 // ZOE_PLANNER_ROW_BADGES (Option A)
 (function () {
   const MAP = [
-    ["intermarche", "logos/intermarche.png?v=20261226014735", "Intermarché"],
-    ["sowatt", "logos/sowatt.png?v=20261226014735", "Sowatt"],
-    ["plug inn", "logos/pluginn.png?v=20261226014735", "Plug Inn"],
-    ["lidl", "logos/lidl.svg?v=20261226014735", "Lidl"],
-    ["tesla", "logos/tesla.png?v=20261226014735", "Supercharger Tesla"],
-    ["alpine", "logos/alpine.png?v=20261226014735", "Alpine"],
-    ["renault", "logos/renault.png?v=20261226014735", "Renault"]
+    ["intermarche", "logos/intermarche.png?v=20261226015453", "Intermarché"],
+    ["sowatt", "logos/sowatt.png?v=20261226015453", "Sowatt"],
+    ["plug inn", "logos/pluginn.png?v=20261226015453", "Plug Inn"],
+    ["lidl", "logos/lidl.svg?v=20261226015453", "Lidl"],
+    ["tesla", "logos/tesla.png?v=20261226015453", "Supercharger Tesla"],
+    ["alpine", "logos/alpine.png?v=20261226015453", "Alpine"],
+    ["renault", "logos/renault.png?v=20261226015453", "Renault"]
   ];
   const hydrate = () => {
     document.querySelectorAll("table tbody tr").forEach((tr) => {
@@ -804,7 +804,7 @@ window.ZOE_FMT=fmtOp;
 (function(){
   function fix(){
     document.querySelectorAll('.zoe-badge-op img[src*="atlante"], img[alt="Atlante"]').forEach(function(img){
-      if (img.src.indexOf('atlante.svg') === -1) img.src = './logos/atlante.svg?v=20261226014735';
+      if (img.src.indexOf('atlante.svg') === -1) img.src = './logos/atlante.svg?v=20261226015453';
       img.style.filter = 'none';
       img.style.webkitFilter = 'none';
       img.style.opacity = '1';
@@ -814,154 +814,3 @@ window.ZOE_FMT=fmtOp;
   else fix();
   new MutationObserver(fix).observe(document.documentElement, {childList:true, subtree:true});
 })();
-
-
-
-/* ZOE_FILTERS_V2_JS */
-(function(){
-  const LIEUX = [
-    ["intermarché", /intermarch[eé]/i],
-    ["lidl", /\blidl\b/i],
-    ["carrefour", /\bcarrefour\b/i],
-    ["auchan", /\bauchan\b/i],
-    ["leclerc", /\bleclerc\b/i],
-    ["super u / u", /\b(super\s*u|u[ -]?express|hyper\s*u|magasin\s*u)\b/i],
-    ["monoprix / casino", /\b(monoprix|casino|franprix|spar|cora)\b/i],
-    ["bricolage / maison", /\b(leroy\s*merlin|castorama|brico|ikea|action|gifi|centrakor|conforama|but)\b/i],
-    ["sport / équipement", /\b(décathlon|decathlon|intersport|go\s*sport|fnac|darty|boulanger|cultura)\b/i],
-    ["auto / mobilité", /\b(norauto|feu\s*vert|midas|renault|alpine|dacia|tesla)\b/i],
-    ["restaurants", /\b(restaurant|mcdonald|mcdo|burger\s*king|kfc|flunch|courtepaille|hippopotamus|boulangerie|brasserie|caf[eé]|snack|pizzeria|sushi)\b/i],
-    ["mairie", /\b(mairie|h[oô]tel\s*de\s*ville|commune)\b/i]
-  ];
-
-  const OPERATEURS = [
-    ["tesla", /\b(tesla|supercharge)\b/i],
-    ["ionity", /\bionity\b/i],
-    ["fastned", /\bfastned\b/i],
-    ["izivia", /\bizivia\b/i],
-    ["atlante", /\batlante\b/i],
-    ["powerdot", /\bpowerdot\b/i],
-    ["freshmile", /\bfreshmile\b/i],
-    ["sowatt", /\bsowatt\b/i],
-    ["plug inn", /\bplug\s*inn\b/i],
-    ["chargepoint", /\bchargepoint\b/i],
-    ["electra", /\belectra\b/i],
-    ["allego", /\ballego\b/i],
-    ["totalenergies", /\btotal\s*energies?|totalenergies\b/i],
-    ["shell recharge", /\bshell\s*recharge\b/i]
-  ];
-
-  const RE_WC = /\b(wc|toilettes?|sanitaires?)\b/i;
-  const RE_PMR = /\b(pmr|handicap[eé]|accessibl[eé])\b/i;
-  const RE_24H = /(24\s*\/\s*24|24h\s*\/\s*24h|h24|ouvert\s*24h)/i;
-
-  const state = { lieu: "", op: "", wc: "off" };
-  let busy = false;
-
-  function textOf(el){
-    const imgs = [...el.querySelectorAll("img")].map(i => (i.getAttribute("src") || "") + " " + (i.getAttribute("alt") || "")).join(" ");
-    const attrs = ["data-type","data-lieu","data-operateur","data-op","data-services","data-tags"].map(a => el.getAttribute(a) || "").join(" ");
-    return ((el.textContent || "") + " " + imgs + " " + attrs).toLowerCase();
-  }
-
-  function matchLieu(txt, key){
-    if (!key) return true;
-    const found = LIEUX.find(([k]) => k === key);
-    return found ? found[1].test(txt) : true;
-  }
-
-  function matchOp(txt, key){
-    if (!key) return true;
-    const found = OPERATEURS.find(([k]) => k === key);
-    return found ? found[1].test(txt) : true;
-  }
-
-  function matchWc(el, txt){
-    if (state.wc === "off") return true;
-    const hasWc = el.dataset.wc === "1" || RE_WC.test(txt);
-    const hasPmr = el.dataset.wcPmr === "1" || RE_PMR.test(txt);
-    const has24 = el.dataset.wc24h === "1" || RE_24H.test(txt);
-    if (state.wc === "pmr") return hasWc && hasPmr;
-    if (state.wc === "24h") return hasWc && hasPmr && has24;
-    return true;
-  }
-
-  function rows(){
-    const list = [...document.querySelectorAll("table tbody tr, .zoe-card, .borne-card, .lieu-card, [data-lieu], [data-borne]")];
-    return list.filter(el => !el.closest(".zoe-fbar") && !list.some(other => other !== el && other.contains(el)));
-  }
-
-  function apply(){
-    if (busy) return;
-    busy = true;
-    try {
-      const active = Boolean(state.lieu || state.op || state.wc !== "off");
-      rows().forEach(el => {
-        if (!active) { el.classList.remove("zoe-f-hide"); return; }
-        const txt = textOf(el);
-        const ok = matchLieu(txt, state.lieu) && matchOp(txt, state.op) && matchWc(el, txt);
-        el.classList.toggle("zoe-f-hide", !ok);
-      });
-    } finally {
-      busy = false;
-    }
-  }
-
-  function mount(){
-    if (document.getElementById("zoe-fbar")) return;
-    const bar = document.createElement("div");
-    bar.id = "zoe-fbar";
-    bar.className = "zoe-fbar";
-
-    const selLieu = document.createElement("select");
-    selLieu.innerHTML = '<option value="">Lieux (tous)</option>' + LIEUX.map(([k]) => `<option value="${k}">${k}</option>`).join("");
-    selLieu.addEventListener("change", () => { state.lieu = selLieu.value; apply(); });
-
-    const selOp = document.createElement("select");
-    selOp.innerHTML = '<option value="">Opérateurs (tous)</option>' + OPERATEURS.map(([k]) => `<option value="${k}">${k}</option>`).join("");
-    selOp.addEventListener("change", () => { state.op = selOp.value; apply(); });
-
-    const btnPmr = document.createElement("button");
-    btnPmr.type = "button";
-    btnPmr.textContent = "WC PMR";
-
-    const btn24 = document.createElement("button");
-    btn24.type = "button";
-    btn24.textContent = "WC PMR 24/24";
-
-    const syncBtns = () => {
-      btnPmr.classList.toggle("is-active", state.wc === "pmr");
-      btn24.classList.toggle("is-active", state.wc === "24h");
-    };
-
-    btnPmr.addEventListener("click", () => { state.wc = state.wc === "pmr" ? "off" : "pmr"; syncBtns(); apply(); });
-    btn24.addEventListener("click", () => { state.wc = state.wc === "24h" ? "off" : "24h"; syncBtns(); apply(); });
-
-    const btnReset = document.createElement("button");
-    btnReset.type = "button";
-    btnReset.textContent = "Réinitialiser";
-    btnReset.addEventListener("click", () => {
-      state.lieu = ""; state.op = ""; state.wc = "off";
-      selLieu.value = ""; selOp.value = "";
-      syncBtns(); apply();
-    });
-
-    bar.append(selLieu, selOp, btnPmr, btn24, btnReset);
-    const host = document.querySelector(".filters, .filter-bar, .zoe-filters, [data-filters], .toolbar, main, body");
-    if (host) host.prepend(bar);
-  }
-
-  const boot = () => {
-    mount();
-    apply();
-    new MutationObserver(() => {
-      if (busy) return;
-      mount();
-      apply();
-    }).observe(document.documentElement, { childList: true, subtree: true });
-  };
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
-  else boot();
-})();
-/* END_ZOE_FILTERS_V2_JS */
