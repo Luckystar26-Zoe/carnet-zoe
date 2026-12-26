@@ -179,3 +179,5 @@
 2. **Fichier sur fond blanc intégré dans un bouton blanc ou un espace blanc → ZÉRO détourage** : Conserver le fond blanc natif intact sans altérer les contours anti-aliasés (rognage des marges blanches excédentaires et centrage uniquement).
 3. **Détourage réservé aux cas stricts** : Appliquer un détourage uniquement si une image opaque (`.jpg`) doit impérativement être posée sur un fond sombre ou coloré.
 4. **Logo Freshmile actif** : Symbole vectoriel bicolore plein carré (`logos/freshmile.svg`, `506 octets` + `logos/freshmile.png`, `1 882 octets` — goutte grise `#6E7174` en haut à droite et goutte bleu cyan `#009CE0` en bas à gauche).
+
+- **2026-12-26 — Règles & Tarifs (`carnet.html`)** : reclassement des exclusions en 3 cartes (`#zoe-exclusions-pro`, `#zoe-sanitaires-exclusions`, `#zoe-criteres-exploitation`) sans logos opérateurs ; repli par bornes (`Exclusions Routières` -> `<script id="zdata">`) après échec de regex sur `</div>` imbriqués. Point résiduel : vérifier/retirer le doublon `WC PMR 24/24 hors gel` au-dessus de la grille tarifaire.
