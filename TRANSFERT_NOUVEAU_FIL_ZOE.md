@@ -89,3 +89,5 @@
 - **Remplacement automatique des icônes Mac Dock & iPhone (`zoe_sync_icons.py`)** : injecte `?v=TIMESTAMP` sur `manifest.json` et `apple-touch-icon` pour iOS, et met à jour les `.icns` des Web Apps Safari dans `~/Applications` via 
 
 - **2026-12-26 04:03 (`cache-zoe-20261226-040316`)** : garde anti-réentrance `MutationObserver` dans `zoe_shared.js` (`79c0d45` / `56b9a06`), sauvegarde `audit_fix_20261226_040316`, parité `sw.js` vérifiée.
+
+- **2026-12-26 04:51** : consolidation passe unique `ZOE_SINGLE_CLEAN_PASS` + ciblage CSS `#listIt`/`#listRc`/tables (sauvegarde `consolidate_v1_20261226_045154`).

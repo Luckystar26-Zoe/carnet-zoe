@@ -366,3 +366,28 @@ img[src*="izivia"],.zoe-badge-op img[src*="izivia"],.zoe-badge-enseigne img[src*
   opacity: 0.85;
 }
 /* END_ZOE_UNIFORM_HEADER_TRIPS */
+
+/* ZOE_REAL_CONTAINERS_UNIFY */
+body > header, body > nav, body > div:first-child:has(> a, > button) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+#listIt table, #listRc table, main table, section table {
+  width: 100%;
+  border-collapse: collapse;
+}
+#listIt th, #listRc th, main th, section th {
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  opacity: .82;
+  padding: 8px 10px;
+}
+#listIt td, #listRc td, main td, section td {
+  padding: 9px 10px;
+  vertical-align: middle;
+}
+/* END_ZOE_REAL_CONTAINERS_UNIFY */

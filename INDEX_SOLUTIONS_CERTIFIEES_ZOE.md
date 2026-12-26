@@ -181,3 +181,5 @@
 4. **Logo Freshmile actif** : Symbole vectoriel bicolore plein carré (`logos/freshmile.svg`, `506 octets` + `logos/freshmile.png`, `1 882 octets` — goutte grise `#6E7174` en haut à droite et goutte bleu cyan `#009CE0` en bas à gauche).
 
 - **2026-12-26 04:03 (`cache-zoe-20261226-040316`)** : garde anti-réentrance `MutationObserver` dans `zoe_shared.js` (`79c0d45` / `56b9a06`), sauvegarde `audit_fix_20261226_040316`, parité `sw.js` vérifiée.
+
+- **2026-12-26 04:51** : consolidation passe unique `ZOE_SINGLE_CLEAN_PASS` + ciblage CSS `#listIt`/`#listRc`/tables (sauvegarde `consolidate_v1_20261226_045154`).

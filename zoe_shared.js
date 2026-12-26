@@ -234,7 +234,7 @@ window.ZOE_FMT=fmtOp;
     var addrLine = (addr.toLowerCase().indexOf(ville.toLowerCase()) === -1) ? (ville + ' · ' + addr) : addr;
     parts[0] = '<span title="' + brand + '" style="' + btnStyle + '"><img src="./logos/' + logo + '" alt="' + brand + '" style="' + imgStyle + '"></span><br><span style="font-size:12px;color:var(--muted)">' + addrLine + '</span>';
     if (!parts[3] || parts[3].indexOf('pluginn') === -1) {
-      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=20261226044614" alt="Plug Inn" style="' + imgStyle + '"></span>';
+      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=20261226045154" alt="Plug Inn" style="' + imgStyle + '"></span>';
     }
     return parts.join('|||');
   };
@@ -312,7 +312,7 @@ window.ZOE_FMT=fmtOp;
     // Colonne 4 (BORNES) : logo Plug Inn si T2S / T2A
     var cUp = String(conn || '').trim().toUpperCase();
     if (/plug\s*inn|60\s*route\s*du\s*village/i.test(s) && !/lidl|freshmile/i.test(s) && !pauseOnly && (!parts[3] || parts[3].indexOf('pluginn') === -1)) {
-      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=20261226044614" alt="Plug Inn" style="' + imgStyle + '"></span>';
+      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=20261226045154" alt="Plug Inn" style="' + imgStyle + '"></span>';
     }
 
     return parts.join('|||');
@@ -405,7 +405,7 @@ window.ZOE_FMT=fmtOp;
 
     var parts = out.split('|||');
     if (parts[0] && parts[0].indexOf('intermarche.png') === -1) {
-      var interBadge = '<span title="Intermarché" style="' + btnStyle + '"><img src="./logos/intermarche.png?v=20261226044614" alt="Intermarché" style="' + imgStyle + '"></span>';
+      var interBadge = '<span title="Intermarché" style="' + btnStyle + '"><img src="./logos/intermarche.png?v=20261226045154" alt="Intermarché" style="' + imgStyle + '"></span>';
       // Inserer le logo Intermarche juste avant "Sowatt Solutions"
       if (/Sowatt\s+Solutions/i.test(parts[0])) {
         parts[0] = parts[0].replace(/(?:Station\s+de\s+recharge\s+)?Sowatt\s+Solutions/i, interBadge);
@@ -538,14 +538,14 @@ window.ZOE_FMT=fmtOp;
           const inter = document.createElement('span');
           inter.className = 'op zoe-badge-store';
           inter.title = 'Intermarché';
-          inter.innerHTML = '<img src="./logos/intermarche.png?v=20261226044614" alt="Intermarché">';
+          inter.innerHTML = '<img src="./logos/intermarche.png?v=20261226045154" alt="Intermarché">';
           stepCell.insertBefore(inter, stepCell.firstChild);
         }
         if (!stepCell.querySelector('img[alt*="Sowatt"]') && !bornesCell.querySelector('img[alt*="Sowatt"]')) {
           const sow = document.createElement('span');
           sow.className = 'op zoe-badge-op';
           sow.title = 'Sowatt';
-          sow.innerHTML = '<img src="./logos/sowatt.png?v=20261226044614" alt="Sowatt">';
+          sow.innerHTML = '<img src="./logos/sowatt.png?v=20261226045154" alt="Sowatt">';
           const firstStore = stepCell.querySelector('.zoe-badge-store');
           if (firstStore && firstStore.nextSibling) stepCell.insertBefore(sow, firstStore.nextSibling);
           else stepCell.insertBefore(sow, stepCell.firstChild);
@@ -557,7 +557,7 @@ window.ZOE_FMT=fmtOp;
         if (el.children.length === 0 && /^\s*freshmile\s*$/i.test(el.textContent || '')) {
           el.className = 'op zoe-badge-op';
           el.title = 'Freshmile';
-          el.innerHTML = '<img src="./logos/freshmile.svg?v=20261226044614" alt="Freshmile">';
+          el.innerHTML = '<img src="./logos/freshmile.svg?v=20261226045154" alt="Freshmile">';
         }
       });
 
@@ -684,7 +684,7 @@ window.ZOE_FMT=fmtOp;
           if (k.includes('renault') || k.includes('alpine')) {
             b.className = 'op zoe-badge-store';
             b.title = 'Alpine Store';
-            img.src = './logos/alpine.png?v=20261226044614';
+            img.src = './logos/alpine.png?v=20261226045154';
             img.alt = 'Alpine Store';
           }
         });
@@ -692,7 +692,7 @@ window.ZOE_FMT=fmtOp;
           const al = document.createElement('span');
           al.className = 'op zoe-badge-store';
           al.title = 'Alpine Store';
-          al.innerHTML = '<img src="./logos/alpine.png?v=20261226044614" alt="Alpine Store">';
+          al.innerHTML = '<img src="./logos/alpine.png?v=20261226045154" alt="Alpine Store">';
           const line1 = stepCell.querySelector('div[style*="flex-wrap"]') || stepCell;
           line1.insertBefore(al, line1.firstChild);
         }
@@ -715,13 +715,13 @@ window.ZOE_FMT=fmtOp;
 // ZOE_PLANNER_ROW_BADGES // (Option A)
 (function () {
   const MAP = [
-    ["intermarche", "logos/intermarche.png?v=20261226044614", "Intermarché"],
-    ["sowatt", "logos/sowatt.png?v=20261226044614", "Sowatt"],
-    ["plug inn", "logos/pluginn.png?v=20261226044614", "Plug Inn"],
-    ["lidl", "logos/lidl.svg?v=20261226044614", "Lidl"],
-    ["tesla", "logos/tesla.png?v=20261226044614", "Supercharger Tesla"],
-    ["alpine", "logos/alpine.png?v=20261226044614", "Alpine"],
-    ["renault", "logos/renault.png?v=20261226044614", "Renault"]
+    ["intermarche", "logos/intermarche.png?v=20261226045154", "Intermarché"],
+    ["sowatt", "logos/sowatt.png?v=20261226045154", "Sowatt"],
+    ["plug inn", "logos/pluginn.png?v=20261226045154", "Plug Inn"],
+    ["lidl", "logos/lidl.svg?v=20261226045154", "Lidl"],
+    ["tesla", "logos/tesla.png?v=20261226045154", "Supercharger Tesla"],
+    ["alpine", "logos/alpine.png?v=20261226045154", "Alpine"],
+    ["renault", "logos/renault.png?v=20261226045154", "Renault"]
   ];
   const hydrate = () => {
     document.querySelectorAll("table tbody tr").forEach((tr) => {
@@ -824,7 +824,7 @@ window.ZOE_FMT=fmtOp;
 (function(){
   function fix(){
     document.querySelectorAll('.zoe-badge-op img[src*="atlante"], img[alt="Atlante"]').forEach(function(img){
-      if (img.src.indexOf('atlante.svg') === -1) img.src = './logos/atlante.svg?v=20261226044614';
+      if (img.src.indexOf('atlante.svg') === -1) img.src = './logos/atlante.svg?v=20261226045154';
       img.style.filter = 'none';
       img.style.webkitFilter = 'none';
       img.style.opacity = '1';
@@ -1118,159 +1118,73 @@ window.ZOE_FMT=fmtOp;
 })();
 /* END_ZOE_STRIP_PETRIN_BADGES */
 
-/* ZOE_STRIP_MAIRIE_LOUNGE */
+/* ZOE_SINGLE_CLEAN_PASS */
 (function(){
-  function scrubMairieLounge(){
-    var walker = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT);
-    var n;
-    while ((n = walker.nextNode())) {
-      var p = n.parentElement;
-      if (!p || /^(SCRIPT|STYLE|TEXTAREA|CODE|PRE)$/.test(p.tagName)) continue;
-      var host = p.closest('tr, .step-row, li, div, section, article') || p;
-      var htxt = (host.textContent || '').toLowerCase();
-      if (htxt.indexOf('mairie') === -1 || htxt.indexOf('lounge') === -1) continue;
-      var v = n.nodeValue || '';
-      var nv = v.replace(/\(\s*lounge\s*\)\s*/gi, '');
-      if (nv !== v) n.nodeValue = nv;
-    }
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scrubMairieLounge);
-  else scrubMairieLounge();
-  var box = document.body || document.documentElement;
-  if (box) new MutationObserver(scrubMairieLounge).observe(box, { childList:true, subtree:true });
-})();
-/* END_ZOE_STRIP_MAIRIE_LOUNGE */
+  var RE_PDC = /^\s*([🟢🟠🔴⚪⚫•●]?\s*\d+\s*\/\s*\d+\s+T2[SA])\s*[·•\-]\s*(\d+\s*kW)\s*$/;
+  var timer = null, running = false;
 
-/* ZOE_STRIP_OPT_BADGE */
-(function(){
-  function scrubOptAddr(){
-    var walker = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT);
-    var n;
-    while ((n = walker.nextNode())) {
-      var p = n.parentElement;
-      if (!p || /^(SCRIPT|STYLE|TEXTAREA|CODE|PRE)$/.test(p.tagName)) continue;
-      var host = p.closest('tr, .step-row, li, div, p') || p;
-      var htxt = host.textContent || '';
-      if (!/\b\d{5}\b/.test(htxt) && !/addr|route|rue|avenue|boulevard|chemin/i.test(htxt)) continue;
-      var v = n.nodeValue || '';
-      var nv = v.replace(/(?:\(\s*opt\s*\)|\[\s*opt\s*\])\s*/gi, '');
-      if (nv !== v) n.nodeValue = nv;
-    }
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scrubOptAddr);
-  else scrubOptAddr();
-  var box = document.body || document.documentElement;
-  if (box) new MutationObserver(scrubOptAddr).observe(box, { childList:true, subtree:true });
-})();
-/* END_ZOE_STRIP_OPT_BADGE */
-
-/* ZOE_FIX_KW_ETAPE_SEP */
-(function(){
-  function fixKwEtape(){
-    var walker = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT);
-    var n;
-    while ((n = walker.nextNode())) {
-      var p = n.parentElement;
-      if (!p || /^(SCRIPT|STYLE|TEXTAREA|CODE|PRE)$/.test(p.tagName)) continue;
-      var v = n.nodeValue || '';
-      var nv = v.replace(/(\d+\s*kW)(Étape)/g, '$1 · $2');
-      if (nv !== v) n.nodeValue = nv;
-    }
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fixKwEtape);
-  else fixKwEtape();
-  var box = document.body || document.documentElement;
-  if (box) new MutationObserver(fixKwEtape).observe(box, { childList:true, subtree:true });
-})();
-/* END_ZOE_FIX_KW_ETAPE_SEP */
-
-/* ZOE_STRIP_ETAPE_LABEL */
-(function(){
-  function stripEtapeLabel(){
-    var walker = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT);
-    var n;
-    while ((n = walker.nextNode())) {
-      var p = n.parentElement;
-      if (!p || /^(SCRIPT|STYLE|TEXTAREA|CODE|PRE)$/.test(p.tagName)) continue;
-      var v = n.nodeValue || '';
-      var nv = v
-        .replace(/(?:·\s*)?\bÉtape\s*(\(\d+\s*%\))/g, '$1')
-        .replace(/(\d+\s*kW)\s*·\s*(?=\(\d+\s*%\))/g, '$1 ');
-      if (nv !== v) n.nodeValue = nv;
-    }
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', stripEtapeLabel);
-  else stripEtapeLabel();
-  var box = document.body || document.documentElement;
-  if (box) new MutationObserver(stripEtapeLabel).observe(box, { childList:true, subtree:true });
-})();
-/* END_ZOE_STRIP_ETAPE_LABEL */
-
-/* ZOE_PDC_COMPACT_2L_JS */
-(function(){
-  var RE = /^\s*([🟢🟠🔴⚪⚫•●]?\s*\d+\s*\/\s*\d+\s+T2[SA])\s*[·•\-]\s*(\d+\s*kW)\s*$/;
-  function formatPdcTwoLines(){
-    var walker = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT);
-    var n;
-    while ((n = walker.nextNode())) {
-      var p = n.parentElement;
-      if (!p || /^(SCRIPT|STYLE|TEXTAREA|CODE|PRE)$/.test(p.tagName)) continue;
-      if (p.closest('.zoe-pdc-2l')) continue;
-      var v = (n.nodeValue || '').trim();
-      var m = RE.exec(v);
-      if (!m) continue;
-      var wrap = document.createElement('span');
-      wrap.className = 'zoe-pdc-2l';
-      var top = document.createElement('span');
-      top.className = 'zoe-pdc-top';
-      top.textContent = m[1].trim();
-      var kw = document.createElement('span');
-      kw.className = 'zoe-pdc-kw';
-      kw.textContent = m[2].trim();
-      wrap.appendChild(top);
-      wrap.appendChild(kw);
-      p.replaceChild(wrap, n);
-    }
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', formatPdcTwoLines);
-  else formatPdcTwoLines();
-  var box = document.body || document.documentElement;
-  if (box) new MutationObserver(formatPdcTwoLines).observe(box, { childList:true, subtree:true });
-})();
-/* END_ZOE_PDC_COMPACT_2L_JS */
-
-/* ZOE_UNIFORM_TRIP_LABELS */
-(function(){
-  var busy = false, timer = null;
-  function normalizeTripsUI(){
-    if (busy) return;
-    busy = true;
+  function runOnce(){
+    if (running) return;
+    running = true;
     try {
       var rootEl = document.body || document.documentElement;
       if (!rootEl) return;
       var walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
-      var n;
+      var nodes = [], n;
       while ((n = walker.nextNode())) {
         var p = n.parentElement;
         if (!p || /^(SCRIPT|STYLE|TEXTAREA|CODE|PRE)$/.test(p.tagName)) continue;
+        nodes.push(n);
+      }
+      for (var i = 0; i < nodes.length; i++) {
+        n = nodes[i];
+        if (!n.isConnected) continue;
+        var p = n.parentElement;
         var v = n.nodeValue || '';
         var nv = v
           .replace(/(\d+\s*kW)(Étape)/g, '$1 · $2')
           .replace(/(?:·\s*)?\bÉtape\s*(\(\d+\s*%\))/g, '$1')
           .replace(/(\d+\s*kW)\s*·\s*(?=\(\d+\s*%\))/g, '$1 ');
+        var host = p.closest('tr, .step-row, li, div, p') || p;
+        var htxt = (host.textContent || '');
+        if (/mairie/i.test(htxt) && /lounge/i.test(htxt)) {
+          nv = nv.replace(/\(\s*lounge\s*\)\s*/gi, '');
+        }
+        if (/\b\d{5}\b/.test(htxt) || /addr|route|rue|avenue|boulevard|chemin/i.test(htxt)) {
+          nv = nv.replace(/(?:\(\s*opt\s*\)|\[\s*opt\s*\])\s*/gi, '');
+        }
         if (nv !== v) n.nodeValue = nv;
+
+        if (!p.closest('.zoe-pdc-2l')) {
+          var m = RE_PDC.exec((n.nodeValue || '').trim());
+          if (m) {
+            var wrap = document.createElement('span');
+            wrap.className = 'zoe-pdc-2l';
+            var top = document.createElement('span');
+            top.className = 'zoe-pdc-top';
+            top.textContent = m[1].trim();
+            var kw = document.createElement('span');
+            kw.className = 'zoe-pdc-kw';
+            kw.textContent = m[2].trim();
+            wrap.appendChild(top);
+            wrap.appendChild(kw);
+            p.replaceChild(wrap, n);
+          }
+        }
       }
     } finally {
-      setTimeout(function(){ busy = false; }, 30);
+      running = false;
     }
   }
+
   function schedule(){
     clearTimeout(timer);
-    timer = setTimeout(normalizeTripsUI, 60);
+    timer = setTimeout(runOnce, 90);
   }
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule);
   else schedule();
   var box = document.body || document.documentElement;
   if (box) new MutationObserver(schedule).observe(box, { childList:true, subtree:true });
 })();
-/* END_ZOE_UNIFORM_TRIP_LABELS */
+/* END_ZOE_SINGLE_CLEAN_PASS */
