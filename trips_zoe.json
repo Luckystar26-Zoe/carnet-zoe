@@ -65,7 +65,8 @@
         "r": "— Supercharger Tesla · Route de Pont d'Ain, 01250 Tossiat · WC PMR · 24/24",
         "pause_only": true,
         "option": true,
-        "pdc": "2/2 T2S · 4 kW"
+        "pdc": "2/2 T2A · 4 kW",
+        "note": "Charge à destination 4 kW · WC PMR 24/24 & repos"
       },
       {
         "n": "-",
@@ -476,7 +477,8 @@
         "r": "— Supercharger Tesla · Route de Pont d'Ain, 01250 Tossiat · WC PMR · 24/24",
         "pause_only": true,
         "option": true,
-        "pdc": "2/2 T2S · 4 kW"
+        "pdc": "2/2 T2A · 4 kW",
+        "note": "Charge à destination 4 kW · WC PMR 24/24 & repos"
       },
       {
         "n": "T2S",
