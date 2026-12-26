@@ -183,3 +183,5 @@
 - **2026-12-26 04:03 (`cache-zoe-20261226-040316`)** : garde anti-réentrance `MutationObserver` dans `zoe_shared.js` (`79c0d45` / `56b9a06`), sauvegarde `audit_fix_20261226_040316`, parité `sw.js` vérifiée.
 
 - **2026-12-26 04:51** : consolidation passe unique `ZOE_SINGLE_CLEAN_PASS` + ciblage CSS `#listIt`/`#listRc`/tables (sauvegarde `consolidate_v1_20261226_045154`).
+
+- **2026-12-26 04:53** : fusion des 17 `MutationObserver` de `zoe_shared.js` en 1 observateur maître (`ZOE_MASTER_SINGLE_OBSERVER`, sauvegarde `merge_observers_20261226_045316`).
