@@ -63,3 +63,12 @@ th {
 img.zoe-op-broken {
   display: none !important;
 }
+
+
+/* ZOE_PURGE_BROKEN_MEDIA */
+img[src=""],
+img:not([src]),
+img.zoe-op-broken,
+.zoe-badge-op:empty {
+  display: none !important;
+}

@@ -18,7 +18,9 @@
     var w = Math.max(1, Math.min(Math.round(rect.width || document.documentElement.clientWidth || 1280), 2400));
     var h = Math.max(1, Math.min(Math.round(target.scrollHeight || rect.height || 800), 4000));
     var clone = target.cloneNode(true);
-    clone.querySelectorAll('script, iframe, #zoe-btn-capture').forEach(function (n) { n.remove(); });
+    clone.querySelectorAll('script, iframe, #zoe-btn-capture, img[src=""]').forEach(function (n) { n.remove(); });
+    clone.style.background = bg;
+    clone.style.color = '#e2e8f0';
 
     var xhtml = new XMLSerializer().serializeToString(clone);
     var svg =
@@ -54,7 +56,7 @@
       ev.stopImmediatePropagation();
     }
     var target = document.querySelector('main, .wrap, .card, body') || document.body;
-    var bg = getComputedStyle(document.body).backgroundColor || '#0b1220';
+    var bg = '#0b1220'; /* ZOE_CAPTURE_DARK_BG */
 
     if (typeof window.html2canvas === 'function') {
       window.html2canvas(target, {
