@@ -584,3 +584,29 @@ body[data-page="editeur"] #zoe-fbar,
 .zoe-badge-enseigne[data-logo="chargepoint"], .zoe-badge-enseigne.zoe-badge-chargepoint, .zoe-badge-op.zoe-op-chargepoint { width: 32px !important; }
 .zoe-badge-enseigne[data-logo="chargepoint"] img, .zoe-badge-enseigne.zoe-badge-chargepoint img, .zoe-badge-op.zoe-op-chargepoint img { width: 24px !important; max-width: 24px !important; }
 #v-rg .zoe-badge-op, #v-rg .zoe-badge-enseigne, #v-rg .zoe-badge-fusion, body[data-page="widgets"] .zoe-badge-op, body[data-page="widgets"] .zoe-badge-enseigne { display: none !important; }
+
+/* ZOE_BADGE_SHAPE_LOCK_V1 */
+.zoe-shape-rect {
+  width: 76px !important;
+  height: 24px !important;
+  padding: 0 5px !important;
+}
+.zoe-shape-rect img {
+  width: 68px !important;
+  max-width: 68px !important;
+  height: 20px !important;
+  max-height: 20px !important;
+  object-fit: contain !important;
+}
+.zoe-shape-square {
+  width: 32px !important;
+  height: 24px !important;
+  padding: 0 4px !important;
+}
+.zoe-shape-square img {
+  width: 24px !important;
+  max-width: 24px !important;
+  height: 20px !important;
+  max-height: 20px !important;
+  object-fit: contain !important;
+}
