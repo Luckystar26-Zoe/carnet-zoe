@@ -11,7 +11,7 @@
 
   var OPS = [
     { key: 'lidl',        shape: 'rect',   label: 'Lidl',        file: 'lidl.svg',        re: /\blidl\b/i },
-    { key: 'intermarche', shape: 'rect',   label: 'Intermarché', file: 'intermarche.png', re: /\bintermarch[eé]\b/i },
+    { key: 'intermarche', shape: 'rect',   label: 'Intermarché', file: 'intermarche.png', re: /\bintermarch[eé]\b|amb[eé]rieu[-\s]*en[-\s]*bugey/i },
     { key: 'carrefour',   shape: 'rect',   label: 'Carrefour',   file: 'carrefour.svg',   re: /\bcarrefour\b/i },
     { key: 'auchan',      shape: 'rect',   label: 'Auchan',      file: 'auchan.svg',      re: /\bauchan\b/i },
     { key: 'leclerc',     shape: 'rect',   label: 'E.Leclerc',   file: 'leclerc.svg',     re: /\bleclerc\b/i },
@@ -77,6 +77,7 @@
 
   function restoreRow(row) {
     if (row.closest('#v-rg, .rules-box, [id*="tarif"]')) return;
+    row.dataset.zoeIntermarcheChecked = '1';
     var cell = row.querySelector('td:nth-child(2)') || row.querySelector('td');
     if (!cell) return;
 
