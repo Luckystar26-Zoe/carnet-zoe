@@ -183,3 +183,12 @@
 - **2026-12-26 — Règles & Tarifs (`carnet.html`)** : reclassement des exclusions en 3 cartes (`#zoe-exclusions-pro`, `#zoe-sanitaires-exclusions`, `#zoe-criteres-exploitation`) sans logos opérateurs ; repli par bornes (`Exclusions Routières` -> `<script id="zdata">`) après échec de regex sur `</div>` imbriqués. Point résiduel : vérifier/retirer le doublon `WC PMR 24/24 hors gel` au-dessus de la grille tarifaire.
 
 - **2026-12-26 — Doublon WC PMR Règles & Tarifs (VALIDÉ VISUEL)** : retrait ciblé de la balise `WC PMR 24/24 hors gel` entre `Grille des Tarifs` et `<table>` dans `carnet.html` (sauvegarde `fix_wc_dup_20261226_082603`), en conservant la consigne dans `#zoe-criteres-exploitation`.
+
+<!-- ZOE_SOL_PDC_2L_NO_MO -->
+### Affichage PDC 2 lignes sans boucle `MutationObserver` (2026-12-26 10:16)
+- **Symptôme** : listes vides / gel du rendu dans `carnet.html` et `zoe-planner-pro` (local et GitHub Pages) après injection d'un hook `MutationObserver` global réécrivant `el.innerHTML` sur `document.body`.
+- **Solution certifiée** :
+  - Conserver l'aide `window.zoeFmtPdc2L` dans `zoe_shared.js` et les règles `.zoe-pdc-2l` dans `zoe_theme.css`.
+  - Retirer le hook `MutationObserver` global sur `document.body` (`ZOE_PDC_2LINES_HOOK`).
+  - Appeler `window.zoeFmtPdc2L` uniquement depuis les fonctions de rendu explicites des pastilles.
+- **Validation** : rechargement forcé (`⇧⌘R`) sur `127.0.0.1:8888` et GitHub Pages sans blocage DOM.
