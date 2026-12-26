@@ -1,25 +1,32 @@
-/* ZOE_OPERATOR_BADGES_V1 */
+/* ZOE_OPERATOR_BADGES_V1_1 */
 (function () {
-  if (window.__ZOE_OPERATOR_BADGES_V1__) return;
-  window.__ZOE_OPERATOR_BADGES_V1__ = true;
+  if (window.__ZOE_OPERATOR_BADGES_V1_1__) return;
+  window.__ZOE_OPERATOR_BADGES_V1_1__ = true;
 
+  var AVAILABLE_LOGOS = ['alpine.png', 'alpine.svg', 'atlante.png', 'atlante.svg', 'auchan.svg', 'carrefour.svg', 'charge-elec.png', 'chargepoint.png', 'fastned.png', 'freshmile.png', 'freshmile.svg', 'intermarche.png', 'izivia.svg', 'leclerc.svg', 'leplein.png', 'leplein.svg', 'lidl.svg', 'mairie.svg', 'pluginn.png', 'powerdot.png', 'renault.png', 'renault.svg', 'sowatt.png', 'superu.svg', 'tesla.png'];
   var OPS = [
-    { key: 'atlante',   label: 'Atlante',   file: 'atlante.svg',   re: /\batlante\b/i },
-    { key: 'powerdot',  label: 'Powerdot',  file: 'powerdot.svg',  re: /\bpowerdot\b/i },
-    { key: 'ionity',    label: 'Ionity',    file: 'ionity.svg',    re: /\bionity\b/i },
-    { key: 'fastned',   label: 'Fastned',   file: 'fastned.svg',   re: /\bfastned\b/i },
-    { key: 'izivia',    label: 'Izivia',    file: 'izivia.svg',    re: /\bizivia\b/i },
-    { key: 'tesla',     label: 'Tesla',     file: 'tesla.svg',     re: /\btesla\b|supercharge/i },
-    { key: 'freshmile', label: 'Freshmile', file: 'freshmile.svg', re: /\bfreshmile\b/i },
-    { key: 'sowatt',    label: 'SoWatt',    file: 'sowatt.svg',    re: /\bsowatt\b/i },
-    { key: 'plug-inn',  label: 'Plug Inn',  file: 'plug-inn.svg',  re: /\bplug\s*inn\b/i },
-    { key: 'lidl',      label: 'Lidl',      file: 'lidl.svg',      re: /\blidl\b/i },
-    { key: 'carrefour', label: 'Carrefour', file: 'carrefour.svg', re: /\bcarrefour\b/i },
-    { key: 'intermarche',label:'Intermarché',file:'intermarche.svg',re: /\bintermarch[eé]\b/i },
-    { key: 'super-u',   label: 'Super U',   file: 'super-u.svg',   re: /\bsuper\s*u\b/i }
+    { key: 'atlante',    label: 'Atlante',     re: /\batlante\b/i },
+    { key: 'powerdot',   label: 'Powerdot',    re: /\bpowerdot\b/i },
+    { key: 'ionity',     label: 'Ionity',      re: /\bionity\b/i },
+    { key: 'fastned',    label: 'Fastned',     re: /\bfastned\b/i },
+    { key: 'izivia',     label: 'Izivia',      re: /\bizivia\b/i },
+    { key: 'tesla',      label: 'Tesla',       re: /\btesla\b|supercharge/i },
+    { key: 'freshmile',  label: 'Freshmile',   re: /\bfreshmile\b/i },
+    { key: 'sowatt',     label: 'SoWatt',      re: /\bsowatt\b/i },
+    { key: 'plug-inn',   label: 'Plug Inn',    re: /\bplug\s*inn\b/i },
+    { key: 'lidl',       label: 'Lidl',        re: /\blidl\b/i },
+    { key: 'carrefour',  label: 'Carrefour',   re: /\bcarrefour\b/i },
+    { key: 'intermarche',label: 'Intermarché', re: /\bintermarch[eé]\b/i },
+    { key: 'super-u',    label: 'Super U',     re: /\bsuper\s*u\b/i }
   ];
 
-  var ver = String(Date.now()).slice(-8);
+  function findLogo(key) {
+    for (var i = 0; i < AVAILABLE_LOGOS.length; i++) {
+      var f = AVAILABLE_LOGOS[i];
+      if (f.indexOf(key) === 0 && /\.(svg|png|webp|jpg|jpeg)$/i.test(f)) return f;
+    }
+    return null;
+  }
 
   function detectOp(text) {
     var t = text || '';
@@ -30,22 +37,12 @@
   }
 
   function applyBadges() {
-    // 1. Force l'SVG propre sur les badges opérateurs existants (dont Atlante)
     document.querySelectorAll('.zoe-badge-op img, img[alt="Atlante"]').forEach(function (img) {
-      var alt = (img.getAttribute('alt') || '').toLowerCase();
-      var src = (img.getAttribute('src') || '').toLowerCase();
-      var op = OPS.find(function (o) {
-        return alt.indexOf(o.key) !== -1 || src.indexOf(o.key) !== -1;
-      });
-      if (op && src.indexOf(op.file) === -1) {
-        img.src = './logos/' + op.file + '?v=' + ver;
-      }
       img.style.filter = 'none';
       img.style.webkitFilter = 'none';
       img.style.opacity = '1';
     });
 
-    // 2. Ajoute un badge discret sur les lignes de tableau qui mentionnent un opérateur sans badge
     document.querySelectorAll('table tbody tr, .step-row').forEach(function (row) {
       if (row.dataset.zoeOpBadged === '1') return;
       if (row.querySelector('.zoe-badge-op')) {
@@ -53,30 +50,27 @@
         return;
       }
       var cell = row.querySelector('td:nth-child(2)') || row.querySelector('td') || row;
-      var txt = (cell.textContent || '').trim();
-      var op = detectOp(txt);
+      var op = detectOp((cell.textContent || '').trim());
       if (!op) return;
 
+      var file = findLogo(op.key);
       var badge = document.createElement('span');
       badge.className = 'zoe-badge-op zoe-op-' + op.key;
       badge.title = op.label;
 
-      var img = document.createElement('img');
-      img.alt = op.label;
-      img.src = './logos/' + op.file + '?v=' + ver;
-      img.loading = 'lazy';
-      img.style.height = '16px';
-      img.style.width = 'auto';
-      img.style.verticalAlign = 'middle';
-      img.style.marginRight = '6px';
-      img.style.filter = 'none';
-      img.style.webkitFilter = 'none';
-      img.style.opacity = '1';
-      img.onerror = function () {
-        if (img.parentNode) img.parentNode.removeChild(img);
-      };
+      if (file) {
+        var img = document.createElement('img');
+        img.alt = op.label;
+        img.src = './logos/' + file;
+        img.loading = 'lazy';
+        img.style.cssText = 'height:16px;width:auto;vertical-align:middle;margin-right:6px;filter:none;-webkit-filter:none;opacity:1;';
+        img.onerror = function () { if (img.parentNode) img.parentNode.removeChild(img); };
+        badge.appendChild(img);
+      } else {
+        badge.textContent = op.label;
+        badge.style.cssText = 'display:inline-flex;align-items:center;padding:1px 6px;margin-right:6px;border-radius:6px;font-size:11px;font-weight:600;border:1px solid rgba(255,255,255,.18);opacity:.92;';
+      }
 
-      badge.appendChild(img);
       cell.prepend(badge);
       row.dataset.zoeOpBadged = '1';
     });
