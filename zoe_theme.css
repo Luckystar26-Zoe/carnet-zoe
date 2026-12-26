@@ -266,3 +266,7 @@ img[src*="izivia"],.zoe-badge-op img[src*="izivia"],.zoe-badge-enseigne img[src*
 .zoe-fbar button.is-active{background:#09357A;color:#fff;border-color:#09357A;}
 .zoe-f-hide{display:none !important;}
 /* END_ZOE_CARNET_FILTERS_CSS */
+
+/* ZOE_V_RG_NO_LOGOS */
+#v-rg img[src*="logos/"],#v-rg .zoe-badge-op,#v-rg .zoe-badge-enseigne,#v-rg .zoe-badge-fusion{display:none !important;}
+/* END_ZOE_V_RG_NO_LOGOS */
