@@ -1,77 +1,82 @@
-/* ZOE_OPERATOR_BADGES_V1_1 */
+/* ZOE_OPERATOR_BADGES_V1_2 */
 (function () {
-  if (window.__ZOE_OPERATOR_BADGES_V1_1__) return;
-  window.__ZOE_OPERATOR_BADGES_V1_1__ = true;
+  if (window.__ZOE_OPERATOR_BADGES_V1_2__) return;
+  window.__ZOE_OPERATOR_BADGES_V1_2__ = true;
 
-  var AVAILABLE_LOGOS = ['alpine.png', 'alpine.svg', 'atlante.png', 'atlante.svg', 'auchan.svg', 'carrefour.svg', 'charge-elec.png', 'chargepoint.png', 'fastned.png', 'freshmile.png', 'freshmile.svg', 'intermarche.png', 'izivia.svg', 'leclerc.svg', 'leplein.png', 'leplein.svg', 'lidl.svg', 'mairie.svg', 'pluginn.png', 'powerdot.png', 'renault.png', 'renault.svg', 'sowatt.png', 'superu.svg', 'tesla.png'];
+  var path = (location.pathname || '').toLowerCase();
+  if (/widgets\.html|multitool\.html|editeur\.html/.test(path)) return;
+
   var OPS = [
-    { key: 'atlante',    label: 'Atlante',     re: /\batlante\b/i },
-    { key: 'powerdot',   label: 'Powerdot',    re: /\bpowerdot\b/i },
-    { key: 'ionity',     label: 'Ionity',      re: /\bionity\b/i },
-    { key: 'fastned',    label: 'Fastned',     re: /\bfastned\b/i },
-    { key: 'izivia',     label: 'Izivia',      re: /\bizivia\b/i },
-    { key: 'tesla',      label: 'Tesla',       re: /\btesla\b|supercharge/i },
-    { key: 'freshmile',  label: 'Freshmile',   re: /\bfreshmile\b/i },
-    { key: 'sowatt',     label: 'SoWatt',      re: /\bsowatt\b/i },
-    { key: 'plug-inn',   label: 'Plug Inn',    re: /\bplug\s*inn\b/i },
-    { key: 'lidl',       label: 'Lidl',        re: /\blidl\b/i },
-    { key: 'carrefour',  label: 'Carrefour',   re: /\bcarrefour\b/i },
-    { key: 'intermarche',label: 'Intermarché', re: /\bintermarch[eé]\b/i },
-    { key: 'super-u',    label: 'Super U',     re: /\bsuper\s*u\b/i }
+    { key: 'atlante',     label: 'Atlante',     file: 'atlante.svg',     re: /\batlante\b/i },
+    { key: 'powerdot',    label: 'Powerdot',    file: 'powerdot.png',    re: /\bpowerdot\b/i },
+    { key: 'fastned',     label: 'Fastned',     file: 'fastned.png',     re: /\bfastned\b/i },
+    { key: 'izivia',      label: 'Izivia',      file: 'izivia.svg',      re: /\bizivia\b/i },
+    { key: 'tesla',       label: 'Tesla',       file: 'tesla.png',       re: /\btesla\b|supercharge/i },
+    { key: 'freshmile',   label: 'Freshmile',   file: 'freshmile.svg',   re: /\bfreshmile\b/i },
+    { key: 'sowatt',      label: 'SoWatt',      file: 'sowatt.png',      re: /\bsowatt\b/i },
+    { key: 'pluginn',     label: 'Plug Inn',    file: 'pluginn.png',     re: /\bplug\s*inn\b/i },
+    { key: 'lidl',        label: 'Lidl',        file: 'lidl.svg',        re: /\blidl\b/i },
+    { key: 'carrefour',   label: 'Carrefour',   file: 'carrefour.svg',   re: /\bcarrefour\b/i },
+    { key: 'intermarche', label: 'Intermarché', file: 'intermarche.png', re: /\bintermarch[eé]\b/i },
+    { key: 'superu',      label: 'Super U',     file: 'superu.svg',      re: /\bsuper\s*u\b/i },
+    { key: 'leclerc',     label: 'E.Leclerc',   file: 'leclerc.svg',     re: /\bleclerc\b/i },
+    { key: 'charge-elec', label: 'Charge E-Lec',file: 'charge-elec.png', re: /charge-elec|charge\s*e-?lec/i },
+    { key: 'auchan',      label: 'Auchan',      file: 'auchan.svg',      re: /\bauchan\b/i },
+    { key: 'alpine',      label: 'Alpine',      file: 'alpine.svg',      re: /\balpine\b/i },
+    { key: 'renault',     label: 'Renault',     file: 'renault.svg',     re: /\brenault\b/i },
+    { key: 'leplein',     label: 'Le Plein',    file: 'leplein.svg',     re: /\ble\s*plein\b/i },
+    { key: 'mairie',      label: 'Mairie',      file: 'mairie.svg',      re: /\bmairie\b/i },
+    { key: 'chargepoint', label: 'ChargePoint', file: 'chargepoint.png', re: /\bchargepoint\b/i }
   ];
 
-  function findLogo(key) {
-    for (var i = 0; i < AVAILABLE_LOGOS.length; i++) {
-      var f = AVAILABLE_LOGOS[i];
-      if (f.indexOf(key) === 0 && /\.(svg|png|webp|jpg|jpeg)$/i.test(f)) return f;
-    }
-    return null;
-  }
-
-  function detectOp(text) {
-    var t = text || '';
-    for (var i = 0; i < OPS.length; i++) {
-      if (OPS[i].re.test(t)) return OPS[i];
-    }
-    return null;
-  }
+  var ver = '20261226';
 
   function applyBadges() {
-    document.querySelectorAll('.zoe-badge-op img, img[alt="Atlante"]').forEach(function (img) {
+    document.querySelectorAll('.zoe-badge-op img, .zoe-badge-enseigne img').forEach(function (img) {
       img.style.filter = 'none';
       img.style.webkitFilter = 'none';
       img.style.opacity = '1';
+      img.onerror = function () {
+        var wrap = img.closest('.zoe-badge-op, .zoe-badge-enseigne');
+        if (wrap && wrap.parentNode) wrap.parentNode.removeChild(wrap);
+      };
     });
 
-    document.querySelectorAll('table tbody tr, .step-row').forEach(function (row) {
+    document.querySelectorAll('#listIt table tbody tr, table tbody tr').forEach(function (row) {
+      if (row.closest('#v-rg, .rules-box, [id*="tarif"]')) return;
       if (row.dataset.zoeOpBadged === '1') return;
-      if (row.querySelector('.zoe-badge-op')) {
+      if (row.querySelector('.zoe-badge-op, .zoe-badge-enseigne')) {
         row.dataset.zoeOpBadged = '1';
         return;
       }
-      var cell = row.querySelector('td:nth-child(2)') || row.querySelector('td') || row;
-      var op = detectOp((cell.textContent || '').trim());
-      if (!op) return;
+      var cell = row.querySelector('td:nth-child(2)') || row.querySelector('td');
+      if (!cell) return;
+      var txt = (cell.textContent || '').trim();
+      var hits = OPS.filter(function (o) { return o.re.test(txt); });
+      if (!hits.length) return;
 
-      var file = findLogo(op.key);
-      var badge = document.createElement('span');
-      badge.className = 'zoe-badge-op zoe-op-' + op.key;
-      badge.title = op.label;
+      var wrap = document.createElement('span');
+      wrap.className = hits.length > 1 ? 'zoe-badge-fusion' : 'zoe-badge-op';
+      wrap.style.marginRight = '6px';
 
-      if (file) {
+      hits.slice(0, 3).forEach(function (op) {
+        var b = document.createElement('span');
+        b.className = 'zoe-badge-enseigne zoe-badge-' + op.key;
+        b.setAttribute('data-logo', op.key);
+        b.title = op.label;
+
         var img = document.createElement('img');
         img.alt = op.label;
-        img.src = './logos/' + file;
+        img.src = './logos/' + op.file + '?v=' + ver;
         img.loading = 'lazy';
-        img.style.cssText = 'height:16px;width:auto;vertical-align:middle;margin-right:6px;filter:none;-webkit-filter:none;opacity:1;';
-        img.onerror = function () { if (img.parentNode) img.parentNode.removeChild(img); };
-        badge.appendChild(img);
-      } else {
-        badge.textContent = op.label;
-        badge.style.cssText = 'display:inline-flex;align-items:center;padding:1px 6px;margin-right:6px;border-radius:6px;font-size:11px;font-weight:600;border:1px solid rgba(255,255,255,.18);opacity:.92;';
-      }
+        img.onerror = function () {
+          if (b.parentNode) b.parentNode.removeChild(b);
+        };
+        b.appendChild(img);
+        wrap.appendChild(b);
+      });
 
-      cell.prepend(badge);
+      cell.prepend(wrap);
       row.dataset.zoeOpBadged = '1';
     });
   }
@@ -93,56 +98,5 @@
       childList: true,
       subtree: true
     });
-  }
-})();
-
-/* ZOE_CLEAN_EMPTY_BADGES */
-(function(){
-  function pruneEmpty(){
-    document.querySelectorAll('.zoe-badge-op').forEach(function(b){
-      var img = b.querySelector('img');
-      if (img && (!img.complete || img.naturalWidth === 0)) {
-        b.remove();
-      } else if (!b.textContent.trim() && !img) {
-        b.remove();
-      }
-    });
-  }
-  setTimeout(pruneEmpty, 300);
-})();
-
-/* ZOE_PURGE_BROKEN_IMG_V2 */
-(function(){
-  function cleanBrokenMedia(){
-    var rootEl = document.querySelector('#listIt, table, main, body') || document.body;
-    if (!rootEl) return;
-    rootEl.querySelectorAll('img').forEach(function(img){
-      var src = (img.getAttribute('src') || '').trim();
-      var broken = !src || (img.complete && img.naturalWidth === 0);
-      if (broken) {
-        var wrap = img.closest('.zoe-badge-op, .logo, .op-badge, [class*="logo"], [class*="badge"]');
-        img.remove();
-        if (wrap && !wrap.textContent.trim() && !wrap.querySelector('img, svg')) {
-          wrap.remove();
-        }
-      }
-    });
-    rootEl.querySelectorAll('tbody tr td').forEach(function(td){
-      td.querySelectorAll('span, div').forEach(function(el){
-        if (el.id === 'zoe-fbar' || el.closest('#zoe-fbar')) return;
-        var r = el.getBoundingClientRect();
-        if (!el.textContent.trim() && !el.querySelector('img, svg, input, select, button') && (r.width > 0 || r.height > 0)) {
-          el.remove();
-        }
-      });
-    });
-  }
-  [150, 500, 1200].forEach(function(ms){ setTimeout(cleanBrokenMedia, ms); });
-  if (typeof MutationObserver === 'function' && document.documentElement) {
-    var t = null;
-    new MutationObserver(function(){
-      clearTimeout(t);
-      t = setTimeout(cleanBrokenMedia, 150);
-    }).observe(document.documentElement, { childList:true, subtree:true });
   }
 })();
