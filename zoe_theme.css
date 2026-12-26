@@ -54,3 +54,12 @@ th {
   font-size: 0.9em;
   opacity: 0.85;
 }
+
+
+/* ZOE_HIDE_EMPTY_OP_BOXES */
+.zoe-badge-op:empty,
+.zoe-badge-op img[src=""],
+.zoe-badge-op img:not([complete]),
+img.zoe-op-broken {
+  display: none !important;
+}

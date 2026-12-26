@@ -95,3 +95,18 @@
     });
   }
 })();
+
+/* ZOE_CLEAN_EMPTY_BADGES */
+(function(){
+  function pruneEmpty(){
+    document.querySelectorAll('.zoe-badge-op').forEach(function(b){
+      var img = b.querySelector('img');
+      if (img && (!img.complete || img.naturalWidth === 0)) {
+        b.remove();
+      } else if (!b.textContent.trim() && !img) {
+        b.remove();
+      }
+    });
+  }
+  setTimeout(pruneEmpty, 300);
+})();
