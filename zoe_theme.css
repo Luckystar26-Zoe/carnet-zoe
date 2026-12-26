@@ -307,3 +307,13 @@ img[src*="izivia"],.zoe-badge-op img[src*="izivia"],.zoe-badge-enseigne img[src*
   opacity: 0.85;
 }
 /* END_ZOE_PDC_COMPACT_2L */
+
+/* ZOE_PDC_2L_UNWRAP_CSS */
+:is(span, div, button, a, td):has(> .zoe-pdc-2l) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+/* END_ZOE_PDC_2L_UNWRAP_CSS */
