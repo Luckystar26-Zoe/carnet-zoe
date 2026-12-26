@@ -255,3 +255,10 @@ img[src*="izivia"],.zoe-badge-op img[src*="izivia"],.zoe-badge-enseigne img[src*
 .zoe-badge-op:has(img[src*="izivia"]),.zoe-badge-enseigne:has(img[src*="izivia"]){display:inline-flex;align-items:center;justify-content:center;background:#ffffff;}
 .zoe-badge-fusion img[src*="izivia"],.zoe-badge-op img[src*="izivia"],.zoe-badge-enseigne img[src*="izivia"]{display:block;margin:0 auto;align-self:center;object-fit:contain;object-position:center;}
 /* END_ZOE_IZIVIA_CENTER_LOCK */
+
+/* ZOE_FILTERS_SIMPLE_LOCK */
+.zoe-fbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;}
+.zoe-fbar button{padding:5px 12px;border-radius:999px;border:1px solid rgba(15,23,42,.2);background:#fff;color:#0f172a;font-size:12px;font-weight:600;cursor:pointer;}
+.zoe-fbar button.is-active{background:#09357A;color:#fff;border-color:#09357A;}
+.zoe-f-hide{display:none !important;}
+/* END_ZOE_FILTERS_SIMPLE_LOCK */
