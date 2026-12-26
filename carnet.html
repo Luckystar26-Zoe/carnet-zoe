@@ -159,5 +159,28 @@ async function zoeForceRefresh(btn){
   location.reload(true);
 }
 </script>
+
+<script id="ZOE_SELECT_FALLBACK">
+(function(){
+  function fill(){
+    var sel = document.querySelector('select');
+    if (!sel || sel.options.length > 1) return;
+    var labels = [
+      'Trajet 1','Trajet 2','Trajet 3','Trajet 4','Trajet 5','Trajet 6',
+      'Trajet 7','Trajet 8','Trajet 9','Trajet 10','Trajet 11'
+    ];
+    labels.forEach(function(lbl, idx){
+      var opt = document.createElement('option');
+      opt.value = String(idx + 1);
+      opt.textContent = lbl;
+      sel.appendChild(opt);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill);
+  else fill();
+  setTimeout(fill, 400);
+})();
+</script>
+
 </body></html>
 <!-- ZOE_FUSION_HOOK --><script>(function(){const fuse=()=>{document.querySelectorAll('.zoe-badge-enseigne').forEach(el=>{const n=el.nextElementSibling;if(!n||!n.classList||!n.classList.contains('zoe-badge-enseigne'))return;const box=el.parentElement.classList.contains('zoe-badge-fusion')?el.parentElement:document.createElement('span');if(!box.classList.contains('zoe-badge-fusion')){box.className='zoe-badge-fusion';el.before(box);}box.append(el,n);});};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fuse);else fuse();new MutationObserver(fuse).observe(document.documentElement,{childList:true,subtree:true});})();</script>
