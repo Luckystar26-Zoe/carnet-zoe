@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 76" width="360" height="76" role="img" aria-label="Renault">
-  <rect width="360" height="76" rx="8" fill="#ffffff"/>
-  <text x="180" y="52" text-anchor="middle" fill="#000000" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" letter-spacing="10">RENAULT</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" shape-rendering="geometricPrecision">
+  <polygon fill="#111111" points="118,8 135,8 71,118 128,217 119,232 54,118"/>
+  <polygon fill="#111111" points="146,8 163,8 99,118 136,182 128,197 82,118"/>
+  <polygon fill="#111111" points="138,248 121,248 185,138 128,39 137,24 202,138"/>
+  <polygon fill="#111111" points="110,248 93,248 157,138 120,74 128,59 174,138"/>
 </svg>
