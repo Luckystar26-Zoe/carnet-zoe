@@ -1,7 +1,7 @@
-/* ZOE_CAPTURE_LOCAL_V1_4 */
+/* ZOE_CAPTURE_LOCAL_V1_5 */
 (function () {
-  if (window.__ZOE_CAPTURE_LOCAL_V1_4__) return;
-  window.__ZOE_CAPTURE_LOCAL_V1_4__ = true;
+  if (window.__ZOE_CAPTURE_LOCAL_V1_5__) return;
+  window.__ZOE_CAPTURE_LOCAL_V1_5__ = true;
 
   var isLocal = /^(127\.0\.0\.1|localhost)$/i.test(location.hostname || '');
   if (!isLocal) return;
@@ -16,38 +16,61 @@
     a.click();
   }
 
-  function sanitizeClone(clone) {
-    clone.querySelectorAll('script, iframe, nosark, #zoe-btn-capture, #zoe-fbar').forEach(function (n) {
+  function imgToDataUrl(img) {
+    try {
+      if (!img.complete || !img.naturalWidth || !img.naturalHeight) return null;
+      var c = document.createElement('canvas');
+      c.width = img.naturalWidth;
+      c.height = img.naturalHeight;
+      var ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      return c.toDataURL('image/png');
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function inlineCloneImages(origRoot, cloneRoot) {
+    var origImgs = Array.from(origRoot.querySelectorAll('img'));
+    var cloneImgs = Array.from(cloneRoot.querySelectorAll('img'));
+    cloneImgs.forEach(function (cImg, idx) {
+      var oImg = origImgs[idx];
+      var dataUrl = oImg ? imgToDataUrl(oImg) : null;
+      if (dataUrl) {
+        cImg.setAttribute('src', dataUrl);
+        cImg.style.setProperty('max-height', '22px', 'important');
+        cImg.style.setProperty('width', 'auto', 'important');
+        cImg.style.setProperty('display', 'inline-block', 'important');
+        cImg.style.setProperty('background', 'transparent', 'important');
+        cImg.style.setProperty('border', 'none', 'important');
+      } else {
+        var wrap = cImg.closest('.zoe-badge-op');
+        cImg.remove();
+        if (wrap && !wrap.textContent.trim()) wrap.remove();
+      }
+    });
+  }
+
+  function sanitizeClone(origTarget, clone) {
+    clone.querySelectorAll('script, iframe, noscript, #zoe-btn-capture, #zoe-fbar').forEach(function (n) {
       n.remove();
     });
 
-    // Supprime les images cassées ou sans dimensions et les petits cadres vides au-dessus des lignes
-    clone.querySelectorAll('img').forEach(function (img) {
-      var src = (img.getAttribute('src') || '').trim();
-      if (!src || !img.complete || img.naturalWidth === 0) {
-        var p = img.parentElement;
-        img.remove();
-        if (p && p.tagName !== 'TD' && !p.textContent.trim() && !p.querySelector('svg, input, select, button')) {
-          p.remove();
-        }
-      }
-    });
+    inlineCloneImages(origTarget, clone);
 
     clone.querySelectorAll('span, div').forEach(function (el) {
-      if (el.querySelector('svg, input, select, button, table')) return;
+      if (el.querySelector('img, svg, input, select, button, table')) return;
       var txt = (el.textContent || '').replace(/\s+/g, '');
       var cs = getComputedStyle(el);
       var hasBorder = parseFloat(cs.borderTopWidth) > 0 || parseFloat(cs.borderLeftWidth) > 0;
-      if (!txt && hasBorder) {
-        el.remove();
-      }
+      if (!txt && hasBorder) el.remove();
     });
 
-    // Force fond sombre et texte clair sur le clone pour éviter le rendu blanc
     clone.style.setProperty('background', BG, 'important');
     clone.style.setProperty('background-color', BG, 'important');
     clone.style.setProperty('color', FG, 'important');
     clone.querySelectorAll('*').forEach(function (el) {
+      if (el.tagName === 'IMG') return;
       if (el.classList && (el.classList.contains('badge') || /charge/i.test(el.textContent || ''))) return;
       var cs = getComputedStyle(el);
       if (cs.backgroundColor === 'rgb(255, 255, 255)' || cs.backgroundColor === 'rgba(0, 0, 0, 0)') {
@@ -65,12 +88,7 @@
     var h = Math.max(1, Math.min(Math.round(target.scrollHeight || rect.height || 800), 4000));
 
     var clone = target.cloneNode(true);
-    sanitizeClone(clone);
-    /* ZOE_CAP_DROP_CELL_IMGS */
-    clone.querySelectorAll('tbody tr td img, .zoe-badge-op').forEach(function(el){
-      if (el.tagName === 'IMG' && (!el.complete || el.naturalWidth === 0)) el.remove();
-      if (el.classList && el.classList.contains('zoe-badge-op') && !el.querySelector('img[src]')) el.remove();
-    });
+    sanitizeClone(target, clone);
 
     var xhtml = new XMLSerializer().serializeToString(clone);
     var svg =
