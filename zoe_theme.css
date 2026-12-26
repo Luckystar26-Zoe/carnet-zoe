@@ -510,3 +510,88 @@ button[class*="tarif"] {
 .zoe-badge-enseigne img[src*="tesla.png"], .zoe-badge-op img[src*="tesla.png"] { width: 18px !important; height: 20px !important; max-width: none !important; max-height: none !important; }
 .zoe-badge-enseigne[data-logo="izivia"], .zoe-badge-enseigne.zoe-badge-izivia, .zoe-badge-op.zoe-op-izivia { width: 32px !important; height: 24px !important; padding: 2px !important; }
 #v-rg .zoe-badge-op, #v-rg .zoe-badge-enseigne, #v-rg .zoe-badge-fusion, body[data-page="widgets"] .zoe-badge-op, body[data-page="widgets"] .zoe-badge-enseigne { display: none !important; }
+
+/* ZOE_COHERENCE_TOTALE_V1 */
+:root {
+  --zoe-bg: #0b1220;
+  --zoe-surface: #0f172a;
+  --zoe-surface-2: rgba(15, 23, 42, 0.78);
+  --zoe-border: rgba(148, 163, 184, 0.18);
+  --zoe-text: #e2e8f0;
+  --zoe-muted: #94a3b8;
+  --zoe-accent: #38bdf8;
+  --zoe-accent-bg: rgba(56, 189, 248, 0.15);
+  --zoe-radius: 12px;
+  --zoe-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+}
+
+html, body {
+  background: var(--zoe-bg) !important;
+  color: var(--zoe-text) !important;
+  font-family: var(--zoe-font) !important;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+#zoe-common-nav {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  margin: 0 0 14px 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(11, 18, 32, 0.94)) !important;
+  border-bottom: 1px solid var(--zoe-border) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+#zoe-common-nav a {
+  text-decoration: none !important;
+  padding: 6px 12px !important;
+  border-radius: 999px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  border: 1px solid rgba(148, 163, 184, 0.16) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  color: #cbd5e1 !important;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+#zoe-common-nav a:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f8fafc !important;
+}
+
+#zoe-common-nav a[aria-current="page"],
+#zoe-common-nav a.is-active {
+  background: var(--zoe-accent-bg) !important;
+  border-color: rgba(56, 189, 248, 0.45) !important;
+  color: var(--zoe-accent) !important;
+}
+
+/* Harmonisation cartes / tableaux / boutons sur toutes les pages */
+.card, .panel, .tbox, .zoe-card, .box {
+  background: var(--zoe-surface-2);
+  border: 1px solid var(--zoe-border);
+  border-radius: var(--zoe-radius);
+}
+
+button, .btn, select, input[type="search"] {
+  font-family: var(--zoe-font);
+  border-radius: 8px;
+}
+
+/* Isolation stricte : pas de filtres ni badges sur widgets / multitool / editeur / Règles & Tarifs */
+body[data-page="widgets"] #zoe-fbar,
+body[data-page="multitool"] #zoe-fbar,
+body[data-page="editeur"] #zoe-fbar,
+#v-rg .zoe-badge-op,
+#v-rg .zoe-badge-enseigne,
+#v-rg .zoe-badge-fusion {
+  display: none !important;
+}
