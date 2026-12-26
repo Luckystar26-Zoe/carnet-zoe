@@ -1,63 +1,79 @@
-/* ZOE_ROW_LAYOUT_V1_2_RESTORE */
+/* ZOE_ROW_LAYOUT_V1_3_ADDR_ALNUM */
 (function () {
-  if (window.__ZOE_ROW_LAYOUT_V1_2__) return;
-  window.__ZOE_ROW_LAYOUT_V1_2__ = true;
+  if (window.__ZOE_ROW_LAYOUT_V1_3__) return;
+  window.__ZOE_ROW_LAYOUT_V1_3__ = true;
 
   var path = (location.pathname || '').toLowerCase();
   if (/widgets\.html|multitool\.html|editeur\.html/.test(path)) return;
 
   var busy = false;
   var SEP_RE = /\s*[·•|]\s*/g;
-  var LEAD_RE = /^[\s\-–—·•|,:;()]+/;
-  var TRAIL_RE = /[\s\-–—·•|,:;()]+$/;
+  var LEAD_NON_ALNUM = /^[^A-Za-zÀ-ÿ0-9]+/;
+  var TRAIL_NON_ALNUM = /[^A-Za-zÀ-ÿ0-9)\]]+$/;
 
   function cleanEdge(s) {
-    return (s || '').replace(LEAD_RE, '').replace(TRAIL_RE, '').replace(/\s{2,}/g, ' ').trim();
+    return (s || '')
+      .replace(/\u00a0/g, ' ')
+      .replace(/\(\s*\)/g, '')
+      .replace(LEAD_NON_ALNUM, '')
+      .replace(TRAIL_NON_ALNUM, '')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+  }
+
+  function forceAddrStartsAlnum(addr) {
+    var s = (addr || '').replace(/\u00a0/g, ' ').trim();
+    // Si motif '- Ville - 12 rue ...', retire le préfixe encadré
+    s = s.replace(/^[-–—·•|]+\s*[A-Za-zÀ-ÿ' -]{2,30}\s*[-–—·•|]+\s*/, '');
+    s = s.replace(LEAD_NON_ALNUM, '').replace(/\s{2,}/g, ' ').trim();
+    return s;
   }
 
   function splitLine1Line2(rawText) {
     var txt = (rawText || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
     if (!txt) return ['', ''];
 
-    // Coupe sur le premier séparateur ' — ' / ' - ' si suivi d'une voie, d'un lieu-dit ou d'un CP
     var m = txt.match(/^(.*?)\s+(?:—|–|-)\s+((?:\d+\s+|place\b|rue\b|avenue\b|av\b|route\b|rte\b|boulevard\b|bd\b|chemin\b|impasse\b|all[eé]e\b|cours\b|quai\b|rond-point\b|zi\b|za\b|parking\b|centre\b|\d{5}\b).*)$/i);
     if (m) {
-      return [cleanEdge(m[1]), cleanEdge(m[2])];
+      return [cleanEdge(m[1]), forceAddrStartsAlnum(m[2])];
     }
 
-    // Coupe avant un code postal à 5 chiffres
     var cp = txt.match(/^(.*?)\s*[·•—–-]?\s*(\d{5}\s+.*)$/);
     if (cp && cp[1].trim()) {
       var leftParts = cp[1].split(SEP_RE).map(cleanEdge).filter(Boolean);
       var line1 = leftParts.length ? leftParts[0] : '';
       var addrPrefix = leftParts.length > 1 ? leftParts.slice(1).join(', ') + ', ' : '';
-      return [line1, cleanEdge(addrPrefix + cp[2])];
+      return [line1, forceAddrStartsAlnum(addrPrefix + cp[2])];
     }
 
     var parts = txt.split(SEP_RE).map(cleanEdge).filter(Boolean);
     if (parts.length >= 2) {
-      return [parts[0], cleanEdge(parts.slice(1).join(', '))];
+      return [parts[0], forceAddrStartsAlnum(parts.slice(1).join(', '))];
     }
     return [cleanEdge(txt), ''];
+  }
+
+  function sanitizeExistingL2(cell) {
+    cell.querySelectorAll('.zoe-step-l2').forEach(function (l2) {
+      var fixed = forceAddrStartsAlnum(l2.textContent || '');
+      if (fixed !== (l2.textContent || '').trim()) {
+        l2.textContent = fixed;
+      }
+    });
   }
 
   function normalizeCell(cell) {
     if (!cell || cell.closest('#v-rg, .rules-box, [id*="tarif"]')) return;
 
-    // Si déjà en 2 lignes, s'assure que badges et chips sont en .zoe-step-l1 et nettoie .zoe-step-l2
     var existing2l = cell.querySelector('.zoe-step-2l');
     if (existing2l) {
       var l1 = existing2l.querySelector('.zoe-step-l1');
-      var l2 = existing2l.querySelector('.zoe-step-l2');
       if (l1) {
         cell.querySelectorAll('.zoe-badge-op, .zoe-badge-enseigne, .zoe-badge-fusion, .zoe-tag-chip').forEach(function (el) {
           if (el.parentElement !== l1 && !l1.contains(el)) l1.prepend(el);
         });
       }
-      if (l2) {
-        var cleanedL2 = cleanEdge((l2.textContent || '').replace(/\(\s*\)/g, ''));
-        if (cleanedL2 !== l2.textContent) l2.textContent = cleanedL2;
-      }
+      sanitizeExistingL2(existing2l);
       return;
     }
 
@@ -70,8 +86,8 @@
     });
 
     var split = splitLine1Line2(work.textContent || '');
-    var l1Text = cleanEdge(split[0].replace(/\(\s*\)/g, '').replace(SEP_RE, ' '));
-    var l2Text = cleanEdge(split[1].replace(/\(\s*\)/g, ''));
+    var l1Text = cleanEdge(split[0].replace(SEP_RE, ' '));
+    var l2Text = forceAddrStartsAlnum(split[1]);
 
     if (!l1Text && !l2Text && !badges.length && !chips.length) return;
 
