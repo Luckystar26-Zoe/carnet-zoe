@@ -274,3 +274,19 @@ img[src*="izivia"],.zoe-badge-op img[src*="izivia"],.zoe-badge-enseigne img[src*
 /* ZOE_HIDE_TARIFS_WC_BANNER */
 #v-rg .wc-banner, #v-rg .tarif-wc-note { display: none !important; }
 /* END_ZOE_HIDE_TARIFS_WC_BANNER */
+
+/* ZOE_TRIP_COLS_V1 */
+.trip-table tr, .step-row, #listIt tr {
+  display: grid;
+  grid-template-columns: 78px minmax(260px, 1.45fr) minmax(180px, 1fr) minmax(210px, 0.95fr);
+  align-items: center;
+  gap: 12px;
+}
+.trip-table td:last-child, .step-row > :last-child, #listIt td:last-child {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  white-space: nowrap;
+}
+/* END_ZOE_TRIP_COLS_V1 */
