@@ -1,0 +1,373 @@
+/* ZOE_LEGACY_HELPERS_V1 (extrait sans MutationObserver) */
+/* extrait: ZOE_FMT */
+function fmtOp(txt,isEnd,conn,pauseOnly){
+  const svg=p=>'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+  const btn=(c,t,i,l)=>'<span class="bdg '+c+'" title="'+t+'">'+i+(l?'<span>'+l+'</span>':'')+'</span>';
+  const iH=svg('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>'),iD=svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>');
+  const iL=svg('<path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>'),iW='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4.5" r="2.2" fill="currentColor" stroke="none"/><path d="M11 8.5v6h5.5l2 5"/><path d="M11 11.5h4.5"/><path d="M13.5 17.5a4.5 4.5 0 1 1-4.2-6.1"/></svg>';
+  const iM=svg('<path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/>'),iA=svg('<polygon points="12 2 2 7 22 7 12 2"/><line x1="6" y1="10" x2="6" y2="18"/><line x1="12" y1="10" x2="12" y2="18"/><line x1="18" y1="10" x2="18" y2="18"/><line x1="2" y1="21" x2="22" y2="21"/>');
+  const iO=svg('<path d="M12 2v6"/><path d="M8 8h8v4a4 4 0 0 1-8 0V8z"/><path d="M12 16v6"/>'),iN=svg('<polygon points="3 11 22 2 13 21 11 13 3 11"/>');
+  let s=(txt||'').replace(/\s*·\s*/g,' · ').replace(/^\s*—\s*/,'').trim();
+  if(isEnd&&/term|domicile/i.test(s))return btn('dom','Domicile (Départ / Retour)',iH,'Domicile')+'|||||||||';
+  const cOps=[['leplein','Le Plein',/le\s*plein/i],['pluginn','Plug Inn',/plug\s*inn|60\s*route\s*du\s*village|39100\s*dole|21210\s*saulieu|69400\s*villefranche/i],['powerdot','Powerdot',/powerdot/i],['atlante','Atlante',/atlante/i],['sowatt','Sowatt',/sowatt/i],['izivia','Izivia',/izivia/i],['freshmile','Freshmile',/freshmile/i],['driveco','Driveco',/driveco/i],['total','TotalEnergies',/total/i],['engie','Engie',/engie/i],['chargepoint','ChargePoint',/charge\s*point/i],['allego','Allego',/allego/i],['ionity','Ionity',/ionity/i],['fastned','Fastned',/fastned/i],['tesla','Tesla',/tesla/i]];
+  const sOps=[['lidl','Lidl',/lidl/i],['aldi','Aldi',/aldi/i],['intermarche','Intermarché',/intermarch[eé]/i],['leclerc','E.Leclerc',/leclerc/i],['carrefour','Carrefour',/carrefour/i],['auchan','Auchan',/auchan/i],['superu','Super U',/super\s*u|syst[eè]me\s*u/i],['netto','Netto',/netto/i],['casino','Casino',/casino/i],['monoprix','Monoprix',/monoprix/i]];
+  let cOp='',sOp='',hasStore=false;
+  for(const [k,l,rx] of cOps){if(rx.test(s)){cOp+=AVAIL[k]?'<span class="op" title="'+l+'"><img src="./logos/'+AVAIL[k]+'" alt="'+l+'"></span>':'<span class="op">'+l+'</span>';break;}}
+  for(const [k,l,rx] of sOps){if(rx.test(s)){hasStore=true;sOp+=AVAIL[k]?'<span class="op" title="'+l+'"><img src="./logos/'+AVAIL[k]+'" alt="'+l+'" style="height:18px;max-width:74px;width:auto;object-fit:contain;display:block"></span>':'<span class="op">'+l+'</span>';break;}}
+  const isLng=/plug\s*inn/i.test(s)&&/saulieu|villefranche|dole/i.test(s),isAdm=/\bADMIN\b/i.test(s),isTossiat=/01250\s*tossiat/i.test(s);
+  let prio='',srv='',opt='';
+  if(/\bcible\b/i.test(s))prio+=btn('dst','Destination',iD,'Destination');
+  if(isLng)srv+=btn('lng','Lounge Plug Inn : WC PMR 24/24 + Distributeurs',iL,'LOUNGE');
+  else{if(/WC\s+PMR\s+24\/24/i.test(s))srv+=btn('wc','WC PMR 24/24',iW,'WC PMR · 24/24');else if(/WC\s+PMR/i.test(s))srv+=btn('wc','WC PMR',iW,'WC PMR');if(/\b(?:comm|MAG)\b/i.test(s)&&!hasStore&&!isTossiat&&!/place\s*de\s*la\s*mairie.*38230/i.test(s))srv+=btn('mag','Magasin / Commerce',iM,'MAG');}
+  if(isAdm)srv+=btn('adm','Administration',iA,'ADMIN');
+  if(/\bopt\b/i.test(s))opt+=btn('','Borne Option',iO,'OPT');
+  if(/\babrp\b/i.test(s))opt+=btn('','Itinéraire ABRP',iN,'ABRP');
+  let addr=s.replace(/\((?:Intermarch[eé]|E\.?Leclerc|Carrefour|Auchan|Super\s*U|Syst[eè]me\s*U|Lidl|Aldi|Sowatt|Powerdot|Atlante|Plug\s*Inn)[^)]*\)/gi,'').replace(/\b(?:term|cible|comm|MAG|opt|abrp|ADMIN)\b/gi,'').replace(/WC\s+PMR(?:\s+24\/24)?/gi,'').replace(/\b(?:Lidl|Aldi|Supercharger\s+Tesla|Tesla|Sowatt(?:\s+Solutions)?|Plug\s*Inn(?:\s+Fast\s+Charge)?|Intermarch[eé]|E\.?Leclerc|Carrefour|Auchan|Super\s*U|Syst[eè]me\s*U|Powerdot|Atlante|Ionity|Fastned|Netto|Casino|Monoprix|Le\s*Plein)\b/gi,'').replace(/[()—-]+/g,' ').replace(/^[·,\s]+/,'').replace(/^Mairie\s+(?=Place de la Mairie)/i,'').replace(/\s{2,}/g,' ').trim();
+  const OFFICIAL=[[/place\s*de\s*la\s*mairie.*38230/i,'Mairie de Tignieu-Jameyzieu'],[/42110\s*feurs/i,'Zone Commerciale — Feurs'],[/42300\s*roanne/i,'Port de Roanne'],[/42590\s*neulise/i,'Aire de Neulise N82'],[/42130\s*montverdun/i,'Le Bourg — Montverdun'],[/42220\s*bourg/i,"Place de l'Hôtel de Ville"],[/26390\s*hauterives/i,'Mairie de Hauterives'],[/38780\s*oytier/i,"Mairie d'Oytier-Saint-Oblas"],[/1655\s*route\s*du\s*village/i,'Mairie de Montagnat'],[/60\s*route\s*du\s*village/i,'Restaurant Le Pétrin'],[/01250\s*tossiat/i,'Supercharger Tesla'],[/39800\s*poligny/i,'Champ de Foire — Poligny'],[/25400\s*taillecourt/i,'Mairie de Taillecourt'],[/1\s*avenue\s*du\s*colonel/i,'Station de recharge Sowatt Solutions'],[/21200\s*beaune/i,'Station Plug Inn Beaune'],[/39100\s*dole/i,'Station Plug Inn Dole'],[/21210\s*saulieu/i,'Station Plug Inn Saulieu'],[/69400\s*villefranche/i,'Station Plug Inn Villefranche'],[/route\s*du\s*rolland|38390\s*bouvesse/i,'Mairie de Bouvesse-Quirieu']];
+  let lieu='',voie=addr;
+  if(!/^(?:\d+\s+|Route\b|Avenue\b|Rue\b|Boulevard\b|Place\b|Chemin\b|All[eé]e\b|Impasse\b|Zone\b|ZA\b|ZI\b|ZAC\b|RD\d+|RN\d+|D\d+)/i.test(addr)){
+    const mSplit=addr.match(/^([^,·]+?)(?:\s*·\s*|,\s*|\s+)(?=\d+\s+|Route\b|Avenue\b|Rue\b|Boulevard\b|Place\b|Chemin\b|All[eé]e\b|Impasse\b|Zone\b|ZA\b|ZI\b|ZAC\b|RD\d+|RN\d+|D\d+)/i);
+    if(mSplit){lieu=mSplit[1].trim();voie=addr.slice(mSplit[0].length).trim();}
+  }
+  if(!lieu){for(const [rx,nom] of OFFICIAL){if(rx.test(s)){lieu=nom;break;}}}
+  if(hasStore)lieu='';
+  const topLine=(sOp?'<span class="opgrp">'+sOp+'</span>':'')+(prio?'<span class="taggrp">'+prio+'</span>':'')+(lieu?'<b>'+lieu+'</b>':'');
+  const main=(sOp||lieu)?'<div style="display:flex;flex-direction:column;gap:2px;line-height:1.25"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'+topLine+'</div><span style="color:var(--muted);font-size:12px">'+voie+'</span></div>':((prio?'<span class="taggrp">'+prio+'</span>':'')+(voie?'<span>'+voie+'</span>':''));
+  return main+'|||'+srv+'|||'+opt+'|||'+cOp;
+}
+window.ZOE_FMT=fmtOp;
+
+;(function(){
+  const ch = ('BroadcastChannel' in window) ? new BroadcastChannel('zoe_sync') : null;
+  let pending = false, timer = null;
+  function isBusy(){
+    try {
+      if (window.ZOE_BUSY) return true;
+      if (localStorage.getItem('zoe_busy') === '1' && (Date.now() - Number(localStorage.getItem('zoe_busy_ts')||0)) < 120000) return true;
+      const out = document.getElementById('out') || document.querySelector('pre');
+      if (out && /Exécution en cours|Deploiement GitHub Pages/i.test(out.textContent || '')) return true;
+    } catch(e) { Object.keys(window.ZOE_LIVE).forEach(cp => { document.querySelectorAll('[data-cp="'+cp+'"]').forEach(el => { const i=window.ZOE_LIVE[cp]; el.innerHTML='🟢 '+i.free+'/'+i.total+' PDC'; el.style.cssText='background:rgba(16,185,129,0.2);color:#6ee7b7;border:none;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:800'; el.title='PAN IRVE ('+i.op+') — Cliquer pour ouvrir sur Chargemap'; }); }); }
+    return false;
+  }
+  async function ensure8888(){
+    try {
+      const c = new AbortController(); setTimeout(() => c.abort(), 1200);
+      const res = await fetch('http://127.0.0', { signal: c.signal, cache: 'no-store' });
+      if (!res.ok) throw new Error('down');
+    } catch(e) {
+      try { await fetch('http://127.0.0', { mode: 'no-cors' }); } catch(_) {}
+      await new Promise(ok => setTimeout(ok, 900));
+    }
+  }
+  async function execSafeReload(broadcast){
+    if (isBusy()) {
+      pending = true;
+      if (!timer) timer = setInterval(() => { if (!isBusy() && pending) { clearInterval(timer); timer = null; pending = false; execSafeReload(broadcast); } }, 800);
+      return;
+    }
+    const last = Number(sessionStorage.getItem('zoe_last_rl') || 0);
+    if (Date.now() - last < 2500) return;
+    sessionStorage.setItem('zoe_last_rl', String(Date.now()));
+    await new Promise(ok => setTimeout(ok, 450));
+    await ensure8888();
+    try {
+      if ('caches' in window) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); }
+      if ('serviceWorker' in navigator) { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(reg => reg.update())); }
+    } catch(e) { Object.keys(window.ZOE_LIVE).forEach(cp => { document.querySelectorAll('[data-cp="'+cp+'"]').forEach(el => { const i=window.ZOE_LIVE[cp]; el.innerHTML='🟢 '+i.free+'/'+i.total+' PDC'; el.style.cssText='background:rgba(16,185,129,0.2);color:#6ee7b7;border:none;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:800'; el.title='PAN IRVE ('+i.op+') — Cliquer pour ouvrir sur Chargemap'; }); }); }
+    if (broadcast) {
+      if (ch) ch.postMessage('reload');
+      try { localStorage.setItem('zoe_force_reload', String(Date.now())); } catch(e) { Object.keys(window.ZOE_LIVE).forEach(cp => { document.querySelectorAll('[data-cp="'+cp+'"]').forEach(el => { const i=window.ZOE_LIVE[cp]; el.innerHTML='🟢 '+i.free+'/'+i.total+' PDC'; el.style.cssText='background:rgba(16,185,129,0.2);color:#6ee7b7;border:none;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:800'; el.title='PAN IRVE ('+i.op+') — Cliquer pour ouvrir sur Chargemap'; }); }); }
+    }
+    const u = new URL(location.href); u.searchParams.set('_r', Date.now());
+    location.replace(u.toString());
+  }
+  window.ZOE_HARD_RELOAD = () => execSafeReload(true);
+  if (ch) ch.onmessage = e => { if (e.data === 'reload') execSafeReload(false); };
+  window.addEventListener('storage', e => { if (e.key === 'zoe_force_reload') execSafeReload(false); });
+  window.addEventListener('keydown', e => {
+    const k = (e.key || '').toLowerCase();
+    if (e.metaKey && (k === 'r' || e.code === 'KeyR' || (e.altKey && e.code === 'KeyE'))) { e.preventDefault(); execSafeReload(true); }
+  }, true);
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('#zbtn-r, [data-action="reload"]');
+    if (btn) { e.preventDefault(); execSafeReload(true); }
+  }, true);
+})();
+
+/* extrait: ZOE_BUSY */
+function isBusy(){
+    try {
+      if (window.ZOE_BUSY) return true;
+      if (localStorage.getItem('zoe_busy') === '1' && (Date.now() - Number(localStorage.getItem('zoe_busy_ts')||0)) < 120000) return true;
+      const out = document.getElementById('out') || document.querySelector('pre');
+      if (out && /Exécution en cours|Deploiement GitHub Pages/i.test(out.textContent || '')) return true;
+    } catch(e) { Object.keys(window.ZOE_LIVE).forEach(cp => { document.querySelectorAll('[data-cp="'+cp+'"]').forEach(el => { const i=window.ZOE_LIVE[cp]; el.innerHTML='🟢 '+i.free+'/'+i.total+' PDC'; el.style.cssText='background:rgba(16,185,129,0.2);color:#6ee7b7;border:none;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:800'; el.title='PAN IRVE ('+i.op+') — Cliquer pour ouvrir sur Chargemap'; }); }); }
+    return false;
+  }
+  async function ensure8888(){
+    try {
+      const c = new AbortController(); setTimeout(() => c.abort(), 1200);
+      const res = await fetch('http://127.0.0', { signal: c.signal, cache: 'no-store' });
+      if (!res.ok) throw new Error('down');
+    } catch(e) {
+      try { await fetch('http://127.0.0', { mode: 'no-cors' }); } catch(_) {}
+      await new Promise(ok => setTimeout(ok, 900));
+    }
+  }
+  async function execSafeReload(broadcast){
+    if (isBusy()) {
+      pending = true;
+      if (!timer) timer = setInterval(() => { if (!isBusy() && pending) { clearInterval(timer); timer = null; pending = false; execSafeReload(broadcast); } }, 800);
+      return;
+    }
+    const last = Number(sessionStorage.getItem('zoe_last_rl') || 0);
+    if (Date.now() - last < 2500) return;
+    sessionStorage.setItem('zoe_last_rl', String(Date.now()));
+    await new Promise(ok => setTimeout(ok, 450));
+    await ensure8888();
+    try {
+      if ('caches' in window) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); }
+      if ('serviceWorker' in navigator) { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(reg => reg.update())); }
+    } catch(e) { Object.keys(window.ZOE_LIVE).forEach(cp => { document.querySelectorAll('[data-cp="'+cp+'"]').forEach(el => { const i=window.ZOE_LIVE[cp]; el.innerHTML='🟢 '+i.free+'/'+i.total+' PDC'; el.style.cssText='background:rgba(16,185,129,0.2);color:#6ee7b7;border:none;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:800'; el.title='PAN IRVE ('+i.op+') — Cliquer pour ouvrir sur Chargemap'; }); }); }
+    if (broadcast) {
+      if (ch) ch.postMessage('reload');
+      try { localStorage.setItem('zoe_force_reload', String(Date.now())); } catch(e) { Object.keys(window.ZOE_LIVE).forEach(cp => { document.querySelectorAll('[data-cp="'+cp+'"]').forEach(el => { const i=window.ZOE_LIVE[cp]; el.innerHTML='🟢 '+i.free+'/'+i.total+' PDC'; el.style.cssText='background:rgba(16,185,129,0.2);color:#6ee7b7;border:none;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:800'; el.title='PAN IRVE ('+i.op+') — Cliquer pour ouvrir sur Chargemap'; }); }); }
+    }
+    const u = new URL(location.href); u.searchParams.set('_r', Date.now());
+    location.replace(u.toString());
+  }
+  window.ZOE_HARD_RELOAD = () => execSafeReload(true);
+  if (ch) ch.onmessage = e => { if (e.data === 'reload') execSafeReload(false); };
+  window.addEventListener('storage', e => { if (e.key === 'zoe_force_reload') execSafeReload(false); });
+  window.addEventListener('keydown', e => {
+    const k = (e.key || '').toLowerCase();
+    if (e.metaKey && (k === 'r' || e.code === 'KeyR' || (e.altKey && e.code === 'KeyE'))) { e.preventDefault(); execSafeReload(true); }
+  }, true);
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('#zbtn-r, [data-action="reload"]');
+    if (btn) { e.preventDefault(); execSafeReload(true); }
+  }, true);
+})();
+
+/* extrait: ZOE_LIVE */
+function execSafeReload(broadcast){
+    if (isBusy()) {
+      pending = true;
+      if (!timer) timer = setInterval(() => { if (!isBusy() && pending) { clearInterval(timer); timer = null; pending = false; execSafeReload(broadcast); } }, 800);
+      return;
+    }
+    const last = Number(sessionStorage.getItem('zoe_last_rl') || 0);
+    if (Date.now() - last < 2500) return;
+    sessionStorage.setItem('zoe_last_rl', String(Date.now()));
+    await new Promise(ok => setTimeout(ok, 450));
+    await ensure8888();
+    try {
+      if ('caches' in window) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); }
+      if ('serviceWorker' in navigator) { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(reg => reg.update())); }
+    } catch(e) { Object.keys(window.ZOE_LIVE).forEach(cp => { document.querySelectorAll('[data-cp="'+cp+'"]').forEach(el => { const i=window.ZOE_LIVE[cp]; el.innerHTML='🟢 '+i.free+'/'+i.total+' PDC'; el.style.cssText='background:rgba(16,185,129,0.2);color:#6ee7b7;border:none;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:800'; el.title='PAN IRVE ('+i.op+') — Cliquer pour ouvrir sur Chargemap'; }); }); }
+    if (broadcast) {
+      if (ch) ch.postMessage('reload');
+      try { localStorage.setItem('zoe_force_reload', String(Date.now())); } catch(e) { Object.keys(window.ZOE_LIVE).forEach(cp => { document.querySelectorAll('[data-cp="'+cp+'"]').forEach(el => { const i=window.ZOE_LIVE[cp]; el.innerHTML='🟢 '+i.free+'/'+i.total+' PDC'; el.style.cssText='background:rgba(16,185,129,0.2);color:#6ee7b7;border:none;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:800'; el.title='PAN IRVE ('+i.op+') — Cliquer pour ouvrir sur Chargemap'; }); }); }
+    }
+    const u = new URL(location.href); u.searchParams.set('_r', Date.now());
+    location.replace(u.toString());
+  }
+  window.ZOE_HARD_RELOAD = () => execSafeReload(true);
+  if (ch) ch.onmessage = e => { if (e.data === 'reload') execSafeReload(false); };
+  window.addEventListener('storage', e => { if (e.key === 'zoe_force_reload') execSafeReload(false); });
+  window.addEventListener('keydown', e => {
+    const k = (e.key || '').toLowerCase();
+    if (e.metaKey && (k === 'r' || e.code === 'KeyR' || (e.altKey && e.code === 'KeyE'))) { e.preventDefault(); execSafeReload(true); }
+  }, true);
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('#zbtn-r, [data-action="reload"]');
+    if (btn) { e.preventDefault(); execSafeReload(true); }
+  }, true);
+})();
+
+/* extrait: ZOE_SAFE_SOC */
+(function(){
+  const IRVE_CACHE = {};
+  const OFFLINE_T2 = {"38230":3,"01500":2,"01250":2,"69400":2,"71680":4,"21200":4,"21210":2,"43100":4,"63500":2,"39600":4,"25400":4,"42300":4,"43700":2,"48000":2,"12740":2,"81000":4,"31770":4,"38270":2};
+  window.ZOE_PDC_BADGE = function(step){
+    const conn = String((step && step.n) || '').trim().toUpperCase();
+    if(conn !== 'T2S' && conn !== 'T2A') return '';
+    const m = String((step && step.r) || '').match(/\b(\d{5})\b/);
+    const cp = m ? m[1] : '';
+    const tip = (conn === 'T2A' ? 'Câble Type 2 attaché à la borne (22 kW AC)' : 'Socle Type 2 avec obturateurs (22 kW AC)') + ' — Cliquer pour ouvrir Chargemap';
+    const defTot = OFFLINE_T2[cp] || '';
+    const label = defTot ? ('🟢 ' + defTot + '/' + defTot + ' ' + conn) : ('🟢 PDC ' + conn);
+    const click = cp ? ' onclick="window.open(\'https://chargemap.com/search?q=' + cp + '\',\'_blank\')"' : '';
+    return '<span class="zoe-master-pdc" data-cp="'+cp+'" data-conn="'+conn+'" title="'+tip+'"'+click+' style="background:#064e3b;color:#6ee7b7;border:1px solid #059669;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer">'+label+'</span>';
+  };
+  window.ZOE_HYDRATE_PDC = function(root){
+    const scope = root || document;
+    scope.querySelectorAll('.zoe-master-pdc').forEach(async el => {
+      const cp = el.dataset.cp, conn = el.dataset.conn;
+      if(!cp) return;
+      if(!IRVE_CACHE[cp]){
+        IRVE_CACHE[cp] = fetch("https://opendatasoft.com" + encodeURIComponent("code_postal='" + cp + "' AND prise_type_2='true'"))
+          .then(r => r.ok ? r.json() : null)
+          .then(j => {
+            const recs = (j && j.results) || [];
+            return recs.length ? recs.reduce((a, x) => a + (parseInt(x.nbre_pdc, 10) || 1), 0) : (OFFLINE_T2[cp] || 0);
+          }).catch(() => OFFLINE_T2[cp] || 0);
+      }
+      const tot = await IRVE_CACHE[cp];
+      if(tot > 0) el.textContent = '🟢 ' + tot + '/' + tot + ' ' + conn;
+    });
+  };
+})();
+/* ZOE_MASTER_PDC_END */
+
+
+window.ZOE_SAFE_SOC=function(v){const n=Number(v);if(n>0&&n<=100){try{localStorage.setItem('zoe_soc_ok',String(n));}catch(e){}return n;}const s=Number(localStorage.getItem('zoe_soc_ok')||'0');return(s>0&&s<=100)?s:100;};
+(function(){
+  if (window.self !== window.top) return;
+  const isLoc = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  const GH = "https://" + ["luckystar26-zoe", "github", "io"].join(".");
+  const B = isLoc ? location.origin : GH;
+  const U = isLoc
+    ? { c: B + "/carnet.html", p: GH + "/zoe-planner-pro/", m: B + "/multitool.html", w: B + "/widgets.html" }
+    : { c: B + "/carnet-zoe/carnet.html", p: B + "/zoe-planner-pro/", m: B + "/carnet-zoe/multitool.html", w: B + "/carnet-zoe/widgets.html" };
+  const TC = { c: "#1d9bf0", p: "#0284c7", m: "#0891b2", w: "#1d9bf0" };
+  let curUrl = location.origin + location.pathname;
+  const st = { soc: Number(localStorage.getItem("zpp_last_valid_soc") || localStorage.getItem("zpp_soc") || 98), chg: "", km: Number(localStorage.getItem("zpp_km") || 162259) };
+  const setMT = (hex) => {
+    let m = document.querySelector('meta[name="theme-color"]');
+    if (!m) { m = document.createElement("meta"); m.name = "theme-color"; document.head.appendChild(m); }
+    m.content = hex;
+  };
+  const setAct = (k) => {
+    setMT(TC[k]);
+    ["c", "p", "m", "w"].forEach(x => {
+      const b = document.getElementById("zbtn-" + x);
+      if (b) { b.style.setProperty("border-color", x === k ? "#f8fafc" : "#334155", "important"); b.style.setProperty("background", x === k ? TC[x] : "#1e293b", "important"); }
+    });
+  };
+  const applyTh = (m) => {
+    localStorage.setItem("zoe_theme", m);
+    const dk = m === "dark" || (m === "auto" && matchMedia("(prefers-color-scheme:dark)").matches), th = dk ? "dark" : "light";
+    document.documentElement.dataset.theme = th; document.documentElement.classList.toggle("light", !dk);
+    if (document.body) { document.body.dataset.theme = th; document.body.classList.toggle("light", !dk); }
+    const fr = document.getElementById("zoe-cap-frame");
+    try { if (fr && fr.contentDocument) { fr.contentDocument.documentElement.dataset.theme = th; fr.contentDocument.documentElement.classList.toggle("light", !dk); } } catch (_) {}
+    const s = document.getElementById("zoe-th-sel"); if (s) s.value = m;
+  };
+  const okSoc = (v, act) => {
+    if (v !== null && v !== undefined && v !== "" && act) { const n = Math.round(Number(v)); if (Number.isFinite(n) && n >= 0 && n <= 100) { localStorage.setItem("zpp_last_valid_soc", String(n)); localStorage.setItem("zpp_soc", String(n)); return n; } }
+    const c = localStorage.getItem("zpp_last_valid_soc") ?? localStorage.getItem("zpp_soc");
+    return (c !== null && c !== "") ? Number(c) : 98;
+  };
+  const draw = () => {
+    const e = document.getElementById("zoe-nav-st");
+    if (e) e.textContent = ["🔋 " + window.ZOE_SAFE_SOC(st.soc) + "%", st.chg, "SOH 81%", st.km.toLocaleString("fr-FR") + " km"].filter(Boolean).join(" · ");
+    const net = document.getElementById("zoe-net-st"), adr = document.getElementById("zoe-addr-txt");
+    if (net) { const on = navigator.onLine; net.textContent = on ? "🟢 EN LIGNE" : "🟠 HORS LIGNE"; net.style.color = on ? "#4ade80" : "#fbbf24"; }
+    if (adr) adr.textContent = curUrl;
+  };
+  const go = (k) => {
+    const t = U[k], u = new URL(t), same = (u.origin === location.origin) && (isLoc || u.pathname.split("/")[1] === location.pathname.split("/")[1]), old = document.getElementById("zoe-cap-frame");
+    if (same) { if (old) old.remove(); location.assign(t); return; }
+    curUrl = u.origin + u.pathname; setAct(k); draw();
+    Array.from(document.body.children).forEach(el => { if (el.id !== "zoe-top-bar" && el.id !== "zoe-cap-frame") el.style.display = "none"; });
+    let fr = old || document.createElement("iframe"); fr.id = "zoe-cap-frame"; fr.style.cssText = "width:100%;height:calc(100vh - 68px);border:none;display:block;"; fr.src = t;
+    fr.onload = () => applyTh(localStorage.getItem("zoe_theme") || "dark"); if (!old) document.body.appendChild(fr);
+  };
+  const reload = async () => { try { if ("serviceWorker" in navigator) for (const g of await navigator.serviceWorker.getRegistrations()) await g.unregister(); if ("caches" in window) for (const k of await caches.keys()) await caches.delete(k); } catch (_) {} const u = new URL(location.href); u.searchParams.set("v", Date.now()); location.replace(u.toString()); };
+  const doSnap = async (ev) => { const btn = ev.currentTarget, old = btn.textContent; btn.textContent = "⏳ Capture..."; try { const fr = document.getElementById("zoe-cap-frame"); let el = document.body; if (fr) { try { if (!fr.contentDocument || !fr.contentDocument.body) throw 1; el = fr.contentDocument.body; } catch (_) { location.assign(fr.src); return; } } if (!window.html2canvas) await new Promise((ok, ko) => { const s = document.createElement("script"); s.src = "./html2canvas.min.js"; s.onload = ok; s.onerror = ko; document.head.appendChild(s); }); scrollTo(0, 0); const w = el.scrollWidth, ht = el.scrollHeight, cv = await window.html2canvas((el || document.querySelector(".wrap, .container, main") || document.body), { backgroundColor: "#0f172a", scale: 2, useCORS: true, scrollX: 0, scrollY: 0, width: w, height: ht, windowWidth: w, windowHeight: ht }), fn = "ZOE_Capture_" + new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-") + ".png"; cv.toBlob(async (bl) => { try { await navigator.clipboard.write([new ClipboardItem({ "image/png": bl })]); } catch (_) {} const a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = fn; document.body.appendChild(a); a.click(); a.remove(); }, "image/png"); btn.textContent = "✅ Capture OK"; } catch (e) { btn.textContent = "❌ " + e.message; } setTimeout(() => { btn.textContent = old; }, 2500); };
+  const bar = () => { if (document.getElementById("zoe-top-bar") || !document.body) return; const h = location.href.toLowerCase(), curK = h.includes("zoe-planner-pro") ? "p" : (h.includes("multitool") ? "m" : (h.includes("widgets") ? "w" : "c")); const wrap = document.createElement("div"); wrap.id = "zoe-top-bar"; wrap.style.cssText = "position:sticky;top:0;z-index:99999;background:#0f172a;border-bottom:1px solid #334155;font-family:-apple-system,sans-serif;"; const d = document.createElement("div"); d.style.cssText = "padding:6px 8px;display:flex;flex-wrap:nowrap;overflow-x:auto;align-items:center;gap:5px;scrollbar-width:none;"; const btn = (id, t, fn) => { const x = document.createElement("button"); if (id) x.id = id; x.type = "button"; x.textContent = t; x.style.cssText = "border:none;background:#1e293b;color:#f8fafc;padding:4px 8px;border-radius:7px;font-size:11.5px;flex-shrink:0;font-weight:700;cursor:pointer;"; x.onclick = fn; return x; }; const thSel = document.createElement("select"); thSel.id = "zoe-th-sel"; thSel.style.cssText = "border:none;background:#1e293b;color:#f8fafc;padding:3px 6px;border-radius:7px;font-size:11.5px;font-weight:700;height:27px !important;width:auto !important;flex-shrink:0;cursor:pointer;"; thSel.innerHTML = '<option value="auto">🌓 Auto</option><option value="light">☀️ Clair</option><option value="dark">🌙 Sombre</option>'; thSel.onchange = () => applyTh(thSel.value); d.append(btn("", "🔄 Actualiser", reload), btn("zbtn-c", "📒 Carnet Zoé", () => go("c")), btn("zbtn-p", "🚀 ZOE Planner Pro", () => go("p")), btn("zbtn-m", "⚡ Tout-en-Un", () => { if (location.protocol === "https:") { window.open(U.m, "_blank"); } else { go("m"); } }), btn("zbtn-w", "📊 Widgets", () => go("w")), thSel, btn("", "📸 Capture", doSnap)); const s = document.createElement("div"); s.id = "zoe-nav-st"; s.style.cssText = "margin-left:auto;color:#e2e8f0;font-size:11.5px;font-weight:700;padding:4px 8px;flex-shrink:0;white-space:nowrap;background:#1e293b;border:none;border-radius:8px;"; d.appendChild(s); const ab = document.createElement("div"); ab.id = "zoe-addr-bar"; ab.style.cssText = "display:flex;align-items:center;gap:8px;padding:3px 10px;background:#020617;border-top:1px solid #1e293b;font-size:11px;color:#94a3b8;font-family:ui-monospace,monospace;overflow:hidden;"; ab.innerHTML = '<span id="zoe-net-st" style="font-weight:700;flex-shrink:0"></span><span style="color:#475569">|</span><span id="zoe-addr-txt" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cbd5e1"></span>'; wrap.append(d, ab); document.body.insertBefore(wrap, document.body.firstChild); setAct(curK); applyTh(localStorage.getItem("zoe_theme") || "dark"); draw(); document.querySelectorAll("button").forEach(b => { if (["Auto","Clair","Sombre"].includes(b.textContent.trim()) && b.parentElement) b.parentElement.style.display = "none"; }); };
+  addEventListener("online", draw); addEventListener("offline", draw); matchMedia("(prefers-color-scheme:dark)").addEventListener("change", () => { if ((localStorage.getItem("zoe_theme") || "auto") === "auto") applyTh("auto"); });
+  const chg = async () => { try { const r = await fetch("http://" + ["local", "host"].join("") + ":8888/tapo?_=" + Date.now()); const t = await r.json(); if (t && typeof t.w === "number") { st.chg = t.w > 50 ? "⚡ +" + (t.w / 1000).toFixed(2).replace(".", ",") + " kW" : ""; draw(); return; } } catch (_) {} draw(); };
+  const tlm = async () => { const tok = localStorage.getItem("zpp_abrp_tok") || "c95c6cdc-8e05-46ad-98b8-396849c728f5", key = "32b2162f-9599-4647-8139-66e9f9528370"; try { const r = await fetch("https://" + ["api", "iternio", "com"].join(".") + "/1/tlm/get_telemetry?api_key=" + key + "&token=" + encodeURIComponent(tok) + "&_=" + Date.now()); const j = await r.json(), t = j?.result?.telemetry || j?.result || j; if (t && typeof t === "object") { const cs = window.ZOE_SAFE_SOC(t.soc) ?? t.battery_soc ?? j?.result?.last_telemetry?.soc, act = Boolean(t.utc || t.odometer || t.voltage || t.is_charging !== undefined); if (cs !== null && cs !== undefined && cs !== "" && act) { st.soc = okSoc(cs, true); if (typeof window.updSoc === "function") window.updSoc(window.ZOE_SAFE_SOC(st.soc)); } if (typeof t.odometer === "number" && t.odometer > 1000) { st.km = Math.round(t.odometer); localStorage.setItem("zpp_km", String(st.km)); } } } catch (_) {} await chg(); };
+  let lr = localStorage.getItem("zoe_rel") || "0"; setInterval(() => { const c = localStorage.getItem("zoe_rel") || "0"; if (c !== lr && Number(c) > 0) { lr = c; reload(); } }, 2500);
+  window.pullAbrpApi = tlm;
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { bar(); tlm(); setInterval(tlm, 15000); }); else { bar(); tlm(); setInterval(tlm, 15000); }
+})();
+
+/* extrait: ZOE_DEST_BADGE */
+(function(){
+  var origFmt = window.ZOE_FMT;
+  if (typeof origFmt !== 'function') return;
+  var btnStyle = 'display:inline-flex;align-items:center;justify-content:center;height:28px;background:#ffffff;padding:3px 10px;border-radius:7px;border:none;vertical-align:middle';
+  var imgStyle = 'height:18px;max-width:74px;width:auto;object-fit:contain;display:block;image-rendering:-webkit-optimize-contrast';
+
+  window.ZOE_FMT = function(txt, isEnd, conn, pauseOnly) {
+    var s = String(txt || '');
+    var out = origFmt(txt, isEnd, conn, pauseOnly);
+    if (!/\bsowatt\b/i.test(s)) return out;
+
+    var parts = out.split('|||');
+    if (parts[0] && parts[0].indexOf('intermarche.png') === -1) {
+      var interBadge = '<span title="Intermarché" style="' + btnStyle + '"><img src="./logos/intermarche.png?v=20261225214342" alt="Intermarché" style="' + imgStyle + '"></span>';
+      // Inserer le logo Intermarche juste avant "Sowatt Solutions"
+      if (/Sowatt\s+Solutions/i.test(parts[0])) {
+        parts[0] = parts[0].replace(/(?:Station\s+de\s+recharge\s+)?Sowatt\s+Solutions/i, interBadge);
+      } else {
+        parts[0] = interBadge + ' ' + parts[0];
+      }
+    }
+    return parts.join('|||');
+  };
+})();
+
+;/* ZOE_DEST_BADGE */(function(){
+  var origFmt = window.ZOE_FMT;
+  if (typeof origFmt !== 'function') return;
+  window.ZOE_FMT = function(txt, isEnd, conn, pauseOnly) {
+    var s = String(txt || '');
+    var isOptStep = /^\s*(?:opt|option|abrp)\b|\b(?:opt|abrp)\s*[·—-]/i.test(s);
+    var isHome = /^\s*(?:0\s*km\b.*)?domicile\b/i.test(s);
+    var effectiveEnd = Boolean(isEnd) && !isOptStep && !isHome;
+
+    var out = origFmt(txt, effectiveEnd, conn, pauseOnly);
+    var parts = out.split('|||');
+    if (parts[0]) {
+      if (!effectiveEnd || /\bdomicile\b/i.test(s)) {
+        parts[0] = parts[0].replace(/<span class="taggrp">[^<]*<span class="tag"[^>]*>[^<]*Destination<\/span><\/span>/gi, '');
+      } else if (parts[0].indexOf('Destination') === -1) {
+        var destBadge = '<span class="taggrp"><span class="tag" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(16,185,129,0.4)">🏁 Destination</span></span>';
+        if (parts[0].indexOf('flex-wrap:wrap">') !== -1) {
+          parts[0] = parts[0].replace('flex-wrap:wrap">', 'flex-wrap:wrap">' + destBadge + ' ');
+        } else {
+          parts[0] = destBadge + ' ' + parts[0];
+        }
+      }
+    }
+    return parts.join('|||');
+  };
+})();
+
+/* extrait: ZOE_PDC_BADGE */
+(function(){
+  const IRVE_CACHE = {};
+  const OFFLINE_T2 = {"38230":3,"01500":2,"01250":2,"69400":2,"71680":4,"21200":4,"21210":2,"43100":4,"63500":2,"39600":4,"25400":4,"42300":4,"43700":2,"48000":2,"12740":2,"81000":4,"31770":4,"38270":2};
+  window.ZOE_PDC_BADGE = function(step){
+    const conn = String((step && step.n) || '').trim().toUpperCase();
+    if(conn !== 'T2S' && conn !== 'T2A') return '';
+    const m = String((step && step.r) || '').match(/\b(\d{5})\b/);
+    const cp = m ? m[1] : '';
+    const tip = (conn === 'T2A' ? 'Câble Type 2 attaché à la borne (22 kW AC)' : 'Socle Type 2 avec obturateurs (22 kW AC)') + ' — Cliquer pour ouvrir Chargemap';
+    const defTot = OFFLINE_T2[cp] || '';
+    const label = defTot ? ('🟢 ' + defTot + '/' + defTot + ' ' + conn) : ('🟢 PDC ' + conn);
+    const click = cp ? ' onclick="window.open(\'https://chargemap.com/search?q=' + cp + '\',\'_blank\')"' : '';
+    return '<span class="zoe-master-pdc" data-cp="'+cp+'" data-conn="'+conn+'" title="'+tip+'"'+click+' style="background:#064e3b;color:#6ee7b7;border:1px solid #059669;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer">'+label+'</span>';
+  };
+  window.ZOE_HYDRATE_PDC = function(root){
+    const scope = root || document;
+    scope.querySelectorAll('.zoe-master-pdc').forEach(async el => {
+      const cp = el.dataset.cp, conn = el.dataset.conn;
+      if(!cp) return;
+      if(!IRVE_CACHE[cp]){
+        IRVE_CACHE[cp] = fetch("https://opendatasoft.com" + encodeURIComponent("code_postal='" + cp + "' AND prise_type_2='true'"))
+          .then(r => r.ok ? r.json() : null)
+          .then(j => {
+            const recs = (j && j.results) || [];
+            return recs.length ? recs.reduce((a, x) => a + (parseInt(x.nbre_pdc, 10) || 1), 0) : (OFFLINE_T2[cp] || 0);
+          }).catch(() => OFFLINE_T2[cp] || 0);
+      }
+      const tot = await IRVE_CACHE[cp];
+      if(tot > 0) el.textContent = '🟢 ' + tot + '/' + tot + ' ' + conn;
+    });
+  };
+})();
