@@ -1,40 +1,79 @@
-/* ZOE_CAPTURE_LOCAL_V1_2 */
+/* ZOE_CAPTURE_LOCAL_V1_3 */
 (function () {
-  if (window.__ZOE_CAPTURE_LOCAL_V1_2__) return;
-  window.__ZOE_CAPTURE_LOCAL_V1_2__ = true;
+  if (window.__ZOE_CAPTURE_LOCAL_V1_3__) return;
+  window.__ZOE_CAPTURE_LOCAL_V1_3__ = true;
 
   var isLocal = /^(127\.0\.0\.1|localhost)$/i.test(location.hostname || '');
   if (!isLocal) return;
+
+  function saveDataUrl(dataUrl) {
+    var a = document.createElement('a');
+    a.download = 'zoe_capture_' + Date.now() + '.png';
+    a.href = dataUrl;
+    a.click();
+  }
+
+  function captureFallbackSvg(target, bg) {
+    var rect = target.getBoundingClientRect();
+    var w = Math.max(1, Math.min(Math.round(rect.width || document.documentElement.clientWidth || 1280), 2400));
+    var h = Math.max(1, Math.min(Math.round(target.scrollHeight || rect.height || 800), 4000));
+    var clone = target.cloneNode(true);
+    clone.querySelectorAll('script, iframe, #zoe-btn-capture').forEach(function (n) { n.remove(); });
+
+    var xhtml = new XMLSerializer().serializeToString(clone);
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '">' +
+      '<foreignObject width="100%" height="100%">' +
+      '<div xmlns="http://www.w3.org/1999/xhtml" style="background:' + bg + ';width:' + w + 'px;height:' + h + 'px;">' +
+      xhtml +
+      '</div></foreignObject></svg>';
+
+    var url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    var img = new Image();
+    img.onload = function () {
+      try {
+        var canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        var ctx = canvas.getContext('2d');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0);
+        saveDataUrl(canvas.toDataURL('image/png'));
+      } catch (e) {
+        window.print();
+      }
+    };
+    img.onerror = function () { window.print(); };
+    img.src = url;
+  }
 
   function triggerCapture(ev) {
     if (ev) {
       ev.preventDefault();
       ev.stopImmediatePropagation();
     }
-    if (typeof window.html2canvas !== 'function') {
-      window.print();
-      return;
-    }
-    var target = document.querySelector('main, .wrap, .card, body');
+    var target = document.querySelector('main, .wrap, .card, body') || document.body;
     var bg = getComputedStyle(document.body).backgroundColor || '#0b1220';
 
-    window.html2canvas(target, {
-      useCORS: true,
-      allowTaint: false,
-      backgroundColor: bg,
-      scale: 1,
-      ignoreElements: function (node) {
-        return Boolean(node && node.tagName === 'IFRAME');
-      }
-    }).then(function (canvas) {
-      var a = document.createElement('a');
-      a.download = 'zoe_capture_' + Date.now() + '.png';
-      a.href = canvas.toDataURL('image/png');
-      a.click();
-    }).catch(function (err) {
-      console.warn('Capture locale : repli impression :', err);
-      window.print();
-    });
+    if (typeof window.html2canvas === 'function') {
+      window.html2canvas(target, {
+        useCORS: true,
+        allowTaint: false,
+        backgroundColor: bg,
+        scale: 1,
+        ignoreElements: function (node) {
+          return Boolean(node && node.tagName === 'IFRAME');
+        }
+      }).then(function (canvas) {
+        saveDataUrl(canvas.toDataURL('image/png'));
+      }).catch(function () {
+        captureFallbackSvg(target, bg);
+      });
+      return;
+    }
+
+    captureFallbackSvg(target, bg);
   }
 
   function ensureButton() {
