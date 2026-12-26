@@ -262,3 +262,7 @@ img[src*="izivia"],.zoe-badge-op img[src*="izivia"],.zoe-badge-enseigne img[src*
 .zoe-fbar button.is-active{background:#09357A;color:#fff;border-color:#09357A;}
 .zoe-f-hide{display:none !important;}
 /* END_ZOE_FILTERS_SIMPLE_LOCK */
+
+/* ZOE_TARIFS_CLEAN_LOCK */
+.zoe-no-tariff-logos img[src*="logos/"],.zoe-no-tariff-logos .zoe-badge-op,.zoe-no-tariff-logos .zoe-badge-enseigne,.zoe-no-tariff-logos .zoe-badge-fusion,.zoe-no-tariff-logos .zoe-planner-badges{display:none !important;}
+/* END_ZOE_TARIFS_CLEAN_LOCK */
