@@ -6,77 +6,92 @@
       {
         "n": "-",
         "k": 0,
-        "r": "term · ▶ DOMICILE"
+        "r": "DOMICILE",
+        "soc": 99
       },
       {
         "n": "-",
         "k": 7,
-        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives"
+        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives",
+        "soc": 96
       },
       {
         "n": "-",
         "k": 48,
-        "r": "opt · Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas"
+        "r": "Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas",
+        "soc": 78
       },
       {
         "n": "T2S",
         "k": 77,
-        "r": "comm · Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
+        "r": "Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
+        "soc": 65
       },
       {
         "n": "-",
         "k": 94,
-        "r": "opt · Mairie de Bouvesse-Quirieu · Route du Rolland, 38390 Bouvesse-Quirieu"
+        "r": "Mairie de Bouvesse-Quirieu · Route du Rolland, 38390 Bouvesse-Quirieu",
+        "soc": 58
       },
       {
         "n": "-",
         "k": 115,
-        "r": "abrp · Intermarché · Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey"
+        "r": "Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
+        "soc": 49
       },
       {
         "n": "T2S",
         "k": 115,
-        "r": "opt · Sowatt Solutions · 1 Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey"
-      },
-      {
-        "n": "-",
-        "k": 141,
-        "r": "abrp · Mairie de Montagnat · 1655 Route du Village, 01250 Montagnat"
-      },
-      {
-        "n": "T2S",
-        "k": 139,
-        "r": "Restaurant Le Pétrin · 60 Route du Village, 01250 Montagnat"
-      },
-      {
-        "n": "T2A",
-        "k": 144,
-        "r": "opt · Supercharger Tesla · Route de Pont d'Ain, 01250 Tossiat"
-      },
-      {
-        "n": "-",
-        "k": 138,
-        "r": "abrp · Mairie de Montagnat · 1655 Route du Village, 01250 Montagnat"
-      },
-      {
-        "n": "-",
-        "k": 92,
-        "r": "opt · Mairie de Bouvesse-Quirieu · Route du Rolland, 38390 Bouvesse-Quirieu"
-      },
-      {
-        "n": "T2S",
-        "k": 83,
-        "r": "comm · Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
-      },
-      {
-        "n": "-",
-        "k": 36,
-        "r": "opt · Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas"
+        "r": "Sowatt Solutions · 1 Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
+        "soc": 60
       },
       {
         "n": "destination",
+        "k": 141,
+        "r": "Mairie de Montagnat · 1655 Route du Village, 01250 Montagnat",
+        "soc": 49
+      },
+      {
+        "n": "T2S",
+        "k": 26,
+        "r": "Sowatt Solutions · 1 Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 26,
+        "r": "Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 47,
+        "r": "Mairie de Bouvesse-Quirieu · Route du Rolland, 38390 Bouvesse-Quirieu",
+        "soc": 51
+      },
+      {
+        "n": "T2S",
+        "k": 64,
+        "r": "Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 93,
+        "r": "Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas",
+        "soc": 47
+      },
+      {
+        "n": "-",
+        "k": 134,
+        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives",
+        "soc": 29
+      },
+      {
+        "n": "-",
         "k": 0,
-        "r": "term · ◉ DOMICILE"
+        "r": "DOMICILE",
+        "soc": 0
       }
     ],
     "option": true
@@ -88,42 +103,56 @@
       {
         "n": "-",
         "k": 0,
-        "r": "term · ▶ DOMICILE"
+        "r": "DOMICILE",
+        "soc": 99
       },
       {
         "n": "-",
         "k": 7,
-        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives"
+        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives",
+        "soc": 96
       },
       {
         "n": "-",
         "k": 48,
-        "r": "opt · Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas"
+        "r": "Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas",
+        "soc": 78
       },
       {
         "n": "T2S",
         "k": 77,
-        "r": "comm · Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
-      },
-      {
-        "n": "T2S",
-        "k": 112,
-        "r": "cible · Alpine Store Villefranche · 117 Rue Léonard Cimetière, 69400 Villefranche-sur-Saône"
-      },
-      {
-        "n": "T2S",
-        "k": 83,
-        "r": "comm · Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
-      },
-      {
-        "n": "-",
-        "k": 36,
-        "r": "opt · Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas"
+        "r": "Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
+        "soc": 65
       },
       {
         "n": "destination",
+        "k": 112,
+        "r": "cible · Alpine Store Villefranche · 117 Rue Léonard Cimetière, 69400 Villefranche-sur-Saône",
+        "soc": 50
+      },
+      {
+        "n": "T2S",
+        "k": 35,
+        "r": "Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 64,
+        "r": "Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas",
+        "soc": 47
+      },
+      {
+        "n": "-",
+        "k": 105,
+        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives",
+        "soc": 29
+      },
+      {
+        "n": "-",
         "k": 0,
-        "r": "term · ◉ DOMICILE"
+        "r": "DOMICILE",
+        "soc": 0
       }
     ]
   },
@@ -134,92 +163,152 @@
       {
         "n": "-",
         "k": 0,
-        "r": "term · ▶ DOMICILE"
+        "r": "DOMICILE",
+        "soc": 99
       },
       {
         "n": "-",
         "k": 7,
-        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives"
+        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives",
+        "soc": 96
       },
       {
         "n": "-",
         "k": 48,
-        "r": "opt · Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas"
+        "r": "Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas",
+        "soc": 78
       },
       {
         "n": "T2S",
         "k": 77,
-        "r": "comm · Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
+        "r": "Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
+        "soc": 65
       },
       {
         "n": "-",
         "k": 115,
-        "r": "abrp · Intermarché · Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey"
+        "r": "Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
+        "soc": 49
       },
       {
         "n": "T2S",
         "k": 115,
-        "r": "opt · Sowatt Solutions · 1 Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey"
+        "r": "Sowatt Solutions · 1 Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
+        "soc": 60
       },
       {
         "n": "T2S",
         "k": 112,
-        "r": "comm · Alpine Store Villefranche · 117 Rue Léonard Cimetière, 69400 Villefranche-sur-Saône"
+        "r": "Alpine Store Villefranche · 117 Rue Léonard Cimetière, 69400 Villefranche-sur-Saône",
+        "soc": 59
+      },
+      {
+        "n": "-",
+        "k": 101,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 54
       },
       {
         "n": "T2S",
         "k": 154,
-        "r": "opt · Powerdot (Retail Park des Bouchardes) · 300 Rue du Beaujolais, 71680 Crêches-sur-Saône"
-      },
-      {
-        "n": "T2S",
-        "k": 262,
-        "r": "opt · E.Leclerc (charge-elec) · Avenue Charles de Gaulle, 21200 Beaune"
-      },
-      {
-        "n": "T2S",
-        "k": 262,
-        "r": "opt · Concession Renault Beaune · Rue du Faubourg Bretonnière, 21200 Beaune"
-      },
-      {
-        "n": "T2S",
-        "k": 308,
-        "r": "cible · Concession Renault Saulieu · 21 Route de Lyon, 21210 Saulieu"
-      },
-      {
-        "n": "T2S",
-        "k": 268,
-        "r": "opt · E.Leclerc (charge-elec) · Avenue Charles de Gaulle, 21200 Beaune"
-      },
-      {
-        "n": "T2S",
-        "k": 268,
-        "r": "opt · Concession Renault Beaune · Rue du Faubourg Bretonnière, 21200 Beaune"
-      },
-      {
-        "n": "T2S",
-        "k": 174,
-        "r": "opt · Powerdot (Retail Park des Bouchardes) · 300 Rue du Beaujolais, 71680 Crêches-sur-Saône"
-      },
-      {
-        "n": "T2S",
-        "k": 136,
-        "r": "comm · Alpine Store Villefranche · 117 Rue Léonard Cimetière, 69400 Villefranche-sur-Saône"
-      },
-      {
-        "n": "T2S",
-        "k": 83,
-        "r": "comm · Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
+        "r": "Powerdot (Retail Park des Bouchardes) · 300 Rue du Beaujolais, 71680 Crêches-sur-Saône",
+        "soc": 60
       },
       {
         "n": "-",
-        "k": 36,
-        "r": "opt · Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas"
+        "k": 181,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 48
+      },
+      {
+        "n": "T2S",
+        "k": 262,
+        "r": "E.Leclerc (charge-elec) · Avenue Charles de Gaulle, 21200 Beaune",
+        "soc": 60
+      },
+      {
+        "n": "T2S",
+        "k": 262,
+        "r": "Concession Renault Beaune · Rue du Faubourg Bretonnière, 21200 Beaune",
+        "soc": 60
       },
       {
         "n": "destination",
+        "k": 308,
+        "r": "cible · Concession Renault Saulieu · 21 Route de Lyon, 21210 Saulieu",
+        "soc": 40
+      },
+      {
+        "n": "T2S",
+        "k": 46,
+        "r": "Concession Renault Beaune · Rue du Faubourg Bretonnière, 21200 Beaune",
+        "soc": 60
+      },
+      {
+        "n": "T2S",
+        "k": 46,
+        "r": "E.Leclerc (charge-elec) · Avenue Charles de Gaulle, 21200 Beaune",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 127,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 25
+      },
+      {
+        "n": "T2S",
+        "k": 154,
+        "r": "Powerdot (Retail Park des Bouchardes) · 300 Rue du Beaujolais, 71680 Crêches-sur-Saône",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 207,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 37
+      },
+      {
+        "n": "T2S",
+        "k": 196,
+        "r": "Alpine Store Villefranche · 117 Rue Léonard Cimetière, 69400 Villefranche-sur-Saône",
+        "soc": 60
+      },
+      {
+        "n": "T2S",
+        "k": 193,
+        "r": "Sowatt Solutions · 1 Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
+        "soc": 59
+      },
+      {
+        "n": "-",
+        "k": 193,
+        "r": "Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
+        "soc": 59
+      },
+      {
+        "n": "T2S",
+        "k": 231,
+        "r": "Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 260,
+        "r": "Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas",
+        "soc": 47
+      },
+      {
+        "n": "-",
+        "k": 301,
+        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives",
+        "soc": 29
+      },
+      {
+        "n": "-",
         "k": 0,
-        "r": "term · ◉ DOMICILE"
+        "r": "DOMICILE",
+        "soc": 0
       }
     ]
   },
@@ -230,112 +319,140 @@
       {
         "n": "-",
         "k": 0,
-        "r": "term · ▶ DOMICILE"
+        "r": "DOMICILE",
+        "soc": 99
       },
       {
         "n": "-",
         "k": 7,
-        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives"
+        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives",
+        "soc": 96
       },
       {
         "n": "-",
         "k": 43,
-        "r": "opt · Mairie de Bourg-Argental · Place de l'Hôtel de Ville, 42220 Bourg-Argental"
+        "r": "Mairie de Bourg-Argental · Place de l'Hôtel de Ville, 42220 Bourg-Argental",
+        "soc": 80
       },
       {
         "n": "-",
         "k": 31,
-        "r": "opt · Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay"
+        "r": "Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay",
+        "soc": 75
       },
       {
         "n": "-",
         "k": 32,
-        "r": "opt · Mairie de Saint-Romain-d'Ay · Le Village, 07290 Saint-Romain-d'Ay"
+        "r": "Mairie de Saint-Romain-d'Ay · Le Village, 07290 Saint-Romain-d'Ay",
+        "soc": 75
       },
       {
         "n": "-",
         "k": 58,
-        "r": "opt · Mairie de Riotord · Place de la Mairie, 43220 Riotord"
+        "r": "Mairie de Riotord · Place de la Mairie, 43220 Riotord",
+        "soc": 63
       },
       {
         "n": "-",
         "k": 88,
-        "r": "abrp · Hôtel de Ville · Place de la Victoire, 43200 Yssingeaux"
+        "r": "Hôtel de Ville · Place de la Victoire, 43200 Yssingeaux",
+        "soc": 50
       },
       {
         "n": "T2S",
         "k": 164,
-        "r": "opt · Powerdot (Intermarché) · 45 Avenue d'Auvergne, 43100 Brioude"
+        "r": "Powerdot (Intermarché) · 45 Avenue d'Auvergne, 43100 Brioude",
+        "soc": 60
       },
       {
         "n": "T2S",
         "k": 164,
-        "r": "opt · Lidl · 4 Rue Gustave Eiffel, 43100 Brioude"
+        "r": "Lidl · 4 Rue Gustave Eiffel, 43100 Brioude",
+        "soc": 60
       },
       {
         "n": "-",
         "k": 164,
-        "r": "comm · Mairie ( ) · Place de la Mairie, 43100 Brioude"
+        "r": "Mairie ( ) · Place de la Mairie, 43100 Brioude",
+        "soc": 60
       },
       {
         "n": "-",
         "k": 182,
-        "r": "opt · Aire du Cézallier (A75 gratuite) · 63500 Issoire"
-      },
-      {
-        "n": "T2A",
-        "k": 204,
-        "r": "cible · Atlante (Le Chapeau Rouge) · 113 Route de Saint-Germain, 63500 Issoire"
-      },
-      {
-        "n": "-",
-        "k": 198,
-        "r": "opt · Aire du Cézallier (A75 gratuite) · 63500 Issoire"
-      },
-      {
-        "n": "-",
-        "k": 167,
-        "r": "comm · Mairie ( ) · Place de la Mairie, 43100 Brioude"
-      },
-      {
-        "n": "T2S",
-        "k": 166,
-        "r": "opt · Powerdot (Intermarché) · 45 Avenue d'Auvergne, 43100 Brioude"
-      },
-      {
-        "n": "-",
-        "k": 89,
-        "r": "abrp · Hôtel de Ville · Place de la Victoire, 43200 Yssingeaux"
-      },
-      {
-        "n": "-",
-        "k": 58,
-        "r": "opt · Mairie de Riotord · Place de la Mairie, 43220 Riotord"
-      },
-      {
-        "n": "-",
-        "k": 45,
-        "r": "opt · Mairie de Saint-Romain-d'Ay · Le Village, 07290 Saint-Romain-d'Ay"
-      },
-      {
-        "n": "-",
-        "k": 42,
-        "r": "opt · Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay"
-      },
-      {
-        "n": "-",
-        "k": 38,
-        "r": "opt · Mairie de Bourg-Argental · Place de l'Hôtel de Ville, 42220 Bourg-Argental"
-      },
-      {
-        "n": "-",
-        "k": 7,
-        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives"
+        "r": "Aire du Cézallier (A75 gratuite) · 63500 Issoire",
+        "soc": 52
       },
       {
         "n": "destination",
+        "k": 204,
+        "r": "cible · Atlante (Le Chapeau Rouge) · 113 Route de Saint-Germain, 63500 Issoire",
+        "soc": 43
+      },
+      {
+        "n": "-",
+        "k": 22,
+        "r": "Aire du Cézallier (A75 gratuite) · 63500 Issoire",
+        "soc": 0
+      },
+      {
+        "n": "-",
+        "k": 40,
+        "r": "Mairie ( ) · Place de la Mairie, 43100 Brioude",
+        "soc": 0
+      },
+      {
+        "n": "T2S",
+        "k": 40,
+        "r": "Lidl · 4 Rue Gustave Eiffel, 43100 Brioude",
+        "soc": 60
+      },
+      {
+        "n": "T2S",
+        "k": 40,
+        "r": "Powerdot (Intermarché) · 45 Avenue d'Auvergne, 43100 Brioude",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 116,
+        "r": "Hôtel de Ville · Place de la Victoire, 43200 Yssingeaux",
+        "soc": 27
+      },
+      {
+        "n": "-",
+        "k": 146,
+        "r": "Mairie de Riotord · Place de la Mairie, 43220 Riotord",
+        "soc": 14
+      },
+      {
+        "n": "-",
+        "k": 172,
+        "r": "Mairie de Saint-Romain-d'Ay · Le Village, 07290 Saint-Romain-d'Ay",
+        "soc": 2
+      },
+      {
+        "n": "-",
+        "k": 173,
+        "r": "Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay",
+        "soc": 2
+      },
+      {
+        "n": "-",
+        "k": 161,
+        "r": "Mairie de Bourg-Argental · Place de l'Hôtel de Ville, 42220 Bourg-Argental",
+        "soc": 0
+      },
+      {
+        "n": "-",
+        "k": 197,
+        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives",
+        "soc": 0
+      },
+      {
+        "n": "-",
         "k": 0,
-        "r": "term · ◉ DOMICILE"
+        "r": "DOMICILE",
+        "soc": 0
       }
     ]
   },
@@ -346,122 +463,212 @@
       {
         "n": "-",
         "k": 0,
-        "r": "term · ▶ DOMICILE"
+        "r": "DOMICILE",
+        "soc": 99
       },
       {
         "n": "-",
         "k": 7,
-        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives"
+        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives",
+        "soc": 96
       },
       {
         "n": "-",
         "k": 48,
-        "r": "opt · Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas"
+        "r": "Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas",
+        "soc": 78
       },
       {
         "n": "T2S",
         "k": 77,
-        "r": "comm · Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
+        "r": "Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
+        "soc": 65
       },
       {
         "n": "-",
         "k": 94,
-        "r": "opt · Mairie de Bouvesse-Quirieu · Route du Rolland, 38390 Bouvesse-Quirieu"
+        "r": "Mairie de Bouvesse-Quirieu · Route du Rolland, 38390 Bouvesse-Quirieu",
+        "soc": 58
       },
       {
         "n": "-",
         "k": 115,
-        "r": "abrp · Intermarché · Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey"
+        "r": "Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
+        "soc": 49
       },
       {
         "n": "T2S",
         "k": 115,
-        "r": "opt · Sowatt Solutions · 1 Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey"
+        "r": "Sowatt Solutions · 1 Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
+        "soc": 60
       },
       {
         "n": "-",
         "k": 141,
-        "r": "abrp · Mairie de Montagnat · 1655 Route du Village, 01250 Montagnat"
+        "r": "Mairie de Montagnat · 1655 Route du Village, 01250 Montagnat",
+        "soc": 49
       },
       {
         "n": "T2S",
         "k": 141,
-        "r": "comm · Restaurant Le Pétrin · 60 Route du Village, 01250 Montagnat"
+        "r": "Restaurant Le Pétrin · 60 Route du Village, 01250 Montagnat",
+        "soc": 60
       },
       {
-        "n": "T2A",
+        "n": "T2S",
         "k": 138,
-        "r": "opt · Supercharger Tesla · Route de Pont d'Ain, 01250 Tossiat"
+        "r": "Supercharger Tesla · Route de Pont d'Ain, 01250 Tossiat",
+        "soc": 59
+      },
+      {
+        "n": "-",
+        "k": 199,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 32
       },
       {
         "n": "T2S",
         "k": 258,
-        "r": "opt · Powerdot (Super U) · 1 Rue de Monteiller, 39600 Arbois"
+        "r": "Powerdot (Super U) · 1 Rue de Monteiller, 39600 Arbois",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 316,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 35
       },
       {
         "n": "-",
         "k": 375,
-        "r": "opt · Aire de la Combe (A36 gratuite) · 25420 Voujeaucourt"
+        "r": "Aire de la Combe (A36 gratuite) · 25420 Voujeaucourt",
+        "soc": 9
       },
       {
         "n": "T2S",
         "k": 381,
-        "r": "opt · Station Atlante (Zone Commerciale) · 4 Boulevard Moïse Foglia, 25400 Audincourt"
+        "r": "Station Atlante (Zone erciale) · 4 Boulevard Moïse Foglia, 25400 Audincourt",
+        "soc": 60
       },
       {
         "n": "T2S",
         "k": 382,
-        "r": "opt · Lidl · 10 Rue de la Croisée, 25400 Taillecourt"
+        "r": "Lidl · 10 Rue de la Croisée, 25400 Taillecourt",
+        "soc": 60
       },
       {
         "n": "-",
         "k": 383,
-        "r": "comm · Mairie ( ) · Place de la Mairie, 25400 Taillecourt"
+        "r": "Mairie ( ) · Place de la Mairie, 25400 Taillecourt",
+        "soc": 59
       },
       {
-        "n": "-",
+        "n": "destination",
         "k": 390,
-        "r": "cible · Steven · 12 Avenue du 8 Mai 1945, 25200 Montbéliard"
+        "r": "cible · Steven · 12 Avenue du 8 Mai 1945, 25200 Montbéliard",
+        "soc": 56
       },
       {
         "n": "-",
-        "k": 378,
-        "r": "opt · Aire de la Combe (A36 gratuite) · 25420 Voujeaucourt"
+        "k": 7,
+        "r": "Mairie ( ) · Place de la Mairie, 25400 Taillecourt",
+        "soc": 0
+      },
+      {
+        "n": "T2S",
+        "k": 8,
+        "r": "Lidl · 10 Rue de la Croisée, 25400 Taillecourt",
+        "soc": 60
+      },
+      {
+        "n": "T2S",
+        "k": 9,
+        "r": "Station Atlante (Zone erciale) · 4 Boulevard Moïse Foglia, 25400 Audincourt",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 15,
+        "r": "Aire de la Combe (A36 gratuite) · 25420 Voujeaucourt",
+        "soc": 57
+      },
+      {
+        "n": "-",
+        "k": 74,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 31
+      },
+      {
+        "n": "T2S",
+        "k": 132,
+        "r": "Powerdot (Super U) · 1 Rue de Monteiller, 39600 Arbois",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 191,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 34
+      },
+      {
+        "n": "T2S",
+        "k": 252,
+        "r": "Supercharger Tesla · Route de Pont d'Ain, 01250 Tossiat",
+        "soc": 60
       },
       {
         "n": "T2S",
         "k": 249,
-        "r": "opt · Powerdot (Super U) · 1 Rue de Monteiller, 39600 Arbois"
+        "r": "Restaurant Le Pétrin · 60 Route du Village, 01250 Montagnat",
+        "soc": 59
       },
       {
         "n": "-",
-        "k": 138,
-        "r": "abrp · Mairie de Montagnat · 1655 Route du Village, 01250 Montagnat"
+        "k": 249,
+        "r": "Mairie de Montagnat · 1655 Route du Village, 01250 Montagnat",
+        "soc": 59
       },
       {
         "n": "T2S",
-        "k": 138,
-        "r": "comm · Restaurant Le Pétrin · 60 Route du Village, 01250 Montagnat"
+        "k": 275,
+        "r": "Sowatt Solutions · 1 Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
+        "soc": 60
       },
       {
         "n": "-",
-        "k": 92,
-        "r": "opt · Mairie de Bouvesse-Quirieu · Route du Rolland, 38390 Bouvesse-Quirieu"
+        "k": 275,
+        "r": "Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 296,
+        "r": "Mairie de Bouvesse-Quirieu · Route du Rolland, 38390 Bouvesse-Quirieu",
+        "soc": 51
       },
       {
         "n": "T2S",
-        "k": 83,
-        "r": "comm · Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
+        "k": 313,
+        "r": "Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
+        "soc": 60
       },
       {
         "n": "-",
-        "k": 36,
-        "r": "opt · Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas"
+        "k": 342,
+        "r": "Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas",
+        "soc": 47
       },
       {
-        "n": "destination",
+        "n": "-",
+        "k": 383,
+        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives",
+        "soc": 29
+      },
+      {
+        "n": "-",
         "k": 0,
-        "r": "term · ◉ DOMICILE"
+        "r": "DOMICILE",
+        "soc": 0
       }
     ],
     "option": true
@@ -473,79 +680,104 @@
       {
         "n": "-",
         "k": 0,
-        "r": "term · ▶ DOMICILE"
+        "r": "DOMICILE",
+        "soc": 99
       },
       {
         "n": "-",
         "k": 7,
-        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives"
+        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives",
+        "soc": 96
       },
       {
         "n": "-",
         "k": 48,
-        "r": "opt · Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas"
+        "r": "Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas",
+        "soc": 78
       },
       {
         "n": "-",
         "k": 106,
-        "r": "comm · Mairie de Feurs · 6 Rue des Minimes, 42110 Feurs"
+        "r": "Mairie de Feurs · 6 Rue des Minimes, 42110 Feurs",
+        "soc": 53
       },
       {
         "n": "-",
         "k": 127,
-        "r": "opt · Aire de Neulise (N82) · 42590 Neulise"
+        "r": "Aire de Neulise (N82) · 42590 Neulise",
+        "soc": 44
       },
       {
         "n": "-",
         "k": 149,
-        "r": "opt · Port de Roanne · Quai du Commandant de Fourcauld, 42300 Roanne"
+        "r": "Port de Roanne · Quai du andant de Fourcauld, 42300 Roanne",
+        "soc": 34
       },
       {
         "n": "-",
         "k": 153,
-        "r": "opt · Le Plein (Decathlon Roanne) · 12 Rue des Buttes, 42300 Mably"
+        "r": "Le Plein (Decathlon Roanne) · 12 Rue des Buttes, 42300 Mably",
+        "soc": 32
       },
       {
         "n": "-",
-        "k": 278,
-        "r": "Vivien · 2B Beauregard, 58300 Champvert",
-        "destination": true,
-        "dest": true
-      },
-      {
-        "n": "-",
-        "k": 158,
-        "r": "opt · Le Plein (Decathlon Roanne) · 12 Rue des Buttes, 42300 Mably"
-      },
-      {
-        "n": "-",
-        "k": 155,
-        "r": "opt · Port de Roanne · Quai du Commandant de Fourcauld, 42300 Roanne"
-      },
-      {
-        "n": "-",
-        "k": 112,
-        "r": "opt · Aire de Neulise (N82) · 42590 Neulise"
-      },
-      {
-        "n": "-",
-        "k": 78,
-        "r": "comm · Mairie de Feurs · 6 Rue des Minimes, 42110 Feurs"
-      },
-      {
-        "n": "-",
-        "k": 36,
-        "r": "opt · Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas"
-      },
-      {
-        "n": "-",
-        "k": 7,
-        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives"
+        "k": 202,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 11
       },
       {
         "n": "destination",
+        "k": 278,
+        "r": "Vivien · 2B Beauregard, 58300 Champvert",
+        "soc": 0
+      },
+      {
+        "n": "-",
+        "k": 76,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 0
+      },
+      {
+        "n": "-",
+        "k": 125,
+        "r": "Le Plein (Decathlon Roanne) · 12 Rue des Buttes, 42300 Mably",
+        "soc": 0
+      },
+      {
+        "n": "-",
+        "k": 129,
+        "r": "Port de Roanne · Quai du andant de Fourcauld, 42300 Roanne",
+        "soc": 0
+      },
+      {
+        "n": "-",
+        "k": 151,
+        "r": "Aire de Neulise (N82) · 42590 Neulise",
+        "soc": 0
+      },
+      {
+        "n": "-",
+        "k": 172,
+        "r": "Mairie de Feurs · 6 Rue des Minimes, 42110 Feurs",
+        "soc": 0
+      },
+      {
+        "n": "-",
+        "k": 230,
+        "r": "Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas",
+        "soc": 0
+      },
+      {
+        "n": "-",
+        "k": 271,
+        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives",
+        "soc": 0
+      },
+      {
+        "n": "-",
         "k": 0,
-        "r": "term · ◉ DOMICILE"
+        "r": "DOMICILE",
+        "soc": 0
       }
     ]
   },
@@ -556,99 +788,116 @@
       {
         "n": "-",
         "k": 0,
-        "r": "term · ▶ DOMICILE"
+        "r": "DOMICILE",
+        "soc": 99
       },
       {
         "n": "-",
         "k": 7,
-        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives"
+        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives",
+        "soc": 96
       },
       {
         "n": "-",
         "k": 43,
-        "r": "opt · Mairie de Bourg-Argental · Place de l'Hôtel de Ville, 42220 Bourg-Argental"
+        "r": "Mairie de Bourg-Argental · Place de l'Hôtel de Ville, 42220 Bourg-Argental",
+        "soc": 80
       },
       {
         "n": "-",
         "k": 31,
-        "r": "opt · Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay"
+        "r": "Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay",
+        "soc": 75
       },
       {
         "n": "-",
         "k": 106,
-        "r": "comm · Mairie de Feurs · 6 Rue des Minimes, 42110 Feurs"
+        "r": "Mairie de Feurs · 6 Rue des Minimes, 42110 Feurs",
+        "soc": 42
       },
       {
         "n": "-",
         "k": 127,
-        "r": "opt · Aire de Neulise (N82) · 42590 Neulise"
+        "r": "Aire de Neulise (N82) · 42590 Neulise",
+        "soc": 33
       },
       {
         "n": "-",
         "k": 117,
-        "r": "opt · Mairie de Montverdun · Le Bourg, 42130 Montverdun"
+        "r": "Mairie de Montverdun · Le Bourg, 42130 Montverdun",
+        "soc": 29
       },
       {
         "n": "-",
         "k": 149,
-        "r": "opt · Port de Roanne · Quai du Commandant de Fourcauld, 42300 Roanne"
+        "r": "Port de Roanne · Quai du andant de Fourcauld, 42300 Roanne",
+        "soc": 15
       },
       {
         "n": "-",
         "k": 153,
-        "r": "opt · Le Plein (Decathlon Roanne) · 12 Rue des Buttes, 42300 Mably"
-      },
-      {
-        "n": "-",
-        "k": 203,
-        "r": "cible · Chrichri · 11 Avenue de Vichy, 03300 Cusset",
-        "destination": true,
-        "dest": true
-      },
-      {
-        "n": "-",
-        "k": 158,
-        "r": "opt · Le Plein (Decathlon Roanne) · 12 Rue des Buttes, 42300 Mably"
-      },
-      {
-        "n": "-",
-        "k": 155,
-        "r": "opt · Port de Roanne · Quai du Commandant de Fourcauld, 42300 Roanne"
-      },
-      {
-        "n": "-",
-        "k": 134,
-        "r": "opt · Mairie de Montverdun · Le Bourg, 42130 Montverdun"
-      },
-      {
-        "n": "-",
-        "k": 112,
-        "r": "opt · Aire de Neulise (N82) · 42590 Neulise"
-      },
-      {
-        "n": "-",
-        "k": 78,
-        "r": "comm · Mairie de Feurs · 6 Rue des Minimes, 42110 Feurs"
-      },
-      {
-        "n": "-",
-        "k": 42,
-        "r": "opt · Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay"
-      },
-      {
-        "n": "-",
-        "k": 38,
-        "r": "opt · Mairie de Bourg-Argental · Place de l'Hôtel de Ville, 42220 Bourg-Argental"
-      },
-      {
-        "n": "-",
-        "k": 7,
-        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives"
+        "r": "Le Plein (Decathlon Roanne) · 12 Rue des Buttes, 42300 Mably",
+        "soc": 13
       },
       {
         "n": "destination",
+        "k": 203,
+        "r": "cible · Chrichri · 11 Avenue de Vichy, 03300 Cusset",
+        "soc": 0
+      },
+      {
+        "n": "-",
+        "k": 50,
+        "r": "Le Plein (Decathlon Roanne) · 12 Rue des Buttes, 42300 Mably",
+        "soc": 0
+      },
+      {
+        "n": "-",
+        "k": 54,
+        "r": "Port de Roanne · Quai du andant de Fourcauld, 42300 Roanne",
+        "soc": 0
+      },
+      {
+        "n": "-",
+        "k": 86,
+        "r": "Mairie de Montverdun · Le Bourg, 42130 Montverdun",
+        "soc": 0
+      },
+      {
+        "n": "-",
+        "k": 76,
+        "r": "Aire de Neulise (N82) · 42590 Neulise",
+        "soc": 0
+      },
+      {
+        "n": "-",
+        "k": 97,
+        "r": "Mairie de Feurs · 6 Rue des Minimes, 42110 Feurs",
+        "soc": 0
+      },
+      {
+        "n": "-",
+        "k": 172,
+        "r": "Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay",
+        "soc": 0
+      },
+      {
+        "n": "-",
+        "k": 160,
+        "r": "Mairie de Bourg-Argental · Place de l'Hôtel de Ville, 42220 Bourg-Argental",
+        "soc": 0
+      },
+      {
+        "n": "-",
+        "k": 196,
+        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives",
+        "soc": 0
+      },
+      {
+        "n": "-",
         "k": 0,
-        "r": "term · ◉ DOMICILE"
+        "r": "DOMICILE",
+        "soc": 0
       }
     ]
   },
@@ -659,154 +908,224 @@
       {
         "n": "-",
         "k": 0,
-        "r": "term · ▶ DOMICILE"
+        "r": "DOMICILE",
+        "soc": 99
       },
       {
         "n": "-",
         "k": 7,
-        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives"
+        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives",
+        "soc": 96
       },
       {
         "n": "-",
         "k": 31,
-        "r": "opt · Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay"
+        "r": "Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay",
+        "soc": 85
       },
       {
         "n": "-",
         "k": 32,
-        "r": "opt · Mairie de Saint-Romain-d'Ay · Le Village, 07290 Saint-Romain-d'Ay"
+        "r": "Mairie de Saint-Romain-d'Ay · Le Village, 07290 Saint-Romain-d'Ay",
+        "soc": 85
       },
       {
         "n": "-",
         "k": 58,
-        "r": "opt · Mairie de Riotord · Place de la Mairie, 43220 Riotord"
+        "r": "Mairie de Riotord · Place de la Mairie, 43220 Riotord",
+        "soc": 74
       },
       {
         "n": "-",
         "k": 88,
-        "r": "comm · Hôtel de Ville · Place de la Victoire, 43200 Yssingeaux"
+        "r": "Hôtel de Ville · Place de la Victoire, 43200 Yssingeaux",
+        "soc": 61
       },
       {
         "n": "-",
         "k": 96,
-        "r": "opt · Mairie du Pertuis · Le Bourg, 43200 Le Pertuis"
+        "r": "Mairie du Pertuis · Le Bourg, 43200 Le Pertuis",
+        "soc": 57
       },
       {
         "n": "T2S",
         "k": 111,
-        "r": "opt · Auchan (Izivia) · Avenue Charles Dupuy, 43700 Brives-Charensac"
+        "r": "Auchan (Izivia) · Avenue Charles Dupuy, 43700 Brives-Charensac",
+        "soc": 60
       },
       {
         "n": "T2S",
         "k": 111,
-        "r": "opt · Powerdot (Grand Frais) · 127B Avenue Charles Dupuy, 43700 Brives-Charensac"
+        "r": "Powerdot (Grand Frais) · 127B Avenue Charles Dupuy, 43700 Brives-Charensac",
+        "soc": 60
       },
       {
         "n": "-",
         "k": 131,
-        "r": "opt · Mairie de Cayres · Route du Lac du Bouchet, 43510 Cayres"
+        "r": "Mairie de Cayres · Route du Lac du Bouchet, 43510 Cayres",
+        "soc": 51
       },
       {
         "n": "T2S",
         "k": 185,
-        "r": "opt · Powerdot (But) · 31 Avenue de Ramilles, 48000 Mende"
+        "r": "Powerdot (But) · 31 Avenue de Ramilles, 48000 Mende",
+        "soc": 60
       },
       {
         "n": "-",
         "k": 185,
-        "r": "opt · Place du Foirail · 48000 Mende"
+        "r": "Place du Foirail · 48000 Mende",
+        "soc": 60
       },
       {
         "n": "T2S",
         "k": 275,
-        "r": "opt · Powerdot (Le Géant du Meuble) · 110 Avenue Joël Pilon, 12740 Sébazac-Concourès"
+        "r": "Powerdot (Le Géant du Meuble) · 110 Avenue Joël Pilon, 12740 Sébazac-Concourès",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 270,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 58
       },
       {
         "n": "T2S",
         "k": 356,
-        "r": "opt · Station Atlante (La Mie de Pain) · 570 Rue des Portes d'Albi, 81000 Albi"
+        "r": "Station Atlante (La Mie de Pain) · 570 Rue des Portes d'Albi, 81000 Albi",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 360,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 58
       },
       {
         "n": "T2S",
         "k": 450,
-        "r": "opt · Station Atlante (Norauto) · 32 Chemin de la Salvetat, 31770 Colomiers"
+        "r": "Station Atlante (Norauto) · 32 Chemin de la Salvetat, 31770 Colomiers",
+        "soc": 60
       },
       {
         "n": "-",
-        "k": 598,
-        "r": "cible · Gilou · 1 Impasse du Coustou, 65200 Pouzac",
-        "destination": true,
-        "dest": true
-      },
-      {
-        "n": "T2S",
-        "k": 480,
-        "r": "opt · Station Atlante (Norauto) · 32 Chemin de la Salvetat, 31770 Colomiers"
-      },
-      {
-        "n": "T2S",
-        "k": 394,
-        "r": "opt · Station Atlante (La Mie de Pain) · 570 Rue des Portes d'Albi, 81000 Albi"
-      },
-      {
-        "n": "T2S",
-        "k": 312,
-        "r": "opt · Powerdot (Le Géant du Meuble) · 110 Avenue Joël Pilon, 12740 Sébazac-Concourès"
-      },
-      {
-        "n": "T2S",
-        "k": 210,
-        "r": "opt · Powerdot (But) · 31 Avenue de Ramilles, 48000 Mende"
-      },
-      {
-        "n": "-",
-        "k": 210,
-        "r": "opt · Place du Foirail · 48000 Mende"
-      },
-      {
-        "n": "-",
-        "k": 142,
-        "r": "opt · Mairie de Cayres · Route du Lac du Bouchet, 43510 Cayres"
-      },
-      {
-        "n": "T2S",
-        "k": 117,
-        "r": "opt · Powerdot (Grand Frais) · 127B Avenue Charles Dupuy, 43700 Brives-Charensac"
-      },
-      {
-        "n": "T2S",
-        "k": 108,
-        "r": "opt · Auchan (Izivia) · Avenue Charles Dupuy, 43700 Brives-Charensac"
-      },
-      {
-        "n": "-",
-        "k": 96,
-        "r": "opt · Mairie du Pertuis · Le Bourg, 43200 Le Pertuis"
-      },
-      {
-        "n": "-",
-        "k": 58,
-        "r": "opt · Mairie de Riotord · Place de la Mairie, 43220 Riotord"
-      },
-      {
-        "n": "-",
-        "k": 45,
-        "r": "opt · Mairie de Saint-Romain-d'Ay · Le Village, 07290 Saint-Romain-d'Ay"
-      },
-      {
-        "n": "-",
-        "k": 42,
-        "r": "opt · Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay"
-      },
-      {
-        "n": "-",
-        "k": 7,
-        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives"
+        "k": 450,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 60
       },
       {
         "n": "destination",
+        "k": 598,
+        "r": "cible · Gilou · 1 Impasse du Coustou, 65200 Pouzac",
+        "soc": 0
+      },
+      {
+        "n": "-",
+        "k": 148,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 0
+      },
+      {
+        "n": "T2S",
+        "k": 148,
+        "r": "Station Atlante (Norauto) · 32 Chemin de la Salvetat, 31770 Colomiers",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 238,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 21
+      },
+      {
+        "n": "T2S",
+        "k": 242,
+        "r": "Station Atlante (La Mie de Pain) · 570 Rue des Portes d'Albi, 81000 Albi",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 328,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 22
+      },
+      {
+        "n": "T2S",
+        "k": 323,
+        "r": "Powerdot (Le Géant du Meuble) · 110 Avenue Joël Pilon, 12740 Sébazac-Concourès",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 413,
+        "r": "Place du Foirail · 48000 Mende",
+        "soc": 21
+      },
+      {
+        "n": "T2S",
+        "k": 413,
+        "r": "Powerdot (But) · 31 Avenue de Ramilles, 48000 Mende",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 467,
+        "r": "Mairie de Cayres · Route du Lac du Bouchet, 43510 Cayres",
+        "soc": 36
+      },
+      {
+        "n": "T2S",
+        "k": 487,
+        "r": "Powerdot (Grand Frais) · 127B Avenue Charles Dupuy, 43700 Brives-Charensac",
+        "soc": 60
+      },
+      {
+        "n": "T2S",
+        "k": 487,
+        "r": "Auchan (Izivia) · Avenue Charles Dupuy, 43700 Brives-Charensac",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 502,
+        "r": "Mairie du Pertuis · Le Bourg, 43200 Le Pertuis",
+        "soc": 53
+      },
+      {
+        "n": "-",
+        "k": 510,
+        "r": "Hôtel de Ville · Place de la Victoire, 43200 Yssingeaux",
+        "soc": 50
+      },
+      {
+        "n": "-",
+        "k": 540,
+        "r": "Mairie de Riotord · Place de la Mairie, 43220 Riotord",
+        "soc": 37
+      },
+      {
+        "n": "-",
+        "k": 566,
+        "r": "Mairie de Saint-Romain-d'Ay · Le Village, 07290 Saint-Romain-d'Ay",
+        "soc": 25
+      },
+      {
+        "n": "-",
+        "k": 567,
+        "r": "Mairie de Boulieu-lès-Annonay · 3 Rue du 8 Mai 1945, 07100 Boulieu-lès-Annonay",
+        "soc": 25
+      },
+      {
+        "n": "-",
+        "k": 591,
+        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives",
+        "soc": 15
+      },
+      {
+        "n": "-",
         "k": 0,
-        "r": "term · ◉ DOMICILE"
+        "r": "DOMICILE",
+        "soc": 0
       }
     ]
   },
@@ -817,107 +1136,152 @@
       {
         "n": "-",
         "k": 0,
-        "r": "term · ▶ DOMICILE"
+        "r": "DOMICILE",
+        "soc": 99
       },
       {
         "n": "-",
         "k": 7,
-        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives"
+        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives",
+        "soc": 96
       },
       {
         "n": "-",
         "k": 48,
-        "r": "opt · Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas"
+        "r": "Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas",
+        "soc": 78
       },
       {
         "n": "T2S",
         "k": 77,
-        "r": "comm · Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
+        "r": "Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
+        "soc": 65
       },
       {
         "n": "-",
         "k": 77,
-        "r": "Mairie de Tignieu-Jameyzieu · Place de la Mairie, 38230 Tignieu-Jameyzieu"
+        "r": "Mairie de Tignieu-Jameyzieu · Place de la Mairie, 38230 Tignieu-Jameyzieu",
+        "soc": 65
       },
       {
         "n": "-",
         "k": 115,
-        "r": "abrp · Intermarché · Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey"
+        "r": "Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
+        "soc": 49
       },
       {
         "n": "T2S",
         "k": 115,
-        "r": "opt · Sowatt Solutions · 1 Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey"
+        "r": "Sowatt Solutions · 1 Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
+        "soc": 60
       },
       {
         "n": "-",
         "k": 141,
-        "r": "abrp · Mairie de Montagnat · 1655 Route du Village, 01250 Montagnat"
+        "r": "Mairie de Montagnat · 1655 Route du Village, 01250 Montagnat",
+        "soc": 49
       },
       {
         "n": "T2S",
         "k": 141,
-        "r": "comm · Restaurant Le Pétrin · 60 Route du Village, 01250 Montagnat"
+        "r": "Restaurant Le Pétrin · 60 Route du Village, 01250 Montagnat",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 194,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 37
       },
       {
         "n": "T2S",
         "k": 247,
-        "r": "comm · Powerdot (Super U) · 25 Route de Dole, 39800 Poligny"
+        "r": "Powerdot (Super U) · 25 Route de Dole, 39800 Poligny",
+        "soc": 60
       },
       {
         "n": "-",
         "k": 247,
-        "r": "comm · Champ de Foire (Secours) · Avenue Foch, 39800 Poligny"
-      },
-      {
-        "n": "T2S",
-        "k": 275,
-        "r": "cible · Concession Renault Dole · 15 Avenue du Maréchal Juin, 39100 Dole"
-      },
-      {
-        "n": "T2S",
-        "k": 217,
-        "r": "comm · Powerdot (Super U) · 25 Route de Dole, 39800 Poligny"
-      },
-      {
-        "n": "-",
-        "k": 217,
-        "r": "comm · Champ de Foire (Secours) · Avenue Foch, 39800 Poligny"
-      },
-      {
-        "n": "T2S",
-        "k": 139,
-        "r": "comm · Restaurant Le Pétrin · 60 Route du Village, 01250 Montagnat"
-      },
-      {
-        "n": "-",
-        "k": 138,
-        "r": "abrp · Mairie de Montagnat · 1655 Route du Village, 01250 Montagnat"
-      },
-      {
-        "n": "T2S",
-        "k": 104,
-        "r": "comm · Intermarché · Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey"
-      },
-      {
-        "n": "T2S",
-        "k": 83,
-        "r": "comm · Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
-      },
-      {
-        "n": "-",
-        "k": 36,
-        "r": "opt · Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas"
-      },
-      {
-        "n": "-",
-        "k": 7,
-        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives"
+        "r": "Champ de Foire (Secours) · Avenue Foch, 39800 Poligny",
+        "soc": 60
       },
       {
         "n": "destination",
+        "k": 275,
+        "r": "cible · Concession Renault Dole · 15 Avenue du Maréchal Juin, 39100 Dole",
+        "soc": 48
+      },
+      {
+        "n": "-",
+        "k": 28,
+        "r": "Champ de Foire (Secours) · Avenue Foch, 39800 Poligny",
+        "soc": 0
+      },
+      {
+        "n": "T2S",
+        "k": 28,
+        "r": "Powerdot (Super U) · 25 Route de Dole, 39800 Poligny",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 81,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 37
+      },
+      {
+        "n": "T2S",
+        "k": 134,
+        "r": "Restaurant Le Pétrin · 60 Route du Village, 01250 Montagnat",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 134,
+        "r": "Mairie de Montagnat · 1655 Route du Village, 01250 Montagnat",
+        "soc": 60
+      },
+      {
+        "n": "T2S",
+        "k": 160,
+        "r": "Sowatt Solutions · 1 Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 160,
+        "r": "Avenue du Colonel Chambonnet, 01500 Ambérieu-en-Bugey",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 198,
+        "r": "Mairie de Tignieu-Jameyzieu · Place de la Mairie, 38230 Tignieu-Jameyzieu",
+        "soc": 43
+      },
+      {
+        "n": "T2S",
+        "k": 198,
+        "r": "Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 227,
+        "r": "Mairie de Oytier-Saint-Oblas · Place de la Mairie, 38780 Oytier-Saint-Oblas",
+        "soc": 47
+      },
+      {
+        "n": "-",
+        "k": 268,
+        "r": "Mairie de Hauterives · Place de la Mairie, 26390 Hauterives",
+        "soc": 29
+      },
+      {
+        "n": "-",
         "k": 0,
-        "r": "term · ◉ DOMICILE"
+        "r": "DOMICILE",
+        "soc": 0
       }
     ]
   },
@@ -928,67 +1292,104 @@
       {
         "n": "-",
         "k": 0,
-        "r": "Départ 90 % · ▶ DOMICILE"
+        "r": "DOMICILE",
+        "soc": 99
       },
       {
         "n": "-",
         "k": 19,
-        "r": "Place Aristide Briand · 26240 Saint-Vallier"
+        "r": "Place Aristide Briand · 26240 Saint-Vallier",
+        "soc": 91
       },
       {
         "n": "T2S",
         "k": 78,
-        "r": "Lidl · 112 Avenue Jean Jaurès, 26200 Montélimar"
+        "r": "Lidl · 112 Avenue Jean Jaurès, 26200 Montélimar",
+        "soc": 65
+      },
+      {
+        "n": "-",
+        "k": 80,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 64
       },
       {
         "n": "T2S",
         "k": 142,
-        "r": "Powerdot 0,336 €/kWh · Super U · Avenue du Mont Ventoux, 84200 Carpentras"
+        "r": "Powerdot Super U · Avenue du Mont Ventoux, 84200 Carpentras",
+        "soc": 60
       },
       {
         "n": "T2S",
         "k": 206,
-        "r": "Sowatt 0,300 €/kWh  · Rue de la Burlière, 84120 Pertuis"
+        "r": "Sowatt Rue de la Burlière, 84120 Pertuis",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 196,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 56
       },
       {
         "n": "T2S",
         "k": 251,
-        "r": "Lidl · Zone Saint-Maurice, 04100 Manosque"
+        "r": "Lidl · Zone Saint-Maurice, 04100 Manosque",
+        "soc": 60
       },
       {
-        "n": "-",
+        "n": "destination",
         "k": 268,
-        "r": "Oraison (04700)"
+        "r": "Oraison (04700)",
+        "soc": 53
       },
       {
         "n": "T2S",
         "k": 17,
-        "r": "Lidl · Zone Saint-Maurice, 04100 Manosque"
+        "r": "Lidl · Zone Saint-Maurice, 04100 Manosque",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 72,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 36
       },
       {
         "n": "T2S",
         "k": 62,
-        "r": "Sowatt 0,300 €/kWh  · Rue de la Burlière, 84120 Pertuis"
+        "r": "Sowatt Rue de la Burlière, 84120 Pertuis",
+        "soc": 60
       },
       {
         "n": "T2S",
         "k": 126,
-        "r": "Powerdot 0,336 €/kWh · Super U · Avenue du Mont Ventoux, 84200 Carpentras"
+        "r": "Powerdot Super U · Avenue du Mont Ventoux, 84200 Carpentras",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 188,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 33
       },
       {
         "n": "T2S",
         "k": 190,
-        "r": "Lidl · 112 Avenue Jean Jaurès, 26200 Montélimar"
+        "r": "Lidl · 112 Avenue Jean Jaurès, 26200 Montélimar",
+        "soc": 60
       },
       {
-        "n": "destination",
+        "n": "-",
         "k": 249,
-        "r": "Place Aristide Briand · 26240 Saint-Vallier"
+        "r": "Place Aristide Briand · 26240 Saint-Vallier",
+        "soc": 34
       },
       {
         "n": "-",
         "k": 0,
-        "r": "Retour 268 km · DOMICILE"
+        "r": "DOMICILE",
+        "soc": 0
       }
     ]
   },
@@ -999,97 +1400,176 @@
       {
         "n": "-",
         "k": 0,
-        "r": "Départ 90 % · ▶ DOMICILE"
+        "r": "DOMICILE",
+        "soc": 99
       },
       {
         "n": "-",
         "k": 19,
-        "r": "Place Aristide Briand · 26240 Saint-Vallier"
+        "r": "Place Aristide Briand · 26240 Saint-Vallier",
+        "soc": 91
       },
       {
         "n": "T2S",
         "k": 78,
-        "r": "Lidl · 100 Rue de la République, 42152 L'Horme"
+        "r": "Lidl · 100 Rue de la République, 42152 L'Horme",
+        "soc": 65
+      },
+      {
+        "n": "-",
+        "k": 83,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 63
       },
       {
         "n": "T2S",
         "k": 148,
-        "r": "Powerdot 0,336 €/kWh · Super U · Avenue de la Gare, 42600 Savigneux"
+        "r": "Powerdot Super U · Avenue de la Gare, 42600 Savigneux",
+        "soc": 60
       },
       {
         "n": "T2S",
         "k": 218,
-        "r": "Sowatt 0,300 €/kWh  · Rue de la Gare, 63300 Thiers"
+        "r": "Sowatt Rue de la Gare, 63300 Thiers",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 221,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 59
       },
       {
         "n": "T2S",
         "k": 294,
-        "r": "Lidl · Avenue de l'Europe, 63200 Riom"
+        "r": "Lidl · Avenue de l'Europe, 63200 Riom",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 295,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 60
       },
       {
         "n": "T2S",
         "k": 369,
-        "r": "Powerdot 0,336 €/kWh · Super U · Route de Guéret, 23200 Aubusson"
+        "r": "Powerdot Super U · Route de Guéret, 23200 Aubusson",
+        "soc": 60
       },
       {
         "n": "T2S",
         "k": 445,
-        "r": "Sowatt 0,300 €/kWh  · Avenue du Limousin, 23000 Guéret"
+        "r": "Sowatt Avenue du Limousin, 23000 Guéret",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 443,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 59
       },
       {
         "n": "T2S",
         "k": 518,
-        "r": "Lidl · Avenue de Limoges, 87200 Saint-Junien"
+        "r": "Lidl · Avenue de Limoges, 87200 Saint-Junien",
+        "soc": 60
       },
       {
         "n": "-",
+        "k": 520,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 59
+      },
+      {
+        "n": "destination",
         "k": 597,
-        "r": "Saint-Porchaire (17250)"
+        "r": "Saint-Porchaire (17250)",
+        "soc": 25
+      },
+      {
+        "n": "-",
+        "k": 77,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 0
       },
       {
         "n": "T2S",
         "k": 79,
-        "r": "Lidl · Avenue de Limoges, 87200 Saint-Junien"
+        "r": "Lidl · Avenue de Limoges, 87200 Saint-Junien",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 154,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 27
       },
       {
         "n": "T2S",
         "k": 152,
-        "r": "Sowatt 0,300 €/kWh  · Avenue du Limousin, 23000 Guéret"
+        "r": "Sowatt Avenue du Limousin, 23000 Guéret",
+        "soc": 60
       },
       {
         "n": "T2S",
         "k": 228,
-        "r": "Powerdot 0,336 €/kWh · Super U · Route de Guéret, 23200 Aubusson"
+        "r": "Powerdot Super U · Route de Guéret, 23200 Aubusson",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 302,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 28
       },
       {
         "n": "T2S",
         "k": 303,
-        "r": "Lidl · Avenue de l'Europe, 63200 Riom"
+        "r": "Lidl · Avenue de l'Europe, 63200 Riom",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 376,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 28
       },
       {
         "n": "T2S",
         "k": 379,
-        "r": "Sowatt 0,300 €/kWh  · Rue de la Gare, 63300 Thiers"
+        "r": "Sowatt Rue de la Gare, 63300 Thiers",
+        "soc": 60
       },
       {
         "n": "T2S",
         "k": 449,
-        "r": "Powerdot 0,336 €/kWh · Super U · Avenue de la Gare, 42600 Savigneux"
+        "r": "Powerdot Super U · Avenue de la Gare, 42600 Savigneux",
+        "soc": 60
+      },
+      {
+        "n": "-",
+        "k": 514,
+        "r": "WC PMR 24/24 — Aire / Mairie (relais 80-100 km)",
+        "soc": 32
       },
       {
         "n": "T2S",
         "k": 519,
-        "r": "Lidl · 100 Rue de la République, 42152 L'Horme"
+        "r": "Lidl · 100 Rue de la République, 42152 L'Horme",
+        "soc": 60
       },
       {
-        "n": "destination",
+        "n": "-",
         "k": 578,
-        "r": "Place Aristide Briand · 26240 Saint-Vallier"
+        "r": "Place Aristide Briand · 26240 Saint-Vallier",
+        "soc": 34
       },
       {
         "n": "-",
         "k": 0,
-        "r": "Retour 597 km · DOMICILE"
+        "r": "DOMICILE",
+        "soc": 0
       }
     ]
   },
