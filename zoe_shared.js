@@ -223,7 +223,7 @@ window.ZOE_FMT=fmtOp;
     var addrLine = (addr.toLowerCase().indexOf(ville.toLowerCase()) === -1) ? (ville + ' · ' + addr) : addr;
     parts[0] = '<span title="' + brand + '" style="' + btnStyle + '"><img src="./logos/' + logo + '" alt="' + brand + '" style="' + imgStyle + '"></span><br><span style="font-size:12px;color:var(--muted)">' + addrLine + '</span>';
     if (!parts[3] || parts[3].indexOf('pluginn') === -1) {
-      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=20261226193401" alt="Plug Inn" style="' + imgStyle + '"></span>';
+      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=20261226193702" alt="Plug Inn" style="' + imgStyle + '"></span>';
     }
     return parts.join('|||');
   };
@@ -301,7 +301,7 @@ window.ZOE_FMT=fmtOp;
     // Colonne 4 (BORNES) : logo Plug Inn si T2S / T2A
     var cUp = String(conn || '').trim().toUpperCase();
     if (/plug\s*inn|60\s*route\s*du\s*village/i.test(s) && !/lidl|freshmile/i.test(s) && !pauseOnly && (!parts[3] || parts[3].indexOf('pluginn') === -1)) {
-      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=20261226193401" alt="Plug Inn" style="' + imgStyle + '"></span>';
+      parts[3] = (parts[3] || '') + '<span title="Plug Inn" style="' + btnStyle + '"><img src="./logos/pluginn.png?v=20261226193702" alt="Plug Inn" style="' + imgStyle + '"></span>';
     }
 
     return parts.join('|||');
@@ -394,7 +394,7 @@ window.ZOE_FMT=fmtOp;
 
     var parts = out.split('|||');
     if (parts[0] && parts[0].indexOf('intermarche.png') === -1) {
-      var interBadge = '<span title="Intermarché" style="' + btnStyle + '"><img src="./logos/intermarche.png?v=20261226193401" alt="Intermarché" style="' + imgStyle + '"></span>';
+      var interBadge = '<span title="Intermarché" style="' + btnStyle + '"><img src="./logos/intermarche.png?v=20261226193702" alt="Intermarché" style="' + imgStyle + '"></span>';
       // Inserer le logo Intermarche juste avant "Sowatt Solutions"
       if (/Sowatt\s+Solutions/i.test(parts[0])) {
         parts[0] = parts[0].replace(/(?:Station\s+de\s+recharge\s+)?Sowatt\s+Solutions/i, interBadge);
@@ -527,14 +527,14 @@ window.ZOE_FMT=fmtOp;
           const inter = document.createElement('span');
           inter.className = 'op zoe-badge-store';
           inter.title = 'Intermarché';
-          inter.innerHTML = '<img src="./logos/intermarche.png?v=20261226193401" alt="Intermarché">';
+          inter.innerHTML = '<img src="./logos/intermarche.png?v=20261226193702" alt="Intermarché">';
           stepCell.insertBefore(inter, stepCell.firstChild);
         }
         if (!stepCell.querySelector('img[alt*="Sowatt"]') && !bornesCell.querySelector('img[alt*="Sowatt"]')) {
           const sow = document.createElement('span');
           sow.className = 'op zoe-badge-op';
           sow.title = 'Sowatt';
-          sow.innerHTML = '<img src="./logos/sowatt.png?v=20261226193401" alt="Sowatt">';
+          sow.innerHTML = '<img src="./logos/sowatt.png?v=20261226193702" alt="Sowatt">';
           const firstStore = stepCell.querySelector('.zoe-badge-store');
           if (firstStore && firstStore.nextSibling) stepCell.insertBefore(sow, firstStore.nextSibling);
           else stepCell.insertBefore(sow, stepCell.firstChild);
@@ -546,7 +546,7 @@ window.ZOE_FMT=fmtOp;
         if (el.children.length === 0 && /^\s*freshmile\s*$/i.test(el.textContent || '')) {
           el.className = 'op zoe-badge-op';
           el.title = 'Freshmile';
-          el.innerHTML = '<img src="./logos/freshmile.svg?v=20261226193401" alt="Freshmile">';
+          el.innerHTML = '<img src="./logos/freshmile.svg?v=20261226193702" alt="Freshmile">';
         }
       });
 
@@ -673,7 +673,7 @@ window.ZOE_FMT=fmtOp;
           if (k.includes('renault') || k.includes('alpine')) {
             b.className = 'op zoe-badge-store';
             b.title = 'Alpine Store';
-            img.src = './logos/alpine.png?v=20261226193401';
+            img.src = './logos/alpine.png?v=20261226193702';
             img.alt = 'Alpine Store';
           }
         });
@@ -681,7 +681,7 @@ window.ZOE_FMT=fmtOp;
           const al = document.createElement('span');
           al.className = 'op zoe-badge-store';
           al.title = 'Alpine Store';
-          al.innerHTML = '<img src="./logos/alpine.png?v=20261226193401" alt="Alpine Store">';
+          al.innerHTML = '<img src="./logos/alpine.png?v=20261226193702" alt="Alpine Store">';
           const line1 = stepCell.querySelector('div[style*="flex-wrap"]') || stepCell;
           line1.insertBefore(al, line1.firstChild);
         }
@@ -994,4 +994,144 @@ window.zoeFmtPdc2L=(a,t,c,kw)=>{const n=Number(a),d=Number(t),dot=!Number.isFini
   };
 
   document.addEventListener('click', triggerCleanRefresh, true);
+})();
+
+
+/* ZOE_KEEP_SCROLLABLE_LISTS */
+(function(){
+  if (window.__zoeKeepScrollableLists) return;
+  window.__zoeKeepScrollableLists = true;
+
+  const KEY = 'zoe_scroll_lists_v1:' + location.pathname;
+  const LIST_SELECTOR = [
+    '[role="listbox"]',
+    '[class*="list" i]',
+    '[class*="scroll" i]',
+    '[id*="list" i]',
+    '.table-wrap',
+    '.table-responsive',
+    'tbody'
+  ].join(',');
+
+  const getKeyForEl = (el, idx) => {
+    const id = el.id ? '#' + el.id : '';
+    const role = el.getAttribute('role') || '';
+    const tag = el.tagName.toLowerCase();
+    const cls = (typeof el.className === 'string' ? el.className : '')
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .join('.');
+    return [tag, id, role, cls, idx].filter(Boolean).join('|');
+  };
+
+  const isScrollable = (el) => {
+    if (!el || el === document.documentElement || el === document.body) return false;
+    const cs = getComputedStyle(el);
+    const oy = cs.overflowY;
+    const ox = cs.overflowX;
+    const canY = (oy === 'auto' || oy === 'scroll' || oy === 'overlay') && el.scrollHeight > el.clientHeight + 8;
+    const canX = (ox === 'auto' || ox === 'scroll' || ox === 'overlay') && el.scrollWidth > el.clientWidth + 8;
+    return canY || canX;
+  };
+
+  const collectLists = () => {
+    const nodes = Array.from(document.querySelectorAll(LIST_SELECTOR));
+    return nodes.filter(isScrollable).slice(0, 40);
+  };
+
+  const saveListsState = () => {
+    try {
+      const lists = {};
+      collectLists().forEach((el, idx) => {
+        const k = getKeyForEl(el, idx);
+        lists[k] = {
+          top: Math.round(el.scrollTop || 0),
+          left: Math.round(el.scrollLeft || 0)
+        };
+      });
+
+      const selects = Array.from(document.querySelectorAll('select')).map((sel, idx) => ({
+        id: sel.id || '',
+        name: sel.name || '',
+        idx,
+        value: sel.value,
+        selectedIndex: sel.selectedIndex,
+        scrollTop: Math.round(sel.scrollTop || 0)
+      }));
+
+      const payload = {
+        windowTop: Math.round(window.scrollY || document.documentElement.scrollTop || 0),
+        lists,
+        selects,
+        ts: Date.now()
+      };
+      localStorage.setItem(KEY, JSON.stringify(payload));
+      sessionStorage.setItem(KEY, JSON.stringify(payload));
+    } catch (_) {}
+  };
+
+  const restoreListsState = () => {
+    let raw = null;
+    try { raw = sessionStorage.getItem(KEY) || localStorage.getItem(KEY); } catch (_) {}
+    if (!raw) return;
+    let payload;
+    try { payload = JSON.parse(raw); } catch (_) { return; }
+    if (!payload) return;
+
+    if (payload.lists && typeof payload.lists === 'object') {
+      collectLists().forEach((el, idx) => {
+        const k = getKeyForEl(el, idx);
+        const saved = payload.lists[k];
+        if (!saved) return;
+        if (typeof saved.top === 'number' && Math.abs(el.scrollTop - saved.top) > 2) {
+          el.scrollTop = saved.top;
+        }
+        if (typeof saved.left === 'number' && Math.abs(el.scrollLeft - saved.left) > 2) {
+          el.scrollLeft = saved.left;
+        }
+      });
+    }
+
+    if (Array.isArray(payload.selects)) {
+      const allSels = Array.from(document.querySelectorAll('select'));
+      payload.selects.forEach((s) => {
+        const sel = (s.id && document.getElementById(s.id)) || allSels[s.idx];
+        if (!sel) return;
+        if (s.value && Array.from(sel.options).some(o => o.value === s.value) && sel.value !== s.value) {
+          sel.value = s.value;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        } else if (Number.isInteger(s.selectedIndex) && s.selectedIndex >= 0 && s.selectedIndex < sel.options.length && sel.selectedIndex !== s.selectedIndex) {
+          sel.selectedIndex = s.selectedIndex;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        if (typeof s.scrollTop === 'number' && s.scrollTop > 0) sel.scrollTop = s.scrollTop;
+      });
+    }
+  };
+
+  let timer = null;
+  const scheduleSave = () => {
+    clearTimeout(timer);
+    timer = setTimeout(saveListsState, 120);
+  };
+
+  document.addEventListener('scroll', scheduleSave, true);
+  document.addEventListener('change', scheduleSave, true);
+  window.addEventListener('beforeunload', saveListsState);
+  window.addEventListener('pagehide', saveListsState);
+
+  let tries = 0;
+  const iv = setInterval(() => {
+    restoreListsState();
+    tries += 1;
+    if (tries >= 14) clearInterval(iv);
+  }, 150);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', restoreListsState, { once: true });
+  } else {
+    restoreListsState();
+  }
+  window.addEventListener('load', restoreListsState, { once: true });
 })();
