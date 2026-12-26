@@ -21,7 +21,7 @@
       {
         "n": "T2S",
         "k": 77,
-        "r": "comm · Lidl (via Freshmile) · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
+        "r": "comm · Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
       },
       {
         "n": "-",
@@ -46,16 +46,12 @@
       {
         "n": "T2S",
         "k": 139,
-        "r": "Restaurant Le Pétrin · 60 Route du Village, 01250 Montagnat",
-        "destination": true,
-        "dest": true
+        "r": "Restaurant Le Pétrin · 60 Route du Village, 01250 Montagnat"
       },
       {
         "n": "T2A",
         "k": 144,
-        "r": "opt · Supercharger Tesla · Route de Pont d'Ain, 01250 Tossiat",
-        "pause_only": true,
-        "option": true
+        "r": "opt · Supercharger Tesla · Route de Pont d'Ain, 01250 Tossiat"
       },
       {
         "n": "-",
@@ -70,7 +66,7 @@
       {
         "n": "T2S",
         "k": 83,
-        "r": "comm · Lidl (via Freshmile) · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
+        "r": "comm · Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
       },
       {
         "n": "-",
@@ -107,19 +103,17 @@
       {
         "n": "T2S",
         "k": 77,
-        "r": "comm · Lidl (via Freshmile) · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
+        "r": "comm · Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
       },
       {
         "n": "T2S",
         "k": 112,
-        "r": "cible · Alpine Store Villefranche · 117 Rue Léonard Cimetière, 69400 Villefranche-sur-Saône",
-        "destination": true,
-        "dest": true
+        "r": "cible · Alpine Store Villefranche · 117 Rue Léonard Cimetière, 69400 Villefranche-sur-Saône"
       },
       {
         "n": "T2S",
         "k": 83,
-        "r": "comm · Lidl (via Freshmile) · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
+        "r": "comm · Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
       },
       {
         "n": "-",
@@ -155,7 +149,7 @@
       {
         "n": "T2S",
         "k": 77,
-        "r": "comm · Lidl (via Freshmile) · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
+        "r": "comm · Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
       },
       {
         "n": "-",
@@ -178,31 +172,29 @@
         "r": "opt · Powerdot (Retail Park des Bouchardes) · 300 Rue du Beaujolais, 71680 Crêches-sur-Saône"
       },
       {
+        "n": "T2S",
         "k": 262,
-        "r": "opt · E.Leclerc (charge-elec) · Avenue Charles de Gaulle, 21200 Beaune",
-        "n": "T2S"
+        "r": "opt · E.Leclerc (charge-elec) · Avenue Charles de Gaulle, 21200 Beaune"
       },
       {
+        "n": "T2S",
         "k": 262,
-        "r": "opt · Concession Renault Beaune · Rue du Faubourg Bretonnière, 21200 Beaune",
-        "n": "T2S"
+        "r": "opt · Concession Renault Beaune · Rue du Faubourg Bretonnière, 21200 Beaune"
       },
       {
         "n": "T2S",
         "k": 308,
-        "r": "cible · Concession Renault Saulieu · 21 Route de Lyon, 21210 Saulieu",
-        "destination": true,
-        "dest": true
+        "r": "cible · Concession Renault Saulieu · 21 Route de Lyon, 21210 Saulieu"
       },
       {
+        "n": "T2S",
         "k": 268,
-        "r": "opt · E.Leclerc (charge-elec) · Avenue Charles de Gaulle, 21200 Beaune",
-        "n": "T2S"
+        "r": "opt · E.Leclerc (charge-elec) · Avenue Charles de Gaulle, 21200 Beaune"
       },
       {
+        "n": "T2S",
         "k": 268,
-        "r": "opt · Concession Renault Beaune · Rue du Faubourg Bretonnière, 21200 Beaune",
-        "n": "T2S"
+        "r": "opt · Concession Renault Beaune · Rue du Faubourg Bretonnière, 21200 Beaune"
       },
       {
         "n": "T2S",
@@ -217,7 +209,7 @@
       {
         "n": "T2S",
         "k": 83,
-        "r": "comm · Lidl (via Freshmile) · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
+        "r": "comm · Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
       },
       {
         "n": "-",
@@ -278,7 +270,7 @@
       {
         "n": "T2S",
         "k": 164,
-        "r": "opt · Lidl (via Freshmile) · 4 Rue Gustave Eiffel, 43100 Brioude"
+        "r": "opt · Lidl · 4 Rue Gustave Eiffel, 43100 Brioude"
       },
       {
         "n": "-",
@@ -293,9 +285,7 @@
       {
         "n": "T2A",
         "k": 204,
-        "r": "cible · Atlante (Le Chapeau Rouge) · 113 Route de Saint-Germain, 63500 Issoire",
-        "destination": true,
-        "dest": true
+        "r": "cible · Atlante (Le Chapeau Rouge) · 113 Route de Saint-Germain, 63500 Issoire"
       },
       {
         "n": "-",
@@ -371,7 +361,7 @@
       {
         "n": "T2S",
         "k": 77,
-        "r": "comm · Lidl (via Freshmile) · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
+        "r": "comm · Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
       },
       {
         "n": "-",
@@ -401,9 +391,7 @@
       {
         "n": "T2A",
         "k": 138,
-        "r": "opt · Supercharger Tesla · Route de Pont d'Ain, 01250 Tossiat",
-        "pause_only": true,
-        "option": true
+        "r": "opt · Supercharger Tesla · Route de Pont d'Ain, 01250 Tossiat"
       },
       {
         "n": "T2S",
@@ -423,7 +411,7 @@
       {
         "n": "T2S",
         "k": 382,
-        "r": "opt · Lidl (via Freshmile) · 10 Rue de la Croisée, 25400 Taillecourt"
+        "r": "opt · Lidl · 10 Rue de la Croisée, 25400 Taillecourt"
       },
       {
         "n": "-",
@@ -433,9 +421,7 @@
       {
         "n": "-",
         "k": 390,
-        "r": "cible · Steven · 12 Avenue du 8 Mai 1945, 25200 Montbéliard",
-        "destination": true,
-        "dest": true
+        "r": "cible · Steven · 12 Avenue du 8 Mai 1945, 25200 Montbéliard"
       },
       {
         "n": "-",
@@ -465,7 +451,7 @@
       {
         "n": "T2S",
         "k": 83,
-        "r": "comm · Lidl (via Freshmile) · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
+        "r": "comm · Lidl · 58 Route de Crémieu, 38230 Tignieu-Jameyzieu"
       },
       {
         "n": "-",
