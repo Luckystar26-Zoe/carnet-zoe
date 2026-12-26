@@ -169,3 +169,5 @@
 - **Anticipation cache & ratio des logos** : `sync_systeme_zoe.py` injecte automatiquement `?v=YYYYMMDDHHMMSS` sur tous les `logos/*` à chaque déploiement ; les logos panoramiques (ex. `intermarche.png`) conservent leur ratio rectangulaire rogné au plus près (jamais enfermés dans un carré vide qui les miniaturise).
 
 - **2026-12-26 — Règles & Tarifs (`carnet.html`)** : reclassement des exclusions en 3 cartes (`#zoe-exclusions-pro`, `#zoe-sanitaires-exclusions`, `#zoe-criteres-exploitation`) sans logos opérateurs ; repli par bornes (`Exclusions Routières` -> `<script id="zdata">`) après échec de regex sur `</div>` imbriqués. Point résiduel : vérifier/retirer le doublon `WC PMR 24/24 hors gel` au-dessus de la grille tarifaire.
+
+- **2026-12-26 — Doublon WC PMR Règles & Tarifs (VALIDÉ VISUEL)** : retrait ciblé de la balise `WC PMR 24/24 hors gel` entre `Grille des Tarifs` et `<table>` dans `carnet.html` (sauvegarde `fix_wc_dup_20261226_082603`), en conservant la consigne dans `#zoe-criteres-exploitation`.
