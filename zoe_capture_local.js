@@ -66,6 +66,11 @@
 
     var clone = target.cloneNode(true);
     sanitizeClone(clone);
+    /* ZOE_CAP_DROP_CELL_IMGS */
+    clone.querySelectorAll('tbody tr td img, .zoe-badge-op').forEach(function(el){
+      if (el.tagName === 'IMG' && (!el.complete || el.naturalWidth === 0)) el.remove();
+      if (el.classList && el.classList.contains('zoe-badge-op') && !el.querySelector('img[src]')) el.remove();
+    });
 
     var xhtml = new XMLSerializer().serializeToString(clone);
     var svg =
