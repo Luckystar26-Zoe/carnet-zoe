@@ -1,22 +1,21 @@
-/* ZOE_COMMON_NAV_V1 */
+/* ZOE_COMMON_NAV_V1_1 */
 (function () {
-  if (window.__ZOE_COMMON_NAV_V1__) return;
-  window.__ZOE_COMMON_NAV_V1__ = true;
+  if (window.__ZOE_COMMON_NAV_V1_1__) return;
+  window.__ZOE_COMMON_NAV_V1_1__ = true;
 
   var path = (location.pathname || '').toLowerCase();
   var isLocal = /^(127\.0\.0\.1|localhost)$/i.test(location.hostname || '');
   var isPlannerRepo = /\/zoe-planner-pro(\/|$)/.test(path);
 
   var baseCarnet = isLocal ? 'http://127.0.0.1:8888/' : 'https://luckystar26-zoe.github.io/carnet-zoe/';
-  var basePlanner = isLocal ? 'http://127.0.0.1:8888/02_PWA_ZOE_Planner_Pro/' : 'https://luckystar26-zoe.github.io/zoe-planner-pro/';
-  var baseRoot = isPlannerRepo ? basePlanner : baseCarnet;
+  var basePlanner = isLocal ? 'http://127.0.0.1:8888/zoe-planner-pro/' : 'https://luckystar26-zoe.github.io/zoe-planner-pro/';
 
   var ITEMS = [
     { label: 'Carnet Zoé',   href: baseCarnet + 'carnet.html',   match: /carnet\.html/ },
-    { label: 'Planner Pro',  href: basePlanner + 'index.html',   match: /zoe-planner-pro|02_pwa_zoe_planner_pro/ },
-    { label: 'Widgets',      href: baseRoot + 'widgets.html',    match: /widgets\.html/ },
-    { label: 'Multitool',    href: baseRoot + 'multitool.html',  match: /multitool\.html/ },
-    { label: 'Éditeur',      href: baseRoot + 'editeur.html',    match: /editeur\.html/ }
+    { label: 'Planner Pro',  href: basePlanner,                  match: /zoe-planner-pro|02_pwa_zoe_planner_pro/ },
+    { label: 'Widgets',      href: baseCarnet + 'widgets.html',  match: /widgets\.html/ },
+    { label: 'Multitool',    href: baseCarnet + 'multitool.html',match: /multitool\.html/ },
+    { label: 'Éditeur',      href: baseCarnet + 'editeur.html',  match: /editeur\.html/ }
   ];
 
   function buildBar() {
@@ -36,7 +35,7 @@
       var a = document.createElement('a');
       a.href = it.href;
       a.textContent = it.label;
-      var active = it.match.test(path);
+      var active = it.match.test(path) || (!isPlannerRepo && it.label === 'Carnet Zoé' && path === '/');
       a.style.cssText = [
         'text-decoration:none;padding:5px 10px;border-radius:8px;font-weight:600;',
         'border:1px solid ' + (active ? 'rgba(56,189,248,.65)' : 'rgba(148,163,184,.25)'),
