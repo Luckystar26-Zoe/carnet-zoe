@@ -164,4 +164,19 @@ async function zoeForceRefresh(btn){
   location.reload(true);
 }
 </script>
+<!-- ZOE_DEST_SELECT_LOCK --><script>(function(){
+const applyDest=()=>{
+  const sel=document.getElementById('selTr');
+  if(!sel)return;
+  [...sel.options].forEach(o=>{
+    const m=/^(t(?:10|11|[1-9]))\b/i.exec(o.value||'');
+    const lbl=(o.textContent||'').trim();
+    if(!lbl)return;
+    const clean=lbl.replace(/^(?:Destination\s*[:\-–—]\s*)+/i,'');
+    o.textContent=(m?'Destination ':'')+clean;
+  });
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',applyDest);
+else applyDest();
+})();</script>
 </body></html>
