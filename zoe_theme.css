@@ -424,3 +424,23 @@ button[class*="tarif"] {
   margin-bottom: 6px;
   line-height: 1.45;
 }
+
+
+/* ZOE_ROW_LAYOUT_2L_V1 */
+.zoe-step-2l {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.35;
+}
+.zoe-step-l1 {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.zoe-step-l2 {
+  font-size: 0.9em;
+  color: var(--zoe-muted, #94a3b8);
+}
