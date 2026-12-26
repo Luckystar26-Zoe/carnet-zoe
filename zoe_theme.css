@@ -398,3 +398,29 @@ tr.zoe-f-hide { display: none !important; }
 #zoe-fbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .zoe-badge-op, .zoe-badge-enseigne { background: transparent !important; border: none !important; }
 .zoe-badge-op:empty, img[src=""], img:not([src]), img.zoe-op-broken { display: none !important; }
+
+
+/* ZOE_LAYOUT_POLISH_V1 */
+#listIt table th:nth-child(3),
+#listIt table td:nth-child(3),
+#listIt table th:nth-child(4),
+#listIt table td:nth-child(4) {
+  text-align: center;
+  white-space: nowrap;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+#listIt + div,
+.tarifs-toggle-wrap,
+button[id*="tarif"],
+button[class*="tarif"] {
+  margin-top: 10px;
+}
+
+#v-rg .card > div,
+#v-rg .rules-box > div,
+#v-rg [class*="excl"] > div {
+  margin-bottom: 6px;
+  line-height: 1.45;
+}
