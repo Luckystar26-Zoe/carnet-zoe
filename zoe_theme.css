@@ -1,74 +1,400 @@
-/* ZOE_THEME_V1_CLEAN */
-:root {
-  --zoe-gap: 8px;
-  --zoe-radius: 10px;
+:root, html[data-theme="dark"] {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --border: #334155;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --blue: #38bdf8;
+  --green: #4ade80;
+  --amber: #fbbf24;
+  --red: #f87171;
+}
+html[data-theme="light"] {
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --border: #cbd5e1;
+  --text: #0f172a;
+  --muted: #475569;
+  --blue: #0284c7;
+  --green: #1d4ed8;
+  --amber: #d97706;
+  --red: #dc2626;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg) !important; color: var(--text) !important; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif !important; }
+header.topbar, .topbar, #theme-bar, .theme-switcher, .th-bar { display: none !important; }
+.wrap, .container, main { max-width: 1040px; margin: 14px auto; padding: 0 12px 24px; }
+.card, section.box, .panel { background: var(--card) !important; border: 1px solid var(--border) !important; border-radius: 14px !important; padding: 16px !important; margin-bottom: 12px !important; }
+select, input[type="number"], input[type="text"], textarea { background: var(--bg) !important; color: var(--text) !important; border: 1px solid var(--border) !important; border-radius: 8px !important; font-family: inherit; font-size: 13px !important; }
+select, input[type="number"], input[type="text"] { width: 100%; height: 40px !important; padding: 0 10px !important; font-weight: 700 !important; margin: 0 !important; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { color: var(--muted) !important; font-size: 11px !important; text-transform: uppercase; padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+td { padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+
+/* === ADAPTATION MOBILE NATIVE IPHONE (<= 768px) === */
+@media (max-width: 768px) {
+  html, body { max-width: 100vw; overflow-x: hidden; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+  .wrap, .card { width: 100% !important; max-width: 100% !important; padding: 10px !important; border-radius: 12px !important; }
+  #zoe-topbar { flex-wrap: wrap !important; gap: 6px !important; padding: 8px !important; }
+  #zoe-topbar button, #zoe-topbar a { font-size: 12px !important; padding: 6px 9px !important; }
+  #zbtn-m, #zbtn-c { display: none !important; }
+  select, input { font-size: 16px !important; width: 100% !important; box-sizing: border-box; }
+  .kpis { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
+  table, thead, tbody, tr, td { display: block !important; width: 100% !important; box-sizing: border-box; }
+  thead { display: none !important; }
+  tbody tr { background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 12px; padding: 10px 12px !important; margin-bottom: 10px; position: relative; }
+  tbody td { border: none !important; padding: 3px 0 !important; text-align: left !important; }
+  tbody td:first-child { font-size: 14px; color: #38bdf8; margin-bottom: 4px; }
+  tbody td:last-child { text-align: left !important; margin-top: 6px; padding-top: 6px !important; border-top: 1px solid rgba(148, 163, 184, 0.12) !important; }
 }
 
-body > header,
-body > nav,
-.zoe-topbar,
-.topbar,
-.nav-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--zoe-gap);
+.op{display:inline-flex;align-items:center;gap:5px;background:#fff;color:#0f172a;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:800;line-height:1}
+.op img{height:20px !important;max-width:68px !important;width:auto !important;object-fit:contain !important;display:block}
+.op.sq img{width:18px !important;height:18px !important;max-width:18px !important}
+.opgrp,.taggrp{display:inline-flex;align-items:center;gap:5px}
+.bdg{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:800;background:rgba(148,163,184,0.16);color:#e2e8f0;border:1px solid rgba(148,163,184,0.28)}
+.bdg.dom{background:rgba(29,78,216,0.25);color:#93c5fd;border-color:#3b82f6}
+.bdg.dst{background:rgba(220,38,38,0.22);color:#fca5a5;border-color:#ef4444}
+.bdg.wc{background:rgba(2,132,199,0.22);color:#7dd3fc;border-color:#0ea5e9}
+.bdg.lng{background:rgba(234,88,12,0.22);color:#fdba74;border-color:#f97316}
+.bdg.mag{background:rgba(16,185,129,0.2);color:#6ee7b7;border-color:#10b981}
+.bdg.adm{background:rgba(139,92,246,0.22);color:#c4b5fd;border-color:#8b5cf6}
+
+/* === CALIBRAGE UNIFIÉ MAC + IPHONE 17 PRO MAX (440x956pt, DYNAMIC ISLAND) === */
+:root { --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); --sal: env(safe-area-inset-left, 0px); --sar: env(safe-area-inset-right, 0px); }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { padding-top: max(10px, var(--sat)); padding-bottom: max(18px, var(--sab)); padding-left: max(10px, var(--sal)); padding-right: max(10px, var(--sar)); overflow-x: hidden; }
+.zoe-topbar, nav, header { display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px; }
+.zoe-topbar::-webkit-scrollbar, nav::-webkit-scrollbar { display: none; }
+.zoe-topbar > *, nav > * { flex: 0 0 auto; white-space: nowrap; }
+@media (max-width: 768px), (pointer: coarse) and (max-width: 960px) {
+  input, select, textarea { font-size: 16px !important; min-height: 40px; border-radius: 8px; }
+  select { max-width: 100% !important; }
+  button, .btn { min-height: 40px; padding: 7px 11px !important; font-size: 13.5px !important; touch-action: manipulation; }
+  .kpi-grid, .stats-grid, [class*="grid"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+  table { width: 100% !important; table-layout: auto; }
+  td, th { padding: 8px 6px !important; font-size: 13px !important; word-break: break-word; }
+  .desktop-only { display: none !important; }
+}
+@media (pointer: fine) and (min-width: 769px) {
+  body > main, .container, .app-wrap { max-width: 1320px; margin-left: auto; margin-right: auto; }
 }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
+.zoe-badge-store{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:68px!important;height:26px!important;padding:3px 6px!important;background:#fff!important;border-radius:6px!important;box-sizing:border-box!important;margin-right:5px!important}.zoe-badge-store img{max-width:56px!important;max-height:20px!important;width:auto!important;height:auto!important;object-fit:contain!important}
+.zoe-badge-op{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:26px!important;height:26px!important;padding:2px!important;background:#fff!important;border-radius:6px!important;box-sizing:border-box!important;margin-right:5px!important}.zoe-badge-op img{width:22px!important;height:22px!important;object-fit:contain!important}
+
+/* === ZOE UNIFIED DESIGN SYSTEM (SOURCE UNIQUE DE VERITE) === */
+.zoe-badge-store, .op.zoe-badge-store {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  width: 68px !important; min-width: 68px !important; max-width: 68px !important;
+  height: 26px !important; min-height: 26px !important; max-height: 26px !important;
+  padding: 1px 3px !important; background: #ffffff !important; border-radius: 6px !important;
+  box-sizing: border-box !important; vertical-align: middle !important; margin-right: 5px !important; overflow: hidden !important;
 }
-thead { display: table-header-group; }
-tbody { display: table-row-group; }
-tr    { display: table-row; }
-th, td {
-  display: table-cell;
-  padding: 9px 10px;
+.zoe-badge-store img {
+  max-width: 62px !important; max-height: 23px !important; width: auto !important; height: auto !important;
+  object-fit: contain !important; display: block !important;
+}
+.zoe-badge-op, .op.zoe-badge-op {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  width: 26px !important; min-width: 26px !important; max-width: 26px !important;
+  height: 26px !important; min-height: 26px !important; max-height: 26px !important;
+  padding: 2px !important; background: #ffffff !important; border-radius: 6px !important;
+  box-sizing: border-box !important; vertical-align: middle !important; margin-right: 5px !important; overflow: hidden !important;
+}
+.zoe-badge-op img {
+  width: 22px !important; height: 22px !important; max-width: 22px !important; max-height: 22px !important;
+  object-fit: contain !important; display: block !important;
+}
+
+.zoe-badge-store img[alt*="Mairie" i], .zoe-badge-store img[src*="mairie" i] { transform: scale(1.16) !important; }
+
+/* === NETTETÉ & LISIBILITÉ MAXIMALE DES LOGOS === */
+.brand-logo, .step-logo, .badge-logo, .logo-badge img, .etape-logo, img[src*="logos/"] {
+  image-rendering: -webkit-optimize-contrast !important;
+  image-rendering: crisp-edges !important;
+  filter: contrast(1.08) saturate(1.12) !important;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+.logo-badge, .step-logo-box, .brand-badge {
+  background: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45) !important;
+  padding: 2px 5px !important;
+}
+
+/* ZOE-LOGO-BADGE-CRISP */
+.op-badge img, .station-badge img, .brand-badge img, button img[src*="logos/"], span img[src*="logos/"] {
+  width: auto !important;
+  height: 16px !important;
+  max-width: 74px !important;
+  object-fit: contain !important;
+  image-rendering: -webkit-optimize-contrast;
   vertical-align: middle;
-  text-align: left;
 }
-th {
-  font-size: 11px;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  opacity: .82;
+.zoe-badge-store img[alt*="Intermarch" i], .zoe-badge-store img[src*="intermarche" i] { max-width: 48px !important; transform: scale(0.88) !important; }
+
+/* HARMONISATION HAUTEUR CARRES & RECTANGLES COTE A COTE (25/12/2026) */
+td img[src*="logos/"], .etape-logo, .badge-logo-zoe {
+  height: 22px !important;
+  max-height: 22px !important;
+  width: auto !important;
+  object-fit: contain !important;
+  background: #ffffff !important;
+  padding: 2px 5px !important;
+  border-radius: 5px !important;
+  vertical-align: middle !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
 }
 
+
+
+img[src*="intermarche"] { height: 30px !important; max-height: 30px !important; max-width: none !important; width: auto !important; padding: 1px 6px !important; }
+
+/* CENTRAGE H & V PARFAIT BOUTONS LOGOS BLANCS (25/12/2026) */
+td:has(> img[src*="logos/"]) { text-align: center !important; vertical-align: middle !important; }
+td img[src*="logos/"], .etape-logo, .badge-logo-zoe { display: inline-flex !important; justify-content: center !important; align-items: center !important; margin: 0 auto !important; object-position: center center !important; vertical-align: middle !important; }
+
+/* ZOE_INTERMARCHE_RATIO */
+img[src*="intermarche"] { max-width: 100% !important; max-height: 22px !important; width: auto !important; height: auto !important; object-fit: contain !important; transform: none !important; }
+
+/* ZOE_RATIOS_REELS */
+.zoe-badge-enseigne,.zoe-badge-enseigne.zoe-badge-intermarche{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:26px;padding:0 4px !important;margin:0 !important;background:#fff;border-radius:6px;box-sizing:border-box;overflow:hidden;border:0;cursor:pointer;}
+.zoe-badge-enseigne img{width:auto !important;height:auto !important;max-width:100% !important;max-height:22px !important;object-fit:contain !important;transform:none !important;}
+.zoe-badge-enseigne[data-logo="alpine"],.zoe-badge-enseigne.zoe-badge-alpine{width:104px !important;}
+.zoe-badge-enseigne img[src*="alpine.png"]{width:96px !important;height:22px !important;max-width:none !important;max-height:none !important;}
+.zoe-badge-enseigne[data-logo="atlante"],.zoe-badge-enseigne.zoe-badge-atlante{width:31px !important;}
+.zoe-badge-enseigne img[src*="atlante.png"]{filter:none !important;opacity:1 !important;background:transparent !important;}
+.zoe-badge-enseigne[data-logo="chargepoint"],.zoe-badge-enseigne.zoe-badge-chargepoint{width:97px !important;}
+.zoe-badge-enseigne img[src*="chargepoint.png"]{width:89px !important;height:22px !important;max-width:none !important;max-height:none !important;}
+.zoe-badge-enseigne[data-logo="fastned"],.zoe-badge-enseigne.zoe-badge-fastned{width:104px !important;}
+.zoe-badge-enseigne img[src*="fastned.png"]{width:96px !important;height:22px !important;max-width:none !important;max-height:none !important;}
+.zoe-badge-enseigne[data-logo="freshmile"],.zoe-badge-enseigne.zoe-badge-freshmile{width:30px !important;}
+.zoe-badge-enseigne img[src*="freshmile.png"]{width:22px !important;height:22px !important;max-width:none !important;max-height:none !important;}
+.zoe-badge-enseigne[data-logo="intermarche"],.zoe-badge-enseigne.zoe-badge-intermarche{width:103px !important;}
+.zoe-badge-enseigne img[src*="intermarche.png"]{width:95px !important;height:22px !important;max-width:none !important;max-height:none !important;}
+.zoe-badge-enseigne[data-logo="izivia"],.zoe-badge-enseigne.zoe-badge-izivia{width:30px !important;}
+.zoe-badge-enseigne img[src*="izivia.png"]{width:22px !important;height:22px !important;max-width:none !important;max-height:none !important;}
+.zoe-badge-enseigne[data-logo="pluginn"],.zoe-badge-enseigne.zoe-badge-pluginn{width:30px !important;}
+.zoe-badge-enseigne img[src*="pluginn.png"]{width:22px !important;height:22px !important;max-width:none !important;max-height:none !important;}
+.zoe-badge-enseigne[data-logo="powerdot"],.zoe-badge-enseigne.zoe-badge-powerdot{width:34px !important;}
+.zoe-badge-enseigne img[src*="powerdot.png"]{width:26px !important;height:22px !important;max-width:none !important;max-height:none !important;}
+.zoe-badge-enseigne[data-logo="sowatt"],.zoe-badge-enseigne.zoe-badge-sowatt{width:30px !important;}
+.zoe-badge-enseigne img[src*="sowatt.png"]{width:22px !important;height:22px !important;max-width:none !important;max-height:none !important;}
+.zoe-badge-enseigne[data-logo="tesla"],.zoe-badge-enseigne.zoe-badge-tesla{width:30px !important;}
+.zoe-badge-enseigne img[src*="tesla.png"]{width:22px !important;height:22px !important;max-width:none !important;max-height:none !important;}
+
+/* ZOE_ACCENT_LOGOS */
+.zoe-badge-enseigne img[src*="atlante.png"]{filter:none !important;opacity:1 !important;background:transparent !important;}
+
+/* ZOE_CHARGE_ELEC */
+.zoe-badge-enseigne[data-logo="charge-elec"],.zoe-badge-enseigne.zoe-badge-charge-elec{width:30px !important;}
+.zoe-badge-enseigne img[src*="charge-elec.png"]{width:22px !important;height:22px !important;max-width:none !important;max-height:none !important;}
+
+/* ZOE_IZIVIA_RENAULT_LEPLEIN */
+.zoe-badge-enseigne[data-logo="izivia"],.zoe-badge-enseigne.zoe-badge-izivia{width:30px !important;}
+.zoe-badge-enseigne img[src*="izivia.png"]{width:22px !important;height:22px !important;max-width:none !important;max-height:none !important;object-fit:contain !important;}
+.zoe-badge-enseigne[data-logo="renault"],.zoe-badge-enseigne.zoe-badge-renault{width:33px !important;}
+.zoe-badge-enseigne img[src*="renault.png"]{width:25px !important;height:22px !important;max-width:none !important;max-height:none !important;object-fit:contain !important;}
+.zoe-badge-enseigne[data-logo="leplein"],.zoe-badge-enseigne.zoe-badge-leplein{width:45px !important;}
+.zoe-badge-enseigne img[src*="leplein.png"]{width:37px !important;height:22px !important;max-width:none !important;max-height:none !important;object-fit:contain !important;}
+
+/* ZOE_RENAULT_TEXTE_2021 */
+.zoe-badge-enseigne[data-logo="renault"],.zoe-badge-enseigne.zoe-badge-renault{width:104px !important;height:26px !important;padding:0 4px !important;background:#fff !important;border-radius:6px !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;box-sizing:border-box !important;}
+.zoe-badge-enseigne img[src*="renault.png"]{width:96px !important;height:22px !important;max-width:none !important;max-height:none !important;object-fit:contain !important;}
+
+/* ZOE_FUSION_LIEU_OPERATEUR */
+.zoe-badge-fusion{display:inline-flex;align-items:center;gap:0;background:#fff;border-radius:6px;padding:2px 5px;height:26px;box-sizing:border-box;overflow:hidden;}
+.zoe-badge-fusion .zoe-badge-enseigne{background:transparent !important;padding:0 !important;margin:0 !important;border-radius:0 !important;height:22px !important;width:auto !important;}
+.zoe-badge-fusion img+img,.zoe-badge-fusion .zoe-badge-enseigne+.zoe-badge-enseigne{margin-left:-1px !important;}
+
+/* ZOE_FUSION_WHITE_BUTTON */
+.zoe-badge-fusion{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:#ffffff;
+  color:#0f172a;
+  border-radius:8px;
+  padding:3px 9px;
+  width:fit-content;
+  max-width:100%;
+  box-shadow:0 1px 2px rgba(0,0,0,.18);
+}
+.zoe-badge-fusion > *{margin:0 !important;flex:0 0 auto;}
+/* END_ZOE_FUSION_WHITE_BUTTON */
+
+/* ZOE_ATLANTE_COLOR_LOCK */
+img[src*="atlante"],.zoe-badge-op img,.zoe-badge-enseigne img[src*="atlante"],.zoe-badge-fusion img[src*="atlante"]{filter:none !important;-webkit-filter:none !important;opacity:1 !important;mix-blend-mode:normal !important;}
+/* END_ZOE_ATLANTE_COLOR_LOCK */
+
+/* ZOE_CLEAN_UNIFIED_LAYOUT */
+.zoe-badge-fusion{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#0f172a;border-radius:8px;padding:3px 9px;width:fit-content;max-width:100%;box-shadow:0 1px 2px rgba(0,0,0,.18);}
+.zoe-badge-fusion > *{margin:0 !important;flex:0 0 auto;}
+img[src*="atlante.svg"],img[src*="atlante.png"],.zoe-badge-enseigne img[src*="atlante."],.zoe-badge-fusion img[src*="atlante."]{filter:none !important;-webkit-filter:none !important;opacity:1 !important;mix-blend-mode:normal !important;}
+/* END_ZOE_CLEAN_UNIFIED_LAYOUT */
+
+/* ZOE_FUSION_GAP_FIX */
+.zoe-badge-fusion{gap:8px !important;padding:3px 8px !important;}
+.zoe-badge-fusion > *,.zoe-badge-fusion img{position:relative !important;flex:0 0 auto !important;margin:0 !important;}
+/* END_ZOE_FUSION_GAP_FIX */
+
+/* ZOE_IZIVIA_COLOR_LOCK */
+img[src*="izivia"],.zoe-badge-op img[src*="izivia"],.zoe-badge-enseigne img[src*="izivia"],.zoe-badge-fusion img[src*="izivia"]{filter:none !important;-webkit-filter:none !important;opacity:1 !important;mix-blend-mode:normal !important;}
+/* END_ZOE_IZIVIA_COLOR_LOCK */
+
+/* ZOE_UNIFORM_LOGOS_LOCK */
+.zoe-badge-fusion,.zoe-badge-enseigne,.zoe-badge-op{display:inline-flex;align-items:center;justify-content:center;gap:8px;}
+.zoe-badge-fusion img,.zoe-badge-enseigne img,.zoe-badge-op img{width:auto;max-width:none;height:22px;object-fit:contain;filter:none !important;-webkit-filter:none !important;opacity:1 !important;mix-blend-mode:normal !important;}
+/* END_ZOE_UNIFORM_LOGOS_LOCK */
+
+/* ZOE_IZIVIA_CENTER_LOCK */
+.zoe-badge-op:has(img[src*="izivia"]),.zoe-badge-enseigne:has(img[src*="izivia"]){display:inline-flex;align-items:center;justify-content:center;background:#ffffff;}
+.zoe-badge-fusion img[src*="izivia"],.zoe-badge-op img[src*="izivia"],.zoe-badge-enseigne img[src*="izivia"]{display:block;margin:0 auto;align-self:center;object-fit:contain;object-position:center;}
+/* END_ZOE_IZIVIA_CENTER_LOCK */
+
+
+
+
+
+/* ZOE_CARNET_FILTERS_CSS */
+.zoe-fbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;}
+.zoe-fbar button{padding:5px 12px;border-radius:999px;border:1px solid rgba(15,23,42,.2);background:#fff;color:#0f172a;font-size:12px;font-weight:600;cursor:pointer;}
+.zoe-fbar button.is-active{background:#09357A;color:#fff;border-color:#09357A;}
+.zoe-f-hide{display:none !important;}
+/* END_ZOE_CARNET_FILTERS_CSS */
+
+/* ZOE_V_RG_NO_LOGOS */
+#v-rg img[src*="logos/"],#v-rg .zoe-badge-op,#v-rg .zoe-badge-enseigne,#v-rg .zoe-badge-fusion{display:none !important;}
+/* END_ZOE_V_RG_NO_LOGOS */
+
+/* ZOE_HIDE_TARIFS_WC_BANNER */
+#v-rg .wc-banner, #v-rg .tarif-wc-note { display: none !important; }
+/* END_ZOE_HIDE_TARIFS_WC_BANNER */
+
+/* ZOE_TRIP_TABLE_SAFE */
+.trip-table tr, #listIt tr {
+  display: table-row;
+}
+.trip-table td:last-child, #listIt td:last-child {
+  display: table-cell;
+  justify-content: normal;
+  white-space: normal;
+}
+/* END_ZOE_TRIP_TABLE_SAFE */
+
+/* ZOE_PDC_COMPACT_2L */
 .zoe-pdc-2l {
   display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 2px;
+  gap: 1px;
   line-height: 1.18;
   white-space: nowrap;
-  background: none !important;
-  border: 0 !important;
-  padding: 0 !important;
-  box-shadow: none !important;
 }
 .zoe-pdc-2l .zoe-pdc-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-weight: 600;
 }
 .zoe-pdc-2l .zoe-pdc-kw {
-  font-size: 0.9em;
+  padding-left: 14px;
+  font-size: 0.92em;
   opacity: 0.85;
 }
+/* END_ZOE_PDC_COMPACT_2L */
 
-
-/* ZOE_HIDE_EMPTY_OP_BOXES */
-.zoe-badge-op:empty,
-.zoe-badge-op img[src=""],
-.zoe-badge-op img:not([complete]),
-img.zoe-op-broken {
-  display: none !important;
+/* ZOE_PDC_2L_UNWRAP_CSS */
+:is(span, div, button, a, td):has(> .zoe-pdc-2l) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
 }
+/* END_ZOE_PDC_2L_UNWRAP_CSS */
 
-
-/* ZOE_PURGE_BROKEN_MEDIA */
-img[src=""],
-img:not([src]),
-img.zoe-op-broken,
-.zoe-badge-op:empty {
-  display: none !important;
+/* ZOE_UNIFORM_HEADER_TRIPS */
+.zoe-topbar, .topbar, header.zoe-header, .nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
+.zoe-topbar a, .zoe-topbar button, .topbar a, .topbar button, .nav-bar a, .nav-bar button {
+  border-radius: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.trip-table, #listIt table, .planner-trips table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.trip-table th, #listIt th, .planner-trips th {
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  opacity: .82;
+  padding: 8px 10px;
+}
+.trip-table td, #listIt td, .planner-trips td {
+  padding: 9px 10px;
+  vertical-align: middle;
+}
+.zoe-pdc-2l {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  line-height: 1.18;
+  white-space: nowrap;
+}
+.zoe-pdc-2l .zoe-pdc-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.zoe-pdc-2l .zoe-pdc-kw {
+  padding-left: 14px;
+  font-size: 0.92em;
+  opacity: 0.85;
+}
+/* END_ZOE_UNIFORM_HEADER_TRIPS */
+
+/* ZOE_REAL_CONTAINERS_UNIFY */
+body > header, body > nav, body > div:first-child:has(> a, > button) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+#listIt table, #listRc table, main table, section table {
+  width: 100%;
+  border-collapse: collapse;
+}
+#listIt th, #listRc th, main th, section th {
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  opacity: .82;
+  padding: 8px 10px;
+}
+#listIt td, #listRc td, main td, section td {
+  padding: 9px 10px;
+  vertical-align: middle;
+}
+/* END_ZOE_REAL_CONTAINERS_UNIFY */
+
+
+/* ZOE_PRO_GUARDS_CONSOLIDATED */
+tr.zoe-f-hide { display: none !important; }
+#zoe-fbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.zoe-badge-op, .zoe-badge-enseigne { background: transparent !important; border: none !important; }
+.zoe-badge-op:empty, img[src=""], img:not([src]), img.zoe-op-broken { display: none !important; }
