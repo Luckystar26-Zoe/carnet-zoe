@@ -148,6 +148,13 @@
       contextNote: 'Souvent accolée à Renault ou Alpine Store, mais aussi sur parking restaurant/commerce ou à proximité',
       amenities: ['Lounge fermé', 'WC', 'Distributeurs nourriture/boissons', 'Espace détente', 'Pièce isolée insonorisée']
     };
+    const PLUG_INN_LOUNGE_MAP = {
+      villefranche: true,
+      saulieu: true,
+      dole: true,
+      montagnat: false,
+      beaune: false
+    };
     const plugInnHit = /plug[\s_-]*inn|fast[\s_-]*charge/i.test(hay || rawPlace || '') ? PLUG_INN_META : null;
     const restaurantHit = /\brestaurant\b|\bp[eé]trin\b|\bbistro\b|\bauberge\b/i.test(rawPlace || hay || '')
       ? { key: 'restaurant', file: './assets/restaurant.png', label: 'Restaurant', shape: 'rect' } : null;
