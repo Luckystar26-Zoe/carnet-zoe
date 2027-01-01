@@ -201,6 +201,14 @@ function formatStepAddressCell(step) {
 
 const zoeSeenLogos = new Set();
     const orderedLogos = [abrpHit, (typeof opHit !== 'undefined' ? opHit : null), (typeof plugInnHit !== 'undefined' && (!opHit || opHit.key !== 'pluginn') ? plugInnHit : null), (typeof placeHit !== 'undefined' ? placeHit : null) || (typeof restaurantHit !== 'undefined' ? restaurantHit : null)].filter(Boolean);
+    const _zoeSeen = new Set();
+    const dedupLogos = orderedLogos.filter((r) => {
+      if (!r) return false;
+      const k = `${r.key || ''}|${r.file || ''}`;
+      if (_zoeSeen.has(k)) return false;
+      _zoeSeen.add(k);
+      return true;
+    });
     const orderedLogosHtml = dedupLogos
       .map((r) => `<img class="zoe-logo zoe-logo-${r.shape || 'square'}" src="${escapeHtml(r.file)}" alt="${escapeHtml(r.label || r.key)}" title="${escapeHtml(r.key === 'pluginn' ? plugInnTitle : (r.label || r.key))}" />`)
       .join('');
