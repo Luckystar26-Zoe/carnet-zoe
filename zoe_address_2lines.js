@@ -139,8 +139,13 @@
       rawPlace ||
       "Étape";
 
+    const orderedLogos = [abrpHit, opHit, placeHit].filter(Boolean);
+    const orderedLogosHtml = orderedLogos
+      .map((r) => `<img class="zoe-logo zoe-logo-${r.shape || "square"}" src="${escapeHtml(r.file)}" alt="${escapeHtml(r.label || r.key)}" />`)
+      .join("");
+
     const line1Content = logos.length
-      ? logoHtml
+      ? orderedLogosHtml
       : `<span>${escapeHtml(fallbackText)}</span>`;
 
     const line2Html = escapeHtml(normalizeFrenchAddress(rawPlace));
