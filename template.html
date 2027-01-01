@@ -63,6 +63,12 @@ body.innerHTML = steps.map((s) => `
           `).join("");
         }
         window.addEventListener("zoe:data-ventilated", render);
+  try {
+    if (document.readyState !== "loading") render();
+  } catch (e) {
+    console.error("template render error:", e);
+  }
+
         document.addEventListener("DOMContentLoaded", render);
       })();
     </script>
