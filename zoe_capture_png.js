@@ -146,7 +146,7 @@ async function captureTargetPng() {
         const mode = await captureTargetPng();
         btn.textContent = mode === "copied" ? "Copié (Cmd+V)" : (mode === "downloaded" ? "PNG téléchargé" : "PNG prêt");
       } catch (err) {
-        console.warn("[zoe_capture_png]", err);
+        if (!err || err.name !== "SecurityError") console.warn("[zoe_capture_png]", err);
         btn.textContent = "Erreur PNG";
       } finally {
         setTimeout(() => {
