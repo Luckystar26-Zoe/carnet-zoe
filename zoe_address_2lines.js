@@ -35,7 +35,7 @@
     { key: "renault", file: "./assets/renault.png", label: "Renault", shape: "square" }
   ];
 
-  const ABRP_LOGO = { key: "abrp", file: "./assets/abrp.png", label: "ABRP", shape: "square" };
+  const ABRP_LOGO = { key: "abrp", file: "./assets/ABRP.png", label: "ABRP", shape: "square" };
   const COMMERCE_LOGO = { key: "commerce", file: "./assets/commerce.png", label: "Commerce", shape: "rect" };
 
   function trimEdgeToAlnum(text, allowEmpty = false) {

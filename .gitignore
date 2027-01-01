@@ -1,3 +1,5 @@
 .DS_Store
 *.bak
 *.tmp
+.abrp_token
+.abrp_api_key
