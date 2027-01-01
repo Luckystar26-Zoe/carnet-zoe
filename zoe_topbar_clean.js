@@ -5,14 +5,19 @@
   const TELEMETRY_KEY = "zoe_last_valid_telemetry_v1";
   const THEME_KEY = "zoe_theme";
   const DEFAULTS = Object.freeze({ soc: 100, soh: 81, odo: 162259 });
+  const REPO = "carnet-zoe";
+
+  const isLocal = ["127.0.0.1", "localhost"].includes(location.hostname);
+  const carnetBase = isLocal && REPO === "carnet-zoe" ? "./" : "./";
+  const plannerBase = isLocal && REPO === "zoe-planner-pro" ? "./" : "https://luckystar26-zoe.github.io/zoe-planner-pro/";
 
   const LINKS = [
-    { label: "Template", href: "template.html" },
-    { label: "Planner", href: "index.html" },
-    { label: "Carnet", href: "carnet.html" },
-    { label: "Éditeur", href: "editeur.html" },
-    { label: "Widgets", href: "widgets.html" },
-    { label: "Multitool", href: "multitool.html" }
+    { label: "Template", href: carnetBase + "template.html" },
+    { label: "Planner", href: carnetBase + "index.html" },
+    { label: "Carnet", href: carnetBase + "carnet.html" },
+    { label: "Éditeur", href: plannerBase + "editeur.html" },
+    { label: "Widgets", href: carnetBase + "widgets.html" },
+    { label: "Multitool", href: plannerBase + "multitool.html" }
   ];
 
   const toNum = (v, min, max) => {
@@ -76,7 +81,7 @@
     }
     document.querySelectorAll("#zoe-topbar-slot").forEach((el, i) => { if (i > 0) el.remove(); });
 
-    const current = (location.pathname.split("/").pop() || "template.html").toLowerCase();
+    const currentFile = (location.pathname.split("/").pop() || "index.html").toLowerCase();
     const t = readTelemetry();
     const savedMode = (() => { try { return localStorage.getItem(THEME_KEY) || "auto"; } catch (_) { return "auto"; } })();
 
@@ -84,7 +89,8 @@
       <header class="zoe-topbar">
         <nav class="zoe-nav" aria-label="Navigation principale">
           ${LINKS.map((l) => {
-            const active = l.href.toLowerCase() === current;
+            const targetFile = l.href.split("/").pop().toLowerCase();
+            const active = targetFile === currentFile && (isLocal || l.href.startsWith(REPO === "carnet-zoe" ? "https://luckystar26-zoe.github.io/carnet-zoe/" : "https://luckystar26-zoe.github.io/zoe-planner-pro/"));
             return `<a href="${l.href}" ${active ? 'aria-current="page"' : ""}>${l.label}</a>`;
           }).join("")}
         </nav>
