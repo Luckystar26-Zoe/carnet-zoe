@@ -138,14 +138,12 @@
       headText ||
       rawPlace ||
       "Étape";
-      .map((r) => `<img class="zoe-logo zoe-logo-${r.shape || "square"}" src="${escapeHtml(r.file)}" alt="${escapeHtml(r.label || r.key)}" />`)
-      .join("");
-
+    const orderedLogos = [abrpHit, opHit, placeHit].filter(Boolean);
+    
     const orderedLogos = [abrpHit, opHit, placeHit].filter(Boolean);
     const orderedLogosHtml = orderedLogos
-      .map((r) => `<img class="zoe-logo zoe-logo-${r.shape || "square"}" src="${escapeHtml(r.file)}" alt="${escapeHtml(r.label || r.key)}" />`)
-      .join("");
-
+      .map((r) => `<img class="zoe-logo zoe-logo-${r.shape || 'square'}" src="${escapeHtml(r.file)}" alt="${escapeHtml(r.label || r.key)}" />`)
+      .join('');
     const line1Content = logos.length
       ? orderedLogosHtml
       : `<span>${escapeHtml(fallbackText)}</span>`;
