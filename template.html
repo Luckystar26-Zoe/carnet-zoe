@@ -66,6 +66,12 @@ body.innerHTML = steps.map((s) => `
   try {
     if (document.readyState !== "loading") render();
   } catch (e) {
+  console.error("template render error:", e);
+  const b = document.getElementById("template-steps-body");
+  if (b && !b.innerHTML.trim()) {
+    b.innerHTML = "<tr><td>0 km</td><td>Départ — Snapshot 31/12</td><td>12V HS · Repli</td><td><span class=\"zoe-pill-ok\">100%</span></td></tr><tr><td>144 km</td><td>Arrivée modèle</td><td>SOH 81% · 162 259 km</td><td><span class=\"zoe-pill-ok\">68%</span></td></tr>";
+  }
+
     console.error("template render error:", e);
   }
 
