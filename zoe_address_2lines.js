@@ -7,7 +7,6 @@
   const RECT_PLACE_RULES = [
     { key: "domicile", file: "./assets/domicile.png", label: "Domicile", shape: "rect" },
     { key: "mairie", file: "./assets/mairie.png", label: "Mairie", shape: "rect" },
-    { key: "hôtel de ville", file: "./assets/mairie.png", label: "Mairie", shape: "rect" },
     { key: "aire", file: "./assets/aire_de_repos.png", label: "Aire de repos", shape: "rect" }
   ];
 
@@ -102,7 +101,7 @@
       .trim();
 
     const hay = `${cleanPlace} ${note}`.toLowerCase();
-    const isPlace = RECT_PLACE_RULES.some((r) => hay.includes(r.key));
+    const isPlace = RECT_PLACE_RULES.some((r) => hay.includes(r.key)) || /\b(?:mairie|h[oô]tel de ville)\b/i.test(hay);
     const isSupermarket = SUPERMARKET_KEYS.some((k) => hay.includes(k));
     const isRestaurant = /\brestaurant\b/i.test(cleanPlace);
     const isCommerce = !isPlace && !isSupermarket && !isRestaurant && /\bcomm\b|\bcommerce\b/i.test(rawPlace);
