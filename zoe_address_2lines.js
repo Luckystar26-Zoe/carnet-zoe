@@ -22,7 +22,7 @@
     { key: "tesla", file: "./assets/tesla.png", label: "Tesla", stripPlace: /\bsupercharger\s+tesla\b|\btesla\b/i },
     { key: "alpine", file: "./assets/alpine.png", label: "Alpine", stripPlace: /\balpine(?:\s+store)?\b/i },
     { key: "renault", file: "./assets/renault.png", label: "Renault", stripPlace: /\b(?:concession\s+)?renault\b/i },
-    { key: "mairie", file: "./assets/commerce.png", label: "Mairie", stripPlace: /\bmairie\s+(?:de|du|des|d')\s*[^·—\-]+/i },
+    { key: "mairie", file: "./assets/mairie.png", label: "Mairie", stripPlace: /\bmairie\s+(?:de|du|des|d')\s*[^·—\-]+/i },
     { key: "aire", file: "./assets/aire_de_repos.png", label: "Aire de repos", stripPlace: /\baire\s+(?:de|du|des|d')\s*[^·—\-]+/i }
   ];
 
@@ -35,31 +35,15 @@
   }
 
   function normalizeFrenchAddress(raw) {
-    const cleaned = String(raw || "")
+    const original = String(raw || "")
       .replace(/^(?:term|comm|abrp|cible)\s*[·—\-]+\s*/i, "")
       .replace(/\s*\(\s*\)\s*/g, " ")
       .replace(/\s{2,}/g, " ")
       .trim();
-
-    const parts = cleaned.split(/\s*[·—–-]+\s*/).map((p) => p.trim()).filter(Boolean);
-    const cpIdx = parts.findIndex((p) => /\b\d{5}\b/.test(p));
-    let street = "";
-    let cityLine = "";
-
-    if (cpIdx >= 0) {
-      cityLine = parts[cpIdx].replace(/\s*·.*$/, "").trim();
-      const prev = cpIdx > 0 ? parts[cpIdx - 1] : "";
-      if (prev && !/^(?:mairie|lidl|intermarch|leclerc|super u|auchan|carrefour|atlante|sowatt|tesla|alpine|renault|aire|restaurant|port)\b/i.test(prev)) {
-        street = prev;
-      }
-      const m = cityLine.match(/(\d{5})\s+(.+)/);
-      if (m) {
-        cityLine = `${m[1]} ${m[2].toUpperCase()}`;
-      }
-    }
-
-    const line2 = [street, cityLine].filter(Boolean).join(", ");
-    return line2 || cleaned || "Adresse non renseignée";
+    if (!original) return "Adresse non renseignée";
+    const dotParts = original.split("·").map((s) => s.trim()).filter(Boolean);
+    const addr = dotParts.length >= 2 ? dotParts.slice(1).join(" · ") : original;
+    return addr.replace(/(?:\s*·\s*(?:WC PMR|24\/24))+$/i, "").trim() || original;
   }
 
   function formatStepAddressCell(step) {
