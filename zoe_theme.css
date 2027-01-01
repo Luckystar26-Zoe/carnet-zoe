@@ -191,3 +191,17 @@ img[src=""], img:not([src]), img[data-broken="1"], .zoe-logo-cluster:empty, td .
   .zoe-topbar { padding: 8px 10px; }
   td:nth-child(4), th:nth-child(4) { white-space: normal; }
 }
+
+/* Contraste topbar en mode clair */
+html[data-theme="light"] .zoe-btn-warn,
+html[data-theme="light"] #zoe-btn-purge {
+  color: #451a03 !important;
+  background: #fde68a !important;
+  border-color: #d97706 !important;
+}
+html[data-theme="light"] .zoe-pill,
+html[data-theme="light"] #zoe-telemetry-pill {
+  color: #0f172a !important;
+  background: #e2e8f0 !important;
+  border-color: #94a3b8 !important;
+}
