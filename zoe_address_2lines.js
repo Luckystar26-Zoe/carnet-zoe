@@ -124,7 +124,7 @@
 
     // Maximum 2 logos lieu/opérateur + ABRP autorisé en 3e badge hors quota
     const entityLogos = [];
-    for (const hit of [placeHit, opHit]) {
+    for (const hit of [opHit, placeHit]) {
       if (hit && !entityLogos.some((x) => x.file === hit.file)) entityLogos.push(hit);
       if (entityLogos.length === 2) break;
     }
@@ -140,7 +140,7 @@
       "Étape";
 
     const line1Content = logos.length
-      ? `${logos.map((l) => makeLogoHtml(l)).join(" ")} ${escapeHtml(headText)}`
+      ? logoHtml
       : `<span>${escapeHtml(fallbackText)}</span>`;
 
     const line2Html = escapeHtml(normalizeFrenchAddress(rawPlace));
@@ -155,3 +155,4 @@
 
   window.zoeFormatStepAddressCell = formatStepAddressCell;
 })();
+/* zoe-logo-order: abrp-op-place-full-replace */
