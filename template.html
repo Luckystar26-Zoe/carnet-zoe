@@ -39,7 +39,8 @@
   <script src="zoe_data_ventilator.js" defer></script>
   <script>
       (() => {
-        const body = document.getElementById("template-steps-body");
+        <script src="./zoe_data_ventilator.js"></script>
+  const body = document.getElementById("template-steps-body");
         function render() {
           const data = JSON.parse(localStorage.getItem("zoe_unified_data_v1") || "{}");
           const trips = (Array.isArray(data.trips) && data.trips.length ? data.trips : (window.ZoeVentilator?.SEED_TRIPS || []));
