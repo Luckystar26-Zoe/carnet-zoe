@@ -171,7 +171,7 @@
       return 'Plug Inn Fast Charge — Lounge : code 4 chiffres (charge requise). CCS : affiché au lancement. T2S 22 kW : appeler SC (1 puis 2).';
     })();
 
-const orderedLogos = [abrpHit, (typeof opHit !== 'undefined' && opHit) || plugInnHit || null, (typeof placeHit !== 'undefined' && placeHit) || restaurantHit || null].filter(Boolean);
+const orderedLogos = [abrpHit, (typeof opHit !== 'undefined' ? opHit : null), (typeof plugInnHit !== 'undefined' && (!opHit || opHit.key !== 'pluginn') ? plugInnHit : null), (typeof placeHit !== 'undefined' ? placeHit : null) || (typeof restaurantHit !== 'undefined' ? restaurantHit : null)].filter(Boolean);
     const orderedLogosHtml = orderedLogos
       .map((r) => `<img class="zoe-logo zoe-logo-${r.shape || 'square'}" src="${escapeHtml(r.file)}" alt="${escapeHtml(r.label || r.key)}" title="${escapeHtml(r.key === 'pluginn' ? plugInnTitle : (r.label || r.key))}" />`)
       .join('');
