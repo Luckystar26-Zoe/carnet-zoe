@@ -72,6 +72,27 @@
     return `~${estSoc}%`;
   }
 
+  const BRAND_LOGOS = [
+    { key: "lidl", file: "./assets/logos/lidl.png", label: "Lidl" },
+    { key: "intermarch", file: "./assets/logos/intermarche.png", label: "Intermarché" },
+    { key: "leclerc", file: "./assets/logos/leclerc.png", label: "E.Leclerc" },
+    { key: "super u", file: "./assets/logos/super-u.png", label: "Super U" },
+    { key: "decathlon", file: "./assets/logos/decathlon.png", label: "Decathlon" },
+    { key: "powerdot", file: "./assets/logos/powerdot.png", label: "Powerdot" },
+    { key: "sowatt", file: "./assets/logos/sowatt.png", label: "Sowatt" },
+    { key: "atlante", file: "./assets/logos/atlante.png", label: "Atlante" },
+    { key: "tesla", file: "./assets/logos/tesla.png", label: "Tesla" },
+    { key: "renault", file: "./assets/logos/renault.png", label: "Renault" },
+    { key: "alpine", file: "./assets/logos/alpine.png", label: "Alpine" }
+  ];
+
+  function renderBrandBadge(step) {
+    const hay = `${(step && step.place) || ""} ${(step && step.note) || ""}`.toLowerCase();
+    const hit = BRAND_LOGOS.find((b) => hay.includes(b.key));
+    if (!hit) return "";
+    return `<img src="${hit.file}" alt="${hit.label}" class="zoe-brand-logo" style="height:18px;width:auto;vertical-align:middle;margin-right:6px;border-radius:3px;" onerror="this.remove();" />`;
+  }
+
   function render() {
     if (!body) return;
     let stored = {};
@@ -118,7 +139,7 @@
     body.innerHTML = steps.map((s, i) => `
       <tr>
         <td>${s.km} km</td>
-        <td>${s.place}</td>
+        <td>${renderBrandBadge(s)}${s.place}</td>
         <td>${s.note || "-"}</td>
         <td><span class="zoe-pill-ok">${formatSocCell(s, i)}</span>${s.charge ? '<span class="zoe-pill-charge">Charge</span>' : ""}</td>
       </tr>
