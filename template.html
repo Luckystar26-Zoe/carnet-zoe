@@ -73,18 +73,26 @@
   }
 
   const BRAND_LOGOS = [
-    { key: "lidl", file: "./assets/logos/lidl.png", label: "Lidl" },
-    { key: "intermarch", file: "./assets/logos/intermarche.png", label: "Intermarché" },
-    { key: "leclerc", file: "./assets/logos/leclerc.png", label: "E.Leclerc" },
-    { key: "super u", file: "./assets/logos/super-u.png", label: "Super U" },
-    { key: "decathlon", file: "./assets/logos/decathlon.png", label: "Decathlon" },
-    { key: "powerdot", file: "./assets/logos/powerdot.png", label: "Powerdot" },
-    { key: "sowatt", file: "./assets/logos/sowatt.png", label: "Sowatt" },
-    { key: "atlante", file: "./assets/logos/atlante.png", label: "Atlante" },
-    { key: "tesla", file: "./assets/logos/tesla.png", label: "Tesla" },
-    { key: "renault", file: "./assets/logos/renault.png", label: "Renault" },
-    { key: "alpine", file: "./assets/logos/alpine.png", label: "Alpine" }
-  ];
+{ key: "domicile", file: "./assets/domicile.png", label: "Domicile" },
+{ key: "lidl", file: "./assets/lidl.png", label: "Lidl" },
+{ key: "intermarch", file: "./assets/intermarche.png", label: "Intermarché" },
+{ key: "leclerc", file: "./assets/leclerc.png", label: "E.Leclerc" },
+{ key: "super u", file: "./assets/superu.png", label: "Super U" },
+{ key: "auchan", file: "./assets/auchan.png", label: "Auchan" },
+{ key: "carrefour", file: "./assets/carrefour.png", label: "Carrefour" },
+{ key: "decathlon", file: "./assets/leplein.png", label: "Decathlon" },
+{ key: "charge-elec", file: "./assets/charge-elec.png", label: "Charge-Elec" },
+{ key: "chargepoint", file: "./assets/chargepoint.png", label: "ChargePoint" },
+{ key: "freshmile", file: "./assets/freshmile.png", label: "Freshmile" },
+{ key: "ionity", file: "./assets/ionity.png", label: "Ionity" },
+{ key: "izivia", file: "./assets/izivia.png", label: "Izivia" },
+{ key: "atlante", file: "./assets/atlante.png", label: "Atlante" },
+{ key: "fastned", file: "./assets/fastned.png", label: "Fastned" },
+{ key: "plug inn", file: "./assets/pluginn.png", label: "Plug Inn" },
+{ key: "alpine", file: "./assets/alpine.png", label: "Alpine" },
+{ key: "aire", file: "./assets/aire_de_repos.png", label: "Aire de repos" },
+{ key: "mairie", file: "./assets/commerce.png", label: "Commerce / Commune" }
+];
 
   function renderBrandBadge(step) {
     const hay = `${(step && step.place) || ""} ${(step && step.note) || ""}`.toLowerCase();
