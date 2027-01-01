@@ -1,7 +1,37 @@
 (() => {
   "use strict";
 
-  async function captureTargetPng() {
+  
+async function zoeInlineImagesForCapture(root) {
+  if (!root) return;
+  const imgs = Array.from(root.querySelectorAll("img"));
+  await Promise.all(imgs.map(async (img) => {
+    try {
+      const u = new URL(img.getAttribute("src") || "", window.location.href);
+      if (u.protocol === "data:") return;
+      if (!img.crossOrigin && u.origin !== window.location.origin) {
+        img.crossOrigin = "anonymous";
+      }
+      const res = await fetch(u.href, { mode: "cors", cache: "no-store" });
+      if (!res.ok) return;
+      const blob = await res.blob();
+      const dataUrl = await new Promise((resolve, reject) => {
+        const fr = new FileReader();
+        fr.onload = () => resolve(fr.result);
+        fr.onerror = reject;
+        fr.readAsDataURL(blob);
+      });
+      if (typeof dataUrl === "string" && dataUrl.startsWith("data:")) {
+        img.src = dataUrl;
+      }
+    } catch (_) {
+      // Garde l'URL d'origine si fetch/CORS échoue
+    }
+  }));
+}
+
+async function captureTargetPng() {
+  try { await zoeInlineImagesForCapture(document.querySelector('main, .zoe-capture-target, #capture-target, body')); } catch (_) {}
     const target = document.querySelector("main, .zoe-container, .container") || document.body;
     const width = Math.max(target.scrollWidth || 0, window.innerWidth);
     const height = Math.min(Math.max(target.scrollHeight || 0, window.innerHeight), 8192);
@@ -33,9 +63,27 @@
       ctx.fillRect(0, 0, width, height);
       ctx.drawImage(img, 0, 0, width, height);
 
-      const blob = await new Promise((resolve, reject) => {
-        canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("toBlob null"))), "image/png");
-      });
+      const blob = await await new Promise((resolve, reject) => {
+    try {
+      canvas.toBlob((blob) => {
+        if (blob) return resolve(blob);
+        reject(new Error('toBlob returned null'));
+      }, 'image/png');
+    } catch (e) {
+      try {
+        const dataUrl = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = 'carnet-zoe.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        resolve(null);
+      } catch (_) {
+        reject(e);
+      }
+    }
+  });
 
       if (navigator.clipboard && window.ClipboardItem) {
         try {
@@ -77,7 +125,7 @@
       btn.textContent = "Capture…";
       try {
         const mode = await captureTargetPng();
-        btn.textContent = mode === "copied" ? "Copié (Cmd+V)" : "PNG prêt";
+        btn.textContent = mode === "copied" ? "Copié (Cmd+V)" : (mode === "downloaded" ? "PNG téléchargé" : "PNG prêt");
       } catch (err) {
         console.warn("[zoe_capture_png]", err);
         btn.textContent = "Erreur PNG";
