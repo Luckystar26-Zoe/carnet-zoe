@@ -69,12 +69,6 @@
       .trim();
     if (!original) return "Adresse non renseignée";
     const dotParts = original.split("·").map((s) => s.trim()).filter(Boolean);
-    const dedupLogos = orderedLogos.filter((r) => {
-      const k = `${r.key || ''}|${r.file || ''}`;
-      if (zoeSeenLogos.has(k)) return false;
-      zoeSeenLogos.add(k);
-      return true;
-    });
     const addr = dotParts.length >= 2 ? dotParts.slice(1).join(" · ") : original;
     const trimmed = addr.replace(/(?:\s*·\s*(?:WC PMR|24\/24))+$/i, "").trim() || original;
     return trimEdgeToAlnum(trimmed) || "Adresse non renseignée";
@@ -93,119 +87,113 @@
     );
   }
 
-  
-function zoeCleanLine2Text(line2Raw, line1Raw, fallbackRaw) {
-  const norm = (s) => String(s || '')
-    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-  const l2 = String(line2Raw || '').trim();
-  if (!l2) return '';
-  const n2 = norm(l2);
-  const n1 = norm(line1Raw);
-  const nf = norm(fallbackRaw);
-  if (n2 && (n2 === n1 || n2 === nf)) return '';
-  // Retire un préfixe identique au libellé de ligne 1 suivi d'un séparateur
-  const parts = l2.split(/\s+(?:—|--|-|·|\|)\s+/);
-  if (parts.length > 1) {
-    const first = norm(parts[0]);
-    if (first && (first === n1 || first === nf)) {
-      return parts.slice(1).join(' · ').trim();
+  function formatStepAddressCell(step) {
+    const rawPlace = String((step && step.place) || "").trim();
+    const note = String((step && step.note) || "").trim();
+
+    // Exception Domicile : adresse masquée, 1 seule ligne, logo remplace intégralement si disponible
+    if (isDomicileStep(rawPlace, note)) {
+      const domErr =
+        "this.dataset.failed='1';" +
+        "const s=document.createElement('span');s.textContent='Domicile';" +
+        "this.replaceWith(s);";
+      return (
+        `<div class="zoe-addr-cell zoe-addr-home" style="display:flex;align-items:center;line-height:1.3;" data-home-masked="1">` +
+          makeLogoHtml({ key: "domicile", file: "./assets/domicile.png", label: "Domicile", shape: "rect" }, domErr) +
+        `</div>`
+      );
     }
+
+    const hasAbrp = /\babrp\b/i.test(rawPlace);
+
+    const cleanPlace = rawPlace
+      .replace(/\babrp\s*(?:[·—\-]+\s*)?/gi, "")
+      .replace(/^(?:term|comm|cible)\s*[·—\-]+\s*/i, "")
+      .replace(/^[▶◉]\s*/, "")
+      .trim();
+
+    const hay = `${cleanPlace} ${note}`.toLowerCase();
+    const isPlace = RECT_PLACE_RULES.some((r) => hay.includes(r.key)) || /\b(?:mairie|h[oô]tel de ville)\b/i.test(hay);
+    const isSupermarket = SUPERMARKET_KEYS.some((k) => hay.includes(k));
+    const isRestaurant = /\brestaurant\b/i.test(cleanPlace);
+    const isCraftOrTrade = /\b(?:commerce|commer[cç]ant|artisan|boulanger(?:ie)?|p[aâ]tisserie|boucherie|charcuterie|garage|atelier|boutique|magasin|opticien|pharmacie|coiffeur|pressing|quincaillerie)\b/i.test(`${cleanPlace} ${note}`);
+    const isCommerce = !isPlace && !isSupermarket && !isRestaurant && isCraftOrTrade;
+
+    const opHit = SQUARE_OPERATOR_RULES.find((r) => hay.includes(r.key)) || null;
+    const placeHit = RECT_PLACE_RULES.find((r) => hay.includes(r.key)) || (isCommerce ? COMMERCE_LOGO : null);
+
+    // Maximum 2 logos lieu/opérateur + ABRP autorisé en 3e badge hors quota
+    const entityLogos = [];
+    for (const hit of [opHit, placeHit]) {
+      if (hit && !entityLogos.some((x) => x.file === hit.file)) entityLogos.push(hit);
+      if (entityLogos.length === 2) break;
+    }
+    const logos = hasAbrp
+      ? [...entityLogos.filter((x) => x.file !== ABRP_LOGO.file), ABRP_LOGO]
+      : entityLogos;
+
+    const headText = cleanPlace.split(/\s*·\s*/)[0].trim();
+    const fallbackText =
+      (logos.length ? logos.map((x) => x.label).join(" ") : "") ||
+      headText ||
+      rawPlace ||
+      "Étape";
+
+    const abrpHit = (typeof hasAbrp !== 'undefined' && hasAbrp && typeof ABRP_LOGO !== 'undefined') ? ABRP_LOGO : null;
+    const PLUG_INN_META = {
+      key: 'pluginn',
+      label: 'Plug Inn Fast Charge',
+      file: './assets/pluginn.png',
+      shape: 'rect',
+      contextNote: 'Souvent accolée à Renault ou Alpine Store, mais aussi sur parking restaurant/commerce ou à proximité',
+      amenities: ['Lounge fermé', 'WC', 'Distributeurs nourriture/boissons', 'Espace détente', 'Pièce isolée insonorisée']
+    };
+    const PLUG_INN_LOUNGE_MAP = {
+      villefranche: true,
+      saulieu: true,
+      dole: true,
+      montagnat: false,
+      beaune: false
+    };
+    const PLUG_INN_LOUNGE_ACCESS = {
+      codeDigits: 4,
+      chargeRequired: true,
+      ccs: 'immediate_on_start',
+      t2s_22kw: { method: 'support_call', ivr: ['1', '2'] }
+    };
+    const plugInnHit = /plug[\s_-]*inn|fast[\s_-]*charge/i.test(hay || rawPlace || '') ? PLUG_INN_META : null;
+    const restaurantHit = /\brestaurant\b|\bp[eé]trin\b|\bbistro\b|\bauberge\b/i.test(rawPlace || hay || '')
+      ? { key: 'restaurant', file: './assets/restaurant.png', label: 'Restaurant', shape: 'rect' } : null;
+        const plugInnTitle = (() => {
+      const s = String(rawPlace || hay || '').toLowerCase();
+      const hasLounge = /villefranche|saulieu|d[oô]le/.test(s) ? true : (/montagnat|beaune/.test(s) ? false : null);
+      if (hasLounge === false) return 'Plug Inn Fast Charge — Sans lounge';
+      return 'Plug Inn Fast Charge — Lounge : code 4 chiffres (charge requise). CCS : affiché au lancement. T2S 22 kW : appeler SC (1 puis 2).';
+    })();
+
+const orderedLogos = [abrpHit, (typeof opHit !== 'undefined' ? opHit : null), (typeof plugInnHit !== 'undefined' && (!opHit || opHit.key !== 'pluginn') ? plugInnHit : null), (typeof placeHit !== 'undefined' ? placeHit : null) || (typeof restaurantHit !== 'undefined' ? restaurantHit : null)].filter(Boolean);
+    const _zoeSeen = new Set();
+    const dedupLogos = orderedLogos.filter((r) => {
+      if (!r) return false;
+      const k = `${r.key || ''}|${r.file || ''}`;
+      if (_zoeSeen.has(k)) return false;
+      _zoeSeen.add(k);
+      return true;
+    });
+    const orderedLogosHtml = dedupLogos
+      .map((r) => `<img class="zoe-logo zoe-logo-${r.shape || 'square'}" src="${escapeHtml(r.file)}" alt="${escapeHtml(r.label || r.key)}" title="${escapeHtml(r.key === 'pluginn' ? plugInnTitle : (r.label || r.key))}" />`)
+      .join('');
+    const line1Content = dedupLogos.length ? orderedLogosHtml : escapeHtml(trimEdgeToAlnum(headText, false));
+
+    const line2Html = escapeHtml(normalizeFrenchAddress(rawPlace));
+
+    return (
+      `<div class="zoe-addr-cell" style="display:flex;flex-direction:column;gap:3px;line-height:1.3;">` +
+        `<div class="zoe-addr-line1" style="display:flex;align-items:center;gap:6px;font-weight:600;" data-fallback="${escapeHtml(fallbackText)}">${line1Content}</div>` +
+        `<div class="zoe-addr-line2" style="opacity:.82;font-size:.92em;">${line2Html}</div>` +
+      `</div>`
+    );
   }
-  return l2;
-}
-
-function formatStepAddressCell(step) {
-  const rawPlace = String((step && (step.place || step.label || step.title || step.name)) || '').trim();
-  const rawAddr = String((step && (step.address || step.addr || step.adresse || step.subtitle)) || '').trim();
-  const rawServices = String((step && (step.services || step.service || step.charge)) || '').trim();
-  const tripTitle = String((document.querySelector('h1, h2, .trip-title, [data-trip-title]') && document.querySelector('h1, h2, .trip-title, [data-trip-title]').textContent) || document.title || '').trim();
-  const hay = [rawPlace, rawAddr, rawServices, tripTitle].join(' ');
-  const hayLow = hay.toLowerCase();
-
-  const escapeHtml = (typeof window.escapeHtml === 'function')
-    ? window.escapeHtml
-    : (v) => String(v || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-
-  const trimEdge = (typeof trimEdgeToAlnum === 'function')
-    ? (t) => trimEdgeToAlnum(t, false)
-    : (t) => String(t || '').replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '').trim();
-
-  const hasAbrp = /\babrp\b/i.test(hay);
-  const abrpLogo = (hasAbrp && typeof ABRP_LOGO !== 'undefined' && ABRP_LOGO)
-    ? ABRP_LOGO
-    : (hasAbrp ? { key: 'abrp', file: './assets/abrp.png', label: 'ABRP', shape: 'square' } : null);
-
-  const opHit = (typeof detectOperatorLogo === 'function')
-    ? detectOperatorLogo(hay)
-    : (typeof OP_LOGO !== 'undefined' ? OP_LOGO : null);
-
-  const isPlugInn = /plug[\s_-]*inn|pluginn|fast[\s_-]*charge/i.test(hay);
-  const loungeMap = { villefranche: true, saulieu: true, dole: true, montagnat: false, beaune: false };
-  const matchedCity = Object.keys(loungeMap).find((k) => hayLow.includes(k));
-  const hasLounge = matchedCity ? loungeMap[matchedCity] : null;
-  const plugInnTitle = (hasLounge === false)
-    ? 'Plug Inn Fast Charge — Sans lounge'
-    : 'Plug Inn Fast Charge — Lounge : code 4 chiffres (charge requise). CCS : affiché au lancement. T2S 22 kW : appeler SC (1 puis 2).';
-
-  const plugInnHit = isPlugInn
-    ? { key: 'pluginn', file: './assets/pluginn.png', label: 'Plug Inn Fast Charge', shape: 'square', title: plugInnTitle }
-    : null;
-
-  const placeHit = (typeof detectPlaceLogo === 'function')
-    ? detectPlaceLogo(hay)
-    : (typeof PLACE_LOGO !== 'undefined' ? PLACE_LOGO : null);
-
-  const isRestaurant = /\brestaurant\b|\bp[eé]trin\b|\bbistro\b|\bauberge\b/i.test(rawPlace || hay);
-  const restaurantHit = (!placeHit && isRestaurant)
-    ? { key: 'restaurant', file: './assets/restaurant.png', label: 'Restaurant', shape: 'rect', title: 'Restaurant' }
-    : null;
-
-  const rawLogos = [
-    abrpLogo,
-    opHit,
-    (plugInnHit && (!opHit || opHit.key !== 'pluginn')) ? plugInnHit : null,
-    placeHit || restaurantHit
-  ].filter(Boolean);
-
-  const seen = new Set();
-  const dedupLogos = rawLogos.filter((r) => {
-    const k = `${r.key || ''}|${r.file || ''}`;
-    if (seen.has(k)) return false;
-    seen.add(k);
-    return true;
-  });
-
-  const orderedLogosHtml = dedupLogos.map((r) => {
-    const titleAttr = r.title ? ` title="${escapeHtml(r.title)}"` : '';
-    return `<img class="zoe-logo zoe-logo-${r.shape || 'square'}" src="${escapeHtml(r.file)}" alt="${escapeHtml(r.label || r.key)}"${titleAttr} />`;
-  }).join('');
-
-  const headText = trimEdge(rawPlace || rawAddr || '');
-  const fallbackText = headText || 'Étape';
-  const line1Content = dedupLogos.length ? orderedLogosHtml : escapeHtml(fallbackText);
-
-  const norm = (s) => String(s || '')
-    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-
-  let line2Text = rawAddr || '';
-  const n2 = norm(line2Text);
-  const n1 = norm(fallbackText);
-  if (!n2 || (n1 && n2 === n1)) {
-    line2Text = '';
-  } else if (n1 && n2.startsWith(n1 + ' ')) {
-    line2Text = line2Text.slice(fallbackText.length).replace(/^\s*(?:—|--|-|·|\|)\s*/, '').trim();
-  }
-  const line2Html = escapeHtml(line2Text);
-
-  return (
-    '<div class="zoe-addr-cell" style="display:flex;flex-direction:column;gap:3px;line-height:1.3;">' +
-      `<div class="zoe-addr-line1" style="display:flex;align-items:center;gap:6px;font-weight:600;" data-fallback="${escapeHtml(fallbackText)}">${line1Content}</div>` +
-      (line2Html ? `<div class="zoe-addr-line2" style="opacity:.82;font-size:.92em;">${line2Html}</div>` : '') +
-    '</div>'
-  );
-}
 
   window.zoeFormatStepAddressCell = formatStepAddressCell;
 })();
