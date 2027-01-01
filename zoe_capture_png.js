@@ -30,32 +30,7 @@ async function zoeInlineImagesForCapture(root) {
   }));
 }
 
-async function zoeSafeInlineImgs(root) {
-  if (!root) return;
-  const imgs = Array.from(root.querySelectorAll('img'));
-  await Promise.all(imgs.map(async (img) => {
-    try {
-      const rawSrc = img.getAttribute('src') || '';
-      if (!rawSrc || rawSrc.startsWith('data:')) return;
-      const url = new URL(rawSrc, window.location.href).href;
-      const resp = await fetch(url, { mode: 'cors', cache: 'no-store' });
-      if (!resp.ok) return;
-      const blob = await resp.blob();
-      const dataUrl = await new Promise((res, rej) => {
-        const fr = new FileReader();
-        fr.onload = () => res(fr.result);
-        fr.onerror = rej;
-        fr.readAsDataURL(blob);
-      });
-      if (typeof dataUrl === 'string' && dataUrl.startsWith('data:')) {
-        img.setAttribute('src', dataUrl);
-      }
-    } catch (_) {}
-  }));
-}
-
 async function captureTargetPng() {
-  try { await zoeSafeInlineImgs(document.querySelector('main, .zoe-capture-target, #capture-target, body')); } catch (_) {}
   try { await zoeInlineImagesForCapture(document.querySelector('main, .zoe-capture-target, #capture-target, body')); } catch (_) {}
     const target = document.querySelector("main, .zoe-container, .container") || document.body;
     const width = Math.max(target.scrollWidth || 0, window.innerWidth);
@@ -90,7 +65,7 @@ async function captureTargetPng() {
 
       const blob = await await new Promise((resolve, reject) => {
     try {
-      (() => { try { return canvas.toBlob((blob, 'image/png'); } catch (_) { try { const u = canvas.toDataURL('image/png'); const a = document.createElement('a'); a.href = u; a.download = 'carnet-zoe.png'; document.body.appendChild(a); a.click(); a.remove(); if (typeof (blob === 'function') (blob(null); } catch (e2) { throw e2; } } })() => {
+      canvas.toBlob((blob) => {
         if (blob) return resolve(blob);
         reject(new Error('toBlob returned null'));
       }, 'image/png');
