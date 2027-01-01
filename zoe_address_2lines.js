@@ -139,13 +139,9 @@
       rawPlace ||
       "Étape";
     const orderedLogosHtml = orderedLogos
-    const orderedLogosHtml = orderedLogos
 
     const abrpHit = (typeof hasAbrp !== 'undefined' && hasAbrp && typeof ABRP_LOGO !== 'undefined') ? ABRP_LOGO : null;
     const orderedLogos = [abrpHit, opHit, placeHit].filter(Boolean);
-    const orderedLogosHtml = orderedLogos
-      .map((r) => `<img class="zoe-logo zoe-logo-${r.shape || 'square'}" src="${escapeHtml(r.file)}" alt="${escapeHtml(r.label || r.key)}" />`)
-      .join('');
     const line1Content = orderedLogos.length ? orderedLogosHtml : escapeHtml(trimEdgeToAlnum(headText, false));
 
     const line2Html = escapeHtml(normalizeFrenchAddress(rawPlace));
