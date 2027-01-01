@@ -38,6 +38,17 @@
   const ABRP_LOGO = { key: "abrp", file: "./assets/abrp.png", label: "ABRP", shape: "square" };
   const COMMERCE_LOGO = { key: "commerce", file: "./assets/commerce.png", label: "Commerce", shape: "rect" };
 
+  function trimEdgeToAlnum(text, allowEmpty = false) {
+    const s = String(text ?? "").replace(/\s+/g, " ").trim();
+    if (!s) return "";
+    const cleaned = s
+      .replace(/^[^\p{L}\p{N}]+/u, "")
+      .replace(/[^\p{L}\p{N}]+$/u, "")
+      .trim();
+    if (cleaned) return cleaned;
+    return allowEmpty ? "" : s;
+  }
+
   function escapeHtml(v) {
     return String(v ?? "")
       .replace(/&/g, "&amp;")
@@ -59,7 +70,8 @@
     if (!original) return "Adresse non renseignée";
     const dotParts = original.split("·").map((s) => s.trim()).filter(Boolean);
     const addr = dotParts.length >= 2 ? dotParts.slice(1).join(" · ") : original;
-    return addr.replace(/(?:\s*·\s*(?:WC PMR|24\/24))+$/i, "").trim() || original;
+    const trimmed = addr.replace(/(?:\s*·\s*(?:WC PMR|24\/24))+$/i, "").trim() || original;
+    return trimEdgeToAlnum(trimmed) || "Adresse non renseignée";
   }
 
   function makeLogoHtml(rule, onErrorAttr) {
