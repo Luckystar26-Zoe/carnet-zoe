@@ -1,45 +1,97 @@
 (() => {
   "use strict";
-  function inject() {
+
+  async function captureTargetPng() {
+    const target = document.querySelector("main, .zoe-container, .container") || document.body;
+    const width = Math.max(target.scrollWidth || 0, window.innerWidth);
+    const height = Math.min(Math.max(target.scrollHeight || 0, window.innerHeight), 8192);
+
+    const clone = target.cloneNode(true);
+    clone.querySelectorAll("script, style[data-no-capture]").forEach((n) => n.remove());
+    clone.setAttribute("xmlns", "http://www.w3.org/1999/xhtml");
+
+    const xhtml = new XMLSerializer().serializeToString(clone);
+    const svg =
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+      `<foreignObject width="100%" height="100%">${xhtml}</foreignObject></svg>`;
+
+    const svgUrl = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
+    try {
+      const img = await new Promise((resolve, reject) => {
+        const el = new Image();
+        el.decoding = "async";
+        el.onload = () => resolve(el);
+        el.onerror = () => reject(new Error("SVG foreignObject bloqué par Safari"));
+        el.src = svgUrl;
+      });
+
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = getComputedStyle(document.body).backgroundColor || "#0b1118";
+      ctx.fillRect(0, 0, width, height);
+      ctx.drawImage(img, 0, 0, width, height);
+
+      const blob = await new Promise((resolve, reject) => {
+        canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("toBlob null"))), "image/png");
+      });
+
+      if (navigator.clipboard && window.ClipboardItem) {
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+          return "copied";
+        } catch (_) {}
+      }
+
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `zoe-capture-${Date.now()}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      return "downloaded";
+    } finally {
+      URL.revokeObjectURL(svgUrl);
+    }
+  }
+
+  function injectCaptureButton() {
     if (document.getElementById("zoe-capture-png-btn")) return;
-    const purgeBtn = Array.from(document.querySelectorAll("button,a")).find((el) => /purger cache/i.test(el.textContent || ""));
+    const purgeBtn = Array.from(document.querySelectorAll("button,a")).find(
+      (el) => /purger cache/i.test(el.textContent || "")
+    );
     const bar = purgeBtn ? purgeBtn.parentElement : null;
     if (!bar) return;
+
     const btn = document.createElement("button");
     btn.id = "zoe-capture-png-btn";
     btn.type = "button";
     btn.textContent = "Capture PNG";
     if (purgeBtn) btn.className = purgeBtn.className;
+
     btn.addEventListener("click", async () => {
+      const prev = "Capture PNG";
+      btn.disabled = true;
+      btn.textContent = "Capture…";
       try {
-        const w = Math.max(document.documentElement.scrollWidth, window.innerWidth);
-        const h = Math.max(document.documentElement.scrollHeight, window.innerHeight);
-        const clone = document.documentElement.cloneNode(true);
-        clone.querySelectorAll("script").forEach((s) => s.remove());
-        clone.setAttribute("xmlns", "http://www.w3.org/2000/svg" ? "http://www.w3.org/1999/xhtml" : "http://www.w3.org/1999/xhtml");
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject width="100%" height="100%">${new XMLSerializer().serializeToString(clone)}</foreignObject></svg>`;
-        const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
-        const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
-        const canvas = document.createElement("canvas");
-        canvas.width = w; canvas.height = h;
-        canvas.getContext("2d").drawImage(img, 0, 0);
-        URL.revokeObjectURL(url);
-        const blob = await new Promise((res) => canvas.toBlob(res, "image/png"));
-        if (blob && navigator.clipboard && window.ClipboardItem) {
-          try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); btn.textContent = "Copié (Cmd+V)"; return; } catch (_) {}
-        }
-        if (blob) {
-          const a = document.createElement("a");
-          a.href = URL.createObjectURL(blob);
-          a.download = `zoe-capture-${Date.now()}.png`;
-          a.click();
-          setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-          btn.textContent = "PNG prêt";
-        }
-      } catch (_) { btn.textContent = "Erreur PNG"; }
+        const mode = await captureTargetPng();
+        btn.textContent = mode === "copied" ? "Copié (Cmd+V)" : "PNG prêt";
+      } catch (err) {
+        console.warn("[zoe_capture_png]", err);
+        btn.textContent = "Erreur PNG";
+      } finally {
+        setTimeout(() => {
+          btn.textContent = prev;
+          btn.disabled = false;
+        }, 2000);
+      }
     });
+
     bar.insertBefore(btn, purgeBtn ? purgeBtn.nextSibling : null);
   }
-  new MutationObserver(inject).observe(document.documentElement, { childList: true, subtree: true });
-  inject();
+
+  new MutationObserver(injectCaptureButton).observe(document.documentElement, { childList: true, subtree: true });
+  injectCaptureButton();
 })();
