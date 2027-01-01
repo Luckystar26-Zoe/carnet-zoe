@@ -205,3 +205,59 @@ html[data-theme="light"] #zoe-telemetry-pill {
   background: #e2e8f0 !important;
   border-color: #94a3b8 !important;
 }
+
+/* Calibration dimensionnelle & espaces communs */
+:root {
+  --zoe-max-w: 1220px;
+  --zoe-gutter: 18px;
+  --zoe-radius: 12px;
+}
+
+body > main,
+body > .container,
+.zoe-page,
+.zoe-host-shell {
+  max-width: var(--zoe-max-w);
+  margin-inline: auto;
+  padding-inline: var(--zoe-gutter);
+  box-sizing: border-box;
+}
+
+.card, .panel, .zoe-card, .zoe-host-card, table {
+  border-radius: var(--zoe-radius);
+}
+
+/* Mode Clair effectif sur pages, cartes, tableaux et champs */
+html[data-theme="light"],
+html[data-theme="light"] body {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  color-scheme: light !important;
+}
+
+html[data-theme="light"] .card,
+html[data-theme="light"] .panel,
+html[data-theme="light"] .zoe-card,
+html[data-theme="light"] .zoe-host-card,
+html[data-theme="light"] .box,
+html[data-theme="light"] section.card {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+html[data-theme="light"] table,
+html[data-theme="light"] th,
+html[data-theme="light"] td {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #e2e8f0 !important;
+}
+
+html[data-theme="light"] textarea,
+html[data-theme="light"] input,
+html[data-theme="light"] select {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}

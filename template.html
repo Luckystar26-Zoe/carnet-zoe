@@ -42,7 +42,7 @@
         const body = document.getElementById("template-steps-body");
         function render() {
           const data = JSON.parse(localStorage.getItem("zoe_unified_data_v1") || "{}");
-          const trip = (data.trips && data.trips[0]) || window.ZoeVentilator?.SEED_TRIPS?.[0];
+          const trips = (Array.isArray(data.trips) && data.trips.length ? data.trips : (window.ZoeVentilator?.SEED_TRIPS || []));
           if (!trip || !Array.isArray(trip.steps)) return;
           document.getElementById("trip-title").textContent = trip.title || "Modèle d’itinéraire";
           const km = Number(trip.km || 144);
