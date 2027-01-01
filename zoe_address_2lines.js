@@ -119,8 +119,8 @@
     const isCraftOrTrade = /\b(?:commerce|commer[cç]ant|artisan|boulanger(?:ie)?|p[aâ]tisserie|boucherie|charcuterie|garage|atelier|boutique|magasin|opticien|pharmacie|coiffeur|pressing|quincaillerie)\b/i.test(`${cleanPlace} ${note}`);
     const isCommerce = !isPlace && !isSupermarket && !isRestaurant && !opHit && isCraftOrTrade;
 
-    const placeHit = RECT_PLACE_RULES.find((r) => hay.includes(r.key)) || (isCommerce ? COMMERCE_LOGO : null);
     const opHit = SQUARE_OPERATOR_RULES.find((r) => hay.includes(r.key)) || null;
+    const placeHit = RECT_PLACE_RULES.find((r) => hay.includes(r.key)) || (isCommerce ? COMMERCE_LOGO : null);
 
     // Maximum 2 logos lieu/opérateur + ABRP autorisé en 3e badge hors quota
     const entityLogos = [];

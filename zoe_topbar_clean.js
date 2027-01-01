@@ -131,3 +131,10 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render, { once: true });
   else render();
 })();
+
+(() => {
+  if (document.querySelector('script[src*=zoe_capture_png]')) return;
+  const s = document.createElement('script');
+  s.src = './zoe_capture_png.js';
+  document.head.appendChild(s);
+})();
