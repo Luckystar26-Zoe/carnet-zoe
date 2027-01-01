@@ -1,34 +1,43 @@
 (() => {
   "use strict";
 
-  const PLACE_RULES = [
-    { key: "domicile", file: "./assets/domicile.png", label: "Domicile" },
-    { key: "mairie", file: "./assets/mairie.png", label: "Mairie" },
-    { key: "hôtel de ville", file: "./assets/mairie.png", label: "Mairie" },
-    { key: "aire", file: "./assets/aire_de_repos.png", label: "Aire de repos" }
+  // Adresse conservée pour les calculs kilométriques uniquement (jamais affichée en clair)
+  window.ZOE_HOME_ADDRESS = "202 impasse des Chênes, 26330 Saint-Martin-d'Août";
+
+  const RECT_PLACE_RULES = [
+    { key: "domicile", file: "./assets/domicile.png", label: "Domicile", shape: "rect" },
+    { key: "mairie", file: "./assets/mairie.png", label: "Mairie", shape: "rect" },
+    { key: "hôtel de ville", file: "./assets/mairie.png", label: "Mairie", shape: "rect" },
+    { key: "aire", file: "./assets/aire_de_repos.png", label: "Aire de repos", shape: "rect" }
   ];
 
-  const OPERATOR_RULES = [
-    { key: "lidl", file: "./assets/lidl.png", label: "Lidl" },
-    { key: "intermarch", file: "./assets/intermarche.png", label: "Intermarché" },
-    { key: "leclerc", file: "./assets/leclerc.png", label: "E.Leclerc" },
-    { key: "super u", file: "./assets/superu.png", label: "Super U" },
-    { key: "auchan", file: "./assets/auchan.png", label: "Auchan" },
-    { key: "carrefour", file: "./assets/carrefour.png", label: "Carrefour" },
-    { key: "decathlon", file: "./assets/leplein.png", label: "Decathlon" },
-    { key: "charge-elec", file: "./assets/charge-elec.png", label: "Charge-Elec" },
-    { key: "chargepoint", file: "./assets/chargepoint.png", label: "ChargePoint" },
-    { key: "freshmile", file: "./assets/freshmile.png", label: "Freshmile" },
-    { key: "ionity", file: "./assets/ionity.png", label: "Ionity" },
-    { key: "izivia", file: "./assets/izivia.png", label: "Izivia" },
-    { key: "atlante", file: "./assets/atlante.png", label: "Atlante" },
-    { key: "fastned", file: "./assets/fastned.png", label: "Fastned" },
-    { key: "plug inn", file: "./assets/pluginn.png", label: "Plug Inn" },
-    { key: "sowatt", file: "./assets/sowattsolutions.png", label: "Sowatt" },
-    { key: "tesla", file: "./assets/tesla.png", label: "Tesla" },
-    { key: "alpine", file: "./assets/alpine.png", label: "Alpine" },
-    { key: "renault", file: "./assets/renault.png", label: "Renault" }
+  const SUPERMARKET_KEYS = [
+    "lidl", "intermarch", "leclerc", "super u", "superu", "auchan", "carrefour"
   ];
+
+  const SQUARE_OPERATOR_RULES = [
+    { key: "lidl", file: "./assets/lidl.png", label: "Lidl", shape: "square" },
+    { key: "intermarch", file: "./assets/intermarche.png", label: "Intermarché", shape: "square" },
+    { key: "leclerc", file: "./assets/leclerc.png", label: "E.Leclerc", shape: "square" },
+    { key: "super u", file: "./assets/superu.png", label: "Super U", shape: "square" },
+    { key: "auchan", file: "./assets/auchan.png", label: "Auchan", shape: "square" },
+    { key: "carrefour", file: "./assets/carrefour.png", label: "Carrefour", shape: "square" },
+    { key: "charge-elec", file: "./assets/charge-elec.png", label: "Charge-Elec", shape: "square" },
+    { key: "chargepoint", file: "./assets/chargepoint.png", label: "ChargePoint", shape: "square" },
+    { key: "freshmile", file: "./assets/freshmile.png", label: "Freshmile", shape: "square" },
+    { key: "ionity", file: "./assets/ionity.png", label: "Ionity", shape: "square" },
+    { key: "izivia", file: "./assets/izivia.png", label: "Izivia", shape: "square" },
+    { key: "atlante", file: "./assets/atlante.png", label: "Atlante", shape: "square" },
+    { key: "fastned", file: "./assets/fastned.png", label: "Fastned", shape: "square" },
+    { key: "plug inn", file: "./assets/pluginn.png", label: "Plug Inn", shape: "square" },
+    { key: "sowatt", file: "./assets/sowattsolutions.png", label: "Sowatt", shape: "square" },
+    { key: "tesla", file: "./assets/tesla.png", label: "Tesla", shape: "square" },
+    { key: "alpine", file: "./assets/alpine.png", label: "Alpine", shape: "square" },
+    { key: "renault", file: "./assets/renault.png", label: "Renault", shape: "square" }
+  ];
+
+  const ABRP_LOGO = { key: "abrp", file: "./assets/abrp.png", label: "ABRP", shape: "square" };
+  const COMMERCE_LOGO = { key: "commerce", file: "./assets/commerce.png", label: "Commerce", shape: "rect" };
 
   function escapeHtml(v) {
     return String(v ?? "")
@@ -36,6 +45,10 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+  }
+
+  function isDomicileStep(rawPlace, note) {
+    return /\bdomicile\b/i.test(`${rawPlace || ""} ${note || ""}`);
   }
 
   function normalizeFrenchAddress(raw) {
@@ -50,51 +63,79 @@
     return addr.replace(/(?:\s*·\s*(?:WC PMR|24\/24))+$/i, "").trim() || original;
   }
 
-  function makeImg(rule) {
+  function makeLogoHtml(rule, onErrorAttr) {
+    const cls = rule.shape === "rect" ? "zoe-logo-rect" : "zoe-logo-square";
+    const dims = rule.shape === "rect"
+      ? "height:22px;width:auto;max-width:76px;object-fit:contain;"
+      : "width:22px;height:22px;object-fit:contain;";
+    const err = onErrorAttr || `this.dataset.failed='1';this.remove();`;
     return (
       `<img src="${escapeHtml(rule.file)}" alt="${escapeHtml(rule.label)}" ` +
-      `class="zoe-brand-logo" style="height:18px;width:auto;vertical-align:middle;border-radius:3px;" ` +
-      `onerror="this.dataset.failed='1';this.remove();" />`
+      `class="zoe-brand-logo ${cls}" style="${dims}vertical-align:middle;border-radius:3px;" ` +
+      `onerror="${err}" />`
     );
   }
 
   function formatStepAddressCell(step) {
     const rawPlace = String((step && step.place) || "").trim();
-    const hay = `${rawPlace} ${(step && step.note) || ""}`.toLowerCase();
+    const note = String((step && step.note) || "").trim();
 
-    const placeHit = PLACE_RULES.find((r) => hay.includes(r.key)) || null;
-    const opHit = OPERATOR_RULES.find((r) => hay.includes(r.key)) || null;
-
-    // Maximum 2 logos distincts sur la ligne 1 (lieu + opérateur)
-    const logos = [];
-    for (const hit of [placeHit, opHit]) {
-      if (hit && !logos.some((x) => x.file === hit.file)) {
-        logos.push(hit);
-      }
-      if (logos.length === 2) break;
+    // Exception Domicile : adresse masquée, 1 seule ligne, logo remplace intégralement si disponible
+    if (isDomicileStep(rawPlace, note)) {
+      const domErr =
+        "this.dataset.failed='1';" +
+        "const s=document.createElement('span');s.textContent='Domicile';" +
+        "this.replaceWith(s);";
+      return (
+        `<div class="zoe-addr-cell zoe-addr-home" style="display:flex;align-items:center;line-height:1.3;" data-home-masked="1">` +
+          makeLogoHtml({ key: "domicile", file: "./assets/domicile.png", label: "Domicile", shape: "rect" }, domErr) +
+        `</div>`
+      );
     }
 
-    const headText = rawPlace
-      .replace(/^(?:term|comm|abrp|cible)\s*[·—\-]+\s*/i, "")
+    const hasAbrp = /\babrp\b/i.test(rawPlace);
+
+    const cleanPlace = rawPlace
+      .replace(/\babrp\s*(?:[·—\-]+\s*)?/gi, "")
+      .replace(/^(?:term|comm|cible)\s*[·—\-]+\s*/i, "")
       .replace(/^[▶◉]\s*/, "")
-      .split(/\s*·\s*/)[0]
       .trim();
 
+    const hay = `${cleanPlace} ${note}`.toLowerCase();
+    const isPlace = RECT_PLACE_RULES.some((r) => hay.includes(r.key));
+    const isSupermarket = SUPERMARKET_KEYS.some((k) => hay.includes(k));
+    const isRestaurant = /\brestaurant\b/i.test(cleanPlace);
+    const isCommerce = !isPlace && !isSupermarket && !isRestaurant && /\bcomm\b|\bcommerce\b/i.test(rawPlace);
+
+    const placeHit = RECT_PLACE_RULES.find((r) => hay.includes(r.key)) || (isCommerce ? COMMERCE_LOGO : null);
+    const opHit = SQUARE_OPERATOR_RULES.find((r) => hay.includes(r.key)) || null;
+
+    // Maximum 2 logos lieu/opérateur + ABRP autorisé en 3e badge hors quota
+    const entityLogos = [];
+    for (const hit of [placeHit, opHit]) {
+      if (hit && !entityLogos.some((x) => x.file === hit.file)) entityLogos.push(hit);
+      if (entityLogos.length === 2) break;
+    }
+    const logos = hasAbrp
+      ? [...entityLogos.filter((x) => x.file !== ABRP_LOGO.file), ABRP_LOGO]
+      : entityLogos;
+
+    const headText = cleanPlace.split(/\s*·\s*/)[0].trim();
     const fallbackText =
-      (logos.length ? logos.map((x) => x.label).join(" · ") : "") ||
+      (logos.length ? logos.map((x) => x.label).join(" ") : "") ||
       headText ||
       rawPlace ||
       "Étape";
 
-    const line1Html = logos.length
-      ? logos.map(makeImg).join("")
+    const line1Content = logos.length
+      ? `${logos.map((l) => makeLogoHtml(l)).join(" ")} ${escapeHtml(headText)}`
       : `<span>${escapeHtml(fallbackText)}</span>`;
 
     const line2Html = escapeHtml(normalizeFrenchAddress(rawPlace));
 
     return (
       `<div class="zoe-addr-cell" style="display:flex;flex-direction:column;gap:3px;line-height:1.3;">` +
-        `<div class="zoe-addr-line1" style="display:flex;align-items:center;gap:6px;font-weight:600;" data-fallback="${escapeHtml(fallbackText)}">${line1Html}</div>` +
+        `<div class="zoe-addr-line1" style="display:flex;align-items:center;gap:6px;font-weight:600;" data-fallback="${escapeHtml(fallbackText)}">${line1Content}</div>` +
         `<div class="zoe-addr-line2" style="opacity:.82;font-size:.92em;">${line2Html}</div>` +
       `</div>`
     );
