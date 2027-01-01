@@ -140,7 +140,18 @@
       "Étape";
 
     const abrpHit = (typeof hasAbrp !== 'undefined' && hasAbrp && typeof ABRP_LOGO !== 'undefined') ? ABRP_LOGO : null;
-    const orderedLogos = [abrpHit, opHit, placeHit].filter(Boolean);
+    const PLUG_INN_META = {
+      key: 'pluginn',
+      label: 'Plug Inn Fast Charge',
+      file: './assets/pluginn.png',
+      shape: 'rect',
+      contextNote: 'Souvent accolée à Renault ou Alpine Store, mais aussi sur parking restaurant/commerce ou à proximité',
+      amenities: ['Lounge fermé', 'WC', 'Distributeurs nourriture/boissons', 'Espace détente', 'Pièce isolée insonorisée']
+    };
+    const plugInnHit = /plug[\s_-]*inn|fast[\s_-]*charge/i.test(hay || rawPlace || '') ? PLUG_INN_META : null;
+    const restaurantHit = /\brestaurant\b|\bp[eé]trin\b|\bbistro\b|\bauberge\b/i.test(rawPlace || hay || '')
+      ? { key: 'restaurant', file: './assets/restaurant.png', label: 'Restaurant', shape: 'rect' } : null;
+    const orderedLogos = [abrpHit, (typeof opHit !== 'undefined' && opHit) || plugInnHit || null, (typeof placeHit !== 'undefined' && placeHit) || restaurantHit || null].filter(Boolean);
     const orderedLogosHtml = orderedLogos
       .map((r) => `<img class="zoe-logo zoe-logo-${r.shape || 'square'}" src="${escapeHtml(r.file)}" alt="${escapeHtml(r.label || r.key)}" />`)
       .join('');
