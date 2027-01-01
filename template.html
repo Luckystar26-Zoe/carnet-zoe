@@ -27,7 +27,8 @@
         <h2 class="zoe-card-title" id="trip-title">Modèle d’itinéraire (4 colonnes strictes)</h2>
       </div>
       <div class="zoe-table-wrap">
-        <table>
+        <div style="margin:8px 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><label for="template-trip-select">Trajet (1–11) :</label><select id="template-trip-select"></select></div>
+      <table>
           <thead><tr><th>KM</th><th>Étape &amp; adresse</th><th>Services</th><th>Prévision SOC</th></tr></thead>
           <tbody id="template-steps-body"></tbody>
         </table>
@@ -84,7 +85,24 @@
       : (window.ZOE_VENTILATOR && typeof window.ZOE_VENTILATOR.getData === "function"
           ? window.ZOE_VENTILATOR.getData().trips
           : []);
-    const trip = (Array.isArray(trips) && trips[0]) || window.zoeCurrentTrip || { km: 144, steps: fallbackSteps };
+    const select = document.getElementById("template-trip-select");
+    const list = Array.isArray(trips) && trips.length
+      ? trips
+      : [window.zoeCurrentTrip || { label: "Trajet 1", km: 144, steps: fallbackSteps }];
+    if (select) {
+      const prev = select.value;
+      select.innerHTML = list.map((t, i) => {
+        const name = t.label || t.title || t.id || `Trajet ${i + 1}`;
+        return `<option value="${i}">${name}</option>`;
+      }).join("");
+      if (prev !== "" && Number(prev) < list.length) select.value = prev;
+      if (!select.dataset.bound) {
+        select.dataset.bound = "1";
+        select.addEventListener("change", render);
+      }
+    }
+    const idx = select ? Math.max(0, Math.min(list.length - 1, Number(select.value || 0))) : 0;
+    const trip = list[idx] || list[0];
 
     const titleEl = document.getElementById("trip-title");
     if (titleEl) titleEl.textContent = trip.label || trip.title || "Modèle d'itinéraire";
