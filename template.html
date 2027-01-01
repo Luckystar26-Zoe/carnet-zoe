@@ -50,6 +50,27 @@
     { km: 144, place: "Arrivée modèle", note: "SOH 81% · 162 259 km", soc: 68, charge: false }
   ];
 
+  function formatSocCell(step, index) {
+    const raw = step && step.soc;
+    if (raw !== undefined && raw !== null && raw !== "" && Number.isFinite(Number(raw))) {
+      return `${Number(raw)}%`;
+    }
+    const km = Number(step && step.km);
+    if (!Number.isFinite(km)) return "—";
+    if (index === 0 && km === 0) return "100%";
+
+    const truth = (window.ZOE_VENTILATOR && window.ZOE_VENTILATOR.truth) || {};
+    const soc0 = Number(truth.socPercent ?? 100);
+    const soh = Number(truth.sohPercent ?? 81) / 100;
+    const whPerKm = Number(truth.referenceConsumptionWhPerKm ?? 145);
+    const packKwh = 32 * soh; // base nominale ZOE 32 kWh ajustée au SOH 81 %
+    if (!Number.isFinite(packKwh) || packKwh <= 0) return "—";
+
+    const usedKwh = (km * whPerKm) / 1000;
+    const estSoc = Math.max(0, Math.min(100, Math.round(soc0 - (usedKwh / packKwh) * 100)));
+    return `~${estSoc}%`;
+  }
+
   function render() {
     if (!body) return;
     let stored = {};
@@ -76,12 +97,12 @@
     if (enEl) enEl.textContent = energy.toFixed(1).replace(".", ",") + " kWh";
 
     const steps = Array.isArray(trip.steps) && trip.steps.length ? trip.steps : fallbackSteps;
-    body.innerHTML = steps.map((s) => `
+    body.innerHTML = steps.map((s, i) => `
       <tr>
         <td>${s.km} km</td>
         <td>${s.place}</td>
         <td>${s.note || "-"}</td>
-        <td><span class="zoe-pill-ok">${s.soc}%</span>${s.charge ? '<span class="zoe-pill-charge">Charge</span>' : ""}</td>
+        <td><span class="zoe-pill-ok">${formatSocCell(s, i)}</span>${s.charge ? '<span class="zoe-pill-charge">Charge</span>' : ""}</td>
       </tr>
     `).join("");
   }
