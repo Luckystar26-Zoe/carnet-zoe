@@ -164,9 +164,16 @@
     const plugInnHit = /plug[\s_-]*inn|fast[\s_-]*charge/i.test(hay || rawPlace || '') ? PLUG_INN_META : null;
     const restaurantHit = /\brestaurant\b|\bp[eé]trin\b|\bbistro\b|\bauberge\b/i.test(rawPlace || hay || '')
       ? { key: 'restaurant', file: './assets/restaurant.png', label: 'Restaurant', shape: 'rect' } : null;
-    const orderedLogos = [abrpHit, (typeof opHit !== 'undefined' && opHit) || plugInnHit || null, (typeof placeHit !== 'undefined' && placeHit) || restaurantHit || null].filter(Boolean);
+        const plugInnTitle = (() => {
+      const s = String(rawPlace || hay || '').toLowerCase();
+      const hasLounge = /villefranche|saulieu|d[oô]le/.test(s) ? true : (/montagnat|beaune/.test(s) ? false : null);
+      if (hasLounge === false) return 'Plug Inn Fast Charge — Sans lounge';
+      return 'Plug Inn Fast Charge — Lounge : code 4 chiffres (charge requise). CCS : affiché au lancement. T2S 22 kW : appeler SC (1 puis 2).';
+    })();
+
+const orderedLogos = [abrpHit, (typeof opHit !== 'undefined' && opHit) || plugInnHit || null, (typeof placeHit !== 'undefined' && placeHit) || restaurantHit || null].filter(Boolean);
     const orderedLogosHtml = orderedLogos
-      .map((r) => `<img class="zoe-logo zoe-logo-${r.shape || 'square'}" src="${escapeHtml(r.file)}" alt="${escapeHtml(r.label || r.key)}" />`)
+      .map((r) => `<img class="zoe-logo zoe-logo-${r.shape || 'square'}" src="${escapeHtml(r.file)}" alt="${escapeHtml(r.label || r.key)}" title="${escapeHtml(r.key === 'pluginn' ? plugInnTitle : (r.label || r.key))}" />`)
       .join('');
     const line1Content = orderedLogos.length ? orderedLogosHtml : escapeHtml(trimEdgeToAlnum(headText, false));
 
