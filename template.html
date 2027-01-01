@@ -149,7 +149,7 @@
     body.innerHTML = steps.map((s, i) => `
       <tr>
         <td>${s.km} km</td>
-        <td>${renderBrandBadge(s)}${s.place}</td>
+        <td>${window.zoeFormatStepAddressCell ? window.zoeFormatStepAddressCell(s) : s.place}</td>
         <td>${s.note || "-"}</td>
         <td><span class="zoe-pill-ok">${formatSocCell(s, i)}</span>${s.charge ? '<span class="zoe-pill-charge">Charge</span>' : ""}</td>
       </tr>
