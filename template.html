@@ -49,7 +49,11 @@
           const energy = (km * 145) / 1000;
           document.getElementById("kpi-distance").textContent = km + " km";
           document.getElementById("kpi-energy").textContent = energy.toFixed(1).replace(".", ",") + " kWh";
-          body.innerHTML = trip.steps.map((s) => `
+          const steps = Array.isArray(trip.steps) && trip.steps.length ? trip.steps : [
+  { km: 0, place: "Départ — Snapshot 31/12", note: "12V HS · Repli", soc: 100, charge: false },
+  { km: 144, place: "Arrivée modèle", note: "SOH 81% · 162 259 km", soc: 68, charge: false }
+];
+body.innerHTML = steps.map((s) => `
             <tr>
               <td>${s.km} km</td>
               <td>${s.place}</td>
