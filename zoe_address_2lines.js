@@ -69,6 +69,12 @@
       .trim();
     if (!original) return "Adresse non renseignée";
     const dotParts = original.split("·").map((s) => s.trim()).filter(Boolean);
+    const dedupLogos = orderedLogos.filter((r) => {
+      const k = `${r.key || ''}|${r.file || ''}`;
+      if (zoeSeenLogos.has(k)) return false;
+      zoeSeenLogos.add(k);
+      return true;
+    });
     const addr = dotParts.length >= 2 ? dotParts.slice(1).join(" · ") : original;
     const trimmed = addr.replace(/(?:\s*·\s*(?:WC PMR|24\/24))+$/i, "").trim() || original;
     return trimEdgeToAlnum(trimmed) || "Adresse non renseignée";
@@ -87,7 +93,29 @@
     );
   }
 
-  function formatStepAddressCell(step) {
+  
+function zoeCleanLine2Text(line2Raw, line1Raw, fallbackRaw) {
+  const norm = (s) => String(s || '')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const l2 = String(line2Raw || '').trim();
+  if (!l2) return '';
+  const n2 = norm(l2);
+  const n1 = norm(line1Raw);
+  const nf = norm(fallbackRaw);
+  if (n2 && (n2 === n1 || n2 === nf)) return '';
+  // Retire un préfixe identique au libellé de ligne 1 suivi d'un séparateur
+  const parts = l2.split(/\s+(?:—|--|-|·|\|)\s+/);
+  if (parts.length > 1) {
+    const first = norm(parts[0]);
+    if (first && (first === n1 || first === nf)) {
+      return parts.slice(1).join(' · ').trim();
+    }
+  }
+  return l2;
+}
+
+function formatStepAddressCell(step) {
     const rawPlace = String((step && step.place) || "").trim();
     const note = String((step && step.note) || "").trim();
 
@@ -171,18 +199,20 @@
       return 'Plug Inn Fast Charge — Lounge : code 4 chiffres (charge requise). CCS : affiché au lancement. T2S 22 kW : appeler SC (1 puis 2).';
     })();
 
-const orderedLogos = [abrpHit, (typeof opHit !== 'undefined' ? opHit : null), (typeof plugInnHit !== 'undefined' && (!opHit || opHit.key !== 'pluginn') ? plugInnHit : null), (typeof placeHit !== 'undefined' ? placeHit : null) || (typeof restaurantHit !== 'undefined' ? restaurantHit : null)].filter(Boolean);
-    const orderedLogosHtml = orderedLogos
+const zoeSeenLogos = new Set();
+    const orderedLogos = [abrpHit, (typeof opHit !== 'undefined' ? opHit : null), (typeof plugInnHit !== 'undefined' && (!opHit || opHit.key !== 'pluginn') ? plugInnHit : null), (typeof placeHit !== 'undefined' ? placeHit : null) || (typeof restaurantHit !== 'undefined' ? restaurantHit : null)].filter(Boolean);
+    const orderedLogosHtml = dedupLogos
       .map((r) => `<img class="zoe-logo zoe-logo-${r.shape || 'square'}" src="${escapeHtml(r.file)}" alt="${escapeHtml(r.label || r.key)}" title="${escapeHtml(r.key === 'pluginn' ? plugInnTitle : (r.label || r.key))}" />`)
       .join('');
-    const line1Content = orderedLogos.length ? orderedLogosHtml : escapeHtml(trimEdgeToAlnum(headText, false));
+    const line1Content = dedupLogos.length ? orderedLogosHtml : escapeHtml(trimEdgeToAlnum(headText, false));
 
     const line2Html = escapeHtml(normalizeFrenchAddress(rawPlace));
+    const cleanLine2Html = zoeCleanLine2Text(line2Html, fallbackText, headText);
 
     return (
       `<div class="zoe-addr-cell" style="display:flex;flex-direction:column;gap:3px;line-height:1.3;">` +
         `<div class="zoe-addr-line1" style="display:flex;align-items:center;gap:6px;font-weight:600;" data-fallback="${escapeHtml(fallbackText)}">${line1Content}</div>` +
-        `<div class="zoe-addr-line2" style="opacity:.82;font-size:.92em;">${line2Html}</div>` +
+        `<div class="zoe-addr-line2" style="opacity:.82;font-size:.92em;">${typeof cleanLine2Html !== 'undefined' ? cleanLine2Html : line2Html}</div>` +
       `</div>`
     );
   }
