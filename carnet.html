@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carnet Zoé — Suivi & Historique</title>
+  <meta name="theme-color" content="#0b1017" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="zoe_theme.css" />
+</head>
+<body>
+  <div class="zoe-container">
+    <div id="zoe-topbar-slot"></div>
+    
+    <section class="zoe-card">
+      <div class="zoe-card-header">
+        <h1 class="zoe-card-title">Carnet Zoé — Historique des trajets</h1>
+        <span id="carnet-count" class="zoe-status">0 trajet</span>
+      </div>
+      <div class="zoe-table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Itinéraire</th><th>Distance</th><th>État</th></tr></thead>
+          <tbody id="carnet-body"></tbody>
+        </table>
+      </div>
+    </section>
+    
+  </div>
+  <script src="zoe_topbar_clean.js" defer></script>
+  <script src="zoe_data_ventilator.js" defer></script>
+  <script>
+      (() => {
+        const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+        function render() {
+          const data = JSON.parse(localStorage.getItem("zoe_unified_data_v1") || "{}");
+          const trips = Array.isArray(data.trips) ? data.trips : [];
+          document.getElementById("carnet-count").textContent = `${trips.length} trajet${trips.length > 1 ? "s" : ""}`;
+          document.getElementById("carnet-body").innerHTML = trips.length
+            ? trips.map((t) => `<tr><td>${esc(t.date || "-")}</td><td>${esc(t.title || t.name || "Trajet")}</td><td>${esc(t.km || 0)} km</td><td>${esc(t.status || "Archivé")}</td></tr>`).join("")
+            : '<tr><td colspan="4" class="zoe-status">Aucun trajet enregistré.</td></tr>';
+        }
+        window.addEventListener("zoe:data-ventilated", render);
+        document.addEventListener("DOMContentLoaded", render);
+      })();
+    </script>
+  <script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { navigator.serviceWorker.register("./sw.js").catch(function(){}); }</script>
+</body>
+</html>

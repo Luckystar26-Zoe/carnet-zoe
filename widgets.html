@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Widgets & Télémétrie — Carnet Zoé</title>
+  <meta name="theme-color" content="#0b1017" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="zoe_theme.css" />
+</head>
+<body>
+  <div class="zoe-container">
+    <div id="zoe-topbar-slot"></div>
+    
+    <header class="zoe-header">
+      <h1>Widgets &amp; Télémétrie Véhicule</h1>
+      <div class="zoe-status">Synchronisation BroadcastChannel</div>
+    </header>
+    <section class="zoe-kpis">
+      <div class="zoe-kpi"><div class="zoe-kpi-label">SOC</div><div class="zoe-kpi-value" id="w-soc">100 %</div><div class="zoe-kpi-sub">État batterie</div></div>
+      <div class="zoe-kpi"><div class="zoe-kpi-label">SOH</div><div class="zoe-kpi-value" id="w-soh">81 %</div><div class="zoe-kpi-sub">Zoé ZE40 R90</div></div>
+      <div class="zoe-kpi"><div class="zoe-kpi-label">Odomètre</div><div class="zoe-kpi-value" id="w-odo">162 259 km</div><div class="zoe-kpi-sub">Données unifiées</div></div>
+    </section>
+    <section class="zoe-panel">
+      <div class="zoe-grid-form">
+        <label class="zoe-field">SOC (%)<input id="w-in-soc" type="number" min="0" max="100" value="100" /></label>
+        <label class="zoe-field">SOH (%)<input id="w-in-soh" type="number" min="1" max="100" value="81" /></label>
+        <label class="zoe-field">Odomètre (km)<input id="w-in-odo" type="number" min="0" max="999999" value="162259" /></label>
+      </div>
+      <button type="button" class="zoe-btn zoe-btn-primary" id="w-apply" style="margin-top:10px;">Mettre à jour la télémétrie</button>
+    </section>
+    
+  </div>
+  <script src="zoe_topbar_clean.js" defer></script>
+  <script src="zoe_data_ventilator.js" defer></script>
+  <script>
+      (() => {
+        function syncUI() {
+          const data = JSON.parse(localStorage.getItem("zoe_unified_data_v1") || "{}");
+          const t = data.telemetry || { soc: 100, soh: 81, odo: 162259 };
+          document.getElementById("w-soc").textContent = Math.round(t.soc) + " %";
+          document.getElementById("w-soh").textContent = Math.round(t.soh) + " %";
+          document.getElementById("w-odo").textContent = Math.round(t.odo).toLocaleString("fr-FR") + " km";
+          document.getElementById("w-in-soc").value = t.soc;
+          document.getElementById("w-in-soh").value = t.soh;
+          document.getElementById("w-in-odo").value = t.odo;
+        }
+        document.getElementById("w-apply")?.addEventListener("click", () => {
+          const next = window.ZoeTopbar?.setTelemetry({
+            soc: document.getElementById("w-in-soc").value,
+            soh: document.getElementById("w-in-soh").value,
+            odo: document.getElementById("w-in-odo").value
+          });
+          const data = JSON.parse(localStorage.getItem("zoe_unified_data_v1") || "{}");
+          data.telemetry = Object.assign({}, data.telemetry, next);
+          localStorage.setItem("zoe_unified_data_v1", JSON.stringify(data));
+          syncUI();
+        });
+        window.addEventListener("zoe:data-ventilated", syncUI);
+        document.addEventListener("DOMContentLoaded", syncUI);
+      })();
+    </script>
+  <script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { navigator.serviceWorker.register("./sw.js").catch(function(){}); }</script>
+</body>
+</html>

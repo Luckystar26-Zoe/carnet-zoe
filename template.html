@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carnet ZOE — Modèle Standardisé (4 Colonnes)</title>
+  <meta name="theme-color" content="#0b1017" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="zoe_theme.css" />
+</head>
+<body>
+  <div class="zoe-container">
+    <div id="zoe-topbar-slot"></div>
+    
+    <header class="zoe-header">
+      <h1>Carnet ZOE &amp; ZOE Planner Pro — Template</h1>
+      <div class="zoe-status">Conso 145 Wh/km · Base 4 colonnes</div>
+    </header>
+    <section class="zoe-kpis" aria-label="Indicateurs du trajet">
+      <div class="zoe-kpi"><div class="zoe-kpi-label">Distance</div><div class="zoe-kpi-value" id="kpi-distance">144 km</div></div>
+      <div class="zoe-kpi"><div class="zoe-kpi-label">Énergie requise</div><div class="zoe-kpi-value" id="kpi-energy">20,9 kWh</div></div>
+      <div class="zoe-kpi"><div class="zoe-kpi-label">Recharge nécessaire</div><div class="zoe-kpi-value" id="kpi-charge">0,0 kWh</div></div>
+      <div class="zoe-kpi"><div class="zoe-kpi-label">Coût estimé</div><div class="zoe-kpi-value" id="kpi-cost">0,00 €</div></div>
+    </section>
+    <section class="zoe-card">
+      <div class="zoe-card-header">
+        <h2 class="zoe-card-title" id="trip-title">Modèle d’itinéraire (4 colonnes strictes)</h2>
+      </div>
+      <div class="zoe-table-wrap">
+        <table>
+          <thead><tr><th>KM</th><th>Étape &amp; adresse</th><th>Services</th><th>Prévision SOC</th></tr></thead>
+          <tbody id="template-steps-body"></tbody>
+        </table>
+      </div>
+    </section>
+    
+  </div>
+  <script src="zoe_topbar_clean.js" defer></script>
+  <script src="zoe_data_ventilator.js" defer></script>
+  <script>
+      (() => {
+        const body = document.getElementById("template-steps-body");
+        function render() {
+          const data = JSON.parse(localStorage.getItem("zoe_unified_data_v1") || "{}");
+          const trip = (data.trips && data.trips[0]) || window.ZoeVentilator?.SEED_TRIPS?.[0];
+          if (!trip || !Array.isArray(trip.steps)) return;
+          document.getElementById("trip-title").textContent = trip.title || "Modèle d’itinéraire";
+          const km = Number(trip.km || 144);
+          const energy = (km * 145) / 1000;
+          document.getElementById("kpi-distance").textContent = km + " km";
+          document.getElementById("kpi-energy").textContent = energy.toFixed(1).replace(".", ",") + " kWh";
+          body.innerHTML = trip.steps.map((s) => `
+            <tr>
+              <td>${s.km} km</td>
+              <td>${s.place}</td>
+              <td>${s.note || "-"}</td>
+              <td><span class="zoe-pill-ok">${s.soc}%</span>${s.charge ? '<span class="zoe-pill-charge">Charge</span>' : ""}</td>
+            </tr>
+          `).join("");
+        }
+        window.addEventListener("zoe:data-ventilated", render);
+        document.addEventListener("DOMContentLoaded", render);
+      })();
+    </script>
+  <script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { navigator.serviceWorker.register("./sw.js").catch(function(){}); }</script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+{
+  "38230": {
+    "station": "Lidl — 58 Route de Crémieu",
+    "pdcs": [],
+    "total": 4
+  },
+  "01500": {
+    "station": "FRSITE00000245",
+    "pdcs": [
+      "FRALLEGO6000261",
+      "FRALLEGO6000252",
+      "FRSWSE12347306633",
+      "FRSWSE12347306613",
+      "FRALLEGO6000251",
+      "FRSWSE12347306631",
+      "FRSWSE12347306614",
+      "FRSWSE12347306634",
+      "FRSWSE12347306632",
+      "FRSWSE12347306612",
+      "FRSWSE12347306611",
+      "FRALLEGO6000262"
+    ],
+    "total": 12
+  },
+  "01250": {
+    "station": "Plug Inn Fast Charge — Rest. Le Pétrin",
+    "pdcs": [],
+    "total": 2
+  },
+  "69400": {
+    "station": "FREVZP4917932362345999828",
+    "pdcs": [
+      "FREVZEFAJR14",
+      "FREVZEFAJR16",
+      "FREVZEFAJR1",
+      "FREVZEFAJR7",
+      "FREVZEFAJR10",
+      "FREVZETESS2",
+      "FREVZEFAJR13",
+      "FREVZEFAJR12",
+      "FREVZEFAJR8",
+      "FREVZETESS1",
+      "FREVZEFAJR15",
+      "FREVZEFAJR11",
+      "FREVZEFAJR17",
+      "FREVZEFAJR2",
+      "FREVZEFAJR3",
+      "FREVZEFAJR4",
+      "FREVZEFAJR18",
+      "FREVZEFAJR9",
+      "FREVZEFAJR5",
+      "FREVZEFAJR6"
+    ],
+    "total": 20
+  },
+  "71680": {
+    "station": "FRP01P71270001",
+    "pdcs": [
+      "FRP01E7127000121",
+      "FRP01E7127000113",
+      "FRP01E7127000114",
+      "FRP01E7127000131",
+      "FRQWCE6723M11",
+      "FRQWCE6723M12",
+      "FRP01E7127000111",
+      "FRP01E7127000112"
+    ],
+    "total": 8
+  },
+  "21200": {
+    "station": "FRELCPBEAGH",
+    "pdcs": [
+      "FRELCEQ4NR",
+      "FRFR1ETADV2",
+      "FRFR1ETEBF2",
+      "FRFR1EYFQH1",
+      "FRELCEVSLP",
+      "FRFR1ETADV1",
+      "FRELCEXVZG",
+      "FRELCEKCXC",
+      "FRELCEWGZR",
+      "FRELCENZG7",
+      "FRP01E2105400111",
+      "FRFR1EYFRV1",
+      "FRELCEBG5H",
+      "FRFR1EYFQH2",
+      "FRP01E2105400112",
+      "FRFR1ETEBF1",
+      "FRELCEHPQF",
+      "FRFR1EQCLN1",
+      "FRFR1EQCLN2",
+      "FRFR1EYFRV2"
+    ],
+    "total": 20
+  },
+  "21210": {
+    "station": "Plug Inn Fast Charge — Concession Renault",
+    "pdcs": [],
+    "total": 2
+  },
+  "43100": {
+    "station": "FREBNP3541117863967726786",
+    "pdcs": [
+      "FREBNEBNQML2",
+      "FREBNEBNQML3",
+      "FREBNEBZUMY1",
+      "FREBNEBNQML1",
+      "FREBNEBFNTT2",
+      "FREBNEBCKFV2",
+      "FREBNEBZUMY2",
+      "FREBNEBFNTT3",
+      "FREBNEBCKFV1",
+      "FREBNEBFNTT1"
+    ],
+    "total": 10
+  },
+  "63500": {
+    "station": "Atlante — Rest. Le Chapeau Rouge",
+    "pdcs": [],
+    "total": 2
+  },
+  "39600": {
+    "station": "FREVZP8585042083030920738",
+    "pdcs": [
+      "FREVZEARAM1",
+      "FRQVIE158091501",
+      "FREVZEARAM2",
+      "FRQVIE158025701",
+      "FREVZEARAX2",
+      "FRQVIE162253601",
+      "FREVZEARAX1",
+      "FREVZEVYOM1"
+    ],
+    "total": 8
+  },
+  "25400": {
+    "station": "FRATLP6497982194167566725",
+    "pdcs": [
+      "FRLDLE00002619",
+      "FRLDLE00005880",
+      "FRATLEHYC15022BZ0992A1",
+      "FRLDLE00005879",
+      "FRATLEHYC15022BZ0992A3",
+      "FRLDLE00002620",
+      "FRATLEHYC15022BZ0992A2",
+      "FRSE1ESE25EABA2",
+      "FRSE1ESE25EABACP1"
+    ],
+    "total": 9
+  },
+  "38270": {
+    "station": "FREBNP8451402096747759646",
+    "pdcs": [
+      "FRLDLE00005771",
+      "FRLDLE00001519",
+      "FRLDLE00003460",
+      "FREBNEBMLYV2",
+      "FRLDLE00003459",
+      "FREBNEBMLYV1",
+      "FRLDLE00001520",
+      "FRLDLE00005772"
+    ],
+    "total": 8
+  }
+}
