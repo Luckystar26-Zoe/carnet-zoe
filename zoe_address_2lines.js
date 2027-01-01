@@ -138,7 +138,6 @@
       headText ||
       rawPlace ||
       "Étape";
-    const orderedLogosHtml = orderedLogos
 
     const abrpHit = (typeof hasAbrp !== 'undefined' && hasAbrp && typeof ABRP_LOGO !== 'undefined') ? ABRP_LOGO : null;
     const orderedLogos = [abrpHit, opHit, placeHit].filter(Boolean);
