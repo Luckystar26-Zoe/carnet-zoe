@@ -39,46 +39,60 @@
   <script src="zoe_data_ventilator.js" defer></script>
   <script>
       (() => {
-        <script src="./zoe_data_ventilator.js"></script>
-  const body = document.getElementById("template-steps-body");
-        function render() {
-          const data = JSON.parse(localStorage.getItem("zoe_unified_data_v1") || "{}");
-          const trips = (Array.isArray(data.trips) && data.trips.length ? data.trips : (window.ZoeVentilator?.SEED_TRIPS || []));
-          if (!trip || !Array.isArray(trip.steps)) return;
-          document.getElementById("trip-title").textContent = trip.title || "Modèle d’itinéraire";
-          const km = Number(trip.km || 144);
-          const energy = (km * 145) / 1000;
-          document.getElementById("kpi-distance").textContent = km + " km";
-          document.getElementById("kpi-energy").textContent = energy.toFixed(1).replace(".", ",") + " kWh";
-          const steps = Array.isArray(trip.steps) && trip.steps.length ? trip.steps : [
-  { km: 0, place: "Départ — Snapshot 31/12", note: "12V HS · Repli", soc: 100, charge: false },
-  { km: 144, place: "Arrivée modèle", note: "SOH 81% · 162 259 km", soc: 68, charge: false }
-];
-body.innerHTML = steps.map((s) => `
-            <tr>
-              <td>${s.km} km</td>
-              <td>${s.place}</td>
-              <td>${s.note || "-"}</td>
-              <td><span class="zoe-pill-ok">${s.soc}%</span>${s.charge ? '<span class="zoe-pill-charge">Charge</span>' : ""}</td>
-            </tr>
-          `).join("");
-        }
-        window.addEventListener("zoe:data-ventilated", render);
-  try {
-    if (document.readyState !== "loading") render();
-  } catch (e) {
-  console.error("template render error:", e);
-  const b = document.getElementById("template-steps-body");
-  if (b && !b.innerHTML.trim()) {
-    b.innerHTML = "<tr><td>0 km</td><td>Départ — Snapshot 31/12</td><td>12V HS · Repli</td><td><span class=\"zoe-pill-ok\">100%</span></td></tr><tr><td>144 km</td><td>Arrivée modèle</td><td>SOH 81% · 162 259 km</td><td><span class=\"zoe-pill-ok\">68%</span></td></tr>";
-  }
 
-    console.error("template render error:", e);
-  }
-
-        document.addEventListener("DOMContentLoaded", render);
-      })();
-    </script>
   <script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { navigator.serviceWorker.register("./sw.js").catch(function(){}); }</script>
+<script src="./zoe_data_ventilator.js"></script>
+<script>
+(() => {
+  const body = document.getElementById("template-steps-body");
+  const fallbackSteps = [
+    { km: 0, place: "Départ — Snapshot 31/12", note: "12V HS · Repli", soc: 100, charge: false },
+    { km: 144, place: "Arrivée modèle", note: "SOH 81% · 162 259 km", soc: 68, charge: false }
+  ];
+
+  function render() {
+    if (!body) return;
+    let stored = {};
+    try {
+      stored = JSON.parse(localStorage.getItem("zoe_unified_data_v1") || "{}");
+    } catch (_) {
+      stored = {};
+    }
+    const trips = Array.isArray(stored.trips) && stored.trips.length
+      ? stored.trips
+      : (window.ZOE_VENTILATOR && typeof window.ZOE_VENTILATOR.getData === "function"
+          ? window.ZOE_VENTILATOR.getData().trips
+          : []);
+    const trip = (Array.isArray(trips) && trips[0]) || window.zoeCurrentTrip || { km: 144, steps: fallbackSteps };
+
+    const titleEl = document.getElementById("trip-title");
+    if (titleEl) titleEl.textContent = trip.label || trip.title || "Modèle d'itinéraire";
+
+    const km = Number(trip.km || 144);
+    const energy = (km * 145) / 1000;
+    const kmEl = document.getElementById("kpi-distance");
+    const enEl = document.getElementById("kpi-energy");
+    if (kmEl) kmEl.textContent = km + " km";
+    if (enEl) enEl.textContent = energy.toFixed(1).replace(".", ",") + " kWh";
+
+    const steps = Array.isArray(trip.steps) && trip.steps.length ? trip.steps : fallbackSteps;
+    body.innerHTML = steps.map((s) => `
+      <tr>
+        <td>${s.km} km</td>
+        <td>${s.place}</td>
+        <td>${s.note || "-"}</td>
+        <td><span class="zoe-pill-ok">${s.soc}%</span>${s.charge ? '<span class="zoe-pill-charge">Charge</span>' : ""}</td>
+      </tr>
+    `).join("");
+  }
+
+  window.addEventListener("zoe:data-ventilated", render);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", render, { once: true });
+  } else {
+    render();
+  }
+})();
+</script>
 </body>
 </html>
