@@ -17,7 +17,7 @@
     { label: "Carnet", href: carnetBase + "carnet.html" },
     { label: "Éditeur", href: plannerBase + "editeur.html" },
     { label: "Widgets", href: carnetBase + "widgets.html" },
-    { label: "Multitool", href: plannerBase + "multitool.html" }
+    { label: "Multitool", href: plannerBase + "multitool-host.html" }
   ];
 
   const toNum = (v, min, max) => {
