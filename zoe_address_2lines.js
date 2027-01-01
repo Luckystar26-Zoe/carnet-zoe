@@ -117,7 +117,7 @@
     const isSupermarket = SUPERMARKET_KEYS.some((k) => hay.includes(k));
     const isRestaurant = /\brestaurant\b/i.test(cleanPlace);
     const isCraftOrTrade = /\b(?:commerce|commer[cç]ant|artisan|boulanger(?:ie)?|p[aâ]tisserie|boucherie|charcuterie|garage|atelier|boutique|magasin|opticien|pharmacie|coiffeur|pressing|quincaillerie)\b/i.test(`${cleanPlace} ${note}`);
-    const isCommerce = !isPlace && !isSupermarket && !isRestaurant && !opHit && isCraftOrTrade;
+    const isCommerce = !isPlace && !isSupermarket && !isRestaurant && isCraftOrTrade;
 
     const opHit = SQUARE_OPERATOR_RULES.find((r) => hay.includes(r.key)) || null;
     const placeHit = RECT_PLACE_RULES.find((r) => hay.includes(r.key)) || (isCommerce ? COMMERCE_LOGO : null);
