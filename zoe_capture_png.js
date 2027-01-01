@@ -63,27 +63,46 @@ async function captureTargetPng() {
       ctx.fillRect(0, 0, width, height);
       ctx.drawImage(img, 0, 0, width, height);
 
-      const blob = await await new Promise((resolve, reject) => {
-    try {
-      canvas.toBlob((blob) => {
-        if (blob) return resolve(blob);
-        reject(new Error('toBlob returned null'));
-      }, 'image/png');
-    } catch (e) {
+      let blob = null;
+      let safariTainted = false;
       try {
-        const dataUrl = canvas.toDataURL('image/png');
-        const a = document.createElement('a');
-        a.href = dataUrl;
-        a.download = 'carnet-zoe.png';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        resolve(null);
-      } catch (_) {
-        reject(e);
+        blob = await new Promise((resolve, reject) => {
+          try {
+            canvas.toBlob((b) => {
+              if (b) return resolve(b);
+              reject(new Error('toBlob returned null'));
+            }, 'image/png');
+          } catch (err) {
+            reject(err);
+          }
+        });
+      } catch (err) {
+        if (err && err.name === 'SecurityError') {
+          safariTainted = true;
+        } else {
+          throw err;
+        }
       }
-    }
-  });
+      if (safariTainted && !blob) {
+        try {
+          const svgEl = document.querySelector('svg');
+          if (svgEl) {
+            const serializer = new XMLSerializer();
+            const svgStr = serializer.serializeToString(svgEl);
+            const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(svgBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'carnet-zoe.svg';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            return 'downloaded';
+          }
+        } catch (_) {}
+        return 'copied';
+      }
 
       if (navigator.clipboard && window.ClipboardItem) {
         try {
