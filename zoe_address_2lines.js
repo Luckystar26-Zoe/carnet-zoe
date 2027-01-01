@@ -155,6 +155,12 @@
       montagnat: false,
       beaune: false
     };
+    const PLUG_INN_LOUNGE_ACCESS = {
+      codeDigits: 4,
+      chargeRequired: true,
+      ccs: 'immediate_on_start',
+      t2s_22kw: { method: 'support_call', ivr: ['1', '2'] }
+    };
     const plugInnHit = /plug[\s_-]*inn|fast[\s_-]*charge/i.test(hay || rawPlace || '') ? PLUG_INN_META : null;
     const restaurantHit = /\brestaurant\b|\bp[eé]trin\b|\bbistro\b|\bauberge\b/i.test(rawPlace || hay || '')
       ? { key: 'restaurant', file: './assets/restaurant.png', label: 'Restaurant', shape: 'rect' } : null;
