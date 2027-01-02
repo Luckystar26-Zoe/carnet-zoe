@@ -71,7 +71,7 @@
     let host = document.getElementById("zoe-topbar-slot");
     if (!host) {
       host = document.createElement("div");
-      host.id = "zoe-topbar-slot";
+      host.id = "zoe-topbar-slot"; host.removeAttribute("hidden"); host.removeAttribute("aria-hidden"); host.style.display = "";
       document.body.prepend(host);
     }
     document.querySelectorAll("#zoe-topbar-slot").forEach((el, i) => { if (i > 0) el.remove(); });
@@ -124,4 +124,18 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render, { once: true });
   else render();
+})();
+/* zoe-topbar-clean-css */
+(() => {
+  if (document.getElementById("zoe-topbar-clean-css")) return;
+  const st = document.createElement("style");
+  st.id = "zoe-topbar-clean-css";
+  st.textContent = `
+    #zoe-topbar-slot { display: block !important; width: 100% !important; min-height: 52px !important; }
+    header.zoe-topbar { display: flex !important; align-items: center !important; justify-content: space-between !important; flex-wrap: wrap !important; gap: 10px 16px !important; min-height: 52px !important; padding: 6px 14px !important; box-sizing: border-box !important; }
+    header.zoe-topbar .zoe-nav { display: flex !important; align-items: center !important; flex-wrap: wrap !important; gap: 8px 14px !important; }
+    header.zoe-topbar .zoe-nav a, header.zoe-topbar a { display: inline-flex !important; align-items: center !important; padding: 4px 8px !important; text-decoration: none !important; white-space: nowrap !important; }
+    header.zoe-topbar .zoe-actions { display: flex !important; align-items: center !important; flex-wrap: wrap !important; gap: 8px !important; }
+  `;
+  (document.head || document.documentElement).appendChild(st);
 })();
