@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Éditeur d’Itinéraires — Carnet Zoé</title>
+  <meta name="theme-color" content="#0b1017" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="zoe_theme.css" />
+<style id="zoe-clean-shell">:root{color-scheme:dark;--zoe-topbar-h:52px}html,body{margin:0;padding:0;background:#0b1220;color:#e5e7eb}body{padding-top:var(--zoe-topbar-h)}#zoe-topbar-slot{min-height:var(--zoe-topbar-h)}nav.zoe-integ-bar,.zoe-integ-bar,iframe,.embed-frame,.host-frame{display:none!important}</style>
+</head>
+<body>
+  <div class="zoe-container">
+    <div id="zoe-topbar-slot"></div>
+    
+    <header class="zoe-header">
+      <h1>Éditeur d’Itinéraires (T1–T11 &amp; JSON)</h1>
+      <div class="zoe-actions">
+        <button type="button" class="zoe-btn zoe-btn-primary" id="ed-save">Enregistrer</button>
+        <button type="button" class="zoe-btn" id="ed-copy">Copier JSON</button>
+      </div>
+    </header>
+    <section class="zoe-panel">
+      <label class="zoe-field">JSON des itinéraires
+        <textarea id="ed-json" class="zoe-textarea" rows="18"></textarea>
+      </label>
+      <div id="ed-status" class="zoe-status" style="margin-top:8px;">Prêt.</div>
+    </section>
+    
+  </div>
+  <script src="zoe_topbar_clean.js" defer></script>
+<script></script>
+<script></script>
+  <script src="zoe_data_ventilator.js" defer></script>
+  <script>
+      (() => {
+        const ta = document.getElementById("ed-json");
+        const st = document.getElementById("ed-status");
+        function load() {
+          const data = JSON.parse(localStorage.getItem("zoe_unified_data_v1") || "{}");
+          ta.value = JSON.stringify(data.trips || [], null, 2);
+        }
+        document.getElementById("ed-save")?.addEventListener("click", () => {
+          try {
+            const trips = JSON.parse(ta.value);
+            const data = JSON.parse(localStorage.getItem("zoe_unified_data_v1") || "{}");
+            data.trips = trips;
+            localStorage.setItem("zoe_unified_data_v1", JSON.stringify(data));
+            st.textContent = "Enregistré dans le stockage local.";
+          } catch (e) {
+            st.textContent = "JSON invalide : " + e.message;
+          }
+        });
+        document.getElementById("ed-copy")?.addEventListener("click", async () => {
+          await navigator.clipboard?.writeText(ta.value).catch(() => {});
+          st.textContent = "JSON copié dans le presse-papiers.";
+        });
+        window.addEventListener("zoe:data-ventilated", load);
+        document.addEventListener("DOMContentLoaded", load);
+      })();
+    </script>
+  <script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { navigator.serviceWorker.register("./sw.js").catch(function(){}); }</script>
+</body>
+</html>
