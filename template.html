@@ -108,5 +108,42 @@
 })();
 </script>
 
+
+<script>
+/* ZOE_TEMPLATE_LOGO_BINDER */
+(() => {
+  const bindLogos = () => {
+    if (typeof window.resolveZoeLogo !== "function") return;
+    document.querySelectorAll("img").forEach(img => {
+      const src = img.getAttribute("src") || "";
+      if (/\/logos\/|\.svg(\?|$)/i.test(src)) {
+        const mapped = window.resolveZoeLogo(src + " " + (img.alt || ""));
+        if (mapped && img.src !== mapped) img.src = mapped;
+      }
+    });
+    document.querySelectorAll("table tr").forEach(tr => {
+      const tds = tr.querySelectorAll("td");
+      if (tds.length < 2) return;
+      const ctx = `${tds[1]?.textContent || ""} ${tds[2]?.textContent || ""}`;
+      const logo = window.resolveZoeLogo(ctx);
+      if (!logo) return;
+      const target = tds[2] || tds[1];
+      if (target && !target.querySelector("img.zoe-auto-logo")) {
+        const img = document.createElement("img");
+        img.className = "zoe-auto-logo";
+        img.src = logo;
+        img.alt = "";
+        img.loading = "lazy";
+        img.style.cssText = "height:18px;width:auto;vertical-align:middle;margin-right:6px;border-radius:3px;";
+        img.onerror = () => img.remove();
+        target.prepend(img);
+      }
+    });
+  };
+  window.addEventListener("load", () => setTimeout(bindLogos, 300));
+  new MutationObserver(bindLogos).observe(document.body || document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+
 </body>
 </html>

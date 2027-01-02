@@ -1022,3 +1022,61 @@ window.ZOE_AVAILABLE_LOGOS = {"alpine": "alpine.png", "charge-elec": "charge-ele
   }
   window.addEventListener("load", function () { setTimeout(ensureNav, 220); }, { once: true });
 })();
+
+
+/* ZOE_ASSETS_LOGO_MAP */
+window.ZOE_LOGO_BASE = "https://luckystar26-zoe.github.io/zoe-planner-pro/assets/";
+window.ZOE_LOGO_FILES = {
+  abrp: "ABRP.png",
+  aire: "aire.png",
+  aire_repos: "aire_de_repos.png",
+  allego: "allego.png",
+  alpine: "alpine.png",
+  atlante: "atlante.png",
+  auchan: "auchan.png",
+  borne: "borne.png",
+  carrefour: "carrefour.png",
+  charge_elec: "charge-elec.png",
+  chargepoint: "chargepoint.png",
+  commerce: "commerce.png",
+  domicile: "domicile.png",
+  fastned: "fastned.png",
+  freshmile: "freshmile.png",
+  intermarche: "intermarche.png",
+  ionity: "ionity.png",
+  izivia: "izivia.png",
+  leclerc: "leclerc.png",
+  leplein: "leplein.png",
+  lidl: "lidl.png",
+  lounge: "lounge.png",
+  mairie: "mairie.png",
+  parking: "parking.png",
+  pluginn: "pluginn.png",
+  renault: "renault.png",
+  restaurant: "restaurant.png",
+  sowatt: "sowattsolutions.png",
+  supermarche: "supermarche.png",
+  superu: "superu.png",
+  tesla: "tesla.png",
+  wcpmr: "wcpmr.png",
+  wcpmr24: "wcpmr24.png"
+};
+window.resolveZoeLogo = function(text) {
+  const s = String(text || "").toLowerCase();
+  const rules = [
+    ["sowatt", "sowatt"], ["domicile", "domicile"], ["mairie", "mairie"],
+    ["lidl", "lidl"], ["intermarch", "intermarche"], ["carrefour", "carrefour"],
+    ["leclerc", "leclerc"], ["auchan", "auchan"], ["super u", "superu"], ["superu", "superu"],
+    ["tesla", "tesla"], ["ionity", "ionity"], ["fastned", "fastned"],
+    ["allego", "allego"], ["atlante", "atlante"], ["izivia", "izivia"],
+    ["chargepoint", "chargepoint"], ["charge-elec", "charge_elec"], ["plug inn", "pluginn"], ["pluginn", "pluginn"],
+    ["alpine", "alpine"], ["renault", "renault"], ["abrp", "abrp"], ["freshmile", "freshmile"],
+    ["restaurant", "restaurant"], ["commerce", "commerce"], ["lounge", "lounge"],
+    ["parking", "parking"], ["borne", "borne"], ["wc pmr 24", "wcpmr24"], ["wc pmr", "wcpmr"],
+    ["aire de repos", "aire_repos"], ["aire", "aire"]
+  ];
+  for (const [needle, key] of rules) {
+    if (s.includes(needle)) return window.ZOE_LOGO_BASE + window.ZOE_LOGO_FILES[key];
+  }
+  return null;
+};
