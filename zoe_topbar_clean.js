@@ -125,3 +125,17 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render, { once: true });
   else render();
 })();
+/* zoe-topbar-inline-style */
+(() => {
+  if (document.getElementById("zoe-topbar-inline-style")) return;
+  const st = document.createElement("style");
+  st.id = "zoe-topbar-inline-style";
+  st.textContent = `
+    #zoe-topbar-slot { display: block !important; width: 100% !important; min-height: 52px !important; }
+    header.zoe-topbar { display: flex !important; align-items: center !important; justify-content: space-between !important; flex-wrap: wrap !important; gap: 10px 16px !important; min-height: 52px !important; padding: 6px 14px !important; box-sizing: border-box !important; }
+    header.zoe-topbar .zoe-nav { display: flex !important; align-items: center !important; flex-wrap: wrap !important; gap: 8px 14px !important; }
+    header.zoe-topbar .zoe-nav a, header.zoe-topbar a { display: inline-flex !important; align-items: center !important; padding: 4px 8px !important; text-decoration: none !important; white-space: nowrap !important; }
+    header.zoe-topbar .zoe-actions { display: flex !important; align-items: center !important; flex-wrap: wrap !important; gap: 8px !important; }
+  `;
+  (document.head || document.documentElement).appendChild(st);
+})();
