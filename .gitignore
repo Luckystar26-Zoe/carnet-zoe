@@ -3,3 +3,5 @@
 *.tmp
 .abrp_token
 .abrp_api_key
+abrp_tok.txt
+*.env
