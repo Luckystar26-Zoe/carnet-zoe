@@ -570,7 +570,7 @@
     "option": true
   },
   "t6": {
-    "t": "Trajet 6 — Vivien Champvert • 278 km",
+    "t": "Trajet 6 — Vivien Champvert • 273 km",
     "km": 278,
     "steps": [
       {
@@ -1228,5 +1228,6 @@
         "pdc": "2/2 T2S · 22 kW"
       }
     ]
-  }
+  },
+  "option": true
 }

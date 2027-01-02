@@ -1,0 +1,1214 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Générateur de logos</title></head><body><script>
+(() => {
+  "use strict";
+
+  const PREFS_KEY = "zoe_logo_gen_prefs_v3";
+  const IDB_NAME = "zoe_logo_gen_idb";
+  const IDB_STORE = "handles";
+  const DIR_KEY = "download_dir";
+
+  const TEMPLATES = {
+    square: { width: 22, height: 22, radius: 3, svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 22 22\" width=\"22\" height=\"22\"><rect x=\"0\" y=\"0\" width=\"22\" height=\"22\" rx=\"3\" fill=\"#FFFFFF\"/></svg>" },
+    rect:   { width: 76, height: 22, radius: 3, svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 76 22\" width=\"76\" height=\"22\"><rect x=\"0.375\" y=\"0.375\" width=\"75.25\" height=\"21.25\" rx=\"3\" fill=\"#FFFFFF\" stroke=\"#CBD5E1\" stroke-width=\"0.75\"/></svg>" }
+  };
+
+  const CATEGORIES = [
+    { id: "mairie",     label: "MAIRIE",      color: "#1e293b", icon: "🏛" },
+    { id: "domicile",   label: "DOMICILE",    color: "#0f766e", icon: "🏠" },
+    { id: "commerce",   label: "COMMERCE",    color: "#0f766e", icon: "🏬" },
+    { id: "restaurant", label: "RESTAURANT",  color: "#991b1b", icon: "🍽" },
+    { id: "parking",    label: "PARKING",     color: "#1d4ed8", icon: "P"  },
+    { id: "borne",      label: "BORNE VE",    color: "#065f46", icon: "⚡" },
+    { id: "aire",       label: "AIRE",        color: "#0369a1", icon: "🛣" },
+    { id: "lounge",     label: "LOUNGE",      color: "#475569", icon: "🛋" },
+    { id: "wc_pmr",     label: "WC PMR",      color: "#1d4ed8", icon: "♿" },
+    { id: "wc_pmr_24",  label: "WC PMR 24/7",color: "#1d4ed8", icon: "♿" },
+    { id: "custom",     label: "LIBRE",       color: "#334155", icon: "★"  }
+  ];
+
+  let dirHandle = null;
+  let tplImgs = { square: null, rect: null };
+  let currentCat = CATEGORIES[0];
+
+  function loadPrefs() {
+    try {
+      const r = JSON.parse(localStorage.getItem(PREFS_KEY) || "{}");
+      return {
+        theme: ["light", "dark", "auto"].includes(r.theme) ? r.theme : "auto",
+        mode: ["square", "rect"].includes(r.mode) ? r.mode : "square",
+        padding: typeof r.padding === "number" ? r.padding : 1,
+        scale: [1, 2, 4, 8].includes(Number(r.scale)) ? Number(r.scale) : 4,
+        trimMargins: r.trimMargins !== undefined ? Boolean(r.trimMargins) : true,
+        borderEnabled: r.borderEnabled !== undefined ? Boolean(r.borderEnabled) : false,
+        borderColor: /^#[0-9a-fA-F]{6}$/.test(r.borderColor || "") ? r.borderColor : "#CBD5E1",
+        dirName: typeof r.dirName === "string" ? r.dirName : ""
+      };
+    } catch (_) {
+      return {
+        theme: "auto", mode: "square", padding: 1, scale: 4,
+        trimMargins: true, borderEnabled: false, borderColor: "#CBD5E1", dirName: ""
+      };
+    }
+  }
+
+  const state = { ...loadPrefs(), items: [] };
+
+  function savePrefs() {
+    try {
+      localStorage.setItem(PREFS_KEY, JSON.stringify({
+        theme: state.theme, mode: state.mode, padding: state.padding, scale: state.scale,
+        trimMargins: state.trimMargins, borderEnabled: state.borderEnabled,
+        borderColor: state.borderColor, dirName: state.dirName
+      }));
+    } catch (_) {}
+  }
+
+  function openIdb() {
+    return new Promise((res, rej) => {
+      if (!("indexedDB" in window)) return rej(new Error("no idb"));
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        if (!req.result.objectStoreNames.contains(IDB_STORE)) req.result.createObjectStore(IDB_STORE);
+      };
+      req.onsuccess = () => res(req.result);
+      req.onerror = () => rej(req.error);
+    });
+  }
+
+  async function saveDirHandle(handle) {
+    try {
+      const db = await openIdb();
+      const tx = db.transaction(IDB_STORE, "readwrite");
+      tx.objectStore(IDB_STORE).put(handle, DIR_KEY);
+    } catch (_) {}
+  }
+
+  async function restoreDirHandle() {
+    try {
+      const db = await openIdb();
+      const tx = db.transaction(IDB_STORE, "readonly");
+      const req = tx.objectStore(IDB_STORE).get(DIR_KEY);
+      req.onsuccess = () => {
+        if (req.result) {
+          dirHandle = req.result;
+          state.dirName = dirHandle.name || state.dirName;
+          updateDirUi();
+        }
+      };
+    } catch (_) {}
+  }
+
+  function svgToImage(svgText) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgText);
+    });
+  }
+
+  function detectShape(w, h) {
+    return (Math.max(1, w) / Math.max(1, h)) >= 1.45 ? "rect" : "square";
+  }
+
+  function getTightBounds(img, natW, natH) {
+    const maxSample = 512;
+    const ratio = Math.min(1, maxSample / Math.max(natW, natH));
+    const sw = Math.max(1, Math.round(natW * ratio));
+    const sh = Math.max(1, Math.round(natH * ratio));
+    const c = document.createElement("canvas");
+    c.width = sw; c.height = sh;
+    const ctx = c.getContext("2d", { willReadFrequently: true });
+    ctx.clearRect(0, 0, sw, sh);
+    ctx.drawImage(img, 0, 0, sw, sh);
+    let data;
+    try { data = ctx.getImageData(0, 0, sw, sh).data; } catch (_) {
+      return { sx: 0, sy: 0, sWidth: natW, sHeight: natH };
+    }
+    let minX = sw, minY = sh, maxX = -1, maxY = -1;
+    for (let y = 0; y < sh; y++) {
+      for (let x = 0; x < sw; x++) {
+        const i = (y * sw + x) * 4;
+        const a = data[i + 3];
+        if (a < 18) continue;
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        if (!(r >= 238 && g >= 238 && b >= 238 && a > 235)) {
+          if (x < minX) minX = x;
+          if (y < minY) minY = y;
+          if (x > maxX) maxX = x;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+    if (maxX < minX || maxY < minY) return { sx: 0, sy: 0, sWidth: natW, sHeight: natH };
+    minX = Math.max(0, minX - 1); minY = Math.max(0, minY - 1);
+    maxX = Math.min(sw - 1, maxX + 1); maxY = Math.min(sh - 1, maxY + 1);
+    const inv = 1 / ratio;
+    return {
+      sx: Math.floor(minX * inv), sy: Math.floor(minY * inv),
+      sWidth: Math.max(1, Math.ceil((maxX - minX + 1) * inv)),
+      sHeight: Math.max(1, Math.ceil((maxY - minY + 1) * inv))
+    };
+  }
+
+  function roundRectPath(ctx, x, y, w, h, r) {
+    const rr = Math.max(0, Math.min(r, w / 2, h / 2));
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.lineTo(x + w - rr, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+    ctx.lineTo(x + w, y + h - rr);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+    ctx.lineTo(x + rr, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+    ctx.lineTo(x, y + rr);
+    ctx.quadraticCurveTo(x, y, x + rr, y);
+    ctx.closePath();
+  }
+
+  /* ZOE_CAT_PRO_V15 */
+  function zoeBuildProRectSvg(label, iconKey, color, withBorder) {
+    const clean = String(label || "LIEU").replace(/[<>&"]/g, "").trim().toUpperCase() || "LIEU";
+    const col = /^#[0-9a-fA-F]{6}$/.test(color || "") ? color : "#1e293b";
+    const stroke = withBorder ? ' stroke="#CBD5E1" stroke-width="0.75"' : "";
+
+    const ICONS = {
+      commerce: '<path d="M4.5 5h13l1 4.2v1.6h-1.1V17h-1.6v-5.2H12.5V17H5.5v-6.2H3.5V9.2zm1.8 1.6-.6 2.6h10.6l-.6-2.6z"/>',
+      aire: '<path d="M8.2 4.8h5.6L18.5 17.2h-3.2l-.9-2.8H7.6l-.9 2.8H3.5zm2.8 0v2.4M11 8.6v2.2M11 12.2v2.2"/>',
+      lounge: '<path d="M5.5 10.5A2.5 2.5 0 0 1 8 8h6a2.5 2.5 0 0 1 2.5 2.5v1.3H18a1.5 1.5 0 0 1 1.5 1.5v2.7h-1.8v-1.2H4.3v1.2H2.5v-2.7A1.5 1.5 0 0 1 4 11.8h1.5z"/>',
+      pmr: '<circle cx="12.6" cy="5.2" r="1.7"/><path d="M10.4 7.6h2.7v3.6h4.1l1.2 4.9-1.6.4-.9-3.6H11.5l-.4-4.2h-1.8z"/><path d="M12.2 17.5a4.2 4.2 0 1 1 3.7-6.2l1.3.9a5.8 5.8 0 1 1-7.4-2.1l.6 1.5a4.2 4.2 0 0 0 2.8 5.9z"/>',
+      mairie: '<path d="M4 15h14v1.5H4zm1.5-2.5v-4h1.5v4zm3 0v-4H10v4zm3 0v-4H13v4zm3 0v-4H17v4zM3.5 8 11 4.5 18.5 8z"/>',
+      domicile: '<path d="M11 4.5 4 10v6h4.5v-4h5v4H18v-6z"/>',
+      restaurant: '<path d="M6.5 5v5.5M8.5 5v5.5M7.5 10.5V17M14.5 5c1.6 0 2.5 1.4 2.5 3.3 0 1.4-.6 2.4-1.5 2.7V17h-1.8v-6c-.9-.3-1.5-1.3-1.5-2.7C12.2 6.4 13 5 14.5 5z"/>',
+      parking: '<path d="M6.5 17V5h4.8c2.2 0 3.7 1.3 3.7 3.4 0 2.2-1.5 3.5-3.7 3.5H8.8V17zm2.3-7.2h2.2c1 0 1.6-.5 1.6-1.4s-.6-1.3-1.6-1.3H8.8z"/>',
+      borne: '<path d="M12.5 4 6.5 12h4.2l-1.2 6 6-8h-4.2z"/>',
+      hotel: '<path d="M4 7.5h2v8H4zm3 3h11v5h-1.8v-2.2H7.2v2.2H7zm1.2-2.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zm3.2.8H17a1.8 1.8 0 0 1 1.8 1.8v.8h-7.4z"/>',
+      gare: '<path d="M6.5 5.5h9A2.5 2.5 0 0 1 18 8v6.5a2 2 0 0 1-2 2l1 1.2v.3h-1.8l-1.2-1.5H9.9L8.7 18.5H7v-.3l1-1.2a2 2 0 0 1-2-2V8a2.5 2.5 0 0 1 1.5-2.5zm1.5 2v3.5h6V7.5zm.5 6.8a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 0 0 0 2.2zm5 0a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 0 0 0 2.2z"/>',
+      pharmacie: '<path d="M9 5h4v4h4v4h-4v4H9v-4H5V9h4z"/>',
+      boulangerie: '<path d="M4.5 12.5c0-3.3 2.9-5.5 6.5-5.5s6.5 2.2 6.5 5.5c0 1.8-1.1 3-2.7 3.3H7.2c-1.6-.3-2.7-1.5-2.7-3.3zm3.6-3.1v4.4m2.9-4.7v4.7m2.9-4.4v4.4"/>',
+      custom: '<path d="m11 4.6 1.9 3.9 4.3.6-3.1 3 .7 4.3L11 13.4l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/>'
+    };
+
+    const key = Object.prototype.hasOwnProperty.call(ICONS, iconKey) ? iconKey : "custom";
+    const len = clean.length;
+    const fontSize = len <= 6 ? 7.8 : len <= 9 ? 6.8 : len <= 12 ? 5.8 : 5.0;
+    const tracking = len > 10 ? 0.15 : 0.45;
+
+    return (
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 22" width="304" height="88">' +
+      '<rect x="0.375" y="0.375" width="75.25" height="21.25" rx="3" fill="#FFFFFF"' + stroke + '/>' +
+      '<g transform="translate(3, 2.2) scale(0.78)" fill="' + col + '">' + ICONS[key] + '</g>' +
+      '<line x1="21.5" y1="5" x2="21.5" y2="17" stroke="#E2E8F0" stroke-width="0.8"/>' +
+      '<text x="47.5" y="13.8" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Inter,Segoe UI,sans-serif" ' +
+      'font-size="' + fontSize + '" font-weight="700" letter-spacing="' + tracking + '" fill="' + col + '">' + clean + '</text>' +
+      '</svg>'
+    );
+  }
+
+  function renderWithTemplate(item, shape) {
+    const tpl = TEMPLATES[shape] || TEMPLATES.square;
+    const scale = state.scale;
+    const W = Math.round(tpl.width * scale);
+    const H = Math.round(tpl.height * scale);
+    const pad = state.padding * scale;
+    const rad = tpl.radius * scale;
+
+    const canvas = document.createElement("canvas");
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.clearRect(0, 0, W, H);
+
+    if (tplImgs[shape]) {
+      ctx.drawImage(tplImgs[shape], 0, 0, W, H);
+    } else {
+      roundRectPath(ctx, 0, 0, W, H, rad);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+    }
+
+    ctx.save();
+    roundRectPath(ctx, pad, pad, Math.max(1, W - pad * 2), Math.max(1, H - pad * 2), Math.max(0, rad - pad * 0.5));
+    ctx.clip();
+
+    let src = { sx: 0, sy: 0, sWidth: item.naturalW, sHeight: item.naturalH };
+    if (state.trimMargins) {
+      if (!item.tightBounds) item.tightBounds = getTightBounds(item.img, item.naturalW, item.naturalH);
+      src = item.tightBounds;
+    }
+
+    const availW = Math.max(1, W - pad * 2);
+    const availH = Math.max(1, H - pad * 2);
+    const fit = Math.min(availW / src.sWidth, availH / src.sHeight);
+    const drawW = src.sWidth * fit;
+    const drawH = src.sHeight * fit;
+    ctx.drawImage(item.img, src.sx, src.sy, src.sWidth, src.sHeight, (W - drawW) / 2, (H - drawH) / 2, drawW, drawH);
+    ctx.restore();
+
+    if (state.borderEnabled) {
+      const sw = Math.max(1, 0.75 * scale);
+      roundRectPath(ctx, sw / 2, sw / 2, W - sw, H - sw, Math.max(0, rad - sw / 2));
+      ctx.strokeStyle = state.borderColor;
+      ctx.lineWidth = sw;
+      ctx.stroke();
+    }
+    return canvas;
+  }
+
+  function canvasToBlobAsync(canvas) {
+    return new Promise((resolve) => {
+      canvas.toBlob((blob) => {
+        if (blob) return resolve(blob);
+        const [meta, b64] = canvas.toDataURL("image/png").split(",");
+        const mime = /data:([^;]+)/.exec(meta)?.[1] || "image/png";
+        const bin = atob(b64);
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        resolve(new Blob([arr], { type: mime }));
+      }, "image/png");
+    });
+  }
+
+  async function writeBlobToTarget(filename, blob) {
+    if (dirHandle && typeof dirHandle.getFileHandle === "function") {
+      try {
+        const perm = await dirHandle.queryPermission({ mode: "readwrite" });
+        const st = perm === "granted" ? perm : await dirHandle.requestPermission({ mode: "readwrite" });
+        if (st === "granted") {
+          const fh = await dirHandle.getFileHandle(filename, { create: true });
+          const wr = await fh.createWritable();
+          await wr.write(blob);
+          await wr.close();
+          return `saved:${dirHandle.name}/${filename}`;
+        }
+      } catch (_) {}
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    return `browser:${filename}`;
+  }
+
+  const style = document.createElement("style");
+  style.textContent = `
+    :root { color-scheme: dark light; }
+    body.zoe-dark { background:#090d16; color:#e2e8f0; margin:0; }
+    body.zoe-light { background:#f8fafc; color:#0f172a; margin:0; }
+    .zoe-wrap { max-width:1160px; margin:0 auto; padding:20px; font-family:system-ui,-apple-system,sans-serif; }
+    .zoe-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:14px 18px; border-radius:14px; border:1px solid #334155; background:rgba(15,23,42,.92); position:sticky; top:10px; z-index:20; }
+    body.zoe-light .zoe-top { background:rgba(255,255,255,.94); border-color:#cbd5e1; }
+    .zoe-panel { margin-top:16px; border-radius:14px; border:1px solid #334155; background:#0f172a; padding:16px; }
+    body.zoe-light .zoe-panel { background:#fff; border-color:#cbd5e1; }
+    .zoe-grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+    .zoe-btn { border:1px solid #475569; background:#1e293b; color:#f8fafc; border-radius:10px; padding:8px 12px; font-size:12px; font-weight:600; cursor:pointer; }
+    body.zoe-light .zoe-btn { background:#f1f5f9; color:#0f172a; border-color:#cbd5e1; }
+    .zoe-btn.primary { background:#2563eb; border-color:#2563eb; color:#fff; }
+    .zoe-btn.auto { background:#059669; border-color:#059669; color:#fff; }
+    .zoe-btn.active { outline:2px solid #3b82f6; }
+    .zoe-drop { margin-top:16px; border:2px dashed #475569; border-radius:14px; padding:22px; text-align:center; cursor:pointer; }
+    .zoe-bar { margin-top:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:12px 16px; border-radius:14px; border:1px solid #334155; background:#0f172a; }
+    body.zoe-light .zoe-bar { background:#fff; border-color:#cbd5e1; }
+    .zoe-cards { margin-top:16px; display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; }
+    .zoe-item { border-radius:14px; border:1px solid #334155; background:#0f172a; padding:12px; display:flex; flex-direction:column; gap:10px; }
+    body.zoe-light .zoe-item { background:#fff; border-color:#cbd5e1; }
+    .zoe-prev { height:106px; border-radius:10px; display:flex; align-items:center; justify-content:center; border:1px solid #334155; background:repeating-conic-gradient(#1e293b 0% 25%, #0f172a 0% 50%) 50% / 16px 16px; }
+    .zoe-toast { position:fixed; right:18px; bottom:18px; background:#0f172a; color:#fff; border:1px solid #3b82f6; padding:10px 14px; border-radius:10px; font-size:12px; opacity:0; transition:opacity .2s; pointer-events:none; z-index:50; }
+    .zoe-toast.show { opacity:1; }
+    .zoe-in { padding:8px 10px; border-radius:10px; border:1px solid #475569; background:transparent; color:inherit; font-size:12px; }
+  `;
+  document.head.appendChild(style);
+
+  document.body.innerHTML = `
+    <div class="zoe-wrap">
+      <header class="zoe-top">
+        <div>
+          <strong>Générateur de logos</strong>
+          <div style="font-size:11px;opacity:.75">Modèles SVG intégrés : Carré 22×22 &amp; Rectangle 76×22 · Recadrage centré sans déformation</div>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button type="button" class="zoe-btn" data-theme="light">Jour</button>
+          <button type="button" class="zoe-btn" data-theme="dark">Nuit</button>
+          <button type="button" class="zoe-btn" data-theme="auto">Auto</button>
+        </div>
+      </header>
+
+      <section class="zoe-panel zoe-grid2">
+        <div>
+          <strong style="font-size:13px;display:block;margin-bottom:8px;">Modèle manuel</strong>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <button type="button" id="mode-square" class="zoe-btn" style="padding:12px;text-align:left;">
+              <div>Carré blanc</div><div style="font-family:monospace;font-size:11px;opacity:.75;">22×22 px</div>
+            </button>
+            <button type="button" id="mode-rect" class="zoe-btn" style="padding:12px;text-align:left;">
+              <div>Rectangle blanc</div><div style="font-family:monospace;font-size:11px;opacity:.75;">76×22 px</div>
+            </button>
+          </div>
+        </div>
+        <div>
+          <strong style="font-size:13px;display:block;margin-bottom:8px;">Cadrage, bordure &amp; dossier</strong>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <span id="dir-label" style="font-family:monospace;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Défaut navigateur</span>
+            <button type="button" id="btn-dir" class="zoe-btn primary">Dossier</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:12px;">
+            <label><input id="opt-trim" type="checkbox"> Recadrer bords</label>
+            <label><input id="opt-border" type="checkbox"> Bordure</label>
+            <input id="opt-border-color" type="color" style="width:32px;height:22px;border:none;background:transparent;cursor:pointer;">
+            <label style="font-size:11px;">Marge <input id="opt-pad" type="range" min="0" max="4" step="0.5" style="width:70px;vertical-align:middle;"></label>
+            <select id="opt-scale" class="zoe-in" style="padding:4px 6px;">
+              <option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="zoe-panel">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <strong style="font-size:13px;">Génération libre — Catégories &amp; logos (Rectangle blanc 76×22)</strong>
+          <span id="cat-status" style="font-family:monospace;font-size:11px;opacity:.75;">Prêt</span>
+        </div>
+        <div id="cat-presets" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+          ${CATEGORIES.map((c, i) => `<button type="button" class="zoe-btn ${i === 0 ? "active" : ""}" data-cat="${c.id}">${c.icon} ${c.label}</button>`).join("")}
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <input id="cat-label" class="zoe-in" type="text" value="MAIRIE" maxlength="16" placeholder="Libellé libre" style="flex:1;min-width:150px;">
+          <input id="cat-icon" class="zoe-in" type="text" value="🏛" maxlength="4" style="width:58px;text-align:center;">
+          <input id="cat-color" type="color" value="#1e293b" style="width:38px;height:32px;border:none;background:transparent;cursor:pointer;">
+          <input id="cat-file" class="zoe-in" type="text" value="lieu_mairie" placeholder="Nom fichier" style="flex:1;min-width:140px;">
+          <label style="font-size:12px;display:flex;align-items:center;gap:4px;"><input id="cat-border" type="checkbox" checked> Bordure #CBD5E1</label>
+          <button type="button" id="cat-add" class="zoe-btn primary">Ajouter à la grille</button>
+        </div>
+      </section>
+
+      <section class="zoe-panel">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <strong style="font-size:13px;">Recherche Wikimedia Commons &amp; accès rapide (0 blocage CORS)</strong>
+          <span id="search-status" style="font-family:monospace;font-size:11px;opacity:.75;"></span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <input id="search-q" class="zoe-in" type="text" placeholder="Ex: Carrefour, Lidl, Izivia, freshmile.com..." style="flex:1;min-width:220px;">
+          <button type="button" id="search-btn" class="zoe-btn primary">Wikimedia</button>
+          <button type="button" id="open-brandfetch" class="zoe-btn">Brandfetch</button>
+          <button type="button" id="open-google" class="zoe-btn">Google Images</button>
+          <input id="url-input" class="zoe-in" type="text" placeholder="Coller une data:image/... ou Cmd+V" style="flex:1;min-width:190px;">
+          <button type="button" id="url-btn" class="zoe-btn auto">Importer</button>
+        </div>
+        <div id="search-results" style="margin-top:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;"></div>
+      </section>
+
+      <div id="dropzone" class="zoe-drop">
+        <input id="file-input" type="file" multiple style="display:none;">
+        <div style="font-weight:600;font-size:14px;">Glissez-déposez vos logos, cliquez pour importer ou faites Cmd+V</div>
+      </div>
+
+      <section class="zoe-bar">
+        <div style="font-size:13px;"><strong id="count">0</strong> logo(s) · <span id="auto-status" style="font-family:monospace;color:#34d399;"></span></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" id="btn-clear" class="zoe-btn" disabled>Vider</button>
+          <button type="button" id="btn-auto" class="zoe-btn auto" disabled>Sortie Auto</button>
+          <button type="button" id="btn-all" class="zoe-btn primary" disabled>Tout télécharger (PNG)</button>
+        </div>
+      </section>
+
+      <section id="grid" class="zoe-cards"></section>
+    </div>
+    <div id="toast" class="zoe-toast"></div>
+  `;
+
+  let toastTimer = null;
+  function toast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg; el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+  }
+
+  function applyTheme(mode) {
+    state.theme = mode; savePrefs();
+    const dark = mode === "dark" || (mode === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.body.classList.toggle("zoe-dark", dark);
+    document.body.classList.toggle("zoe-light", !dark);
+    document.querySelectorAll("[data-theme]").forEach((b) => b.classList.toggle("active", b.dataset.theme === mode));
+  }
+
+  function updateDirUi() {
+    const el = document.getElementById("dir-label");
+    if (el) el.textContent = state.dirName ? `Dossier : ${state.dirName}/` : "Défaut navigateur";
+  }
+
+  function addDataUrlItem(baseName, dataUrl) {
+    const img = new Image();
+    img.onload = () => {
+      state.items.push({
+        id: String(Date.now() + Math.random()),
+        baseName: (baseName || "logo").replace(/[^a-zA-Z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "logo",
+        img, naturalW: img.naturalWidth || 76, naturalH: img.naturalHeight || 22, tightBounds: null
+      });
+      renderAll();
+    };
+    img.src = dataUrl;
+  }
+
+  function addFiles(fileList) {
+    const files = Array.from(fileList || []).filter((f) => f && f.size > 0 && (!f.type || /^image\//i.test(f.type) || /\.(png|jpe?g|svg|webp|gif|bmp|ico|avif|tif?f|heic|heif|icns)$/i.test(f.name) || !f.name.includes(".")));
+    if (!files.length) return;
+    files.forEach((file) => {
+      const fr = new FileReader();
+      fr.onload = (e) => addDataUrlItem(file.name.replace(/\.[^/.]+$/, ""), e.target.result);
+      fr.readAsDataURL(file);
+    });
+    toast(`${files.length} logo(s) importé(s).`);
+  }
+
+  function renderAll() {
+    document.getElementById("mode-square").classList.toggle("active", state.mode === "square");
+    document.getElementById("mode-rect").classList.toggle("active", state.mode === "rect");
+    document.getElementById("opt-trim").checked = state.trimMargins;
+    document.getElementById("opt-border").checked = state.borderEnabled;
+    document.getElementById("opt-border-color").value = state.borderColor;
+    document.getElementById("opt-pad").value = String(state.padding);
+    document.getElementById("opt-scale").value = String(state.scale);
+    updateDirUi();
+
+    document.getElementById("count").textContent = String(state.items.length);
+    const hasItems = state.items.length > 0;
+    document.getElementById("btn-clear").disabled = !hasItems;
+    document.getElementById("btn-auto").disabled = !hasItems;
+    document.getElementById("btn-all").disabled = !hasItems;
+
+    document.getElementById("grid").innerHTML = state.items.map((it) => {
+      const autoShape = detectShape(it.naturalW, it.naturalH);
+      const url = renderWithTemplate(it, state.mode).toDataURL("image/png");
+      return `
+        <article class="zoe-item">
+          <div style="display:flex;justify-content:space-between;gap:6px;">
+            <strong style="font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${it.baseName}.png</strong>
+            <button type="button" class="zoe-btn" data-rm="${it.id}" style="padding:2px 7px;">×</button>
+          </div>
+          <div style="font-family:monospace;font-size:11px;opacity:.75;">Src ${it.naturalW}×${it.naturalH} · Auto ${autoShape === "rect" ? "76×22" : "22×22"}</div>
+          <div class="zoe-prev"><img src="${url}" style="max-width:92%;max-height:84px;image-rendering:pixelated;"></div>
+          <button type="button" class="zoe-btn primary" data-dl="${it.id}">Télécharger ${it.baseName}.png</button>
+        </article>
+      `;
+    }).join("");
+  }
+
+  document.querySelectorAll("[data-theme]").forEach((b) => b.addEventListener("click", () => applyTheme(b.dataset.theme)));
+  document.getElementById("mode-square").addEventListener("click", () => { state.mode = "square"; savePrefs(); renderAll(); });
+  document.getElementById("mode-rect").addEventListener("click", () => { state.mode = "rect"; savePrefs(); renderAll(); });
+  document.getElementById("opt-trim").addEventListener("change", (e) => { state.trimMargins = e.target.checked; state.items.forEach((x) => { x.tightBounds = null; }); savePrefs(); renderAll(); });
+  document.getElementById("opt-border").addEventListener("change", (e) => { state.borderEnabled = e.target.checked; savePrefs(); renderAll(); });
+  document.getElementById("opt-border-color").addEventListener("input", (e) => { state.borderColor = e.target.value; state.borderEnabled = true; savePrefs(); renderAll(); });
+  document.getElementById("opt-pad").addEventListener("input", (e) => { state.padding = Number(e.target.value); savePrefs(); renderAll(); });
+  document.getElementById("opt-scale").addEventListener("change", (e) => { state.scale = Number(e.target.value); savePrefs(); renderAll(); });
+
+  document.getElementById("btn-dir").addEventListener("click", async () => {
+    if (typeof window.showDirectoryPicker !== "function") { toast("Safari : dossier géré par le navigateur."); return; }
+    try {
+      const h = await window.showDirectoryPicker({ mode: "readwrite" });
+      dirHandle = h; state.dirName = h.name || "dossier";
+      savePrefs(); await saveDirHandle(h); updateDirUi(); toast(`Dossier : ${state.dirName}/`);
+    } catch (_) {}
+  });
+
+  // Génération libre catégories (Rectangle blanc 76×22)
+  document.getElementById("cat-presets").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-cat]");
+    if (!btn) return;
+    const found = CATEGORIES.find((c) => c.id === btn.dataset.cat);
+    if (!found) return;
+    currentCat = found;
+    document.querySelectorAll("#cat-presets [data-cat]").forEach((b) => b.classList.toggle("active", b === btn));
+    document.getElementById("cat-label").value = found.label;
+    document.getElementById("cat-icon").value = found.icon;
+    document.getElementById("cat-color").value = found.color;
+    document.getElementById("cat-file").value = "lieu_" + found.id;
+  });
+
+  document.getElementById("cat-label").addEventListener("input", (e) => {
+    const slug = (e.target.value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+    if (slug) document.getElementById("cat-file").value = "lieu_" + slug.slice(0, 24);
+  });
+  document.getElementById("cat-add").addEventListener("click", () => {
+    const label = (document.getElementById("cat-label").value || currentCat.label).trim().replace(/[<>&"]/g, "");
+    const icon = (document.getElementById("cat-icon").value || currentCat.icon).trim().replace(/[<>&"]/g, "");
+    const color = /^#[0-9a-fA-F]{6}$/.test(document.getElementById("cat-color").value) ? document.getElementById("cat-color").value : "#1e293b";
+    const baseName = (document.getElementById("cat-file").value || ("lieu_" + currentCat.id)).trim();
+    const withBorder = document.getElementById("cat-border").checked;
+    const fontSize = label.length > 9 ? 6.6 : label.length > 7 ? 7.4 : 8.2;
+    const stroke = withBorder ? ' stroke="#CBD5E1" stroke-width="0.75"' : "";
+    const svg = zoeBuildProRectSvg(label, currentCat.id, color, withBorder);
+    addDataUrlItem(baseName, "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg));
+    document.getElementById("cat-status").textContent = `Ajouté : ${baseName}.png`;
+    toast(`Catégorie ajoutée : ${label}`);
+  });
+
+  // Wikimedia Commons + accès rapide sans CORS
+  const qEl = document.getElementById("search-q");
+  const stEl = document.getElementById("search-status");
+  const resEl = document.getElementById("search-results");
+
+  async function doWikiSearch() {
+    const q = (qEl.value || "").trim();
+    if (!q) return;
+    stEl.textContent = "Recherche..."; resEl.innerHTML = "";
+    try {
+      const api = "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=" +
+        encodeURIComponent(q) + "&prop=imageinfo&iiprop=url&iiurlwidth=240&format=json&origin=*";
+      const data = await (await fetch(api)).json();
+      const pages = Object.values((data.query && data.query.pages) || {});
+      stEl.textContent = `${pages.length} résultat(s)`;
+      resEl.innerHTML = pages.map((pg) => {
+        const info = (pg.imageinfo && pg.imageinfo[0]) || {};
+        const thumb = info.thumburl || info.url || "";
+        const title = (pg.title || "logo").replace(/^File:/i, "").replace(/\.[^/.]+$/, "");
+        if (!thumb) return "";
+        return `<button type="button" class="zoe-btn" data-thumb="${thumb}" data-name="${title}" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;">
+          <div style="height:54px;width:100%;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:6px;"><img src="${thumb}" alt="" style="max-width:94%;max-height:48px;object-fit:contain;"></div>
+          <span style="font-size:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${title}</span>
+        </button>`;
+      }).join("");
+    } catch (_) { stEl.textContent = "Erreur réseau"; }
+  }
+
+  document.getElementById("search-btn").addEventListener("click", doWikiSearch);
+  qEl.addEventListener("keydown", (e) => { if (e.key === "Enter") doWikiSearch(); });
+  document.getElementById("open-brandfetch").addEventListener("click", () => {
+    const t = (qEl.value || "").trim() || "logo";
+    const u = t.includes(".") ? "https://brandfetch.com/" + encodeURIComponent(t.replace(/^https?:\/\//, "").split("/")[0]) : "https://brandfetch.com/search?query=" + encodeURIComponent(t);
+    window.open(u, "_blank", "noopener,noreferrer");
+  });
+  document.getElementById("open-google").addEventListener("click", () => {
+    const t = (qEl.value || "").trim() || "logo";
+    window.open("https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(t + " logo png svg"), "_blank", "noopener,noreferrer");
+  });
+  resEl.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-thumb]");
+    if (!b) return;
+    try {
+      const blob = await (await fetch(b.dataset.thumb)).blob();
+      const fr = new FileReader();
+      fr.onload = (ev) => { addDataUrlItem(b.dataset.name, ev.target.result); toast(`Importé : ${b.dataset.name}`); };
+      fr.readAsDataURL(blob);
+    } catch (_) { toast("Import impossible"); }
+  });
+
+  document.getElementById("url-btn").addEventListener("click", () => {
+    const raw = (document.getElementById("url-input").value || "").trim();
+    if (!raw) return;
+    if (raw.startsWith("data:image/")) {
+      addDataUrlItem("logo_import", raw);
+      toast("Image importée.");
+    } else {
+      window.open(raw, "_blank", "noopener,noreferrer");
+      stEl.textContent = "Ouvert : fais Cmd+V ou glisse l'image";
+    }
+  });
+
+  document.addEventListener("paste", (e) => {
+    const items = (e.clipboardData && e.clipboardData.items) || [];
+    for (const it of items) {
+      if (it.type && it.type.startsWith("image/")) {
+        const f = it.getAsFile();
+        if (f) { addFiles([f]); return; }
+      }
+    }
+  });
+
+  const dz = document.getElementById("dropzone"), fi = document.getElementById("file-input");
+  dz.addEventListener("click", () => fi.click());
+  dz.addEventListener("dragover", (e) => e.preventDefault());
+  dz.addEventListener("drop", (e) => { e.preventDefault(); addFiles(e.dataTransfer.files); });
+  fi.addEventListener("change", (e) => { addFiles(e.target.files); fi.value = ""; });
+
+  document.getElementById("btn-clear").addEventListener("click", () => { state.items = []; renderAll(); });
+  document.getElementById("grid").addEventListener("click", async (e) => {
+    const rm = e.target.closest("[data-rm]");
+    if (rm) { state.items = state.items.filter((x) => x.id !== rm.dataset.rm); renderAll(); return; }
+    const dl = e.target.closest("[data-dl]");
+    if (dl) {
+      const it = state.items.find((x) => x.id === dl.dataset.dl);
+      if (!it) return;
+      const r = await writeBlobToTarget(`${it.baseName}.png`, await canvasToBlobAsync(renderWithTemplate(it, state.mode)));
+      toast(r.startsWith("saved:") ? `Enregistré : ${r.slice(6)}` : `Téléchargé : ${it.baseName}.png`);
+    }
+  });
+
+  document.getElementById("btn-all").addEventListener("click", async () => {
+    for (const it of state.items) {
+      await writeBlobToTarget(`${it.baseName}.png`, await canvasToBlobAsync(renderWithTemplate(it, state.mode)));
+    }
+    toast("Export PNG terminé.");
+  });
+
+  document.getElementById("btn-auto").addEventListener("click", async () => {
+    if (!state.items.length) return;
+    if (!dirHandle && typeof window.showDirectoryPicker === "function") {
+      try {
+        dirHandle = await window.showDirectoryPicker({ mode: "readwrite" });
+        state.dirName = dirHandle.name || "dossier";
+        savePrefs(); await saveDirHandle(dirHandle); updateDirUi();
+      } catch (_) {}
+    }
+    let nbSq = 0, nbRect = 0;
+    const st = document.getElementById("auto-status");
+    for (let i = 0; i < state.items.length; i++) {
+      const it = state.items[i];
+      const shape = detectShape(it.naturalW, it.naturalH);
+      if (shape === "rect") nbRect++; else nbSq++;
+      await writeBlobToTarget(`${it.baseName}.png`, await canvasToBlobAsync(renderWithTemplate(it, shape)));
+      st.textContent = `${i + 1}/${state.items.length} (C:${nbSq} / R:${nbRect})`;
+    }
+    toast(`Sortie Auto : ${nbSq} carré(s), ${nbRect} rectangle(s).`);
+  });
+
+  Promise.all([svgToImage(TEMPLATES.square.svg), svgToImage(TEMPLATES.rect.svg)]).then(([sq, rc]) => {
+    tplImgs.square = sq; tplImgs.rect = rc; renderAll();
+  });
+
+  restoreDirHandle();
+  applyTheme(state.theme);
+  renderAll();
+
+  /* ZOE_SAVE_PICKER_V14 */
+  (function zoeSavePickerV14() {
+    const dirBtn = document.getElementById("btn-dir");
+    const dirLabel = document.getElementById("dir-label");
+    if (!dirBtn || !dirLabel || document.getElementById("zoe-save-ui")) return;
+
+    const SAVE_KEY = "zoe_logo_save_cfg_v1";
+    let cfg = { folderTag: "", mode: "auto", presets: ["tous_les_logos", "operateurs_22", "lieux_76"] };
+    try {
+      const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || "{}");
+      cfg = {
+        folderTag: typeof saved.folderTag === "string" ? saved.folderTag : "",
+        mode: saved.mode === "download" ? "download" : "auto",
+        presets: Array.isArray(saved.presets) && saved.presets.length ? saved.presets.slice(0, 6) : cfg.presets
+      };
+    } catch (_) {}
+
+    function saveCfg() {
+      try { localStorage.setItem(SAVE_KEY, JSON.stringify(cfg)); } catch (_) {}
+    }
+
+    const box = document.createElement("div");
+    box.id = "zoe-save-ui";
+    box.style.cssText = "margin-top:8px;padding-top:8px;border-top:1px dashed #334155;display:flex;flex-direction:column;gap:6px;";
+    box.innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+        <select id="zoe-save-mode" class="zoe-in" style="padding:5px 8px;font-size:11px;">
+          <option value="auto">Dossier direct (si supporté)</option>
+          <option value="download">Téléchargement Safari</option>
+        </select>
+        <input id="zoe-folder-tag" class="zoe-in" type="text" placeholder="Sous-dossier / tag (ex: lieux_76)" style="flex:1;min-width:140px;padding:5px 8px;font-size:11px;">
+        <button type="button" id="zoe-folder-clear" class="zoe-btn" style="padding:5px 9px;font-size:11px;">Réinitialiser</button>
+      </div>
+      <div id="zoe-folder-presets" style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;"></div>
+    `;
+    dirLabel.parentElement.parentElement.appendChild(box);
+
+    const modeEl = document.getElementById("zoe-save-mode");
+    const tagEl = document.getElementById("zoe-folder-tag");
+    const presetsEl = document.getElementById("zoe-folder-presets");
+
+    function renderPresets() {
+      const chips = cfg.presets.map((name) => {
+        const active = cfg.folderTag === name ? "active" : "";
+        return `<button type="button" class="zoe-btn ${active}" data-preset="${name}" style="padding:3px 8px;font-size:11px;">📁 ${name}</button>`;
+      }).join("");
+      presetsEl.innerHTML = `<span style="font-size:10px;opacity:.7;">Raccourcis :</span>` + chips;
+    }
+
+    modeEl.value = cfg.mode;
+    tagEl.value = cfg.folderTag;
+    renderPresets();
+
+    modeEl.addEventListener("change", () => {
+      cfg.mode = modeEl.value;
+      saveCfg();
+      dirLabel.textContent = cfg.mode === "download"
+        ? "Mode : Téléchargement Safari"
+        : (cfg.folderTag ? `Dossier : ${cfg.folderTag}/` : "Défaut navigateur");
+    });
+
+    tagEl.addEventListener("change", () => {
+      const clean = (tagEl.value || "").trim().replace(/[^a-zA-Z0-9_-]+/g, "_").replace(/^_+|_+$/g, "");
+      cfg.folderTag = clean;
+      tagEl.value = clean;
+      if (clean && !cfg.presets.includes(clean)) {
+        cfg.presets = [clean, ...cfg.presets].slice(0, 6);
+        renderPresets();
+      }
+      saveCfg();
+      dirLabel.textContent = clean ? `Dossier : ${clean}/` : "Défaut navigateur";
+    });
+
+    presetsEl.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-preset]");
+      if (!b) return;
+      cfg.folderTag = b.dataset.preset;
+      tagEl.value = cfg.folderTag;
+      saveCfg();
+      renderPresets();
+      dirLabel.textContent = `Dossier : ${cfg.folderTag}/`;
+    });
+
+    document.getElementById("zoe-folder-clear").addEventListener("click", async () => {
+      cfg.folderTag = "";
+      tagEl.value = "";
+      saveCfg();
+      renderPresets();
+      try {
+        if ("indexedDB" in window) {
+          const db = await new Promise((res, rej) => {
+            const r = indexedDB.open("zoe_logo_gen_idb", 1);
+            r.onsuccess = () => res(r.result);
+            r.onerror = () => rej(r.error);
+          });
+          const tx = db.transaction("handles", "readwrite");
+          tx.objectStore("handles").delete("download_dir");
+        }
+      } catch (_) {}
+      dirLabel.textContent = "Défaut navigateur";
+    });
+  })();
+
+
+  /* ZOE_WC_PMR_V16 */
+  (function zoeWcPmrV16() {
+    const presetsEl = document.getElementById("cat-presets");
+    const addBtn = document.getElementById("cat-add");
+    if (!presetsEl || !addBtn) return;
+
+    const extras = [
+      { id: "wc_pmr", label: "WC PMR", color: "#1d4ed8", icon: "♿", file: "lieu_wc_pmr" },
+      { id: "wc_pmr_24", label: "WC PMR 24/7", color: "#1d4ed8", icon: "♿", file: "lieu_wc_pmr_24_7" }
+    ];
+    extras.forEach((ex) => {
+      if (!presetsEl.querySelector(`[data-cat="${ex.id}"]`)) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "zoe-btn";
+        b.dataset.cat = ex.id;
+        b.textContent = `${ex.icon} ${ex.label}`;
+        presetsEl.appendChild(b);
+      }
+    });
+
+    presetsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      const id = btn.dataset.cat;
+      if (id === "wc_pmr" || id === "wc_pmr_24") {
+        const lbl = document.getElementById("cat-label");
+        const ico = document.getElementById("cat-icon");
+        const col = document.getElementById("cat-color");
+        const fil = document.getElementById("cat-file");
+        if (lbl) lbl.value = id === "wc_pmr_24" ? "WC PMR 24/7" : "WC PMR";
+        if (ico) ico.value = "♿";
+        if (col) col.value = "#1d4ed8";
+        if (fil) fil.value = id === "wc_pmr_24" ? "lieu_wc_pmr_24_7" : "lieu_wc_pmr";
+      }
+    }, true);
+
+    addBtn.addEventListener("click", (e) => {
+      const lbl = (document.getElementById("cat-label")?.value || "").trim().toUpperCase();
+      if (lbl !== "WC PMR" && lbl !== "WC PMR 24/7") return;
+      if (typeof window.addDataUrlItem !== "function" && typeof zoeBuildProRectSvg !== "function") return;
+      const withBorder = Boolean(document.getElementById("cat-border")?.checked);
+      const stroke = withBorder ? ' stroke="#CBD5E1" stroke-width="0.75"' : "";
+      const is24 = lbl === "WC PMR 24/7";
+      const textSvg = is24
+        ? '<text x="48" y="14.0" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Inter,sans-serif" font-size="5.7" font-weight="800" letter-spacing="0.15" fill="#1d4ed8">WC PMR 24/7</text>'
+        : '<text x="48" y="14.2" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Inter,sans-serif" font-size="7.4" font-weight="800" fill="#1d4ed8">WC PMR</text>';
+      const svg =
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 22" width="304" height="88">' +
+        '<rect x="0.375" y="0.375" width="75.25" height="21.25" rx="3" fill="#FFFFFF"' + stroke + '/>' +
+        '<g transform="translate(2.5,2.2) scale(0.78)" fill="#1d4ed8">' +
+        '<circle cx="12.6" cy="5.2" r="1.7"/><path d="M10.4 7.6h2.7v3.6h4.1l1.2 4.9-1.6.4-.9-3.6H11.5l-.4-4.2h-1.8z"/>' +
+        '<path d="M12.2 17.5a4.2 4.2 0 1 1 3.7-6.2l1.3.9a5.8 5.8 0 1 1-7.4-2.1l.6 1.5a4.2 4.2 0 0 0 2.8 5.9z"/>' +
+        '</g>' +
+        '<line x1="21.5" y1="5" x2="21.5" y2="17" stroke="#E2E8F0" stroke-width="0.8"/>' +
+        textSvg +
+        '</svg>';
+      const baseName = (document.getElementById("cat-file")?.value || (is24 ? "lieu_wc_pmr_24_7" : "lieu_wc_pmr")).trim();
+      const fi = document.getElementById("file-input");
+      if (fi && typeof DataTransfer !== "undefined") {
+        e.stopImmediatePropagation();
+        const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+        const file = new File([blob], `${baseName}.svg`, { type: "image/svg+xml" });
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        fi.files = dt.files;
+        fi.dispatchEvent(new Event("change", { bubbles: true }));
+        const st = document.getElementById("cat-status");
+        if (st) st.textContent = `Ajouté : ${baseName}.png`;
+      }
+    }, true);
+  })();
+
+
+  /* ZOE_AIRE_LOUNGE_V17 */
+  (function zoeAireLoungeV17() {
+    const presetsEl = document.getElementById("cat-presets");
+    const addBtn = document.getElementById("cat-add");
+    if (!presetsEl || !addBtn) return;
+
+    const PRESETS = [
+      {
+        id: "aire",
+        label: "AIRE",
+        color: "#0f766e",
+        file: "lieu_aire",
+        iconSvg: '<path d="M4.5 16.5h15V18h-15zm1.8-3.5 2.4-6.5h2.2l2.4 6.5h-1.8l-.5-1.5H8.6l-.5 1.5zm2.7-3h1.8l-.9-2.6zm4.8 3V6.5h3.8c1.7 0 2.8.9 2.8 2.2 0 1-.6 1.7-1.5 2l1.7 2.3h-2l-1.4-2h-1.6v2zm1.8-3.4h1.9c.7 0 1.1-.3 1.1-.9s-.4-.9-1.1-.9h-1.9z"/>'
+      },
+      {
+        id: "lounge",
+        label: "LOUNGE",
+        color: "#475569",
+        file: "lieu_lounge",
+        iconSvg: '<path d="M5.5 12.2V9.5A2.2 2.2 0 0 1 7.7 7.3h8.6a2.2 2.2 0 0 1 2.2 2.2v2.7h-1.7V10H7.2v2.2zm-1.5.8h16v2.5h-1.6v1.4h-1.6v-1.4H7.2v1.4H5.6v-1.4H4z"/>'
+      }
+    ];
+
+    PRESETS.forEach((pr) => {
+      if (!presetsEl.querySelector(`[data-cat="${pr.id}"]`)) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "zoe-btn";
+        b.dataset.cat = pr.id;
+        b.textContent = pr.label;
+        presetsEl.appendChild(b);
+      }
+    });
+
+    let activePreset = null;
+
+    presetsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      const found = PRESETS.find((x) => x.id === btn.dataset.cat);
+      activePreset = found || null;
+      if (!found) return;
+
+      presetsEl.querySelectorAll("[data-cat]").forEach((b) => b.classList.toggle("active", b === btn));
+      const lbl = document.getElementById("cat-label");
+      const ico = document.getElementById("cat-icon");
+      const col = document.getElementById("cat-color");
+      const fil = document.getElementById("cat-file");
+      if (lbl) lbl.value = found.label;
+      if (ico) ico.value = found.label.slice(0, 2);
+      if (col) col.value = found.color;
+      if (fil) fil.value = found.file;
+    }, true);
+
+    addBtn.addEventListener("click", (e) => {
+      const lblVal = (document.getElementById("cat-label")?.value || "").trim().toUpperCase();
+      const matched = activePreset || PRESETS.find((x) => x.label === lblVal);
+      if (!matched || (lblVal !== "AIRE" && lblVal !== "LOUNGE" && activePreset === null)) return;
+
+      const label = (lblVal || matched.label).replace(/[<>&"]/g, "");
+      const color = /^#[0-9a-fA-F]{6}$/.test(document.getElementById("cat-color")?.value || "")
+        ? document.getElementById("cat-color").value
+        : matched.color;
+      const baseName = ((document.getElementById("cat-file")?.value || matched.file).trim() || matched.file)
+        .replace(/[^a-zA-Z0-9_-]+/g, "_")
+        .replace(/^_+|_+$/g, "");
+      const withBorder = Boolean(document.getElementById("cat-border")?.checked);
+      const stroke = withBorder ? ' stroke="#CBD5E1" stroke-width="0.75"' : "";
+      const fontSize = label.length > 5 ? 6.6 : 7.8;
+
+      const svg =
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 22" width="304" height="88">' +
+        '<rect x="0.375" y="0.375" width="75.25" height="21.25" rx="3" fill="#FFFFFF"' + stroke + '/>' +
+        '<g transform="translate(2.5, 2.2) scale(0.78)" fill="' + color + '">' + matched.iconSvg + '</g>' +
+        '<line x1="21.5" y1="5" x2="21.5" y2="17" stroke="#E2E8F0" stroke-width="0.8"/>' +
+        '<text x="48" y="13.8" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Inter,Segoe UI,sans-serif" ' +
+        'font-size="' + fontSize + '" font-weight="700" letter-spacing="0.4" fill="' + color + '">' + label + '</text>' +
+        '</svg>';
+
+      const fi = document.getElementById("file-input");
+      if (fi && typeof DataTransfer !== "undefined") {
+        e.stopImmediatePropagation();
+        const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+        const file = new File([blob], `${baseName}.svg`, { type: "image/svg+xml" });
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        fi.files = dt.files;
+        fi.dispatchEvent(new Event("change", { bubbles: true }));
+        const st = document.getElementById("cat-status");
+        if (st) st.textContent = `Ajouté : ${baseName}.png`;
+        activePreset = null;
+      }
+    }, true);
+  })();
+
+
+  /* ZOE_REORG_COMMERCE_V18 */
+  (function zoeReorgCommerceV18() {
+    const presetsEl = document.getElementById("cat-presets");
+    const addBtn = document.getElementById("cat-add");
+    if (!presetsEl || !addBtn) return;
+
+    const KEEP_ORDER = [
+      { id: "mairie",     label: "MAIRIE",       color: "#1e293b", icon: "🏛", file: "lieu_mairie" },
+      { id: "domicile",   label: "DOMICILE",     color: "#0f766e", icon: "🏠", file: "lieu_domicile" },
+      { id: "commerce",   label: "COMMERCE",     color: "#0f766e", icon: "🏬", file: "lieu_commerce" },
+      { id: "restaurant", label: "RESTAURANT",   color: "#991b1b", icon: "🍽", file: "lieu_restaurant" },
+      { id: "parking",    label: "PARKING",      color: "#1d4ed8", icon: "P",  file: "lieu_parking" },
+      { id: "borne",      label: "BORNE VE",     color: "#065f46", icon: "⚡", file: "lieu_borne" },
+      { id: "aire",       label: "AIRE",         color: "#0369a1", icon: "🛣", file: "lieu_aire" },
+      { id: "lounge",     label: "LOUNGE",       color: "#475569", icon: "🛋", file: "lieu_lounge" },
+      { id: "wc_pmr",     label: "WC PMR",       color: "#1d4ed8", icon: "♿", file: "lieu_wc_pmr" },
+      { id: "wc_pmr_24",  label: "WC PMR 24/7", color: "#1d4ed8", icon: "♿", file: "lieu_wc_pmr_24_7" },
+      { id: "custom",     label: "LIBRE",        color: "#334155", icon: "★",  file: "lieu_custom" }
+    ];
+
+    const existingMap = new Map();
+    presetsEl.querySelectorAll("[data-cat]").forEach((btn) => {
+      existingMap.set(btn.dataset.cat, btn);
+    });
+
+    const frag = document.createDocumentFragment();
+    KEEP_ORDER.forEach((item, idx) => {
+      let btn = existingMap.get(item.id);
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "zoe-btn";
+        btn.dataset.cat = item.id;
+      }
+      btn.textContent = `${item.icon} ${item.label}`;
+      btn.classList.toggle("active", idx === 0);
+      frag.appendChild(btn);
+      existingMap.delete(item.id);
+    });
+    // Supprime les catégories retirées (ex: boulangerie, pharmacie, gare, hotel)
+    existingMap.forEach((btn) => btn.remove());
+    presetsEl.innerHTML = "";
+    presetsEl.appendChild(frag);
+
+    presetsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      const found = KEEP_ORDER.find((x) => x.id === btn.dataset.cat);
+      if (!found) return;
+      const lbl = document.getElementById("cat-label");
+      const ico = document.getElementById("cat-icon");
+      const col = document.getElementById("cat-color");
+      const fil = document.getElementById("cat-file");
+      if (lbl) lbl.value = found.label;
+      if (ico) ico.value = found.icon;
+      if (col) col.value = found.color;
+      if (fil) fil.value = found.file;
+    }, true);
+
+    addBtn.addEventListener("click", (e) => {
+      const lbl = (document.getElementById("cat-label")?.value || "").trim().toUpperCase();
+      if (lbl !== "COMMERCE") return;
+      const fi = document.getElementById("file-input");
+      if (!fi || typeof DataTransfer === "undefined") return;
+
+      const color = /^#[0-9a-fA-F]{6}$/.test(document.getElementById("cat-color")?.value || "")
+        ? document.getElementById("cat-color").value
+        : "#0f766e";
+      const withBorder = Boolean(document.getElementById("cat-border")?.checked);
+      const stroke = withBorder ? ' stroke="#CBD5E1" stroke-width="0.75"' : "";
+      const svg =
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 22" width="304" height="88">' +
+        '<rect x="0.375" y="0.375" width="75.25" height="21.25" rx="3" fill="#FFFFFF"' + stroke + '/>' +
+        '<g transform="translate(2.5, 2.2) scale(0.78)" fill="' + color + '">' +
+        '<path d="M4.5 5h13l1 4.2v1.6h-1.1V17h-1.6v-5.2H12.5V17H5.5v-6.2H3.5V9.2zm1.8 1.6-.6 2.6h10.6l-.6-2.6z"/>' +
+        '</g>' +
+        '<line x1="21.5" y1="5" x2="21.5" y2="17" stroke="#E2E8F0" stroke-width="0.8"/>' +
+        '<text x="48" y="14.1" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Inter,Segoe UI,sans-serif" ' +
+        'font-size="6.6" font-weight="800" letter-spacing="0.4" fill="' + color + '">COMMERCE</text>' +
+        '</svg>';
+
+      const baseName = (document.getElementById("cat-file")?.value || "lieu_commerce").trim();
+      e.stopImmediatePropagation();
+      const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+      const file = new File([blob], `${baseName}.svg`, { type: "image/svg+xml" });
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      fi.files = dt.files;
+      fi.dispatchEvent(new Event("change", { bubbles: true }));
+      const st = document.getElementById("cat-status");
+      if (st) st.textContent = `Ajouté : ${baseName}.png`;
+    }, true);
+  })();
+
+
+  /* ZOE_HQ_LOGOS_V19 */
+  (function zoeHqLogosV19() {
+    const presetsEl = document.getElementById("cat-presets");
+    const addBtn = document.getElementById("cat-add");
+    const lblEl = document.getElementById("cat-label");
+    const icoEl = document.getElementById("cat-icon");
+    const colEl = document.getElementById("cat-color");
+    const filEl = document.getElementById("cat-file");
+    const brdEl = document.getElementById("cat-border");
+    const stEl  = document.getElementById("cat-status");
+    const fi    = document.getElementById("file-input");
+    if (!presetsEl || !addBtn || !lblEl || !filEl || !fi) return;
+
+    // 1. Bordure décochée par défaut
+    if (brdEl) brdEl.checked = false;
+
+    const SPECS = [
+      { id: "mairie",     label: "MAIRIE",       file: "mairie",     color: "#1e293b", icon: "🏛" },
+      { id: "domicile",   label: "DOMICILE",     file: "domicile",   color: "#0f766e", icon: "🏠" },
+      { id: "commerce",   label: "COMMERCE",     file: "commerce",   color: "#0f766e", icon: "🏬" },
+      { id: "restaurant", label: "RESTAURANT",   file: "restaurant", color: "#991b1b", icon: "🍽" },
+      { id: "parking",    label: "PARKING",      file: "parking",    color: "#1d4ed8", icon: "P"  },
+      { id: "borne",      label: "BORNE VE",     file: "borneve",    color: "#065f46", icon: "⚡" },
+      { id: "aire",       label: "AIRE",         file: "aire",       color: "#0369a1", icon: "🛣" },
+      { id: "lounge",     label: "LOUNGE",       file: "lounge",     color: "#475569", icon: "🛋" },
+      { id: "wc_pmr",     label: "WC PMR",       file: "wcpmr",      color: "#1d4ed8", icon: "♿" },
+      { id: "wc_pmr_24",  label: "WC PMR 24/7",  file: "wcpmr247",   color: "#1d4ed8", icon: "♿" },
+      { id: "custom",     label: "LIBRE",        file: "libre",      color: "#334155", icon: "★"  }
+    ];
+
+    function toCompactFileName(raw) {
+      const s = String(raw || "logo")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/^lieu[_-]?/, "")
+        .replace(/[^a-z0-9]+/g, "");
+      return s || "logo";
+    }
+
+    // Reconstruit la barre proprement avec les noms compacts
+    const map = new Map();
+    presetsEl.querySelectorAll("[data-cat]").forEach((b) => map.set(b.dataset.cat, b));
+    const frag = document.createDocumentFragment();
+    SPECS.forEach((sp, i) => {
+      const btn = map.get(sp.id) || document.createElement("button");
+      btn.type = "button";
+      btn.className = "zoe-btn" + (i === 0 ? " active" : "");
+      btn.dataset.cat = sp.id;
+      btn.textContent = `${sp.icon} ${sp.label}`;
+      frag.appendChild(btn);
+      map.delete(sp.id);
+    });
+    map.forEach((b) => b.remove());
+    presetsEl.innerHTML = "";
+    presetsEl.appendChild(frag);
+
+    // Initialise le premier champ
+    filEl.value = SPECS[0].file;
+
+    presetsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      const sp = SPECS.find((x) => x.id === btn.dataset.cat);
+      if (!sp) return;
+      lblEl.value = sp.label;
+      if (icoEl) icoEl.value = sp.icon;
+      if (colEl) colEl.value = sp.color;
+      filEl.value = sp.file;
+    }, true);
+
+    lblEl.addEventListener("input", () => {
+      filEl.value = toCompactFileName(lblEl.value);
+    });
+
+    function svgIconPath(id, color) {
+      switch (id) {
+        case "mairie":
+          return `<path fill="${color}" d="M6 34h52v5H6zm5-7v-13h5v13zm11 0v-13h5v13zm11 0v-13h5v13zm11 0v-13h5v13zM4 12 32 2l28 10z"/>`;
+        case "domicile":
+          return `<path fill="${color}" d="M32 4 6 24v26h17V34h18v16h17V24z"/>`;
+        case "commerce":
+          return `<path fill="${color}" d="M8 8h48l4 14v5h-4v23h-7V34H37v16H14V27h-4v-5zm5 5-2 7h42l-2-7z"/>`;
+        case "restaurant":
+          return `<path fill="${color}" d="M18 6v18M25 6v18M21.5 24v28M44 6c7 0 11 5.5 11 13.5 0 5.5-2.5 9.5-6.2 10.8V52h-7.2V30.3C37 29 34.5 25 34.5 19.5 34.5 11.5 38 6 44 6z"/>`;
+        case "parking":
+          return `<path fill="${color}" d="M14 52V8h19c9.5 0 16 5.4 16 14.2 0 9-6.5 14.4-16 14.4h-9.2V52zm9.2-23.2h9.2c4.4 0 7.1-2.4 7.1-6.5s-2.7-6.3-7.1-6.3h-9.2z"/>`;
+        case "borne":
+          return `<path fill="${color}" d="M38 4 14 34h16l-5 22 24-30H33z"/>`;
+        case "aire":
+          return `<path fill="none" stroke="${color}" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" d="M22 8h20l14 44H42l-3.8-12H25.8L22 52H8zm10 2v9m0 9v9m0 8v9"/>`;
+        case "lounge":
+          return `<path fill="${color}" d="M12 24a8 8 0 0 1 8-8h24a8 8 0 0 1 8 8v5h4a5 5 0 0 1 5 5v14h-7v-6H14v6H7V34a5 5 0 0 1 5-5h4z"/>`;
+        case "wc_pmr":
+        case "wc_pmr_24":
+          // Fauteuil roulant PMR normalisé sans fond bleu
+          return (
+            `<circle cx="38" cy="11" r="6" fill="${color}"/>` +
+            `<path fill="${color}" d="M29 20h10v13h14l4.5 17-6.5 1.8-3.4-12.3H33.5L32 25h-3z"/>` +
+            `<path fill="none" stroke="${color}" stroke-width="5.4" stroke-linecap="round" d="M44 35a15.5 15.5 0 1 1-19.5-5.5"/>`
+          );
+        default:
+          return `<path fill="${color}" d="m32 6 7.8 15.8L57 24.3 44.5 36.5 47.5 54 32 45.8 16.5 54l3-17.5L7 24.3l17.2-2.5z"/>`;
+      }
+    }
+
+    function buildHqSvg(label, id, color, withBorder) {
+      const clean = String(label || "LIBRE").replace(/[<>&"]/g, "").trim().toUpperCase() || "LIBRE";
+      const stroke = withBorder ? ' stroke="#CBD5E1" stroke-width="3"' : "";
+      const is24 = clean.includes("24/7");
+      const fontSize = is24 ? 22 : clean.length <= 6 ? 33 : clean.length <= 9 ? 28 : 23;
+      const letterSpacing = is24 ? 0.6 : 1.6;
+      const iconSvg = svgIconPath(id, color);
+      return (
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 304 88" width="1216" height="352" shape-rendering="geometricPrecision">` +
+        `<rect x="1.5" y="1.5" width="301" height="85" rx="12" fill="#FFFFFF"${stroke}/>` +
+        `<g transform="translate(14, 14) scale(1.05)">${iconSvg}</g>` +
+        `<line x1="88" y1="18" x2="88" y2="70" stroke="#E2E8F0" stroke-width="2.5"/>` +
+        `<text x="196" y="54" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,SF Pro Display,Inter,Segoe UI,sans-serif" ` +
+        `font-size="${fontSize}" font-weight="800" letter-spacing="${letterSpacing}" fill="${color}">${clean}</text>` +
+        `</svg>`
+      );
+    }
+
+    // Intercepte le clic sur "Ajouter à la grille" pour injecter le SVG HQ avec nom compact
+    const cloneBtn = addBtn.cloneNode(true);
+    addBtn.parentNode.replaceChild(cloneBtn, addBtn);
+    cloneBtn.addEventListener("click", () => {
+      const activeBtn = presetsEl.querySelector("[data-cat].active");
+      const activeId = activeBtn ? activeBtn.dataset.cat : "custom";
+      const spec = SPECS.find((x) => x.id === activeId) || SPECS[SPECS.length - 1];
+      const label = (lblEl.value || spec.label).trim();
+      const color = /^#[0-9a-fA-F]{6}$/.test(colEl?.value || "") ? colEl.value : spec.color;
+      const fileBase = toCompactFileName(filEl.value || spec.file);
+      filEl.value = fileBase;
+      const withBorder = Boolean(brdEl?.checked);
+      const svg = buildHqSvg(label, activeId, color, withBorder);
+      const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+      const file = new File([blob], `${fileBase}.svg`, { type: "image/svg+xml" });
+      if (typeof DataTransfer !== "undefined") {
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        fi.files = dt.files;
+        fi.dispatchEvent(new Event("change", { bubbles: true }));
+        if (stEl) stEl.textContent = `Ajouté : ${fileBase}.png`;
+      }
+    });
+  })();
+
+
+  /* ZOE_UNBLOCK_PICKER */
+  const _fiUnblock = document.getElementById("file-input"); if (_fiUnblock) _fiUnblock.removeAttribute("accept");
+
+  /* ZOE_UNBLOCK_PICKER_V2 */
+  (function zoeUnblockPickerV2() {
+    const fi = document.getElementById("file-input");
+    if (!fi) return;
+    fi.removeAttribute("accept");
+    const dz = document.getElementById("dropzone");
+    if (dz && !dz.dataset.pickerGuardV2) {
+      dz.dataset.pickerGuardV2 = "1";
+      dz.addEventListener("click", () => {
+        const cur = document.getElementById("file-input");
+        if (cur) cur.removeAttribute("accept");
+      }, true);
+    }
+  })();
+
+})();
+</script></body></html>

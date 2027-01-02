@@ -82,12 +82,6 @@
 
     host.innerHTML = `
       <header class="zoe-topbar">
-        <nav class="zoe-nav" aria-label="Navigation principale">
-          ${LINKS.map((l) => {
-            const active = l.href.toLowerCase() === current;
-            return `<a href="${l.href}" ${active ? 'aria-current="page"' : ""}>${l.label}</a>`;
-          }).join("")}
-        </nav>
         <div class="zoe-actions">
           <button type="button" class="zoe-btn" id="zoe-btn-refresh">Actualiser</button>
           <select id="zoe-theme-select" class="zoe-select" aria-label="Thème">
