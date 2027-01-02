@@ -60,5 +60,35 @@
       })();
     </script>
   <script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { navigator.serviceWorker.register("./sw.js").catch(function(){}); }</script>
+
+<script>
+/* ZOE_ED_JSON_FALLBACK */
+(async () => {
+  const ta = document.getElementById("ed-json");
+  if (!ta) return;
+  const cur = (ta.value || "").trim();
+  if (cur && cur !== "[]" && cur !== "{}") return;
+  for (const url of ["./trips_zoe.json", "./data.json"]) {
+    try {
+      const r = await fetch(url + "?t=" + Date.now());
+      if (!r.ok) continue;
+      const data = await r.json();
+      const trips = Array.isArray(data)
+        ? data
+        : Array.isArray(data?.trips)
+          ? data.trips
+          : data && typeof data === "object"
+            ? Object.entries(data).map(([id, v]) => ({ id, ...v }))
+            : null;
+      if (trips && trips.length) {
+        ta.value = JSON.stringify(trips, null, 2);
+        ta.dispatchEvent(new Event("input", { bubbles: true }));
+        break;
+      }
+    } catch (_) {}
+  }
+})();
+</script>
+
 </body>
 </html>
