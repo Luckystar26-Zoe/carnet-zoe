@@ -1,6 +1,66 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+
+<script>
+/* ZOE_LOGOS_INTERCEPT_GUARD */
+(() => {
+  const BASE = "https://luckystar26-zoe.github.io/zoe-planner-pro/assets/";
+  const MAP = {
+    "domicile.svg": "domicile.png",
+    "mairie.svg": "mairie.png",
+    "restaurant.svg": "restaurant.png",
+    "sowatt.png": "sowattsolutions.png",
+    "lidl.png": "lidl.png",
+    "tesla.png": "tesla.png",
+    "intermarche.png": "intermarche.png"
+  };
+
+  const rewriteSrc = (val) => {
+    if (!val || typeof val !== "string") return val;
+    if (!/(\.\/)?logos\//i.test(val) && !/carnet-zoe\/logos\//i.test(val)) return val;
+    const fname = val.split("/").pop().split("?")[0].toLowerCase();
+    if (MAP[fname]) return BASE + MAP[fname];
+    if (typeof window.resolveZoeLogo === "function") {
+      return window.resolveZoeLogo(fname) || (BASE + fname.replace(/\.svg$/i, ".png"));
+    }
+    return BASE + fname.replace(/\.svg$/i, ".png");
+  };
+
+  const origSetAttr = HTMLImageElement.prototype.setAttribute;
+  HTMLImageElement.prototype.setAttribute = function(name, value) {
+    if (String(name).toLowerCase() === "src") {
+      value = rewriteSrc(value);
+    }
+    return origSetAttr.call(this, name, value);
+  };
+
+  const srcDesc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src");
+  if (srcDesc && srcDesc.set) {
+    Object.defineProperty(HTMLImageElement.prototype, "src", {
+      get: srcDesc.get,
+      set(val) { return srcDesc.set.call(this, rewriteSrc(val)); },
+      configurable: true
+    });
+  }
+
+  const sweep = () => {
+    document.querySelectorAll("img").forEach(img => {
+      const raw = img.getAttribute("src") || img.currentSrc || "";
+      const next = rewriteSrc(raw);
+      if (next && next !== raw && img.src !== next) {
+        origSetAttr.call(img, "src", next);
+      }
+    });
+  };
+
+  sweep();
+  window.addEventListener("DOMContentLoaded", sweep);
+  window.addEventListener("load", () => setTimeout(sweep, 200));
+  new MutationObserver(sweep).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Carnet ZOE — Modèle Standardisé (4 Colonnes)</title>
@@ -8,6 +68,19 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="zoe_theme.css" />
 <style id="zoe-clean-shell">:root{color-scheme:dark;--zoe-topbar-h:52px}html,body{margin:0;padding:0;background:#0b1220;color:#e5e7eb}body{padding-top:var(--zoe-topbar-h)}#zoe-topbar-slot{min-height:var(--zoe-topbar-h)}nav.zoe-integ-bar,.zoe-integ-bar,iframe,.embed-frame,.host-frame{display:none!important}</style>
+
+<style id="zoe-logo-size-guard">
+/* ZOE_LOGO_SIZE_GUARD */
+table img, img.zoe-auto-logo, .zoe-logo, [class*="logo"] img {
+  max-height: 22px !important;
+  max-width: 96px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  vertical-align: middle !important;
+}
+</style>
+
 </head>
 <body>
   <div class="zoe-container">
