@@ -27,8 +27,7 @@
         <h2 class="zoe-card-title" id="trip-title">Modèle d’itinéraire (4 colonnes strictes)</h2>
       </div>
       <div class="zoe-table-wrap">
-        <div style="margin:8px 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><label for="template-trip-select">Trajet (1–11) :</label><select id="template-trip-select"></select></div>
-      <table>
+        <table>
           <thead><tr><th>KM</th><th>Étape &amp; adresse</th><th>Services</th><th>Prévision SOC</th></tr></thead>
           <tbody id="template-steps-body"></tbody>
         </table>
@@ -38,131 +37,33 @@
   </div>
   <script src="zoe_topbar_clean.js" defer></script>
   <script src="zoe_data_ventilator.js" defer></script>
-<script src="./zoe_address_2lines.js" defer></script>
   <script>
       (() => {
-  })();
-</script>
+        const body = document.getElementById("template-steps-body");
+        function render() {
+          const data = JSON.parse(localStorage.getItem("zoe_unified_data_v1") || "{}");
+          const trip = (data.trips && data.trips[0]) || window.ZoeVentilator?.SEED_TRIPS?.[0];
+          if (!trip || !Array.isArray(trip.steps)) return;
+          document.getElementById("trip-title").textContent = trip.title || "Modèle d’itinéraire";
+          const km = Number(trip.km || 144);
+          const energy = (km * 145) / 1000;
+          document.getElementById("kpi-distance").textContent = km + " km";
+          document.getElementById("kpi-energy").textContent = energy.toFixed(1).replace(".", ",") + " kWh";
+          body.innerHTML = trip.steps.map((s) => `
+            <tr>
+              <td>${s.km} km</td>
+              <td>${s.place}</td>
+              <td>${s.note || "-"}</td>
+              <td><span class="zoe-pill-ok">${s.soc}%</span>${s.charge ? '<span class="zoe-pill-charge">Charge</span>' : ""}</td>
+            </tr>
+          `).join("");
+        }
+        window.addEventListener("zoe:data-ventilated", render);
+        document.addEventListener("DOMContentLoaded", render);
+      })();
+    </script>
   <script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { navigator.serviceWorker.register("./sw.js").catch(function(){}); }</script>
-<script>
-(() => {
-  const body = document.getElementById("template-steps-body");
-  const fallbackSteps = [
-    { km: 0, place: "Départ — Snapshot 31/12", note: "12V HS · Repli", soc: 100, charge: false },
-    { km: 144, place: "Arrivée modèle", note: "SOH 81% · 162 259 km", soc: 68, charge: false }
-  ];
 
-  function formatSocCell(step, index) {
-    const raw = step && step.soc;
-    if (raw !== undefined && raw !== null && raw !== "" && Number.isFinite(Number(raw))) {
-      return `${Number(raw)}%`;
-    }
-    const km = Number(step && step.km);
-    if (!Number.isFinite(km)) return "—";
-    if (index === 0 && km === 0) return "100%";
-
-    const truth = (window.ZOE_VENTILATOR && window.ZOE_VENTILATOR.truth) || {};
-    const soc0 = Number(truth.socPercent ?? 100);
-    const soh = Number(truth.sohPercent ?? 81) / 100;
-    const whPerKm = Number(truth.referenceConsumptionWhPerKm ?? 145);
-    const packKwh = 32 * soh; // base nominale ZOE 32 kWh ajustée au SOH 81 %
-    if (!Number.isFinite(packKwh) || packKwh <= 0) return "—";
-
-    const usedKwh = (km * whPerKm) / 1000;
-    const estSoc = Math.max(0, Math.min(100, Math.round(soc0 - (usedKwh / packKwh) * 100)));
-    return `~${estSoc}%`;
-  }
-
-  const BRAND_LOGOS = [
-  { key: "sowatt", file: "./assets/sowattsolutions.png", label: "Sowatt" },
-{ key: "domicile", file: "./assets/domicile.png", label: "Domicile" },
-{ key: "lidl", file: "./assets/lidl.png", label: "Lidl" },
-{ key: "intermarch", file: "./assets/intermarche.png", label: "Intermarché" },
-{ key: "leclerc", file: "./assets/leclerc.png", label: "E.Leclerc" },
-{ key: "super u", file: "./assets/superu.png", label: "Super U" },
-{ key: "auchan", file: "./assets/auchan.png", label: "Auchan" },
-{ key: "carrefour", file: "./assets/carrefour.png", label: "Carrefour" },
-{ key: "decathlon", file: "./assets/leplein.png", label: "Decathlon" },
-{ key: "charge-elec", file: "./assets/charge-elec.png", label: "Charge-Elec" },
-{ key: "chargepoint", file: "./assets/chargepoint.png", label: "ChargePoint" },
-{ key: "freshmile", file: "./assets/freshmile.png", label: "Freshmile" },
-{ key: "ionity", file: "./assets/ionity.png", label: "Ionity" },
-{ key: "izivia", file: "./assets/izivia.png", label: "Izivia" },
-{ key: "atlante", file: "./assets/atlante.png", label: "Atlante" },
-{ key: "fastned", file: "./assets/fastned.png", label: "Fastned" },
-{ key: "plug inn", file: "./assets/pluginn.png", label: "Plug Inn" },
-{ key: "alpine", file: "./assets/alpine.png", label: "Alpine" },
-{ key: "aire", file: "./assets/aire_de_repos.png", label: "Aire de repos" },
-{ key: "mairie", file: "./assets/commerce.png", label: "Commerce / Commune" }
-];
-
-  function renderBrandBadge(step) {
-    const hay = `${(step && step.place) || ""} ${(step && step.note) || ""}`.toLowerCase();
-    const hit = BRAND_LOGOS.find((b) => hay.includes(b.key));
-    if (!hit) return "";
-    return `<img src="${hit.file}" alt="${hit.label}" class="zoe-brand-logo" style="height:18px;width:auto;vertical-align:middle;margin-right:6px;border-radius:3px;" onerror="this.remove();" />`;
-  }
-
-  function render() {
-    if (!body) return;
-    let stored = {};
-    try {
-      stored = JSON.parse(localStorage.getItem("zoe_unified_data_v1") || "{}");
-    } catch (_) {
-      stored = {};
-    }
-    const trips = Array.isArray(stored.trips) && stored.trips.length
-      ? stored.trips
-      : (window.ZOE_VENTILATOR && typeof window.ZOE_VENTILATOR.getData === "function"
-          ? window.ZOE_VENTILATOR.getData().trips
-          : []);
-    const select = document.getElementById("template-trip-select");
-    const list = Array.isArray(trips) && trips.length
-      ? trips
-      : [window.zoeCurrentTrip || { label: "Trajet 1", km: 144, steps: fallbackSteps }];
-    if (select) {
-      const prev = select.value;
-      select.innerHTML = list.map((t, i) => {
-        const name = t.label || t.title || t.id || `Trajet ${i + 1}`;
-        return `<option value="${i}">${name}</option>`;
-      }).join("");
-      if (prev !== "" && Number(prev) < list.length) select.value = prev;
-      if (!select.dataset.bound) {
-        select.dataset.bound = "1";
-        select.addEventListener("change", render);
-      }
-    }
-    const idx = select ? Math.max(0, Math.min(list.length - 1, Number(select.value || 0))) : 0;
-    const trip = list[idx] || list[0];
-
-    const titleEl = document.getElementById("trip-title");
-    if (titleEl) titleEl.textContent = trip.label || trip.title || "Modèle d'itinéraire";
-
-    const km = Number(trip.km || 144);
-    const energy = (km * 145) / 1000;
-    const kmEl = document.getElementById("kpi-distance");
-    const enEl = document.getElementById("kpi-energy");
-    if (kmEl) kmEl.textContent = km + " km";
-    if (enEl) enEl.textContent = energy.toFixed(1).replace(".", ",") + " kWh";
-
-    const steps = Array.isArray(trip.steps) && trip.steps.length ? trip.steps : fallbackSteps;
-    body.innerHTML = steps.map((s, i) => `
-      <tr>
-        <td>${s.km} km</td>
-        <td>${window.zoeFormatStepAddressCell ? window.zoeFormatStepAddressCell(s) : s.place}</td>
-        <td>${s.note || "-"}</td>
-        <td><span class="zoe-pill-ok">${formatSocCell(s, i)}</span>${s.charge ? '<span class="zoe-pill-charge">Charge</span>' : ""}</td>
-      </tr>
-    `).join("");
-  }
-
-  window.addEventListener("zoe:data-ventilated", render);
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", render, { once: true });
-  } else {
-    render();
-  }
-})();
-</script>
+<script>/* ZOE_MT_REF */ window.ZOE_MULTITOOL_URL = "./multitool.html";</script>
 </body>
 </html>
