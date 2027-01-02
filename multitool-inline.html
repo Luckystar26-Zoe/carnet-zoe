@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Multitool ZOE</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #111b2e;
+      --panel-2: #17233b;
+      --fg: #e6edf7;
+      --muted: #9fb0c8;
+      --line: #293a59;
+      --accent: #3b82f6;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    body[data-theme="light"] {
+      --bg: #f3f6fb;
+      --panel: #ffffff;
+      --panel-2: #eef2f8;
+      --fg: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .mt-shell {
+      width: min(94vw, 1380px);
+      margin: 14px auto 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (max-width: 760px) {
+      .mt-shell { width: calc(100vw - 20px); margin: 10px auto 20px; }
+    }
+    .mt-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+    .mt-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .mt-title { font-weight: 700; font-size: 15px; }
+    .mt-sub { color: var(--muted); font-size: 12px; }
+    .mt-spacer { margin-left: auto; }
+    .mt-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--fg);
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mt-btn:hover { border-color: var(--accent); }
+    .mt-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .mt-btn.ok { background: var(--ok); border-color: var(--ok); color: #062218; }
+    .mt-btn.warn { background: transparent; border-color: var(--warn); color: var(--warn); }
+    .mt-tabs { display: flex; gap: 6px; }
+    .mt-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .mt-area {
+      width: 100%;
+      min-height: 190px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 10px 12px;
+      resize: vertical;
+    }
+    .mt-console {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      min-height: 130px;
+      max-height: 300px;
+      overflow: auto;
+      padding: 10px 12px;
+      white-space: pre-wrap;
+    }
+    .mt-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+    }
+    .mt-srv { width: 220px; padding: 6px 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font-family: var(--mono); font-size: 11.5px; }
+  </style>
+<style id="zoe-inline-no-iframe">
+  html, body { background: #0b1220 !important; margin: 0; padding: 0; max-width: none !important; }
+  iframe, .embed-frame, .host-frame { display: none !important; }
+</style>
+</head>
+<body data-theme="dark">
+  <div class="mt-shell">
+    <header class="mt-card mt-row">
+      <div>
+        <div class="mt-title">Multitool ZOE</div>
+        <div class="mt-sub">Exécution JS + pont zsh/bash local (127.0.0.1:8888) · Largeur Mac optimisée</div>
+      </div>
+      <div class="mt-spacer mt-row">
+        <input id="mt-srv" class="mt-srv" value="http://127.0.0.1:8888" title="URL serveur local" />
+        <button type="button" class="mt-btn" data-theme="dark">Sombre</button>
+        <button type="button" class="mt-btn" data-theme="light">Jour</button>
+        <span class="mt-pill" id="mt-mode">inline</span>
+      </div>
+    </header>
+
+    <section class="mt-card">
+      <div class="mt-row" style="margin-bottom:10px;">
+        <div class="mt-tabs">
+          <button type="button" class="mt-btn mt-tab active" data-lang="js">JS</button>
+          <button type="button" class="mt-btn mt-tab" data-lang="zsh">zsh / bash</button>
+        </div>
+        <button type="button" class="mt-btn primary" id="mt-run">Exécuter</button>
+        <button type="button" class="mt-btn ok" id="mt-paste-run">Coller &amp; Exécuter</button>
+        <button type="button" class="mt-btn" id="mt-save">Sauvegarder</button>
+        <button type="button" class="mt-btn" id="mt-export">Export JSON</button>
+        <button type="button" class="mt-btn" id="mt-sha">Vérifier SHA</button>
+        <button type="button" class="mt-btn warn" id="mt-purge">Purger caches</button>
+        <button type="button" class="mt-btn" id="mt-clear">Effacer log</button>
+      </div>
+      <div class="mt-row" style="margin-bottom:10px;">
+        <span class="mt-pill" data-repo="carnet-zoe">carnet-zoe: -</span>
+        <span class="mt-pill" data-repo="zoe-planner-pro">zoe-planner-pro: -</span>
+        <span class="mt-pill" id="mt-srv-status">srv: non testé</span>
+      </div>
+      <textarea id="mt-script" class="mt-area" spellcheck="false" placeholder="Code JS ou commande zsh/bash..."></textarea>
+    </section>
+
+    <section class="mt-card">
+      <div class="mt-sub" style="margin-bottom:6px;">Console de sortie</div>
+      <div id="mt-console" class="mt-console">Prêt.</div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+      const STORAGE_SCRIPT = "mt_zoe_script_v2";
+      const STORAGE_LANG = "mt_zoe_lang_v2";
+      const STORAGE_THEME = "mt_zoe_theme_v2";
+      const STORAGE_STATE = "mt_zoe_state_v2";
+      const REPOS = ["Luckystar26-Zoe/carnet-zoe", "Luckystar26-Zoe/zoe-planner-pro"];
+
+      const params = new URLSearchParams(location.search);
+      const isEmbed = window.parent !== window || params.get("embed") === "1";
+      const isHeadless = params.get("headless") === "1" || params.get("invisible") === "1";
+
+      const areaEl = document.getElementById("mt-script");
+      const consoleEl = document.getElementById("mt-console");
+      const modeEl = document.getElementById("mt-mode");
+      const srvEl = document.getElementById("mt-srv");
+      const srvStatusEl = document.getElementById("mt-srv-status");
+
+      let lang = localStorage.getItem(STORAGE_LANG) === "zsh" ? "zsh" : "js";
+      let theme = localStorage.getItem(STORAGE_THEME) === "light" ? "light" : "dark";
+
+      function applyTheme(t) {
+        theme = t === "light" ? "light" : "dark";
+        document.body.dataset.theme = theme;
+        localStorage.setItem(STORAGE_THEME, theme);
+      }
+
+      function applyLang(l) {
+        lang = l === "zsh" ? "zsh" : "js";
+        localStorage.setItem(STORAGE_LANG, lang);
+        document.querySelectorAll(".mt-tab").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
+        areaEl.placeholder = lang === "zsh"
+          ? "Commande zsh/bash (ex: ls -la ~/Desktop)..."
+          : "Script JS (ex: return 2 + 2) ou JSON...";
+      }
+
+      function emit(type, payload) {
+        if (window.parent !== window) {
+          window.parent.postMessage({ source: "multitool-zoe", type, payload }, "*");
+        }
+      }
+
+      function log(msg) {
+        const ts = new Date().toLocaleTimeString("fr-FR");
+        const line = `[${ts}] ${msg}`;
+        consoleEl.textContent += `
+${line}`;
+        consoleEl.scrollTop = consoleEl.scrollHeight;
+        emit("log", line);
+      }
+
+      function setShaPill(repoShort, text) {
+        const pill = document.querySelector(`.mt-pill[data-repo="${repoShort}"]`);
+        if (pill) pill.textContent = `${repoShort}: ${text}`;
+      }
+
+      async function checkSha() {
+        for (const full of REPOS) {
+          const shortName = full.split("/")[1];
+          try {
+            const res = await fetch(`https://api.github.com/repos/${full}/branches/main`, { cache: "no-store" });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            const sha = data?.commit?.sha?.slice(0, 7) || "inconnu";
+            setShaPill(shortName, sha);
+            log(`SHA ${shortName}@main = ${sha}`);
+          } catch (err) {
+            setShaPill(shortName, "indispo");
+            log(`SHA ${shortName} indisponible : ${err?.message || err}`);
+          }
+        }
+      }
+
+      async function runShell(cmd) {
+        const base = (srvEl.value || "http://127.0.0.1:8888").replace(/\/+$/, "");
+        const endpoints = ["/run", "/exec", "/api/exec"];
+        for (const ep of endpoints) {
+          try {
+            const res = await fetch(base + ep, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ cmd, shell: "zsh" })
+            });
+            if (res.ok) {
+              srvStatusEl.textContent = `srv: ok (${ep})`;
+              const txt = await res.text();
+              log(`zsh ${ep} ->
+${txt}`);
+              return;
+            }
+          } catch (_) {}
+        }
+        srvStatusEl.textContent = "srv: hors ligne";
+        log("Pont zsh/bash indisponible sur 127.0.0.1:8888. Copie la commande dans Terminal Mac.");
+      }
+
+      function runJs(code) {
+        const fn = new Function("api", code);
+        const out = fn({
+          log,
+          emit,
+          saveState(k, v) { localStorage.setItem(`${STORAGE_STATE}:${k}`, JSON.stringify(v)); },
+          loadState(k) { const r = localStorage.getItem(`${STORAGE_STATE}:${k}`); return r ? JSON.parse(r) : null; }
+        });
+        log(`JS OK${out !== undefined ? " -> " + String(out) : ""}`);
+      }
+
+      async function runCode(raw) {
+        const code = String(raw ?? areaEl.value ?? "").trim();
+        if (!code) { log("Zone vide."); return; }
+        if (lang === "zsh" || /^#!\/bin\/(zsh|bash)/.test(code)) {
+          await runShell(code);
+        } else {
+          try { runJs(code); } catch (err) { log(`Erreur JS : ${err?.message || err}`); }
+        }
+      }
+
+            async function pasteAndRun() {
+        const payload = areaEl.value;
+        if (!payload || !payload.trim()) {
+          log("Zone vide : colle dans la zone (Cmd+V) puis clique.");
+          areaEl.focus();
+          return;
+        }
+        localStorage.setItem(STORAGE_SCRIPT, payload);
+        await runCode(payload);
+      }
+
+      function saveLocal() {
+        localStorage.setItem(STORAGE_SCRIPT, areaEl.value);
+        log("Sauvegarde locale effectuée.");
+      }
+
+      function exportJson() {
+        const payload = {
+          exported_at: new Date().toISOString(),
+          lang,
+          script: areaEl.value,
+          state_keys: Object.keys(localStorage).filter((k) => k.startsWith(STORAGE_STATE))
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = "multitool-zoe-export.json"; a.click();
+        URL.revokeObjectURL(url);
+        log("Export JSON généré.");
+      }
+
+      async function purgeCaches() {
+        let count = 0;
+        if ("caches" in window) {
+          for (const k of await caches.keys()) {
+            if (await caches.delete(k)) count++;
+          }
+        }
+        if ("serviceWorker" in navigator) {
+          for (const r of await navigator.serviceWorker.getRegistrations()) {
+            await r.unregister();
+          }
+        }
+        log(`Purge : ${count} cache(s) supprimé(s), SW désenregistrés.`);
+      }
+
+      document.querySelectorAll("[data-theme]").forEach((b) => b.addEventListener("click", () => applyTheme(b.dataset.theme)));
+      document.querySelectorAll(".mt-tab").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+      document.getElementById("mt-run").addEventListener("click", () => runCode(areaEl.value));
+      document.getElementById("mt-paste-run").addEventListener("click", pasteAndRun);
+      document.getElementById("mt-save").addEventListener("click", saveLocal);
+      document.getElementById("mt-export").addEventListener("click", exportJson);
+      document.getElementById("mt-sha").addEventListener("click", checkSha);
+      document.getElementById("mt-purge").addEventListener("click", purgeCaches);
+      document.getElementById("mt-clear").addEventListener("click", () => { consoleEl.textContent = ""; });
+
+      window.addEventListener("message", (ev) => {
+        const d = ev?.data;
+        if (!d || typeof d !== "object" || d.source === "multitool-zoe") return;
+        if (d.type === "mt:exec") runCode(d.code);
+        else if (d.type === "mt:sha") checkSha();
+        else if (d.type === "mt:purge") purgeCaches();
+      });
+
+      window.MultitoolZoe = { runCode, pasteAndRun, checkSha, purgeCaches, saveLocal, exportJson, log };
+
+      if (isHeadless) document.body.style.display = "none";
+      if (modeEl) modeEl.textContent = isHeadless ? "headless" : (isEmbed ? "embed" : "inline");
+
+      const saved = localStorage.getItem(STORAGE_SCRIPT);
+      if (saved) areaEl.value = saved;
+      applyTheme(theme);
+      applyLang(lang);
+      if (isEmbed) emit("ready", { headless: isHeadless });
+    })();
+  </script>
+<script>
+  /* ZOE_DETECT_GUARD_V3 */
+  (() => {
+    const area = document.getElementById("mt-script");
+    const runBtn = document.getElementById("mt-run");
+    const consoleEl = document.getElementById("mt-console");
+    if (!area || !runBtn || !consoleEl) return;
+
+    let manualLang = null;
+    let lastValue = area.value;
+
+    function logGuard(msg) {
+      const ts = new Date().toLocaleTimeString("fr-FR");
+      consoleEl.textContent += `\n[${ts}] [detect] ${msg}`;
+      consoleEl.scrollTop = consoleEl.scrollHeight;
+    }
+
+    function getActiveTab() {
+      return document.querySelector(".mt-tab.active")?.dataset?.lang || "js";
+    }
+
+    function detectKind(raw, activeTab) {
+      const s = String(raw || "").trim();
+      if (!s) return { kind: "empty", reason: "vide" };
+
+      const shSignals = [
+        /^#!\s*\/bin\/(zsh|bash|sh)\b/m,
+        /\bsetopt\s+/,
+        /<<\s*['"]?[A-Z0-9_]+['"]?/,
+        /\b(launchctl|brew|open -a|shasum|curl|launchd|lsof|chflags)\b/,
+        /\bgit\s+(-C\s+\S+\s+)?(status|diff|commit|push|pull|add)\b/,
+        /\b(rm\s+-rf|mkdir\s+-p|chmod\s+\+x|cat\s+>)\b/
+      ];
+      if (activeTab === "zsh") {
+        shSignals.push(/^\s*echo\b/m);
+      }
+
+      const jsSignals = [
+        /\b(return|document|window|localStorage|sessionStorage|navigator|fetch)\b/,
+        /\b(const|let|var)\s+[A-Za-z_$][\w$]*\s*=/,
+        /\basync\s+function\b|\bnew\s+Function\b|=>/,
+        /\bconsole\.(log|warn|error)\b/
+      ];
+
+      const shScore = shSignals.reduce((n, rx) => n + (rx.test(s) ? 1 : 0), 0);
+      const jsScore = jsSignals.reduce((n, rx) => n + (rx.test(s) ? 1 : 0), 0);
+
+      if (shScore >= 1 && jsScore === 0) return { kind: "zsh", reason: `shell(${shScore})` };
+      if (jsScore >= 1 && shScore === 0) return { kind: "js", reason: `js(${jsScore})` };
+      if (shScore > 0 && jsScore > 0) return { kind: "ambiguous", reason: `mixte sh=${shScore}/js=${jsScore}` };
+      return { kind: "ambiguous", reason: "aucun marqueur fort" };
+    }
+
+    function syncTab(kind) {
+      const tab = document.querySelector(`.mt-tab[data-lang="${kind}"]`);
+      if (tab) tab.click();
+    }
+
+    document.querySelectorAll(".mt-tab[data-lang]").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        manualLang = tab.dataset.lang || null;
+      });
+    });
+
+    area.addEventListener("input", () => {
+      if (area.value !== lastValue) {
+        manualLang = null;
+        lastValue = area.value;
+      }
+    });
+
+    area.addEventListener("paste", () => {
+      manualLang = null;
+      setTimeout(() => {
+        lastValue = area.value;
+        const activeTab = getActiveTab();
+        const d = detectKind(area.value, activeTab);
+        if (d.kind === "zsh" || d.kind === "js") {
+          syncTab(d.kind);
+          logGuard(`collage détecté -> ${d.kind} (${d.reason})`);
+        } else if (d.kind === "ambiguous") {
+          logGuard(`collage ambigu (${d.reason}) : onglet conservé, vérifie avant Exécuter.`);
+        }
+      }, 0);
+    });
+
+    runBtn.addEventListener("click", (e) => {
+      const activeTab = getActiveTab();
+      if (manualLang === activeTab) return;
+
+      const d = detectKind(area.value, activeTab);
+      if (d.kind === "zsh" || d.kind === "js") {
+        if (d.kind !== activeTab) {
+          syncTab(d.kind);
+          logGuard(`bascule auto ${activeTab} -> ${d.kind} (${d.reason})`);
+        }
+        return;
+      }
+      if (d.kind === "ambiguous") {
+        e.stopImmediatePropagation();
+        logGuard(`ambigu (${d.reason}) : clique sur ${activeTab} pour confirmer l'exécution.`);
+      }
+    }, true);
+  })();
+</script>
+</body>
+</html>
