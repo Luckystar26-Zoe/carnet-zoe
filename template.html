@@ -65,5 +65,48 @@
 
 <script>/* ZOE_MT_REF */ window.ZOE_MULTITOOL_URL = "./multitool-inline.html";</script>
   <script src="./zoe_shared.js" defer></script>
+
+<script>
+/* ZOE_TEMPLATE_STEPS_FIX */
+(async () => {
+  try {
+    const r = await fetch("./trips_zoe.json?t=" + Date.now());
+    if (!r.ok) return;
+    const data = await r.json();
+    const trip = data.t1 || Object.values(data)[0];
+    const steps = Array.isArray(trip?.steps) ? trip.steps : [];
+    if (!steps.length) return;
+
+    const hydrate = () => {
+      const rows = Array.from(document.querySelectorAll("table tr")).filter(tr => tr.querySelectorAll("td").length >= 3);
+      if (!rows.length) return false;
+      let changed = 0;
+      rows.forEach((tr, i) => {
+        const s = steps[i];
+        if (!s) return;
+        const tds = tr.querySelectorAll("td");
+        const km = s.km ?? s.k ?? "";
+        const label = s.r ?? s.label ?? s.adresse ?? "-";
+        const svc = s.pdc ?? s.services ?? tds[2]?.textContent?.trim() ?? "-";
+        const soc = (s.soc !== undefined && s.soc !== null && s.soc !== "") ? `${s.soc}%` : "-";
+
+        if (/undefined/i.test(tds[0].textContent) && km !== "") { tds[0].textContent = `${km} km`; changed++; }
+        if (/undefined/i.test(tds[1].textContent)) { tds[1].textContent = label; changed++; }
+        if (tds[2] && /undefined/i.test(tds[2].textContent)) { tds[2].textContent = svc; changed++; }
+        const last = tds[tds.length - 1];
+        if (last && /undefined/i.test(last.textContent)) { last.textContent = soc; changed++; }
+      });
+      return changed > 0;
+    };
+
+    if (!hydrate()) {
+      const obs = new MutationObserver(() => { if (hydrate()) obs.disconnect(); });
+      obs.observe(document.body, { childList: true, subtree: true });
+      setTimeout(() => obs.disconnect(), 5000);
+    }
+  } catch (_) {}
+})();
+</script>
+
 </body>
 </html>
