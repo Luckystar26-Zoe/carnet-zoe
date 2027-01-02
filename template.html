@@ -218,5 +218,83 @@ table img, img.zoe-auto-logo, .zoe-logo, [class*="logo"] img {
 })();
 </script>
 
+
+<script>
+/* ZOE_POSTAL_ADDRESS_RULE */
+(() => {
+  const formatPostalAddress = (raw) => {
+    let s = String(raw || "").replace(/\s+/g, " ").trim();
+    if (!s || s === "-") return s;
+
+    // Retire parenthèses vides et préfixes de code résiduels
+    s = s.replace(/\(\s*\)/g, "")
+         .replace(/^(?:term\s*[•·-]*\s*[▶►]?\s*|comm\s*[—–-]\s*|abrp\s*[—–-]\s*)/i, "");
+
+    // Sépare éventuellement les tags techniques (WC PMR, 24/24, 2/2 T2S...)
+    const badges = [];
+    s = s.replace(/\b(?:WC\s*PMR(?:\s*24\/24)?|24\/24|\d+\/\d+\s*T2S(?:\s*·\s*\d+\s*kW)?)\b/gi, (m) => {
+      const clean = m.replace(/\s+/g, " ").trim();
+      if (!badges.includes(clean)) badges.push(clean);
+      return " ";
+    });
+
+    // Normalise les séparateurs autour d'un code postal français (5 chiffres)
+    s = s.replace(/\s*[·•|]\s*/g, " · ")
+         .replace(/\s*,\s*/g, ", ")
+         .replace(/\s*·\s*,/g, ", ")
+         .replace(/,\s*·\s*/g, " · ")
+         .replace(/(\d{5})\s*[·•-]\s*([A-Za-zÀ-ÿ])/g, "$1 $2")
+         .replace(/,\s*(\d{5}\s+[A-Za-zÀ-ÿ][^·•]*)/g, ", $1")
+         .replace(/(?:·\s*)?(\d{5}\s+[A-Za-zÀ-ÿ][^·•]*)/g, (_, cpCity) => " · " + cpCity.trim())
+         .replace(/(?:^|[·•])\s*,\s*/g, " · ")
+         .replace(/\s{2,}/g, " ")
+         .replace(/^[·,\s]+|[·,\s]+$/g, "");
+
+    if (badges.length) {
+      s = `${s} · ${badges.join(" · ")}`;
+    }
+    return s;
+  };
+
+  const applyAddressRule = () => {
+    document.querySelectorAll("table tr").forEach((tr) => {
+      const tds = tr.querySelectorAll("td");
+      if (tds.length < 2) return;
+      const cell = tds[1];
+      const imgs = Array.from(cell.querySelectorAll("img"));
+
+      // Préserve les nœuds texte sans détruire les images éventuelles
+      const textNodes = [];
+      const walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+      let n;
+      while ((n = walker.nextNode())) {
+        if (n.nodeValue && n.nodeValue.trim()) textNodes.push(n);
+      }
+      if (!textNodes.length) return;
+
+      const joined = textNodes.map(t => t.nodeValue).join(" ");
+      const formatted = formatPostalAddress(joined);
+      if (!formatted || formatted === joined.replace(/\s+/g, " ").trim()) return;
+
+      textNodes.forEach((t, idx) => {
+        t.nodeValue = idx === 0 ? formatted : "";
+      });
+      imgs.forEach(img => {
+        if (!img.parentNode) cell.prepend(img);
+      });
+    });
+  };
+
+  window.zoeFormatPostalAddress = formatPostalAddress;
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyAddressRule);
+  } else {
+    applyAddressRule();
+  }
+  window.addEventListener("load", () => setTimeout(applyAddressRule, 250));
+  new MutationObserver(applyAddressRule).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+
 </body>
 </html>
